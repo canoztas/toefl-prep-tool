@@ -137,12 +137,15 @@ before making any model call, and stops with a message naming the missing files.
 |---|---|
 | `calibrate-writing.ts` | `server/test/fixtures/ets-samples/email-4-1.json` and `discussion-5-1.json`, and ETS's sample Writing Set `wri-703ea6d7` served by the running server (`data/question-sets/writing/wri-703ea6d7.json`) |
 | `calibrate-speaking.ts` | Layer 1: ETS's sample Speaking Set `data/question-sets/speaking/spk-8d9ee619.json` (with its audio in `data/audio/stimuli/spk-8d9ee619/` and image `data/images/scenarios/spk-8d9ee619.webp`) and `ets-samples/listen_repeat-5-1.json` … `-7.json`. Layer 2: `ets-samples/interview-5-1.json` … `-4.json` |
+| `calibrate-judges.ts` | every `ets-samples/*.json` present. No server and no Set: it runs the Judges you name (`--judges=openai,claude,agy`; the settings' Judges otherwise) one by one, then the Arbiter, and prints each Judge's distance from ETS. Speaking is judged from the transcripts |
 | `smoke-judges.ts` | `ets-samples/email-4-1.json` |
 | `smoke-speaking-judges.ts` | `data/question-sets/speaking/spk-8d9ee619.json` |
 | `smoke-aggregate.ts` | the fixture named on its command line |
 
 Each fixture is one scored sample as JSON: `taskType`, the task `materials`, the `responseText`,
-ETS's `officialScore` and its `scoringComment`. These scripts call real providers and cost money; run
+ETS's `officialScore` and its `scoringComment`. A `listen_repeat` sample's `materials` hold `itemIndex` and
+`promptSentence`; an `interview` sample's, `questionIndex` and `interviewerQuestion`; an essay's are the
+Set's own `email` or `academicDiscussion` object. These scripts call real providers and cost money; run
 them deliberately. Both calibrations print which rubric source they score against. To calibrate the
 shipped rubrics, move your `references/official/` folders aside first.
 

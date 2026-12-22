@@ -122,10 +122,26 @@ export function composeSpeakingJudgePrompt(
       ? `The audio parts accompanying this prompt (each labeled "Item <id> audio:") are the PRIMARY evidence for your scoring. The transcript given per item below is only an ASR approximation and can contain transcription errors — listen to the audio yourself and trust what you actually hear over the transcript text when the two disagree.`
       : mode === "audio-files"
         ? `Each item's recording is an audio file in your working directory, named on the item's "Recording file" line. Read every file and listen to it before you score: the recordings are the PRIMARY evidence. The transcript given per item is only an ASR approximation and can contain transcription errors, so trust what you actually hear over the transcript text when the two disagree. Use no other tool and read no other file.`
-        : `No audio is available for this evaluation — score from the transcript and Delivery Report only.`;
+        : `No audio is available for this evaluation — score from the transcript and Delivery Report only. Where they give no evidence about a dimension, that absence is not a weakness: do not mark the dimension down for it, and do not let it pull the item's score down.`;
+  // Said here and not only in a rubric file: an installed official copy replaces the shipped rubric,
+  // and ETS's guide leaves these three things unsaid, though ETS's own scored samples show them.
+  // Measured with scripts/calibrate-judges.ts: without this, every Judge read ETS's 5-level
+  // interview transcripts as an essay and scored them 3 to 4.5, for points listed instead of
+  // developed, for one agreement slip, and for their fillers.
+  const spontaneousSpeechNote =
+    taskType === "interview"
+      ? [[
+          `Apply the rubric to what this task is: an unprepared spoken answer of at most 45 seconds.`,
+          `- "Well elaborated" means the speaker answers the question that was asked and backs it with a few relevant reasons, details or examples in connected speech. It does not mean essay-style development: do not lower a score because points are given briefly, because a point has no example of its own, or because some further angle of the question was left out.`,
+          `- The transcript keeps fillers ("um", "uh", "like"), restarts and pauses. They are a normal part of natural speech at the top of the scale too. Do not lower any score for them or list them as deductions unless they are frequent or long enough to break up the message.`,
+          `- An occasional slip of the kind fluent speakers make in real time (an agreement error, a missing or extra article) that leaves the meaning fully clear is compatible with a 5. Language costs a band when its range is limited or its errors blur the meaning.`,
+          `Lower scores still apply in full to a response that is thin, off the question, halting or hard to follow.`,
+        ].join("\n")]
+      : [];
   return [
     `You are an independent TOEFL iBT 2026 Speaking rater. Score the responses below on the 0–5 scale of the rubric that follows, strictly and on your own judgment.`,
     evidenceFraming,
+    ...spontaneousSpeechNote,
     `## Rubric\n${speakingRubric(taskType)}`,
     `## Items\n${itemBlocks.join("\n\n")}`,
     `## Output`,
