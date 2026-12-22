@@ -23,11 +23,6 @@ A Reading Simulation, part-way through its Router Module.
 
 ![A Reading Simulation showing an academic passage beside one of its questions, with a clock and a question navigator](docs/images/simulation.png)
 
-An Attempt review: the Score Report for an email, with each Deduction marked in the Response and a
-Model Rewrite beside it.
-
-![A Score Report for a Write an Email Item: summary, the Response with two Deductions underlined, the Model Rewrite, and the Deductions with their fixes](docs/images/attempt-review.png)
-
 These show the demo data (`npm run demo`), an invented User's practice, not anyone's real history.
 
 ## Quick start
