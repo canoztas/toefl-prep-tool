@@ -46,8 +46,8 @@ describe("Drill feedback", () => {
     const api = await import("../src/lib/api");
     (api.scoreDeterministicTask as ReturnType<typeof vi.fn>).mockResolvedValue({
       items: [
-        { itemId: "dl-1-q1", correct: false, key: "o2", explanationZh: "通知寫的是六點。" },
-        { itemId: "dl-1-q2", correct: false, key: "o2", explanationZh: "署名是館員。" },
+        { itemId: "dl-1-q1", correct: false, key: "o2", explanation: "The notice says six o'clock." },
+        { itemId: "dl-1-q2", correct: false, key: "o2", explanation: "The signature says librarian." },
       ],
     });
     const user = userEvent.setup();
@@ -60,8 +60,8 @@ describe("Drill feedback", () => {
     expect(within(first).getByText("Incorrect")).toBeInTheDocument();
     expect(within(first).getByText("Your Response")).toBeInTheDocument();
     expect(within(first).getByText("Correct answer")).toBeInTheDocument();
-    const explanation = within(first).getByText("通知寫的是六點。");
-    expect(explanation.closest("[lang]")).toHaveAttribute("lang", "zh-Hant");
+    const explanation = within(first).getByText("The notice says six o'clock.");
+    expect(explanation.closest('[lang="zh-Hant"]')).toBeNull();
 
     // Nothing was chosen for the second question: that is said, and the key is still shown.
     const second = screen.getByRole("group", { name: "Who wrote the notice?" });

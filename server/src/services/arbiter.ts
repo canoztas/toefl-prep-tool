@@ -3,11 +3,11 @@ import { toProviderJsonSchema } from "./reasoning/jsonSchema.js";
 import { ScoreReportSchema, type DeliveryReport, type JudgeReport, type ScoreReport } from "@toefl-prep/shared";
 import type { DiffOp } from "./wordDiff.js";
 import {
-  runSkillTask as realRunSkillTask,
+  runScoringSkillTask as realRunSkillTask,
   type ReasoningEventObserver,
   type SkillTaskRequest,
 } from "./reasoning/router.js";
-import type { RouteResult } from "./reasoning/contracts.js";
+import type { CliProvider, RouteResult } from "./reasoning/contracts.js";
 
 export class ArbiterError extends Error {}
 
@@ -19,12 +19,12 @@ export type AggregateInput = {
 
 export type ArbitrationResult = {
   report: ScoreReport;
-  provider: "claude" | "codex";
+  provider: CliProvider;
 };
 
 type ArbiterRunner = (
   request: SkillTaskRequest<ScoreReport>,
-) => Promise<RouteResult<ScoreReport, "claude" | "codex">>;
+) => Promise<RouteResult<ScoreReport, CliProvider>>;
 
 export type ArbitrationOptions = {
   runSkillTask?: ArbiterRunner;
@@ -61,19 +61,22 @@ function parseArbitrationReasoningOutput(value: unknown): ScoreReport {
 // The three item-level flags the server derives, never the model: both aggregate paths strip any
 // model-authored copy and re-apply these, so the essay and Speaking paths share one rule.
 //
-// - Disagreement Flag (`lowConfidence`): the two Judges' scores for this Item differ by at least
-//   DISAGREEMENT_THRESHOLD. Needs exactly two scores for the Item; in a batched Speaking
-//   arbitration a Judge can be missing an Item.
+// - Disagreement Flag (`lowConfidence`): the Judges' scores for this Item are at least
+//   DISAGREEMENT_THRESHOLD apart, highest to lowest. Needs two or more scores for the Item; in a
+//   batched Speaking arbitration a Judge can be missing an Item.
 // - `singleJudge`: fewer than two Judge Reports survived for the run.
-// - Self-Arbitration (`selfArbitrated`): Codex authored the OpenAI Judge Report and also
-//   arbitrated. The one piece of provider provenance allowed into score-bearing state (ADR 0003).
+// - Self-Arbitration (`selfArbitrated`): the CLI that arbitrated also wrote one of the Judge
+//   Reports: Codex as the OpenAI Judge, or the Claude or Antigravity CLI as a Judge of its own. The
+//   one piece of provider provenance allowed into score-bearing state (ADR 0003).
 const DISAGREEMENT_THRESHOLD = 1.5;
 
 export type ItemFlagInputs = {
   judgeCount: number;
   itemScores: number[];
-  arbiterProvider: "claude" | "codex";
+  arbiterProvider: CliProvider;
   openaiJudgeProvider?: "codex" | "openai-http";
+  /** The Judges whose reports survived. */
+  judges?: readonly string[];
 };
 
 export function deriveItemFlags(input: ItemFlagInputs): {
@@ -82,10 +85,11 @@ export function deriveItemFlags(input: ItemFlagInputs): {
   selfArbitrated?: true;
 } {
   const disagree =
-    input.itemScores.length === 2 &&
-    Math.abs(input.itemScores[0] - input.itemScores[1]) >= DISAGREEMENT_THRESHOLD;
+    input.itemScores.length >= 2 &&
+    Math.max(...input.itemScores) - Math.min(...input.itemScores) >= DISAGREEMENT_THRESHOLD;
   const selfArbitrated =
-    input.arbiterProvider === "codex" && input.openaiJudgeProvider === "codex";
+    (input.arbiterProvider === "codex" && input.openaiJudgeProvider === "codex") ||
+    (input.arbiterProvider !== "codex" && (input.judges ?? []).includes(input.arbiterProvider));
   return {
     ...(input.judgeCount < 2 ? { singleJudge: true as const } : {}),
     ...(disagree ? { lowConfidence: true as const } : {}),
@@ -153,6 +157,7 @@ export async function aggregate(
     itemScores: input.judgeReports.map((r) => r.items[0].score),
     arbiterProvider: res.provider,
     openaiJudgeProvider: input.openaiJudgeProvider,
+    judges: input.judgeReports.map((r) => r.judge),
   });
   return {
     provider: res.provider,
@@ -271,6 +276,7 @@ export async function aggregateSpeaking(
               .filter((s): s is number => s !== undefined),
             arbiterProvider: res.provider,
             openaiJudgeProvider: input.openaiJudgeProvider,
+            judges: input.judgeReports.map((r) => r.judge),
           }),
         };
       }),

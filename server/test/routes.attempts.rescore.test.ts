@@ -27,7 +27,7 @@ const deliveryReport: DeliveryReport = {
   paceWpm: 140, pauses: "none", intelligibility: "clear", suspectedMispronunciations: [], intonation: "flat",
 };
 
-function judgeReport(judge: "gemini" | "openai", taskType: JudgeReport["taskType"], itemIds: string[], score: number): JudgeReport {
+function judgeReport(judge: "gemini" | "openai" | "claude" | "agy", taskType: JudgeReport["taskType"], itemIds: string[], score: number): JudgeReport {
   return {
     judge, taskType,
     items: itemIds.map((itemId) => ({ itemId, score, dimensions: [{ name: "d", score, evidence: `scored ${score}` }], deductions: [] })),
@@ -39,7 +39,7 @@ function scoreReport(taskType: ScoreReport["taskType"], itemIds: string[], final
     taskType,
     items: itemIds.map((itemId) => ({
       itemId, ownScore: finalScore, finalScore, maxScore: 5,
-      dimensions: [{ name: "d", note: "n" }], deductions: [], reconciliationNote: "r", feedbackZh: "好。",
+      dimensions: [{ name: "d", note: "n" }], deductions: [], reconciliationNote: "r", feedback: "Good.",
     })),
   };
 }

@@ -61,7 +61,7 @@ describe("runJudges — a failing progress sink never changes the result", () =>
     expect(result.openaiJudgeProvider).toBe("codex");
     expect(progress.at(-1)).toEqual({
       stage: "judging",
-      detail: { judgesDone: ["openai", "gemini"], judgesFailed: [], openaiJudgeProvider: "codex" },
+      detail: { judges: ["gemini", "openai"], judgesDone: ["openai", "gemini"], judgesFailed: [], openaiJudgeProvider: "codex" },
     });
   });
 

@@ -71,6 +71,7 @@ describe("readAdmissionConfig", () => {
     expect(readAdmissionConfig({})).toEqual({
       claude: { initial: 4, floor: 2, ceiling: 8, scoringReserve: 1, cooldownsMs: [60_000, 120_000, 300_000, 600_000] },
       codex: { initial: 4, floor: 2, ceiling: 8, scoringReserve: 1, cooldownsMs: [60_000, 120_000, 300_000, 600_000] },
+      agy: { initial: 4, floor: 2, ceiling: 8, scoringReserve: 1, cooldownsMs: [60_000, 120_000, 300_000, 600_000] },
     });
   });
 
@@ -89,6 +90,7 @@ describe("readAdmissionConfig", () => {
     })).toEqual({
       claude: { initial: 3, floor: 2, ceiling: 6, scoringReserve: 1, cooldownsMs: [1_000, 2_000] },
       codex: { initial: 1, floor: 1, ceiling: 1, scoringReserve: 0, cooldownsMs: [5_000] },
+      agy: { initial: 4, floor: 2, ceiling: 8, scoringReserve: 1, cooldownsMs: [60_000, 120_000, 300_000, 600_000] },
     });
   });
 
@@ -219,6 +221,8 @@ describe("readRouteTimeoutConfig", () => {
       // headroom.
       claudeGenerationRouteTimeoutMs: 750_000,
       codexGenerationRouteTimeoutMs: 900_000,
+      agyRouteTimeoutMs: 300_000,
+      agyGenerationRouteTimeoutMs: 900_000,
     });
   });
 
@@ -235,6 +239,8 @@ describe("readRouteTimeoutConfig", () => {
       codexRouteTimeoutMs: 222_000,
       claudeGenerationRouteTimeoutMs: 333_000,
       codexGenerationRouteTimeoutMs: 444_000,
+      agyRouteTimeoutMs: 300_000,
+      agyGenerationRouteTimeoutMs: 900_000,
     });
   });
 
@@ -263,6 +269,8 @@ describe("readRouteTimeoutConfig", () => {
       codexRouteTimeoutMs: 300_000,
       claudeGenerationRouteTimeoutMs: 750_000,
       codexGenerationRouteTimeoutMs: 900_000,
+      agyRouteTimeoutMs: 300_000,
+      agyGenerationRouteTimeoutMs: 900_000,
     });
   });
 

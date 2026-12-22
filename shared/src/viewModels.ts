@@ -1,4 +1,4 @@
-import type { FullTestSection, JudgeReport, MarksWithheldReason, SetAdvisoryNote } from "./schemas.js";
+import type { FullTestSection, JudgeId, JudgeReport, MarksWithheldReason, SetAdvisoryNote } from "./schemas.js";
 
 // The response shapes server routes build and the client consumes as-is. Distinct from the row types in
 // server/src/db/rows.ts, which mirror SQLite's snake_case columns and stay on the server. A route that
@@ -110,7 +110,10 @@ export interface ItemVM {
 // audio or scored in Text Fallback.
 export type PersistedJudgeReport = JudgeReport & { mode?: "audio" | "text-fallback" };
 
-export type ReasoningProvider = "claude" | "codex" | "openai-http";
+export type ReasoningProvider = "claude" | "codex" | "agy" | "openai-http";
+
+/** The reasoning providers that are local CLIs: Claude Code, the Codex CLI and the Antigravity CLI. */
+export type CliReasoningProvider = Extract<ReasoningProvider, "claude" | "codex" | "agy">;
 
 export type ReasoningFailureKind =
   | "missing-cli"
@@ -130,16 +133,18 @@ export type ReasoningProgressDetail = {
 };
 
 export type ScoringProgressDetail = {
+  /** The Judges this job asked, in the order the Settings page lists them. */
+  judges?: string[];
   judgesDone?: string[];
   judgesFailed?: string[];
   openaiJudgeProvider?: "codex" | "openai-http";
-  arbiterProvider?: "claude" | "codex";
-  fallbackFrom?: "claude" | "codex";
+  arbiterProvider?: CliReasoningProvider;
+  fallbackFrom?: CliReasoningProvider;
   queuePosition?: number;
 };
 
 export interface ReasoningProviderStatusVM {
-  provider: "claude" | "codex";
+  provider: CliReasoningProvider;
   availability: "checking" | "available" | "circuit-open";
   failureKind?: ReasoningFailureKind;
   retryAt?: string;
@@ -148,7 +153,7 @@ export interface ReasoningProviderStatusVM {
 export interface ReasoningStatusVM {
   providers: ReasoningProviderStatusVM[];
   operationalProviders: Array<{
-    provider: "claude" | "codex";
+    provider: CliReasoningProvider;
     active: Record<"scoring" | "generation", number>;
     queued: Record<"scoring" | "generation", number>;
     effectiveCapacity: number;
@@ -173,7 +178,7 @@ export interface ReasoningStatusVM {
 
 export interface JudgeReportVM {
   itemId: string;
-  judge: "gemini" | "openai";
+  judge: JudgeId;
   mode?: "audio" | "text-fallback";
   // Parsed report_json; null when the persisted JSON is corrupt (defensive — never 500s).
   report: PersistedJudgeReport | null;
@@ -251,7 +256,7 @@ export type BuildSentenceScoreVM =
   | { taskType: "build_sentence"; items: BuildSentenceDrillScoreItemVM[] }
   | { taskType: "build_sentence"; items: BuildSentenceSimulationScoreItemVM[] };
 
-// One reviewable Reading/Listening Item: its key and Explanation (錯題解析), re-derived from the Set.
+// One reviewable Reading/Listening Item: its key and Explanation, re-derived from the Set.
 // They are never stored. Sent for every Item of a completed Attempt, and for the scored Items of an
 // unfinished or discarded Drill (whose own score response already showed them); never for an
 // unfinished Simulation. `correct` is read from item_results.score, not from what the client
@@ -261,7 +266,7 @@ export interface DeterministicReviewItemVM {
   taskType: string;
   correct: boolean;
   key?: string;
-  explanationZh?: string;
+  explanation?: string;
   // The Stimulus transcript, for Listening's Conversation, Announcement and Academic Talk only (one
   // "<role>: <text>" line per turn for a Conversation). Never set for Listen and Choose a Response,
   // whose utterance is never shown as text, even after answering.
@@ -758,12 +763,17 @@ export type SetupCliState =
 export type SetupPiece =
   | "claude-cli"
   | "codex-cli"
+  | "agy-cli"
   | "gemini-api-key"
   | "openai-api-key"
   | "gemini-judge-model"
   | "openai-judge-model"
   | "ffmpeg"
-  | "ffprobe";
+  | "ffprobe"
+  /** The Python program under tools/pronunciation and its environment. */
+  | "local-speech-engine"
+  /** AZURE_SPEECH_KEY and AZURE_SPEECH_REGION. */
+  | "azure-speech-key";
 
 export type SetupCapability =
   /** Generating Reading and Writing Sets: a logged-in Claude or Codex CLI. */
@@ -791,6 +801,21 @@ export type RubricSource = "rewritten" | "official";
 export interface SetupStatusVM {
   claudeCli: SetupCliState;
   codexCli: SetupCliState;
+  /** The Antigravity CLI. `not-configured` when no saved choice names it. */
+  agyCli: SetupCliState | "not-configured";
+  /** The CLIs that plan and write a Set, in the order they are tried (GENERATION_PROVIDERS). */
+  generationProviders: CliReasoningProvider[];
+  /** The CLIs that check a written Set's keys, in the order they are tried (VERIFY_PROVIDERS). */
+  verifyProviders: CliReasoningProvider[];
+  /** The Settings page's other choices, as scoring will read them. */
+  arbiterProviders: CliReasoningProvider[];
+  judges: JudgeId[];
+  transcription: "gemini" | "agy" | "local";
+  pronunciation: "off" | "local" | "azure";
+  /** Whether the local speech engine (tools/pronunciation) is installed and starts. */
+  localSpeechEngine: boolean;
+  /** Whether an Azure Speech key and region are configured. */
+  azureSpeechKey: boolean;
   geminiApiKey: boolean;
   openaiApiKey: boolean;
   geminiJudgeModel: boolean;

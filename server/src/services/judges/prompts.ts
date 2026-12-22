@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { DeliveryReport } from "@toefl-prep/shared";
+import type { DeliveryReport, PronunciationReport } from "@toefl-prep/shared";
 import { config } from "../../lib/config.js";
 import type { DiffOp } from "../wordDiff.js";
 import { RUBRIC_DIMENSIONS, judgeVisibleText, resolveSkillReference } from "../skillReferences.js";
@@ -45,6 +45,35 @@ export function composeJudgePrompt(taskType: "email" | "discussion", materials: 
   ].join("\n\n");
 }
 
+// A pronunciation engine's measurement, as the Judge reads it: the overall figures, then only the
+// words that were not said cleanly, each with its weakest sounds. A measurement is evidence of how
+// the words sounded, which a transcript cannot show; the Judge still scores on the rubric.
+const WORST_WORDS_SHOWN = 25;
+export function pronunciationEvidence(report: PronunciationReport): string {
+  const figure = (label: string, value: number | null) => (value === null ? [] : [`${label} ${Math.round(value)}`]);
+  const overall = [
+    ...figure("accuracy", report.accuracy),
+    ...figure("fluency", report.fluency),
+    ...figure("prosody", report.prosody),
+    ...figure("completeness", report.completeness),
+  ].join(", ");
+  const flagged = report.words
+    .filter((w) => w.errorType !== "none")
+    .slice(0, WORST_WORDS_SHOWN)
+    .map((w) => {
+      const weak = (w.phonemes ?? []).filter((p) => p.accuracy < 60).map((p) => `/${p.phoneme}/`).join(" ");
+      const score = w.accuracy === null ? "" : ` ${Math.round(w.accuracy)}`;
+      return `"${w.word}" (${w.errorType}${score}${weak ? `; weak sounds ${weak}` : ""})`;
+    });
+  return [
+    `Measured pronunciation (a phoneme-level acoustic measurement of the recording against the expected words, on 0-100 scales; it is a measurement, not a guess from the transcript): ${overall}.`,
+    flagged.length > 0
+      ? `Words it flagged: ${flagged.join(", ")}.`
+      : `It flagged no word as mispronounced, omitted or inserted.`,
+    `Weigh it as strong evidence for the intelligibility and delivery aspects of the rubric; it says nothing about content, grammar or vocabulary.`,
+  ].join(" ");
+}
+
 // audioPath: the webm for the Gemini call, the mp3 for the OpenAI call (the Gemini call declares its
 // mime from the file extension; the OpenAI call always declares mp3). `target` is set for
 // listen_repeat Items, `question` for interview Items; `diff` (wordDiff's target-vs-transcript
@@ -65,7 +94,9 @@ export type SpeakingJudgeItem = {
 export function composeSpeakingJudgePrompt(
   taskType: "listen_repeat" | "interview",
   items: SpeakingJudgeItem[],
-  mode: "audio" | "text-fallback" = "audio"
+  mode: "audio" | "audio-files" | "text-fallback" = "audio",
+  // For "audio-files": the file each Item's recording was copied to, in the call's own directory.
+  files: ReadonlyArray<{ itemId: string; name: string }> = [],
 ): string {
   const dims = SPEAKING_DIMENSIONS[taskType];
   const itemBlocks = items.map((item) => {
@@ -76,7 +107,11 @@ export function composeSpeakingJudgePrompt(
         : `Interview question the speaker was answering: "${item.question ?? ""}"`
     );
     lines.push(`ASR transcript (an automatic speech-to-text approximation — NOT ground truth): "${item.transcript}"`);
-    lines.push(`Delivery report, describing HOW it was said (not what it means): ${JSON.stringify(item.deliveryReport)}`);
+    const { pronunciation, ...delivery } = item.deliveryReport;
+    lines.push(`Delivery report, describing HOW it was said (not what it means): ${JSON.stringify(delivery)}`);
+    if (pronunciation) lines.push(pronunciationEvidence(pronunciation));
+    const file = files.find((f) => f.itemId === item.itemId);
+    if (file) lines.push(`Recording file: ${file.name}`);
     if (taskType === "listen_repeat" && item.diff) {
       lines.push(`Word-level diff, target vs transcript (match/substitution/omission/insertion): ${JSON.stringify(item.diff)}`);
     }
@@ -85,7 +120,9 @@ export function composeSpeakingJudgePrompt(
   const evidenceFraming =
     mode === "audio"
       ? `The audio parts accompanying this prompt (each labeled "Item <id> audio:") are the PRIMARY evidence for your scoring. The transcript given per item below is only an ASR approximation and can contain transcription errors — listen to the audio yourself and trust what you actually hear over the transcript text when the two disagree.`
-      : `No audio is available for this evaluation — score from the transcript and Delivery Report only.`;
+      : mode === "audio-files"
+        ? `Each item's recording is an audio file in your working directory, named on the item's "Recording file" line. Read every file and listen to it before you score: the recordings are the PRIMARY evidence. The transcript given per item is only an ASR approximation and can contain transcription errors, so trust what you actually hear over the transcript text when the two disagree. Use no other tool and read no other file.`
+        : `No audio is available for this evaluation — score from the transcript and Delivery Report only.`;
   return [
     `You are an independent TOEFL iBT 2026 Speaking rater. Score the responses below on the 0–5 scale of the rubric that follows, strictly and on your own judgment.`,
     evidenceFraming,

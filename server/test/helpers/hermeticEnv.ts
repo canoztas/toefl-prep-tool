@@ -18,6 +18,10 @@
 export const SCRUBBED_PREFIXES = [
   "CLAUDE_",
   "CODEX_",
+  "AGY_",
+  "AZURE_",
+  "PRONUNCIATION_",
+  "VERIFY_",
   "GEMINI_",
   "OPENAI_",
   "TTS_",
@@ -37,7 +41,7 @@ export const SCRUBBED_NAMES = ["PORT"] as const;
  * The two judge model ids are required settings (the judges throw a configuration error without
  * them); the audio judge's real default is replaced so no assertion can come to depend on a
  * production model id. The CLI binaries point at a path that cannot exist, so a test that forgets
- * to inject a fake runner gets an ENOENT naming that path instead of a real `claude` or `codex`
+ * to inject a fake runner gets an ENOENT naming that path instead of a real `claude`, `codex` or `agy`
  * process. NODE_ENV keeps index.ts from booting a server when a test imports it.
  */
 export const PINNED: Readonly<Record<string, string>> = {
@@ -47,6 +51,8 @@ export const PINNED: Readonly<Record<string, string>> = {
   OPENAI_AUDIO_JUDGE_MODEL: "test-openai-audio-judge-model",
   CLAUDE_BIN: "/nonexistent/toefl-prep-tool-test/claude",
   CODEX_BIN: "/nonexistent/toefl-prep-tool-test/codex",
+  AGY_BIN: "/nonexistent/toefl-prep-tool-test/agy",
+  PRONUNCIATION_PYTHON: "/nonexistent/toefl-prep-tool-test/python",
 };
 
 /**

@@ -21,8 +21,16 @@ const DeductionSchema = z.object({
   quote: z.string(), issue: z.string(), fix: z.string(), category: DeductionCategory,
 });
 
+/**
+ * The Judges a Response can be scored by. `gemini` and `openai` are the two the project began with
+ * (Gemini over HTTP; OpenAI through the Codex CLI or HTTP); `claude` and `agy` are the Claude and
+ * Antigravity CLIs acting as a Judge. Which of them score is a setting (AppSettings.judges).
+ */
+export const JUDGE_IDS = ["gemini", "openai", "claude", "agy"] as const;
+export type JudgeId = (typeof JUDGE_IDS)[number];
+
 export const JudgeReportSchema = z.object({
-  judge: z.enum(["gemini", "openai"]),
+  judge: z.enum(JUDGE_IDS),
   taskType: SpeakingWritingTaskType,
   items: z.array(z.object({
     itemId: z.string(),
@@ -43,7 +51,7 @@ export const ScoreReportSchema = z.object({
     dimensions: z.array(z.object({ name: z.string(), note: z.string() })),
     deductions: z.array(DeductionSchema),
     reconciliationNote: z.string(),
-    feedbackZh: z.string(),
+    feedback: z.string(),
     modelRewrite: z.string().optional(),
     singleJudge: z.boolean().optional(),
     lowConfidence: z.boolean().optional(),
@@ -189,6 +197,36 @@ export type DeterministicScoreRequest = Extract<
   { taskType: z.infer<typeof ReadingTaskType> | z.infer<typeof ListeningTaskType> }
 >;
 
+const score100 = z.number().min(0).max(100);
+
+/**
+ * A pronunciation engine's measurement of one recording, on 0 to 100 scales. It is measured from
+ * the audio against the words the speaker was expected to say (the target sentence of a Listen and
+ * Repeat Item, otherwise the transcript), phoneme by phoneme. It is evidence for the Judges and the
+ * User, not a score on the TOEFL scale.
+ *
+ * - `engine`: "local" for the model run on this machine, "azure" for Azure Speech.
+ * - `accuracy`: how close the sounds were to the expected ones; `fluency`: pauses and rate;
+ *   `prosody`: stress and intonation; `completeness`: the share of the expected words that were
+ *   said. An engine leaves out (null) what it does not measure.
+ * - `words`: each expected or spoken word with its own accuracy and what went wrong with it.
+ */
+export const PronunciationReportSchema = z.object({
+  engine: z.enum(["local", "azure"]),
+  accuracy: score100,
+  fluency: score100.nullable(),
+  prosody: score100.nullable(),
+  completeness: score100.nullable(),
+  overall: score100,
+  words: z.array(z.object({
+    word: z.string(),
+    accuracy: score100.nullable(),
+    errorType: z.enum(["none", "mispronunciation", "omission", "insertion"]),
+    phonemes: z.array(z.object({ phoneme: z.string(), accuracy: score100 })).optional(),
+  })),
+});
+export type PronunciationReport = z.infer<typeof PronunciationReportSchema>;
+
 export const DeliveryReportSchema = z.object({
   // Ears' estimate, which scoreItems.ts replaces for an Interview Response whose clip it can probe
   // with window-time WPM: transcript words over the whole clip's duration, pauses and edge silence
@@ -199,6 +237,9 @@ export const DeliveryReportSchema = z.object({
   intelligibility: z.string(),
   suspectedMispronunciations: z.array(z.string()),
   intonation: z.string(),
+  // What a pronunciation engine measured from the recording, when one is switched on. Absent when
+  // none ran or its run failed: a Response is never held back for it.
+  pronunciation: PronunciationReportSchema.optional(),
 });
 export type DeliveryReport = z.infer<typeof DeliveryReportSchema>;
 

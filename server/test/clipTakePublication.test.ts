@@ -75,7 +75,7 @@ function listeningSet(): ListeningSet {
           { id: "a", text: "Option A" }, { id: "b", text: "Option B" },
           { id: "c", text: "Option C" }, { id: "d", text: "Option D" },
         ],
-        correctOptionId: "a", skill: "function", explanationZh: "測試解釋文字內容足夠長度以通過驗證。",
+        correctOptionId: "a", skill: "function", explanation: "A test explanation long enough to pass validation.",
       }],
       conversations: [], announcements: [], academicTalks: [],
     },

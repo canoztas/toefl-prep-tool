@@ -188,7 +188,8 @@ describe("the demo practice history", () => {
       expect(report.singleJudge === true, where).toBe(judges.length === 1);
       const scores = judges.map((j) => j.report!.items[0].score);
       expect(report.lowConfidence === true, where).toBe(scores.length === 2 && Math.abs(scores[0] - scores[1]) >= 1.5);
-      expect(report.feedbackZh, where).not.toMatch(/[这们说语还时]/);
+      // Feedback is English: no kana and no CJK ideograph anywhere in it.
+      expect(report.feedback, where).not.toMatch(/[\u3040-\u30ff\u3400-\ufaff]/u);
       // Score-bearing state names no provider (CLAUDE.md); Judges are named only by family.
       expect(JSON.stringify(item.scoreJson), where).not.toMatch(/claude|codex|gpt|openai-http/i);
     }

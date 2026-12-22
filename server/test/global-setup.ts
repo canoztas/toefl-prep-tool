@@ -75,7 +75,7 @@ function bankFiles(): string[] {
       return execFileSync("git", ["ls-files", "-z", "--", "data"], { cwd: repoRoot, encoding: "utf8" })
         .split("\0")
         .filter(Boolean)
-        .map((file) => path.relative("data", file))
+        .map((file) => path.relative("data", file).split(path.sep).join("/"))
         .filter((rel) => fs.existsSync(path.join(bankDir, rel)));
     }
   } catch {

@@ -1,4 +1,6 @@
 import type {
+  AppSettings,
+  SettingsVM,
   ActiveGenerationListVM,
   BuildupBankSetVM,
   BuildupItemVM,
@@ -132,11 +134,11 @@ export const scoreTask = (attemptId: string, body: ScoreRequest): Promise<ScoreT
 
 // Reading and Listening's score request (shared's DeterministicScoreRequest): the same POST
 // /:id/score as scoreTask, typed for the inline 200 that server/src/services/deterministicScoring.ts
-// always returns. A Drill gets each Item's `key` and `explanationZh`, and a Listening Conversation,
+// always returns. A Drill gets each Item's `key` and `explanation`, and a Listening Conversation,
 // Announcement or Academic Talk its Stimulus's `transcript`; a Simulation gets bare correctness.
 export type DeterministicScoreResponse = {
   taskType: string;
-  items: Array<{ itemId: string; correct: boolean; key?: string; explanationZh?: string; transcript?: string }>;
+  items: Array<{ itemId: string; correct: boolean; key?: string; explanation?: string; transcript?: string }>;
 };
 
 // The server has this Task Type's Responses, scored, but the client does not hold the scored answer.
@@ -497,7 +499,7 @@ export const abandonFullTest = (runId: string): Promise<FullTestRunVM> =>
   fetch(`/api/full-tests/${runId}/abandon`, { method: "POST" }).then((r) => json(r));
 
 // ---------------------------------------------------------------------------------------------
-// Drill Lab — backward buildup (倒序堆疊)
+// Drill Lab — backward buildup
 // ---------------------------------------------------------------------------------------------
 //
 // The one client surface that receives Listen and Repeat sentences in cleartext. Set content
@@ -546,3 +548,18 @@ export const getSetupStatus = (): Promise<SetupStatus> => fetch("/api/setup-stat
  */
 export const recheckSetupStatus = (): Promise<SetupStatus> =>
   fetch("/api/setup-status/recheck", { method: "POST" }).then((r) => json<SetupStatus>(r));
+
+// ---------------------------------------------------------------------------------------------
+// Settings
+// ---------------------------------------------------------------------------------------------
+
+/** GET /api/settings: the saved choices and which options this machine can serve. */
+export const getSettings = (): Promise<SettingsVM> => fetch("/api/settings").then((r) => json<SettingsVM>(r));
+
+/** PUT /api/settings: saves the whole set of choices and answers in GET's shape. */
+export const saveSettings = (settings: AppSettings): Promise<SettingsVM> =>
+  fetch("/api/settings", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(settings),
+  }).then((r) => json<SettingsVM>(r));

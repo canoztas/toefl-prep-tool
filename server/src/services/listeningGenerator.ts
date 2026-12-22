@@ -43,8 +43,8 @@ import {
   CJK_RE,
   contentGateNotes,
   contentGateTiers,
-  EXPLANATION_HARD_LIMIT_CODE_POINTS,
-  EXPLANATION_TARGET_CODE_POINTS,
+  EXPLANATION_HARD_LIMIT_WORDS,
+  EXPLANATION_TARGET_WORDS,
   explanationLength,
   finishVerifiedSet,
   itemQualityNotes,
@@ -394,7 +394,7 @@ export type ListeningViolationKind =
   | "invalid-answer-key"
   // A Set-wide distribution property, not a single-item defect; see optionLengthBiasViolations.
   | "option-length-bias"
-  // explanationZh names an option by its position or label, which the final option shuffle can
+  // explanation names an option by its position or label, which the final option shuffle can
   // make false; see referencesOptionByPosition in optionQuality.ts.
   | "explanation-position-reference";
 
@@ -452,24 +452,24 @@ export function listeningContentViolations(set: {
 }): ListeningContentViolation[] {
   const violations: ListeningContentViolation[] = [];
 
-  const checkExplanation = (label: string, id: string, explanationZh: string): void => {
-    const length = explanationLength(explanationZh);
-    if (length > EXPLANATION_HARD_LIMIT_CODE_POINTS) {
+  const checkExplanation = (label: string, id: string, explanation: string): void => {
+    const length = explanationLength(explanation);
+    if (length > EXPLANATION_HARD_LIMIT_WORDS) {
       violations.push({
         kind: "explanation-length", label, id, actualLength: length,
-        detail: safeDiagnostic(`explanationZh is ${length} 字, past the ${EXPLANATION_HARD_LIMIT_CODE_POINTS}-字 runaway limit (target is ${EXPLANATION_TARGET_CODE_POINTS})`),
+        detail: safeDiagnostic(`explanation is ${length} words, past the ${EXPLANATION_HARD_LIMIT_WORDS}-word runaway limit (target is ${EXPLANATION_TARGET_WORDS})`),
       });
     }
-    if (!CJK_RE.test(explanationZh)) {
+    if (CJK_RE.test(explanation)) {
       violations.push({
         kind: "explanation-language", label, id,
-        detail: safeDiagnostic(`explanationZh contains no CJK character at all (繁體中文 expected)`),
+        detail: safeDiagnostic(`explanation is not written in English`),
       });
     }
-    if (referencesOptionByPosition(explanationZh)) {
+    if (referencesOptionByPosition(explanation)) {
       violations.push({
         kind: "explanation-position-reference", label, id,
-        detail: safeDiagnostic(`explanationZh refers to an option by POSITION or LABEL, which the answer-key rebalance (the pipeline's own last mutation) can and does invalidate — describe the key and distractors by CONTENT instead`),
+        detail: safeDiagnostic(`explanation refers to an option by POSITION or LABEL, which the answer-key rebalance (the pipeline's own last mutation) can and does invalidate — describe the key and distractors by CONTENT instead`),
       });
     }
   };
@@ -496,7 +496,7 @@ export function listeningContentViolations(set: {
 
   const checkQuestion = (label: string, question: ListeningMcqQuestion): void => {
     checkOptionsAndStem(label, question.id, question.stem, question.options);
-    checkExplanation(label, question.id, question.explanationZh);
+    checkExplanation(label, question.id, question.explanation);
     checkAnswerKey(label, question.id, question.options, question.correctOptionId);
     optionSamples.push({ label, id: question.id, options: question.options, correctOptionId: question.correctOptionId });
   };
@@ -531,7 +531,7 @@ export function listeningContentViolations(set: {
         violations.push({ kind: "item-language", label, id: item.id, detail: safeDiagnostic(`utterance is not English`) });
       }
       checkOptionsAndStem(label, item.id, "", item.options);
-      checkExplanation(label, item.id, item.explanationZh);
+      checkExplanation(label, item.id, item.explanation);
       checkAnswerKey(label, item.id, item.options, item.correctOptionId);
       optionSamples.push({ label, id: item.id, options: item.options, correctOptionId: item.correctOptionId });
     }
@@ -755,7 +755,7 @@ function listeningVerifyUnits(set: ListeningSet): Map<string, string> {
   const units = new Map<string, string>();
   for (const moduleName of LISTENING_MODULE_NAMES) {
     for (const item of set[moduleName].listenChoose) {
-      units.set(lcrUnit(item.id), JSON.stringify([item.utterance, item.options, item.correctOptionId, item.explanationZh]));
+      units.set(lcrUnit(item.id), JSON.stringify([item.utterance, item.options, item.correctOptionId, item.explanation]));
     }
   }
   for (const stimulus of listeningStimuli(set)) {
@@ -768,7 +768,7 @@ type StimulusPayload = {
   id: string;
   taskType: "conversation" | "announcement" | "academic_talk";
   transcript: unknown;
-  questions: readonly { id: string; stem: string; options: readonly { id: string; text: string }[]; correctOptionId: string; explanationZh: string }[];
+  questions: readonly { id: string; stem: string; options: readonly { id: string; text: string }[]; correctOptionId: string; explanation: string }[];
 };
 
 function listeningVerifyRequest(set: ListeningSet, pending: ReadonlySet<string>): {
@@ -778,24 +778,24 @@ function listeningVerifyRequest(set: ListeningSet, pending: ReadonlySet<string>)
   const listenChooseItems = LISTENING_MODULE_NAMES.flatMap((moduleName) =>
     set[moduleName].listenChoose.filter((item) => pending.has(lcrUnit(item.id))).map((item) => ({
       id: item.id, utterance: item.utterance, options: item.options,
-      correctOptionId: item.correctOptionId, explanationZh: item.explanationZh,
+      correctOptionId: item.correctOptionId, explanation: item.explanation,
     }))
   );
   const stimuli = listeningStimuli(set).filter((stimulus) => pending.has(stimulusUnit(stimulus.id)));
   const questions = stimuli.flatMap((stimulus) =>
     stimulus.questions.map((question) => ({
       id: question.id, stimulusId: stimulus.id, stem: question.stem, options: question.options,
-      correctOptionId: question.correctOptionId, explanationZh: question.explanationZh,
+      correctOptionId: question.correctOptionId, explanation: question.explanation,
     }))
   );
   const prompt = [
     "/toefl-listening",
     "VERIFY listening",
     "",
-    "For each Listen-and-Choose item: verdict \"issue\" if the key is wrong for a learner — correctOptionId is wrong, another option is an equally valid response, or explanationZh misstates the key or cites a detail the utterance does not contain. Otherwise verdict \"quality\" if it is keyed correctly but weak — a distractor is not genuinely plausible, an option echoes the utterance's own words, or the item is answerable by generic social-script guessing without the utterance's specific content. \"issue\" takes precedence when both apply; otherwise \"ok\".",
+    "For each Listen-and-Choose item: verdict \"issue\" if the key is wrong for a learner — correctOptionId is wrong, another option is an equally valid response, or explanation misstates the key or cites a detail the utterance does not contain. Otherwise verdict \"quality\" if it is keyed correctly but weak — a distractor is not genuinely plausible, an option echoes the utterance's own words, or the item is answerable by generic social-script guessing without the utterance's specific content. \"issue\" takes precedence when both apply; otherwise \"ok\".",
     "For each Conversation/Announcement/Academic-Talk stimulus: verdict \"unanswerable\" if the transcript itself cannot support one or more of its own questions; otherwise \"ok\".",
     "For an Academic-Talk stimulus ONLY (taskType \"academic_talk\"), when it is NOT unanswerable: verdict \"register\" if its language sits below what this task type is for — its vocabulary is plain and high-frequency end to end, with nothing uncommon, colloquial or idiomatic anywhere in it, or it is a flat list of facts built on no rhetorical pattern (compare/contrast, cause-effect). \"unanswerable\" takes precedence: one verdict per stimulus, and a transcript that cannot support its questions is the bigger problem. Never give \"register\" to a Conversation or an Announcement.",
-    "For each Conversation/Announcement/Academic-Talk question: verdict \"issue\" if the key is wrong for a learner — correctOptionId is wrong, another option is equally defensible from the transcript, it isn't answerable from the transcript alone despite an otherwise-sound transcript, or explanationZh misstates the key or cites a detail the transcript does not contain. Otherwise verdict \"quality\" if it is keyed correctly but weak — a distractor is not genuinely plausible, or explanationZh doesn't cite the transcript line the answer hinges on. \"issue\" takes precedence when both apply; otherwise \"ok\".",
+    "For each Conversation/Announcement/Academic-Talk question: verdict \"issue\" if the key is wrong for a learner — correctOptionId is wrong, another option is equally defensible from the transcript, it isn't answerable from the transcript alone despite an otherwise-sound transcript, or explanation misstates the key or cites a detail the transcript does not contain. Otherwise verdict \"quality\" if it is keyed correctly but weak — a distractor is not genuinely plausible, or explanation doesn't cite the transcript line the answer hinges on. \"issue\" takes precedence when both apply; otherwise \"ok\".",
     "Each `stimuli` entry carries its own full `transcript` (an array of {speakerId, text} turns for a conversation, a single string otherwise). Every `questions` entry's `stimulusId` names which `stimuli` entry it belongs to — resolve that reference and ground every verdict above in the actual transcript text, not the id alone.",
     "Return {\"listenChooseItems\":[...],\"stimuli\":[...],\"questions\":[...]} exactly as shaped above, one entry per item/stimulus/question supplied.",
     "",
@@ -822,7 +822,7 @@ const LcrReplacementSchema = z.object({
     options: z.array(McqOptionSchema).length(4),
     correctOptionId: z.string().min(1),
     skill: ListeningSkillCategory,
-    explanationZh: z.string().min(1),
+    explanation: z.string().min(1),
   })).min(1),
 });
 
@@ -832,8 +832,8 @@ function lcrRegenerationPrompt(flagged: readonly (LcrItem & { reason: string })[
     "GENERATE listening",
     "",
     "Regenerate ONLY the flagged Listen-and-Choose item(s) below; keep every other item, and each flagged item's own id and speaker, untouched.",
-    "Return ONLY {\"items\":[{\"id\",\"utterance\",\"options\":[{\"id\",\"text\"}, ...],\"correctOptionId\",\"skill\",\"explanationZh\"}, ...]}, exactly one replacement per flagged item, reusing its own id.",
-    `In explanationZh: ${positionReferenceInstruction()}`,
+    "Return ONLY {\"items\":[{\"id\",\"utterance\",\"options\":[{\"id\",\"text\"}, ...],\"correctOptionId\",\"skill\",\"explanation\"}, ...]}, exactly one replacement per flagged item, reusing its own id.",
+    `In explanation: ${positionReferenceInstruction()}`,
     "",
     "```lcr-regeneration",
     JSON.stringify({ items: flagged }),
@@ -927,7 +927,7 @@ function stimulusRegenerationPrompt(input: {
     "",
     "Regenerate ONE Listening stimulus's transcript and questions; the reason field below says what was wrong with the previous draft (unanswerable questions, a word count outside its target, non-English content, or — for an Academic Talk — vocabulary and rhetoric below the task type's level).",
     "Return ONLY {\"transcript\": ..., \"questions\": [...]} in the shape matching this stimulus's own taskType (an array of {speakerId, text} turns for a conversation, a single string otherwise).",
-    `In each question's explanationZh: ${positionReferenceInstruction()}`,
+    `In each question's explanation: ${positionReferenceInstruction()}`,
     "",
     "```stimulus-regeneration",
     JSON.stringify(input),
@@ -1088,8 +1088,8 @@ function questionRegenerationPrompt(input: {
     "GENERATE listening",
     "",
     "Regenerate ONLY the flagged question(s) below for one Listening stimulus; keep every other question and the transcript untouched.",
-    "Return ONLY {\"questions\":[{\"id\",\"stem\",\"options\":[{\"id\",\"text\"}, ...],\"correctOptionId\",\"skill\",\"explanationZh\"}, ...]}, exactly one replacement per flagged question, reusing its own id.",
-    `In explanationZh: ${positionReferenceInstruction()}`,
+    "Return ONLY {\"questions\":[{\"id\",\"stem\",\"options\":[{\"id\",\"text\"}, ...],\"correctOptionId\",\"skill\",\"explanation\"}, ...]}, exactly one replacement per flagged question, reusing its own id.",
+    `In explanation: ${positionReferenceInstruction()}`,
     "",
     "```question-regeneration",
     JSON.stringify({ stimulusId: input.stimulusId, transcript: input.transcript, flaggedQuestions: input.flagged }),
@@ -1189,7 +1189,7 @@ async function regenerateRejectedListeningQuestions(
 // --- Explanation-only rewrite (content-gate findings, items and questions) --------------------
 
 const ExplanationRewritesSchema = z.object({
-  explanations: z.array(z.object({ id: z.string().min(1), explanationZh: z.string().min(1) })).min(1),
+  explanations: z.array(z.object({ id: z.string().min(1), explanation: z.string().min(1) })).min(1),
 });
 
 /**
@@ -1203,8 +1203,8 @@ const ExplanationRewritesSchema = z.object({
  * tables (ADR 0004), never to the job's `error`.
  */
 type ExplanationRewriteTarget =
-  | { readonly id: string; readonly reason: string; readonly taskType: "listen_choose"; readonly utterance: string; readonly options: readonly { id: string; text: string }[]; readonly correctOptionId: string; readonly explanationZh: string }
-  | { readonly id: string; readonly reason: string; readonly taskType: "conversation" | "announcement" | "academic_talk"; readonly stimulusId: string; readonly stem: string; readonly options: readonly { id: string; text: string }[]; readonly correctOptionId: string; readonly explanationZh: string };
+  | { readonly id: string; readonly reason: string; readonly taskType: "listen_choose"; readonly utterance: string; readonly options: readonly { id: string; text: string }[]; readonly correctOptionId: string; readonly explanation: string }
+  | { readonly id: string; readonly reason: string; readonly taskType: "conversation" | "announcement" | "academic_talk"; readonly stimulusId: string; readonly stem: string; readonly options: readonly { id: string; text: string }[]; readonly correctOptionId: string; readonly explanation: string };
 
 type ExplanationRewriteStimulus = { readonly id: string; readonly taskType: string; readonly transcript: unknown };
 
@@ -1225,7 +1225,7 @@ function explanationRewriteTargets(
       if (reason === undefined) continue;
       targets.push({
         id: item.id, reason, taskType: "listen_choose", utterance: item.utterance,
-        options: item.options, correctOptionId: item.correctOptionId, explanationZh: item.explanationZh,
+        options: item.options, correctOptionId: item.correctOptionId, explanation: item.explanation,
       });
     }
     const stimulusGroups = [
@@ -1240,7 +1240,7 @@ function explanationRewriteTargets(
           if (reason === undefined) continue;
           targets.push({
             id: question.id, reason, taskType, stimulusId: stimulus.id, stem: question.stem,
-            options: question.options, correctOptionId: question.correctOptionId, explanationZh: question.explanationZh,
+            options: question.options, correctOptionId: question.correctOptionId, explanation: question.explanation,
           });
           if (!stimuli.has(stimulus.id)) {
             stimuli.set(stimulus.id, { id: stimulus.id, taskType, transcript: stimulus.transcript });
@@ -1252,7 +1252,7 @@ function explanationRewriteTargets(
   return { targets, stimuli: [...stimuli.values()] };
 }
 
-// One prompt for every reason a rewrite of explanationZh alone can fix: too long, no CJK at all, or
+// One prompt for every reason a rewrite of explanation alone can fix: too long, not in English, or
 // a position reference. Each item's `reason` says which.
 function explanationRewritePrompt(input: {
   targets: readonly ExplanationRewriteTarget[];
@@ -1262,17 +1262,17 @@ function explanationRewritePrompt(input: {
     "/toefl-listening",
     "GENERATE listening",
     "",
-    "Rewrite ONLY the 繁體中文 Explanation (錯題解析) of the item(s) below; change no other field.",
-    "Return ONLY {\"explanations\":[{\"id\",\"explanationZh\"}, ...]}, exactly one entry per item listed, reusing its own id.",
+    "Rewrite ONLY the Explanation of the item(s) below; change no other field.",
+    "Return ONLY {\"explanations\":[{\"id\",\"explanation\"}, ...]}, exactly one entry per item listed, reusing its own id.",
     "Each entry in `flagged` carries the whole item — its own utterance (Listen-and-Choose) or stem plus its Stimulus's transcript in `stimuli` (Conversation/Announcement/Academic-Talk), every option's text, which option is correct, and the explanation you wrote last time. Ground the rewrite in that text: every claim you make about an option must be checkable against the option's own words and the utterance/transcript.",
-    `Each item's own \`reason\` says what was wrong with its current draft. For a length reason, cut real content until it is about ${EXPLANATION_TARGET_CODE_POINTS} 字, keeping the key's own justification plus one short clause per distractor, and stop. For a language reason, rewrite it genuinely in 繁體中文.`,
+    `Each item's own \`reason\` says what was wrong with its current draft. For a length reason, cut real content until it is about ${EXPLANATION_TARGET_WORDS} words, keeping the key's own justification plus one short clause per distractor, and stop. For a language reason, rewrite it entirely in English.`,
     // Stated for every reason, so a rewrite for length or language cannot pick up a position
     // reference on the way. The same instruction Reading's rewrite uses; optionQuality.test.ts pins
     // it against the detector.
-    `In every explanationZh you write: ${positionReferenceInstruction()}`,
+    `In every explanation you write: ${positionReferenceInstruction()}`,
     "",
     "```explanation-rewrite",
-    JSON.stringify({ targetZh: EXPLANATION_TARGET_CODE_POINTS, flagged: input.targets, stimuli: input.stimuli }),
+    JSON.stringify({ targetWords: EXPLANATION_TARGET_WORDS, flagged: input.targets, stimuli: input.stimuli }),
     "```",
   ].join("\n");
 }
@@ -1296,7 +1296,7 @@ async function rewriteFlaggedExplanationsBatch(
   });
   if (!result.ok) listeningFailure(safeDiagnostic(result.error));
   const requested = new Set(targets.map((target) => target.id));
-  return new Map(result.value.explanations.filter((e) => requested.has(e.id)).map((e) => [e.id, e.explanationZh]));
+  return new Map(result.value.explanations.filter((e) => requested.has(e.id)).map((e) => [e.id, e.explanation]));
 }
 
 async function regenerateFlaggedExplanations(
@@ -1313,28 +1313,28 @@ async function regenerateFlaggedExplanations(
   const patchModule = (module: ListeningModule): ListeningModule => ({
     ...module,
     listenChoose: module.listenChoose.map((item) => {
-      const explanationZh = explanations.get(item.id);
-      return explanationZh === undefined ? item : { ...item, explanationZh };
+      const explanation = explanations.get(item.id);
+      return explanation === undefined ? item : { ...item, explanation };
     }),
     conversations: module.conversations.map((conversation) => ({
       ...conversation,
       questions: conversation.questions.map((question) => {
-        const explanationZh = explanations.get(question.id);
-        return explanationZh === undefined ? question : { ...question, explanationZh };
+        const explanation = explanations.get(question.id);
+        return explanation === undefined ? question : { ...question, explanation };
       }),
     })),
     announcements: module.announcements.map((announcement) => ({
       ...announcement,
       questions: announcement.questions.map((question) => {
-        const explanationZh = explanations.get(question.id);
-        return explanationZh === undefined ? question : { ...question, explanationZh };
+        const explanation = explanations.get(question.id);
+        return explanation === undefined ? question : { ...question, explanation };
       }),
     })),
     academicTalks: module.academicTalks.map((talk) => ({
       ...talk,
       questions: talk.questions.map((question) => {
-        const explanationZh = explanations.get(question.id);
-        return explanationZh === undefined ? question : { ...question, explanationZh };
+        const explanation = explanations.get(question.id);
+        return explanation === undefined ? question : { ...question, explanation };
       }),
     })),
   });
@@ -1400,15 +1400,15 @@ function gateReasonFor(violation: ListeningContentViolation): string {
     // `.detail` names counts, groups and measures only.
     return `${violation.detail}.`;
   }
-  // Must not fall through to the ternary below, which would describe it as missing CJK. The rule
+  // Must not fall through to the ternary below, which would describe it as not English. The rule
   // itself is stated once, in the prompt, by positionReferenceInstruction().
   if (violation.kind === "explanation-position-reference") {
     return `${violation.detail}.`;
   }
   // explanation-length / explanation-language
   return violation.kind === "explanation-length"
-    ? `Your previous explanationZh was measured at ${violation.actualLength} 字, past the runaway limit — cut real content until it is about ${EXPLANATION_TARGET_CODE_POINTS} 字.`
-    : `Your previous explanationZh contained no CJK character at all — rewrite it genuinely in 繁體中文.`;
+    ? `Your previous explanation was measured at ${violation.actualLength} words, past the runaway limit — cut real content until it is about ${EXPLANATION_TARGET_WORDS} words.`
+    : `Your previous explanation was not written in English — rewrite it entirely in English.`;
 }
 
 type ListeningVerdict = z.infer<typeof ListeningVerifierSchema>;
@@ -1429,7 +1429,7 @@ type ListeningVerdict = z.infer<typeof ListeningVerifierSchema>;
  *   - one question -> regenerateRejectedListeningQuestions. Sources: a Verifier "issue" or
  *     "quality" verdict; the gate's item-language, invalid-answer-key and option-length-bias when the
  *     id names a question.
- *   - explanationZh alone -> regenerateFlaggedExplanations. Sources: the gate's explanation-length,
+ *   - explanation alone -> regenerateFlaggedExplanations. Sources: the gate's explanation-length,
  *     explanation-language and explanation-position-reference. The Verifier has no explanation-only
  *     verdict: an unfaithful explanation is an "issue", which replaces the whole item or question.
  * An id flagged by several sources in one round gets one call with every reason merged (addReason).

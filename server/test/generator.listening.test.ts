@@ -117,7 +117,7 @@ describe("listeningGenerator.ts constructs Errors in exactly one place", () => {
 });
 
 // SKILL.md is the model-visible contract for the GENERATE sub-calls, so it must describe the payloads
-// they send: explanationRewritePrompt's `reason` (too long, or missing 繁體中文) and
+// they send: explanationRewritePrompt's `reason` (too long, or not written in English) and
 // stimulusRegenerationPrompt's triggers, word count and transcript language among them. A payload
 // change not mirrored into the skill file fails here.
 describe("toefl-listening SKILL.md matches the actual GENERATE sub-call payloads", () => {
@@ -127,10 +127,10 @@ describe("toefl-listening SKILL.md matches the actual GENERATE sub-call payloads
     expect(skillMd).not.toContain("actualLength");
   });
 
-  it("describes the explanation-rewrite sub-call's actual `reason`/`targetZh` fields, covering both a length trigger and a language trigger", () => {
+  it("describes the explanation-rewrite sub-call's actual `reason`/`targetWords` fields, covering both a length trigger and a language trigger", () => {
     expect(skillMd).toContain("`reason`");
-    expect(skillMd).toContain("targetZh");
-    expect(skillMd.toLowerCase()).toContain("missing 繁體中文".toLowerCase());
+    expect(skillMd).toContain("targetWords");
+    expect(skillMd).toContain("not written in English");
   });
 
   it("describes Stimulus regeneration's unanswerable, word-count and wrong-language triggers", () => {
@@ -310,7 +310,7 @@ function mcq(id: string, correct: string) {
     skill: "detail" as const,
     // Names no option by its label: the position rule forbids that, and the option-order rebalance
     // would make it false.
-    explanationZh: `題目 ${id}:正解說明錄音明確提到的內容;其他選項與內容不符。`,
+    explanation: `Item ${id}: the key restates what the recording says outright; the other options do not match what was said.`,
   };
 }
 
@@ -343,7 +343,7 @@ function lcrEntry(id: string) {
     ],
     correctOptionId: "a",
     skill: "function" as const,
-    explanationZh: `題目 ${id}:正解說明錄音明確提到請求關門;其他選項與內容不符。`,
+    explanation: `Item ${id}: the key responds to the request to close the door that the recording states outright; the other options do not match what was said.`,
   };
 }
 
@@ -675,7 +675,7 @@ describe("generateSet (listening)", () => {
       ...candidate.router.listenChoose[9]!,
       speaker: { ...candidate.router.listenChoose[9]!.speaker, role: "commuter" },
       utterance: "Could you find the bus station please",
-      explanationZh: "說話者詢問公車站的位置,回答對方要找的地點是合理的回應;其餘回應與詢問無關。",
+      explanation: "The speaker asks where the bus station is, so pointing them to the place they want is the fitting reply; the other replies have nothing to do with the question.",
     };
 
     let candidateGenerateCalls = 0;
@@ -938,7 +938,7 @@ describe("generateSet (listening)", () => {
               options: candidate.router.listenChoose[0]!.options,
               correctOptionId: "a",
               skill: "function",
-              explanationZh: candidate.router.listenChoose[0]!.explanationZh,
+              explanation: candidate.router.listenChoose[0]!.explanation,
             }],
           }));
         }
@@ -1056,7 +1056,7 @@ describe("generateSet (listening)", () => {
                 options: candidate.router.listenChoose[0]!.options,
                 correctOptionId: "a",
                 skill: "function",
-                explanationZh: candidate.router.listenChoose[0]!.explanationZh,
+                explanation: candidate.router.listenChoose[0]!.explanation,
               }],
             }));
           }
@@ -1067,7 +1067,7 @@ describe("generateSet (listening)", () => {
               options: candidate.router.listenChoose[0]!.options,
               correctOptionId: "a",
               skill: "function",
-              explanationZh: candidate.router.listenChoose[0]!.explanationZh,
+              explanation: candidate.router.listenChoose[0]!.explanation,
             }],
           }));
         }
@@ -1309,23 +1309,38 @@ describe("listeningContentViolations", () => {
     expect(violations.some((v) => v.kind === "composition" && v.id === "router")).toBe(true);
   });
 
-  it("flags an over-long explanation as remediable, distinct from a blocking violation", () => {
+  it("flags an explanation one word past the runaway limit as remediable, and not one exactly on it", () => {
     const candidate = assignSpeakerRendering(buildCandidate());
-    const overlong = "字".repeat(210);
-    const broken = {
+    const withExplanationOf = (words: number) => ({
       ...candidate,
       router: {
         ...candidate.router,
         listenChoose: [
-          { ...candidate.router.listenChoose[0]!, explanationZh: overlong },
+          { ...candidate.router.listenChoose[0]!, explanation: `${Array.from({ length: words }, () => "word").join(" ")}.` },
           ...candidate.router.listenChoose.slice(1),
         ],
       },
-    };
-    const violations = listeningContentViolations(broken);
+    });
+    const violations = listeningContentViolations(withExplanationOf(121));
     const found = violations.find((v) => v.kind === "explanation-length");
     expect(found).toBeDefined();
     expect(found!.id).toBe(candidate.router.listenChoose[0]!.id);
+    expect(found!.actualLength).toBe(121);
+    expect(found!.detail).toContain("121 words");
+    // Length is counted in words, and the limit itself is allowed.
+    expect(listeningContentViolations(withExplanationOf(120))).toEqual([]);
+  });
+
+  it("flags an explanation that contains Chinese as explanation-language, and no English one", () => {
+    const candidate = assignSpeakerRendering(buildCandidate());
+    const question = candidate.router.conversations[0]!.questions[0]!;
+    // English with a Chinese clause in it, written as escapes so this file holds no such character.
+    question.explanation = `${question.explanation} \u9019\u662f\u4e2d\u6587\u89e3\u6790`;
+    const violations = listeningContentViolations(candidate);
+    // Every other Explanation in the candidate is plain English, and none of them is flagged.
+    expect(violations).toEqual([
+      expect.objectContaining({ kind: "explanation-language", id: question.id, detail: "explanation is not written in English" }),
+    ]);
   });
 
   // The Academic Talk word gate enforces ETS's published 175-250 band (the Technical Manual's
@@ -1610,7 +1625,7 @@ describe("generateSet (listening): option-length-bias remediation defers over it
             items: payload.items.map((i) => ({
               id: i.id, utterance: LCR_UTTERANCE,
               options: i.options.map((o) => ({ id: o.id, text: "same-length-ish" })),
-              correctOptionId: i.correctOptionId, skill: i.skill, explanationZh: `解析 ${i.id}`,
+              correctOptionId: i.correctOptionId, skill: i.skill, explanation: `Explanation for ${i.id}.`,
             })),
           }));
         }
@@ -1706,7 +1721,7 @@ describe("generateSet (listening): a question regenerated with its Stimulus is n
             questions: shrunk.questions.map((q) => ({
               id: q.id, stem: q.stem,
               options: q.options.map((o) => ({ id: o.id, text: "same-length-ish" })),
-              correctOptionId: q.correctOptionId, skill: q.skill, explanationZh: q.explanationZh,
+              correctOptionId: q.correctOptionId, skill: q.skill, explanation: q.explanation,
             })),
           }));
         }
@@ -1717,7 +1732,7 @@ describe("generateSet (listening): a question regenerated with its Stimulus is n
             questions: payload.flaggedQuestions.map((q) => ({
               id: q.id, stem: `FIXED stem for ${q.id}`,
               options: q.options.map((o) => ({ id: o.id, text: "same-length-ish" })),
-              correctOptionId: q.correctOptionId, skill: q.skill, explanationZh: `解析 ${q.id}`,
+              correctOptionId: q.correctOptionId, skill: q.skill, explanation: `Explanation for ${q.id}.`,
             })),
           }));
         }
@@ -1765,8 +1780,29 @@ function retiredListeningSet(): ListeningSet {
   return parsed;
 }
 
+const KEY_ORDINALS = ["first", "second", "third", "fourth"] as const;
+
+/**
+ * The retired Set with the defect it was banked with: every Explanation named its key by ordinal.
+ * The bank's copy has since been rewritten to describe each option by content, so the ordinal is put
+ * back here from each Item's own banked key position.
+ */
+function retiredListeningSetNamingKeysByOrdinal(): ListeningSet {
+  const parsed = retiredListeningSet();
+  const items = LISTENING_MODULE_NAMES.flatMap((m) => [
+    ...parsed[m].listenChoose, ...parsed[m].conversations.flatMap((c) => c.questions),
+    ...parsed[m].announcements.flatMap((a) => a.questions), ...parsed[m].academicTalks.flatMap((tk) => tk.questions),
+  ]);
+  for (const item of items) {
+    const ordinal = KEY_ORDINALS[item.options.findIndex((o) => o.id === item.correctOptionId)];
+    if (ordinal === undefined) throw new Error(`fixture error: ${item.id} has no key among its first four options`);
+    item.explanation = `${item.explanation} So the ${ordinal} option is the one to choose.`;
+  }
+  return parsed;
+}
+
 // An Explanation must never name an option by position: the option shuffle runs after the last
-// verify round, so a position named in `explanationZh` describes a slot the shuffle may reassign.
+// verify round, so a position named in `explanation` describes a slot the shuffle may reassign.
 describe("listeningContentViolations: explanation-position-reference", () => {
   function moduleWith(overrides: { listenChoose?: ReturnType<typeof lcrEntry>[]; conversations?: ReturnType<typeof conversationEntry>[] }): ListeningModule {
     return {
@@ -1780,8 +1816,8 @@ describe("listeningContentViolations: explanation-position-reference", () => {
     return { timeLimitSec: 540, listenChoose: [], conversations: [], announcements: [], academicTalks: [] };
   }
 
-  it("flags an LCR item's explanation that names the key by Chinese ordinal (即選項二)", () => {
-    const item = { ...lcrEntry("lcr-1"), explanationZh: "說話者的請求已被滿足,即選項二為合理回應。" };
+  it("flags an LCR item's explanation that names the key by ordinal (the second option)", () => {
+    const item = { ...lcrEntry("lcr-1"), explanation: "The speaker's request has been granted, so the second option is the fitting reply." };
     const violations = listeningContentViolations({
       router: moduleWith({ listenChoose: [item] }), lowerModule: emptyModule(), upperModule: emptyModule(),
     });
@@ -1792,7 +1828,7 @@ describe("listeningContentViolations: explanation-position-reference", () => {
 
   it("flags an MCQ question's explanation that names a WRONG option by ordinal, not just the key", () => {
     const conversation = conversationEntry("conv-1");
-    conversation.questions[0]!.explanationZh = "答案為選項一。選項二、三未在對話中提及,屬臆測。";
+    conversation.questions[0]!.explanation = "The conversation states that time outright. Options 2 and 3 are never mentioned in it and are guesses.";
     const violations = listeningContentViolations({
       router: moduleWith({ conversations: [conversation] }), lowerModule: emptyModule(), upperModule: emptyModule(),
     });
@@ -1800,8 +1836,8 @@ describe("listeningContentViolations: explanation-position-reference", () => {
     expect(flagged.map((v) => v.id)).toContain(conversation.questions[0]!.id);
   });
 
-  it("does NOT flag content-relative phrasing (其餘選項/所有選項) that names no specific slot", () => {
-    const item = { ...lcrEntry("lcr-1"), explanationZh: "說話者的請求已被滿足,回應直接同意;其餘選項均答非所問。" };
+  it("does NOT flag content-relative phrasing (\"the other options\", \"all four options\") that names no specific slot", () => {
+    const item = { ...lcrEntry("lcr-1"), explanation: "The speaker's request has been granted and the reply agrees directly; the other options do not answer it, and none of the four options mentions the door." };
     const violations = listeningContentViolations({
       router: moduleWith({ listenChoose: [item] }), lowerModule: emptyModule(), upperModule: emptyModule(),
     });
@@ -1809,11 +1845,12 @@ describe("listeningContentViolations: explanation-position-reference", () => {
   });
 
   // The detector flags any option named by position, key or distractor, since a distractor's stated
-  // position is as invalidated by the shuffle as the key's. The retired Set names an option by
-  // ordinal in every one of its 60 Explanations, one of them (`talk-up1-q4`) through other
-  // connecting words ("可推知選項二為正確答案"); all 60 are flagged.
-  it("flags all 60 Explanations of a retired Set that names an option by ordinal in every one", () => {
-    const parsed = retiredListeningSet();
+  // position is as invalidated by the shuffle as the key's. As first banked, the retired Set named
+  // its key by ordinal in every one of its 60 Explanations; all 60 are flagged, and the bank's own
+  // copy, since rewritten to describe each option by content, is not flagged at all.
+  it("flags all 60 Explanations of a retired Set that names its key by ordinal in every one", () => {
+    expect(listeningContentViolations(retiredListeningSet()).filter((v) => v.kind === "explanation-position-reference")).toHaveLength(0);
+    const parsed = retiredListeningSetNamingKeysByOrdinal();
     const violations = listeningContentViolations(parsed);
     const flagged = violations.filter((v) => v.kind === "explanation-position-reference");
     expect(flagged).toHaveLength(60);
@@ -1823,9 +1860,9 @@ describe("listeningContentViolations: explanation-position-reference", () => {
   // `rebalanceListeningOptionOrder` rather than a hand-rolled shuffle: shuffling the retired Set 200
   // times leaves most ordinal-bearing Explanations naming the wrong option.
   it("shows why: rebalancing that Set leaves most ordinal-bearing Explanations naming the wrong option", () => {
-    const parsed = retiredListeningSet();
+    const parsed = retiredListeningSetNamingKeysByOrdinal();
 
-    const ordinalMap: Record<string, number> = { 一: 0, 二: 1, 三: 2, 四: 3 };
+    const ordinalMap: Record<string, number> = { first: 0, second: 1, third: 2, fourth: 3 };
     let trials = 0;
     let desynced = 0;
     for (let t = 0; t < 200; t += 1) {
@@ -1839,7 +1876,7 @@ describe("listeningContentViolations: explanation-position-reference", () => {
         ...rebalanced[m].announcements.flatMap((a) => a.questions), ...rebalanced[m].academicTalks.flatMap((tk) => tk.questions),
       ]).map((item) => [item.id, item]));
       for (const original of allOriginal) {
-        const statedMatch = /選項([一二三四])/u.exec(original.explanationZh);
+        const statedMatch = /\bthe (first|second|third|fourth) option\b/u.exec(original.explanation);
         if (!statedMatch) continue;
         const statedPosition = ordinalMap[statedMatch[1]!]!;
         const after = allRebalanced.get(original.id)!;
@@ -1852,6 +1889,7 @@ describe("listeningContentViolations: explanation-position-reference", () => {
     // After a uniform shuffle a stated position still matches the key about one time in three or
     // four, so a desync rate above 50% shows the shuffle invalidates most stated positions, without
     // pinning an exact figure.
+    expect(trials).toBe(200 * 60);
     expect(desyncRate).toBeGreaterThan(0.5);
   });
 });
@@ -1868,7 +1906,7 @@ describe("generateSet (listening) — explanation-position-reference remediation
     flagged: {
       id: string; reason: string; taskType: string;
       utterance?: string; stem?: string; stimulusId?: string;
-      options: { id: string; text: string }[]; correctOptionId: string; explanationZh: string;
+      options: { id: string; text: string }[]; correctOptionId: string; explanation: string;
     }[];
     stimuli: { id: string; taskType: string; transcript: unknown }[];
   } {
@@ -1880,7 +1918,7 @@ describe("generateSet (listening) — explanation-position-reference remediation
     const plan = buildPlan();
     const candidate = buildCandidate();
     const target = candidate.router.listenChoose[0]!;
-    target.explanationZh = "說話者的請求已被滿足,即選項二為合理回應。";
+    target.explanation = "The speaker's request has been granted, so the second option is the fitting reply.";
     const targetId = target.id;
     const targetUtterance = target.utterance;
     const keyText = target.options.find((o) => o.id === target.correctOptionId)!.text;
@@ -1903,14 +1941,14 @@ describe("generateSet (listening) — explanation-position-reference remediation
           expect(entry.utterance).toBe(targetUtterance);
           expect(entry.correctOptionId).toBe(target.correctOptionId);
           expect(entry.options.map((o) => o.text)).toEqual(target.options.map((o) => o.text));
-          expect(entry.explanationZh).toBe("說話者的請求已被滿足,即選項二為合理回應。");
+          expect(entry.explanation).toBe("The speaker's request has been granted, so the second option is the fitting reply.");
           // The instruction the model is given names the required form and the forbidden class.
-          expect(request.prompt).toContain("唯一允許的寫法");
-          expect(request.prompt).toContain("最後一個選項");
+          expect(request.prompt).toContain("This is the only permitted form.");
+          expect(request.prompt).toContain("\"the last option\"");
           // Derive the reply from what the prompt actually carried: name the key by its content.
           const key = entry.options.find((o) => o.id === entry.correctOptionId)!;
-          derivedExplanation = `正解是「${key.text}」,直接回應了錄音內容;其餘選項答非所問。`;
-          return skillSuccess(request.parse({ explanations: [{ id: entry.id, explanationZh: derivedExplanation }] }));
+          derivedExplanation = `The key, "${key.text}", responds directly to what the recording says; the other options do not answer it.`;
+          return skillSuccess(request.parse({ explanations: [{ id: entry.id, explanation: derivedExplanation }] }));
         }
         throw new Error(`unexpected generate:listening call:\n${request.prompt.slice(0, 200)}`);
       }
@@ -1937,8 +1975,8 @@ describe("generateSet (listening) — explanation-position-reference remediation
       const publishedItem = parsed.router.listenChoose.find((i) => i.id === targetId)!;
       // The published Explanation names the key by its own text, which is possible only because the
       // prompt carried the options. A context-free prompt cannot produce this string.
-      expect(publishedItem.explanationZh).toBe(derivedExplanation);
-      expect(publishedItem.explanationZh).toContain(keyText);
+      expect(publishedItem.explanation).toBe(derivedExplanation);
+      expect(publishedItem.explanation).toContain(keyText);
       expect(publishedItem.utterance).toBe(targetUtterance);
       expect(listeningContentViolations(parsed).filter((v) => v.kind === "explanation-position-reference")).toHaveLength(0);
       fs.rmSync(publishedPath);
@@ -1955,7 +1993,7 @@ describe("generateSet (listening) — explanation-position-reference remediation
     const candidate = buildCandidate();
     const conversation = candidate.router.conversations[0]!;
     const target = conversation.questions[0]!;
-    target.explanationZh = "對話明確提到該時間,答案為選項一。";
+    target.explanation = "The conversation states that time outright, so the answer is the first option.";
     const targetId = target.id;
 
     let rewriteCalls = 0;
@@ -1972,7 +2010,7 @@ describe("generateSet (listening) — explanation-position-reference remediation
           expect(entry.taskType).toBe("conversation");
           expect(entry.stem).toBe(target.stem);
           expect(entry.options.map((o) => o.text)).toEqual(target.options.map((o) => o.text));
-          expect(entry.explanationZh).toBe("對話明確提到該時間,答案為選項一。");
+          expect(entry.explanation).toBe("The conversation states that time outright, so the answer is the first option.");
           // The owning Stimulus's transcript rides along once, resolvable by stimulusId, the same
           // shape the verify payload uses.
           expect(entry.stimulusId).toBe(conversation.id);
@@ -1983,8 +2021,8 @@ describe("generateSet (listening) — explanation-position-reference remediation
           // quoting one would trip the position detector on the way back in; the assertions just
           // above prove the options are present.
           const firstTurn = (stimulus.transcript as { text: string }[])[0]!.text.slice(0, 24);
-          derivedExplanation = `題幹「${entry.stem}」的正解對應對話開頭「${firstTurn}」;其餘選項未被提及。`;
-          return skillSuccess(request.parse({ explanations: [{ id: entry.id, explanationZh: derivedExplanation }] }));
+          derivedExplanation = `The key to "${entry.stem}" follows from how the conversation opens, "${firstTurn}"; the other options are never mentioned.`;
+          return skillSuccess(request.parse({ explanations: [{ id: entry.id, explanation: derivedExplanation }] }));
         }
         throw new Error(`unexpected generate:listening call:\n${request.prompt.slice(0, 200)}`);
       }
@@ -2011,9 +2049,9 @@ describe("generateSet (listening) — explanation-position-reference remediation
       const publishedQuestion = parsed.router.conversations
         .flatMap((c) => c.questions)
         .find((q) => q.id === targetId)!;
-      expect(publishedQuestion.explanationZh).toBe(derivedExplanation);
-      expect(publishedQuestion.explanationZh).toContain(target.stem);
-      expect(publishedQuestion.explanationZh).toContain(conversation.transcript[0]!.text.slice(0, 24));
+      expect(publishedQuestion.explanation).toBe(derivedExplanation);
+      expect(publishedQuestion.explanation).toContain(target.stem);
+      expect(publishedQuestion.explanation).toContain(conversation.transcript[0]!.text.slice(0, 24));
       expect(listeningContentViolations(parsed).filter((v) => v.kind === "explanation-position-reference")).toHaveLength(0);
       fs.rmSync(publishedPath);
       fs.rmSync(audioDirPath(setId), { recursive: true, force: true });
@@ -2057,10 +2095,11 @@ describe("listeningContentViolations: word count counts words, not whitespace to
 // from there into job.error, the API response and the Dashboard, so it never carries Set content:
 // no Explanation, stem or option text, and above all no Listen and Choose a Response utterance,
 // which is never shown as text. The text the model needs to fix a flagged Item or Stimulus travels
-// in the regeneration prompt, which serializes the Item itself. Both tests use a CJK sentinel so
-// the language check (CJK_RE) genuinely fires; an ASCII-only sentinel would trigger nothing.
+// in the regeneration prompt, which serializes the Item itself. Both tests use a CJK sentinel
+// (written as escapes, so this file holds no such character) so the language check (CJK_RE)
+// genuinely fires; an ASCII-only sentinel would trigger nothing.
 describe("content-leak prevention", () => {
-  const CONTENT_SENTINEL = "機密SENTINEL_LEAK_TOKEN";
+  const CONTENT_SENTINEL = "\u6a5f\u5bc6SENTINEL_LEAK_TOKEN";
 
   it("never embeds flagged content text — especially the LCR utterance — in a thrown deterministicListeningPreChecks message, even when a content-bearing violation is 'also present' alongside a blocking one", () => {
     const candidate = assignSpeakerRendering(buildCandidate());
@@ -2135,7 +2174,7 @@ describe("content-leak prevention", () => {
           options: original.options,
           correctOptionId: original.correctOptionId,
           skill: original.skill,
-          explanationZh: original.explanationZh,
+          explanation: original.explanation,
         }],
       }));
     });
@@ -2156,9 +2195,9 @@ describe("content-leak prevention", () => {
 // a Stimulus "unanswerable" and a question "issue"), so the test covers the class, not one site.
 describe("verify-exhaustion diagnostic boundary", () => {
   it("never lets a Verifier-authored reason (LCR issue, unanswerable stimulus, or question issue) reach the verify-exhaustion throw, even though every one of the three keeps being re-flagged for all 5 rounds", async () => {
-    const SENTINEL_LCR = "機密LCR_REASON_SENTINEL";
-    const SENTINEL_STIM = "機密STIMULUS_REASON_SENTINEL";
-    const SENTINEL_Q = "機密QUESTION_REASON_SENTINEL";
+    const SENTINEL_LCR = "SECRET_LCR_REASON_SENTINEL";
+    const SENTINEL_STIM = "SECRET_STIMULUS_REASON_SENTINEL";
+    const SENTINEL_Q = "SECRET_QUESTION_REASON_SENTINEL";
 
     const set = assignSpeakerRendering(buildCandidate());
     const lcrId = set.router.listenChoose[0]!.id;
@@ -2200,7 +2239,7 @@ describe("verify-exhaustion diagnostic boundary", () => {
       if (request.prompt.includes("```lcr-regeneration")) {
         const target = set.router.listenChoose[0]!;
         return skillSuccess(request.parse({
-          items: [{ id: lcrId, utterance: target.utterance, options: target.options, correctOptionId: target.correctOptionId, skill: target.skill, explanationZh: target.explanationZh }],
+          items: [{ id: lcrId, utterance: target.utterance, options: target.options, correctOptionId: target.correctOptionId, skill: target.skill, explanation: target.explanation }],
         }));
       }
       if (request.prompt.includes("```stimulus-regeneration")) {
@@ -2322,7 +2361,7 @@ describe("regenerateFlaggedStimuli defers what is over its per-round cap", () =>
 // could never detect.
 describe("SafeDiagnostic boundary is enforced at compile time, not by convention", () => {
   it("rejects a plain string assigned to ListeningContentViolation.detail", () => {
-    const modelText = "the utterance quotes itself: 機密LEAK_TOKEN"; // stands in for a Verifier .reason or any raw model text
+    const modelText = "the utterance quotes itself: SECRET_LEAK_TOKEN"; // stands in for a Verifier .reason or any raw model text
     const violation: ListeningContentViolation = {
       kind: "item-language",
       label: "router/listen_choose/lcr-r1",
@@ -2354,9 +2393,10 @@ describe("listening content gate: advisory tier", () => {
     const dataDir = listeningDataDir();
     const plan = buildPlan();
     const candidate = buildCandidate();
-    // 繁體中文 in a non-key option: `item-language`'s exact trigger, placed on an option that cannot
-    // also trip the set-wide option-length-bias check by becoming the longest one.
-    candidate.router.conversations[0]!.questions[0]!.options[1]!.text = "Option 乙";
+    // A Chinese character (written as an escape) in a non-key option: `item-language`'s exact
+    // trigger, placed on an option that cannot also trip the set-wide option-length-bias check by
+    // becoming the longest one.
+    candidate.router.conversations[0]!.questions[0]!.options[1]!.text = "Option \u4e59";
     const runSkillTask = buildRunSkillTask(plan, candidate);
 
     let setId = "";

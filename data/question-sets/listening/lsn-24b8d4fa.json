@@ -137,7 +137,7 @@
         ],
         "correctOptionId": "lcr-r1-a",
         "skill": "function",
-        "explanationZh": "館員問學生比較方便的時間，正確回應要直接給出具體時段，符合換到較晚下午時段的需求；其餘選項分別回應退款、寄送檔案、書籍下落，與此對話無關。"
+        "explanation": "The librarian asks which time suits the student better, so the correct reply gives a specific time, which fits the need for a later afternoon slot. The other replies talk about a refund, emailing a file, and a missing book, which have nothing to do with this conversation."
       },
       {
         "id": "lcr-r2",
@@ -172,7 +172,7 @@
         ],
         "correctOptionId": "lcr-r2-c",
         "skill": "function",
-        "explanationZh": "顧問說三堂課仍算全時生，回應應表達鬆一口氣、感到安心；其餘選項分別要求免除費用、降到只修一堂課、提到已繳學費，均與此確認無關。"
+        "explanation": "The advisor says three courses still count as full-time, so the right reply expresses relief. The other replies ask to waive a fee, drop to one class, or mention tuition already paid. None of them respond to this confirmation."
       },
       {
         "id": "lcr-r3",
@@ -207,7 +207,7 @@
         ],
         "correctOptionId": "lcr-r3-a",
         "skill": "function",
-        "explanationZh": "主管指出發票編號重複使用，恰當回應是主動重新產生一組新編號；其餘選項提到會議記錄、印表機缺紙、銷售數字，皆與更正發票編號無關。"
+        "explanation": "The supervisor points out that the invoice number was already used, so the fitting reply offers to generate a new one. The other replies mention meeting notes, a printer out of paper, and sales figures, none of which relate to correcting the invoice number."
       },
       {
         "id": "lcr-r4",
@@ -242,7 +242,7 @@
         ],
         "correctOptionId": "lcr-r4-b",
         "skill": "function",
-        "explanationZh": "客服告知退款預計週五入帳，最適切的回應是表達感謝、確認收到消息；其餘選項提出換貨、未收到原訂單、詢問營業時間，均與退款時程無關。"
+        "explanation": "Customer service says the refund should post by Friday, so the best reply thanks them for the news. The other replies ask to exchange an item, say the order never arrived, or ask about opening hours. None of them relate to the refund timing."
       },
       {
         "id": "lcr-r5",
@@ -277,7 +277,7 @@
         ],
         "correctOptionId": "lcr-r5-c",
         "skill": "detail",
-        "explanationZh": "公所人員詢問路燈熄滅的時間，正確回應需具體說出時間點；其餘選項提到人行道漆面、繳罰款、公車站，皆未回答何時這個問題。"
+        "explanation": "The city office worker asks when the streetlight went out, so the correct reply gives a specific time. The other replies mention faded crosswalk paint, paying a fine, and a bus stop, and none of them answer \"when\"."
       },
       {
         "id": "lcr-r6",
@@ -312,7 +312,7 @@
         ],
         "correctOptionId": "lcr-r6-b",
         "skill": "function",
-        "explanationZh": "協調人員說需要有人補週六的班，恰當回應是主動表示願意接替；其餘選項提到活動延期、忘記帶識別證、停車免費，均非合理回應。"
+        "explanation": "The coordinator says someone needs to cover the Saturday shift, so the fitting reply offers to take it. The other replies mention a postponed event, a forgotten badge, and free parking, none of which is a reasonable response."
       },
       {
         "id": "lcr-r7",
@@ -347,7 +347,7 @@
         ],
         "correctOptionId": "lcr-r7-d",
         "skill": "function",
-        "explanationZh": "對方詢問能否借用備用離心機，適當回應是同意並說明本週有空機可借；其餘選項提到樣本已標示、預算會議延期、期刊被拒稿，均與器材出借無關。"
+        "explanation": "The speaker asks to borrow the spare centrifuge, so the right reply agrees and says one is free this week. The other replies mention labeled samples, a postponed budget meeting, and a rejected journal article, none of which relate to lending equipment."
       },
       {
         "id": "lcr-r8",
@@ -382,7 +382,7 @@
         ],
         "correctOptionId": "lcr-r8-c",
         "skill": "function",
-        "explanationZh": "同事指出這筆溫度紀錄看起來異常，合理回應是願意查核感測器紀錄以確認問題；其餘選項提到補助案截止日、研討會演講、澆水，皆與更正紀錄無關。"
+        "explanation": "A colleague says this temperature record looks odd, so the reasonable reply offers to check the sensor log to confirm. The other replies mention a grant deadline, a conference talk, and watering samples, none of which relate to correcting the record."
       },
       {
         "id": "lcr-r9",
@@ -417,7 +417,7 @@
         ],
         "correctOptionId": "lcr-r9-c",
         "skill": "detail",
-        "explanationZh": "技師詢問裝置的購買時間以判斷是否還在保固期內，正確回應需給出具體時間；其餘選項提到想換更大螢幕、附贈充電線、付款方式，皆未回答購買時間。"
+        "explanation": "The technician asks when the device was bought to see whether it is still under warranty, so the correct reply gives a specific time. The other replies mention a bigger screen, an included charger cable, and a payment method, none of which say when it was bought."
       },
       {
         "id": "lcr-r10",
@@ -452,7 +452,7 @@
         ],
         "correctOptionId": "lcr-r10-c",
         "skill": "function",
-        "explanationZh": "客服提到上傳到一半失敗，合理回應是提議再次傳送檔案來解決問題；其餘選項提到聽眾人數增加、續訂訂閱、訪談時間過長，均與上傳失敗無關。"
+        "explanation": "Customer service says the upload failed partway, so the reasonable reply suggests sending the file again to solve it. The other replies mention a growing audience, renewing a subscription, and a long interview, none of which relate to the failed upload."
       }
     ],
     "conversations": [
@@ -537,7 +537,7 @@
             ],
             "correctOptionId": "conv-r1-q1-d",
             "skill": "gist",
-            "explanationZh": "對話中提到學生的「permanent key wasn't ready yet」，因此先發臨時客用鑰匙讓學生暫時使用；其餘選項提到鑰匙遺失、門鎖故障、要求換套房，原文皆未提及。"
+            "explanation": "The student's \"permanent key wasn't ready yet\", so a temporary guest key was issued for now. The other options say the key was lost, the lock is broken, or the student asked for a suite. The conversation mentions none of these."
           },
           {
             "id": "conv-r1-q2",
@@ -562,7 +562,7 @@
             ],
             "correctOptionId": "conv-r1-q2-a",
             "skill": "detail",
-            "explanationZh": "職員明確說「should be in by Thursday」，表示週四前會到；其餘選項提到下週一、當天下午、下個月，皆與原文所述時間不符。"
+            "explanation": "The staff member says it \"should be in by Thursday\", meaning it will arrive by Thursday. The other options say next Monday, later that afternoon, or next month, and all of them differ from the time in the conversation."
           }
         ]
       },
@@ -643,7 +643,7 @@
             ],
             "correctOptionId": "conv-r2-q1-b",
             "skill": "detail",
-            "explanationZh": "病人提到「a pull when I rotate it outward」，說明向外旋轉手腕時會不適；其餘選項提到抬手過頭、彎肘、捏壓力球，原文皆未提及。"
+            "explanation": "The patient mentions \"a pull when I rotate it outward\", which means the wrist is uncomfortable when rotated outward. The other options mention lifting the arm overhead, bending the elbow, and squeezing a stress ball. None of these is mentioned."
           },
           {
             "id": "conv-r2-q2",
@@ -668,7 +668,7 @@
             ],
             "correctOptionId": "conv-r2-q2-a",
             "skill": "detail",
-            "explanationZh": "治療師說「stop and message me」，指若不適加劇應停止並傳訊息聯絡；其餘選項提到增加冰敷時間、立刻換運動、隔天回診，原文皆未提及。"
+            "explanation": "The therapist says to \"stop and message me\", meaning that if the discomfort gets worse, the patient should stop and send a message. The other options say to ice longer, switch exercises immediately, or return the next day. None of these is mentioned."
           }
         ]
       },
@@ -753,7 +753,7 @@
             ],
             "correctOptionId": "conv-r3-q1-b",
             "skill": "gist",
-            "explanationZh": "檔案員說要確認信件大約書寫的年代以判斷來源，對應原文「roughly when they were written」；其餘選項提到其他所有者、是否值錢可賣、頁數，原文皆未提及。"
+            "explanation": "The archivist says they need to know roughly when the letters were written to judge where they came from, matching \"roughly when they were written\". The other options mention other owners, whether they are valuable enough to sell, and page counts. None of these is mentioned."
           },
           {
             "id": "conv-r3-q2",
@@ -778,7 +778,7 @@
             ],
             "correctOptionId": "conv-r3-q2-b",
             "skill": "detail",
-            "explanationZh": "檔案員提到會放入無酸資料夾並存放在溫濕度穩定的儲存室，對應原文「acid-free folders」與「climate-controlled」；其餘選項提到原木箱封存、掃描後丟棄、公開展示，原文皆未提及。"
+            "explanation": "The archivist says the letters will go in acid-free folders and be kept in a storage room with stable temperature and humidity, matching \"acid-free folders\" and \"climate-controlled\". The other options mention a sealed trunk, scanning then discarding, and public display. None is mentioned."
           }
         ]
       }
@@ -822,7 +822,7 @@
             ],
             "correctOptionId": "ann-r1-q1-c",
             "skill": "gist",
-            "explanationZh": "公告說明需「Register your vehicle through the facilities portal」，即透過設施入口網站登記車輛；其餘選項提到大門領取紙本許可證、向主管申請、繳交報名費，原文皆未提及。"
+            "explanation": "The announcement says to \"Register your vehicle through the facilities portal\". The other options mention picking up a paper permit at the gate, asking a manager, and paying a registration fee. None of these is mentioned."
           },
           {
             "id": "ann-r1-q2",
@@ -847,7 +847,7 @@
             ],
             "correctOptionId": "ann-r1-q2-c",
             "skill": "detail",
-            "explanationZh": "公告提到訪客與送貨車輛「can still use the temporary marked spaces... without registering」，說明不需登記；其餘選項提到遠端員工、晚間六點後、共乘員工，原文皆未提及。"
+            "explanation": "The announcement says visitors and delivery vehicles \"can still use the temporary marked spaces... without registering\", so they do not need to register. The other options mention remote workers, parking after 6 p.m., and carpoolers. None of these is mentioned."
           }
         ]
       },
@@ -889,7 +889,7 @@
             ],
             "correctOptionId": "ann-r2-q1-c",
             "skill": "detail",
-            "explanationZh": "公告提到完成後會「publish a monthly usage report to staff」，讓大家了解節水成效；其餘選項提到移除水槽、依用量收費、隔年再換一次，原文皆未提及。"
+            "explanation": "The announcement says that once the work is done, it will \"publish a monthly usage report to staff\" so everyone can see the water savings. The other options mention removing sinks, charging labs by usage, and replacing the faucets again next year. None is mentioned."
           },
           {
             "id": "ann-r2-q2",
@@ -914,7 +914,7 @@
             ],
             "correctOptionId": "ann-r2-q2-c",
             "skill": "inference",
-            "explanationZh": "公告說安裝期間各樓層會依排程短暫停水，對應原文「expect brief water shutoffs when your floor is scheduled」；其餘選項提到管線爆裂、帳單未繳、安全檢查，原文皆未提及。"
+            "explanation": "The announcement says each floor's water will be briefly shut off on a schedule during installation, matching \"expect brief water shutoffs when your floor is scheduled\". The other options mention a burst pipe, an unpaid bill, and a safety inspection. None is mentioned."
           }
         ]
       },
@@ -956,7 +956,7 @@
             ],
             "correctOptionId": "ann-r3-q1-c",
             "skill": "inference",
-            "explanationZh": "公告說名額限制是為了「everyone gets time at the wheel」，讓每人都有機會使用轆轤；其餘選項提到椅子數量、講師兼職、預算限制，原文皆未提及。"
+            "explanation": "The announcement says the limit exists so \"everyone gets time at the wheel\", so each person can use a pottery wheel. The other options mention the number of chairs, the instructor working part-time, and budget limits. None of these is mentioned."
           },
           {
             "id": "ann-r3-q2",
@@ -981,7 +981,7 @@
             ],
             "correctOptionId": "ann-r3-q2-b",
             "skill": "detail",
-            "explanationZh": "公告要求首次上課前需「attend a short studio safety orientation」；其餘選項提到自備陶土工具、預先繳清六週費用、線上技能測驗，原文皆未提及。"
+            "explanation": "Before the first class, participants must \"attend a short studio safety orientation\". The other options mention bringing their own clay and tools, paying the six-week fee in advance, and an online skills test. None of these is mentioned."
           }
         ]
       }
@@ -1025,7 +1025,7 @@
             ],
             "correctOptionId": "talk-r1-q1-c",
             "skill": "gist",
-            "explanationZh": "整篇談的是師徒配對方式如何影響升遷與留任率，對應開頭「what actually predicts whether they work」；其餘選項提到新人手冊設計、停止提供師徒制、歷史沿革，原文皆未提及。"
+            "explanation": "The whole talk is about how mentor-pairing methods affect promotion and retention, matching the opening line \"what actually predicts whether they work\". The other options mention onboarding manuals, ending mentorship programs, and the history of mentoring. None is mentioned."
           },
           {
             "id": "talk-r1-q2",
@@ -1050,7 +1050,7 @@
             ],
             "correctOptionId": "talk-r1-q2-b",
             "skill": "detail",
-            "explanationZh": "講者提到自選導師的員工「promoted at nearly twice the rate of those without any mentor」；其餘選項提到升遷率相同、略低、未收集資料，原文皆未提及。"
+            "explanation": "The speaker says employees who chose their own mentors were \"promoted at nearly twice the rate of those without any mentor\". The other options say the rate was the same, slightly lower, or not collected. None of these is mentioned."
           },
           {
             "id": "talk-r1-q3",
@@ -1075,7 +1075,7 @@
             ],
             "correctOptionId": "talk-r1-q3-a",
             "skill": "detail",
-            "explanationZh": "講者提到隨機配對的師徒「left at rates close to employees with no mentor」，留任率不佳；其餘選項提到留任更久、留任率相同、未測量，原文皆未提及。"
+            "explanation": "The speaker says randomly paired mentees \"left at rates close to employees with no mentor\", so their retention was poor. The other options say they stayed longer, had the same retention as self-selected pairs, or were not measured. None is mentioned."
           },
           {
             "id": "talk-r1-q4",
@@ -1100,7 +1100,7 @@
             ],
             "correctOptionId": "talk-r1-q4-d",
             "skill": "inference",
-            "explanationZh": "講者推論「choice itself builds trust between mentor and mentee」，使關係更容易帶來真正的指導而非形式化會面；其餘選項提到額外給薪、規定更頻繁會面、導師一定資深，原文皆未提及。"
+            "explanation": "The speaker infers that \"choice itself builds trust between mentor and mentee\", making the relationship more likely to give real guidance than empty meetings. The other options mention extra pay, required frequent meetings, and always-senior mentors. None is mentioned."
           }
         ]
       }
@@ -1142,7 +1142,7 @@
         ],
         "correctOptionId": "lcr-lo1-b",
         "skill": "function",
-        "explanationZh": "櫃檯人員提醒會員資格本週末到期，合理回應是立即表示要續辦；其餘選項提到禮品店關門時間、遺留雨傘、下一檔展覽開幕，皆與續辦會員無關。"
+        "explanation": "The desk clerk reminds the visitor that the membership expires this weekend, so the reasonable reply is to renew right away. The other replies mention the gift shop's closing time, a left-behind umbrella, and the next exhibit opening, none of which relate to renewing."
       },
       {
         "id": "lcr-lo2",
@@ -1177,7 +1177,7 @@
         ],
         "correctOptionId": "lcr-lo2-b",
         "skill": "function",
-        "explanationZh": "主辦人詢問攤位空間是否需要加大，合理回應是肯定表示多一點空間會有幫助；其餘選項提到音響測試、票券售罄、車子拋錨，均與攤位空間需求無關。"
+        "explanation": "The organizer asks whether the booth needs more space, so the reasonable reply says a bit more room would help. The other replies mention a sound check, sold-out tickets, and a broken-down van, none of which relate to booth space."
       },
       {
         "id": "lcr-lo3",
@@ -1212,7 +1212,7 @@
         ],
         "correctOptionId": "lcr-lo3-d",
         "skill": "attitude",
-        "explanationZh": "營養師詢問新飲食計畫的感受，恰當回應應直接說出對計畫的感覺；其餘選項提到約診時間改到中午、換健身房、候診室擁擠，皆未回答對計畫的感受。"
+        "explanation": "The dietitian asks how the new meal plan feels, so the fitting reply says directly how the plan feels. The other replies mention an appointment moved to noon, a new gym, and a crowded waiting room, none of which say how the plan feels."
       },
       {
         "id": "lcr-lo4",
@@ -1247,7 +1247,7 @@
         ],
         "correctOptionId": "lcr-lo4-c",
         "skill": "detail",
-        "explanationZh": "病人詢問要把睡眠監測儀放在哪裡歸還，正確回應是說明可直接留在櫃檯；其餘選項提到檢測結果正常、電池續航力、想改約時間，皆未回答歸還地點的問題。"
+        "explanation": "The patient asks where to return the sleep monitor, so the correct reply says it can just be left at the front desk. The other replies mention normal test results, battery life, and rescheduling, none of which answer where to return it."
       },
       {
         "id": "lcr-lo5",
@@ -1282,7 +1282,7 @@
         ],
         "correctOptionId": "lcr-lo5-d",
         "skill": "detail",
-        "explanationZh": "櫃檯人員詢問實際抵達時間以便保留房間，正確回應需給出具體時間；其餘選項提到想要景觀房、含早餐、已退房，皆與抵達時間無關。"
+        "explanation": "The clerk asks the actual arrival time in order to hold the room, so the correct reply gives a specific time. The other replies mention a room with a view, breakfast included, and already checking out, none of which relate to arrival time."
       }
     ],
     "conversations": [
@@ -1363,7 +1363,7 @@
             ],
             "correctOptionId": "conv-lo1-q1-d",
             "skill": "inference",
-            "explanationZh": "客戶經理說調漲是為了「cover the added reporting we've been doing」，即為了補償額外的報告工作；其餘選項提到競爭對手定價、原物料成本、要求增加人力，原文皆未提及。"
+            "explanation": "The account manager says the increase is to \"cover the added reporting we've been doing\", meaning to pay for the extra reporting work. The other options mention a competitor's pricing, material costs, and the client asking for more staff. None is mentioned."
           },
           {
             "id": "conv-lo1-q2",
@@ -1388,7 +1388,7 @@
             ],
             "correctOptionId": "conv-lo1-q2-b",
             "skill": "detail",
-            "explanationZh": "經理說「Ideally by the fifteenth」，明確指出希望的簽約期限；其餘選項提到月底、下週一、當場立刻簽，皆與原文不符。"
+            "explanation": "The manager says \"Ideally by the fifteenth\", clearly stating the desired signing deadline. The other options say the end of the month, next Monday, or signing on the spot, and all of them differ from the conversation."
           }
         ]
       },
@@ -1469,7 +1469,7 @@
             ],
             "correctOptionId": "conv-lo2-q1-c",
             "skill": "gist",
-            "explanationZh": "主管說行程延到週四是「because of the storm」，說明暴風雨是延期原因；其餘選項提到儀器完全損壞、人手不足、許可過期，原文皆未提及。"
+            "explanation": "The supervisor says the trip moved to Thursday \"because of the storm\", so the storm is the reason for the delay. The other options mention a completely broken meter, a shortage of staff, and an expired permit. None of these is mentioned."
           },
           {
             "id": "conv-lo2-q2",
@@ -1494,7 +1494,7 @@
             ],
             "correctOptionId": "conv-lo2-q2-a",
             "skill": "inference",
-            "explanationZh": "主管說「we're combining two sites into one trip now」，因此需要多帶樣本瓶；其餘選項提到瓶子受污染、實驗室要求備份樣本、暴風雨損壞瓶子，原文皆未提及。"
+            "explanation": "The supervisor says \"we're combining two sites into one trip now\", so more sample bottles are needed. The other options mention contaminated bottles, a lab request for duplicate samples, and storm-damaged bottles. None of these is mentioned."
           }
         ]
       }
@@ -1538,7 +1538,7 @@
             ],
             "correctOptionId": "ann-lo1-q1-b",
             "skill": "detail",
-            "explanationZh": "公告提到「register at the clinic front desk during your next visit」；其餘選項提到直接致電教練、線上表單、郵寄報名卡，原文皆未提及。"
+            "explanation": "The announcement says to \"register at the clinic front desk during your next visit\". The other options mention calling the instructor, an online form, and mailing in a card. None of these is mentioned."
           },
           {
             "id": "ann-lo1-q2",
@@ -1563,7 +1563,7 @@
             ],
             "correctOptionId": "ann-lo1-q2-d",
             "skill": "detail",
-            "explanationZh": "公告說「your very first session is completely free」，明確提供首次免費體驗；其餘選項提到六個月優惠方案、免費運動服、一對一諮詢，原文皆未提及。"
+            "explanation": "The announcement says \"your very first session is completely free\", clearly offering a free trial session. The other options mention a six-month discount package, free workout clothes, and a one-on-one consultation. None of these is mentioned."
           }
         ]
       },
@@ -1605,7 +1605,7 @@
             ],
             "correctOptionId": "ann-lo2-q1-b",
             "skill": "detail",
-            "explanationZh": "公告說「enter the code MORNING20 at any ticket kiosk」以領取折扣；其餘選項提到出示學生證、加入會員、剪報優惠券，原文皆未提及。"
+            "explanation": "The announcement says to \"enter the code MORNING20 at any ticket kiosk\" to get the discount. The other options mention showing a student ID, joining a loyalty program, and clipping a newspaper coupon. None of these is mentioned."
           },
           {
             "id": "ann-lo2-q2",
@@ -1630,7 +1630,7 @@
             ],
             "correctOptionId": "ann-lo2-q2-c",
             "skill": "detail",
-            "explanationZh": "公告明確指出「can't be combined with monthly passes」；其餘選項提到僅限週末、需買兩張以上、排除超過一小時車程，原文皆未提及。"
+            "explanation": "The announcement clearly says the offer \"can't be combined with monthly passes\". The other options say it is weekend-only, needs two or more tickets, or excludes trips over an hour. None of these is mentioned."
           }
         ]
       }
@@ -1673,7 +1673,7 @@
         ],
         "correctOptionId": "lcr-up1-a",
         "skill": "function",
-        "explanationZh": "站務員告知七號路線今天改道，合理回應是進一步詢問改道後的停靠點；其餘選項提到早班火車票、販賣機吃錢、改搭渡輪，均與釐清公車改道無關。"
+        "explanation": "The station worker says Route 7 is rerouted today, so the reasonable reply asks where it stops instead. The other replies mention a morning train ticket, a vending machine eating coins, and taking a ferry, none of which help clarify the bus detour."
       },
       {
         "id": "lcr-up2",
@@ -1708,7 +1708,7 @@
         ],
         "correctOptionId": "lcr-up2-d",
         "skill": "detail",
-        "explanationZh": "協調員詢問是否有所有權證明，正確回應需確認家族紀錄可佐證；其餘選項提到建築整修、想索取紙本目錄、展覽展期，皆未正面回應是否具備所有權證明。"
+        "explanation": "The coordinator asks whether there is proof of ownership, so the correct reply confirms that family records back it up. The other replies mention a building renovation, a printed catalog, and the exhibit's run, none of which directly say whether proof exists."
       },
       {
         "id": "lcr-up3",
@@ -1743,7 +1743,7 @@
         ],
         "correctOptionId": "lcr-up3-b",
         "skill": "function",
-        "explanationZh": "協調員說那場演講可惜沒有錄音，合理回應是進一步詢問是否有逐字稿可代替；其餘選項提到會費調漲、下次帶點心、停車場已滿，均與尋找演講紀錄無關。"
+        "explanation": "The coordinator says it is a shame the talk was not recorded, so the reasonable reply asks whether a transcript exists instead. The other replies mention a fee increase, snacks next time, and a full parking lot, none of which relate to finding a record of the talk."
       },
       {
         "id": "lcr-up4",
@@ -1778,7 +1778,7 @@
         ],
         "correctOptionId": "lcr-up4-a",
         "skill": "function",
-        "explanationZh": "朋友詢問這週三能否換由對方開車，合理回應是同意交換載送日；其餘選項提到換機油、早上塞車、忘記帶雨傘，均與換開車日無關。"
+        "explanation": "A friend asks whether they can drive this Wednesday instead, so the reasonable reply agrees to swap driving days. The other replies mention an oil change, morning traffic, and a forgotten umbrella, none of which relate to swapping."
       },
       {
         "id": "lcr-up5",
@@ -1813,7 +1813,7 @@
         ],
         "correctOptionId": "lcr-up5-a",
         "skill": "function",
-        "explanationZh": "朋友提醒別忘了歸還跟她借的桌遊，恰當回應是承諾週五前歸還；其餘選項提到披薩店休息、表親來訪、電影開演時間，均未回應歸還桌遊一事。"
+        "explanation": "A friend reminds the speaker to return the borrowed board game, so the fitting reply promises to bring it back by Friday. The other replies mention a closed pizza place, a cousin visiting, and a movie start time, none of which respond to returning the game."
       }
     ],
     "conversations": [
@@ -1898,7 +1898,7 @@
             ],
             "correctOptionId": "conv-up1-q1-d",
             "skill": "gist",
-            "explanationZh": "站務員說「the system logged the wrong class during checkout」，指出是系統記錯座位等級；其餘選項提到未繳清升等費用、選錯日期、路線更改，原文皆未提及。"
+            "explanation": "The station worker says \"the system logged the wrong class during checkout\", so the system recorded the wrong seat class. The other options mention unpaid upgrade fees, the wrong travel date, and a route change. None of these is mentioned."
           },
           {
             "id": "conv-up1-q2",
@@ -1923,7 +1923,7 @@
             ],
             "correctOptionId": "conv-up1-q2-b",
             "skill": "detail",
-            "explanationZh": "站務員說「the fare difference refunded to your card」，說明差額會退回原信用卡；其餘選項提到未來免費升等、咖啡廳抵用券、當場退現金，原文皆未提及。"
+            "explanation": "The station worker says \"the fare difference refunded to your card\", so the difference goes back to the original card. The other options mention a future free upgrade, a cafe voucher, and an immediate cash refund. None of these is mentioned."
           }
         ]
       },
@@ -2008,7 +2008,7 @@
             ],
             "correctOptionId": "conv-up2-q1-c",
             "skill": "gist",
-            "explanationZh": "對話最後決定「try the app」來自動追蹤欠款，對應原文「use an app that tracks who owes what」；其餘選項提到輪流付款、每次收據當場現金平分、由一人固定採買，原文皆未提及。"
+            "explanation": "The conversation ends with a decision to \"try the app\" to track debts automatically, matching \"use an app that tracks who owes what\". The other options mention taking turns paying, splitting each receipt in cash, and one person always shopping. None is mentioned."
           },
           {
             "id": "conv-up2-q2",
@@ -2033,7 +2033,7 @@
             ],
             "correctOptionId": "conv-up2-q2-b",
             "skill": "detail",
-            "explanationZh": "室友一開口就說「covered groceries the last three weeks straight」，說明近期都是同一人先墊付；其餘選項提到不在家吃飯、店家漲價、失業，原文皆未提及。"
+            "explanation": "The roommate opens by saying they \"covered groceries the last three weeks straight\", so one person has been paying upfront recently. The other options mention not eating at home, higher store prices, and losing a job. None of these is mentioned."
           }
         ]
       }
@@ -2078,7 +2078,7 @@
             ],
             "correctOptionId": "talk-up1-q1-a",
             "skill": "gist",
-            "explanationZh": "整段核心是分階段推動守望相助後，已實施街區的輕微案件明顯下降，對應「reported minor incidents... drop by close to a third」；其餘選項提到完全無效、重大犯罪大幅下降、志工興趣下降，原文皆未提及或與內容相反。"
+            "explanation": "The talk's core point is that after a staggered rollout of neighborhood watch, minor incidents dropped clearly in blocks with patrols, matching \"reported minor incidents... drop by close to a third\". The other options say no effect, a big drop in serious crime, or falling volunteer interest. None is mentioned or they contradict the talk."
           },
           {
             "id": "talk-up1-q2",
@@ -2103,7 +2103,7 @@
             ],
             "correctOptionId": "talk-up1-q2-c",
             "skill": "detail",
-            "explanationZh": "講者明確說「reports of more serious crimes didn't change much either way」；其餘選項提到增加、與輕微案件一樣下降三分之一、未被追蹤，原文皆未提及。"
+            "explanation": "The speaker clearly says \"reports of more serious crimes didn't change much either way\". The other options say they increased, dropped by a third like minor incidents, or were not tracked. None of these is mentioned."
           },
           {
             "id": "talk-up1-q3",
@@ -2128,7 +2128,7 @@
             ],
             "correctOptionId": "talk-up1-q3-b",
             "skill": "detail",
-            "explanationZh": "講者提到「blocks with patrols scheduled during evening hours saw the steepest drop」；其餘選項提到志工人數最多、離警局最近、最早開始，原文皆未提及。"
+            "explanation": "The speaker says \"blocks with patrols scheduled during evening hours saw the steepest drop\". The other options mention the most volunteers, closeness to the police station, and starting earliest. None of these is mentioned."
           },
           {
             "id": "talk-up1-q4",
@@ -2153,7 +2153,7 @@
             ],
             "correctOptionId": "talk-up1-q4-b",
             "skill": "inference",
-            "explanationZh": "講者總結「visible, well-timed volunteer presence changes the calculation for someone considering a low-risk, opportunistic act」；其餘選項提到僅富裕社區有效、應完全取代警方巡邏、與巡邏無關的介入方式，原文皆未提及。"
+            "explanation": "The speaker concludes that \"visible, well-timed volunteer presence changes the calculation for someone considering a low-risk, opportunistic act\". The other options say it works only in wealthy areas, should replace police patrols, or needs unrelated measures. None is mentioned."
           }
         ]
       },
@@ -2195,7 +2195,7 @@
             ],
             "correctOptionId": "talk-up2-q1-c",
             "skill": "gist",
-            "explanationZh": "講者說明連線變慢時，播放器會「switches to a lower-resolution version...for the next chunk, rather than waiting and risking a stall」，即切換低畫質而非暫停、整支下載完才播，也不是縮短影片長度。"
+            "explanation": "The speaker explains that when the connection slows, the player \"switches to a lower-resolution version...for the next chunk, rather than waiting and risking a stall\". So it switches to lower quality instead of pausing, downloading the whole video first, or shortening the video."
           },
           {
             "id": "talk-up2-q2",
@@ -2220,7 +2220,7 @@
             ],
             "correctOptionId": "talk-up2-q2-b",
             "skill": "detail",
-            "explanationZh": "講者提到每秒檢查一次反而「made buffering worse, because the player kept switching quality levels back and forth」；其餘選項提到緩衝幾乎消失、畫質全程不變、無明顯差異，原文皆未提及。"
+            "explanation": "The speaker says checking every second \"made buffering worse, because the player kept switching quality levels back and forth\". The other options say buffering nearly disappeared, quality stayed fixed, or there was no difference. None of these is mentioned."
           },
           {
             "id": "talk-up2-q3",
@@ -2245,7 +2245,7 @@
             ],
             "correctOptionId": "talk-up2-q3-a",
             "skill": "detail",
-            "explanationZh": "講者指出每五到十秒檢查一次的平台「saw noticeably less buffering overall」；其餘選項提到三十秒以上、整段影片只檢查一次、每秒檢查，原文皆未提及或與結論相反。"
+            "explanation": "The speaker says platforms that check every five to ten seconds \"saw noticeably less buffering overall\". The other options say every thirty seconds or more, once per session, or every second. None is mentioned, or they contradict the conclusion."
           },
           {
             "id": "talk-up2-q4",
@@ -2270,7 +2270,7 @@
             ],
             "correctOptionId": "talk-up2-q4-b",
             "skill": "inference",
-            "explanationZh": "講者結論「responsiveness has a sweet spot — react too slowly and viewers stall, react too quickly and...disruption」，說明過快過慢皆有問題，並非愈快愈好、毫無影響或愈慢愈好。"
+            "explanation": "The speaker concludes \"responsiveness has a sweet spot — react too slowly and viewers stall, react too quickly and...disruption\". So both too fast and too slow cause problems. It is not true that faster is always better, that it has no effect, or that slower is always better."
           }
         ]
       },
@@ -2312,7 +2312,7 @@
             ],
             "correctOptionId": "talk-up3-q1-c",
             "skill": "gist",
-            "explanationZh": "整段講的是動態票價如何改變某鐵路的座位使用率分布，對應「switched from flat fares to a dynamic model」及後續占座率變化；其餘選項提到取消尖峰班次、航空公司定價、平價制歷史，原文皆未提及。"
+            "explanation": "The talk is about how dynamic fares changed seat occupancy on a rail line, matching \"switched from flat fares to a dynamic model\" and the later occupancy changes. The other options mention removing peak trains, airline pricing, and the history of flat fares. None is mentioned."
           },
           {
             "id": "talk-up3-q2",
@@ -2337,7 +2337,7 @@
             ],
             "correctOptionId": "talk-up3-q2-a",
             "skill": "detail",
-            "explanationZh": "講者明確說「midday occupancy climbed from under fifty percent to around seventy percent」；其餘選項提到繼續下降、維持不變、達到尖峰時段的九成以上，原文皆未提及。"
+            "explanation": "The speaker clearly says \"midday occupancy climbed from under fifty percent to around seventy percent\". The other options say it fell further, stayed the same, or reached over ninety percent like peak hours. None of these is mentioned."
           },
           {
             "id": "talk-up3-q3",
@@ -2362,7 +2362,7 @@
             ],
             "correctOptionId": "talk-up3-q3-d",
             "skill": "inference",
-            "explanationZh": "講者說「riders who could adjust their schedule chose to avoid the higher peak price」，因此有彈性的乘客改到離峰時段；其餘選項提到取消尖峰班次、座位限制、需預先訂位，原文皆未提及。"
+            "explanation": "The speaker says \"riders who could adjust their schedule chose to avoid the higher peak price\", so flexible riders moved to off-peak times. The other options mention cancelled peak trains, seating limits, and required advance reservations. None of these is mentioned."
           },
           {
             "id": "talk-up3-q4",
@@ -2387,7 +2387,7 @@
             ],
             "correctOptionId": "talk-up3-q4-a",
             "skill": "detail",
-            "explanationZh": "講者強調「The operator didn't add a single additional train to the schedule」，說明占座率變化純粹來自乘車時間的改變；其餘選項提到增加班次一倍、移除尖峰班次、未提及班次數，原文皆與此矛盾或不符。"
+            "explanation": "The speaker stresses \"The operator didn't add a single additional train to the schedule\", so the occupancy change came purely from riders changing when they travel. The other options say train numbers doubled, peak trains were removed, or the number was not mentioned. All of these contradict or do not match the talk."
           }
         ]
       }

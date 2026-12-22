@@ -15,7 +15,8 @@ import { resolveAudioPath, resolvePathWithinBase, resolveRealPathWithinBase } fr
 import { createSetStore, type SetReader } from "./setStore.js";
 import { type TranscriptionJobRow } from "../db/rows.js";
 import { parseSqliteTimestamp, sqliteTimestamp, sqliteTimestampToIso, type SqliteTimestamp } from "../db/timestamps.js";
-import { EarsError, hearRecording as realHearRecording } from "./ears.js";
+import { EarsError } from "./ears.js";
+import { hearRecording as realHearRecording, type HearInput } from "./hearing.js";
 import { jobAdmissionsAreOpen } from "./jobCancellation.js";
 import {
   enqueueScoringJob,
@@ -189,7 +190,7 @@ export type TranscriptionRecoveryDeps = Omit<ScoringJobDeps, "repo"> & {
   dataDir?: string;
   now?: () => Date;
   setStore?: SetReader;
-  hearRecording?: typeof realHearRecording;
+  hearRecording?: (input: HearInput) => ReturnType<typeof realHearRecording>;
   /**
    * Whether this process owns execution: in production the execution owner's readiness (lease held,
    * boot recovery done). While false no Ears call starts and an arriving result is discarded. It
@@ -448,6 +449,20 @@ export function createTranscriptionRecovery(deps: TranscriptionRecoveryDeps): Tr
     return findSpeakingContext(set, job.item_id, job.task_type);
   }
 
+  // The sentence a Listen and Repeat Item asked for, which only a pronunciation engine is given.
+  function buildReference(job: TranscriptionJobRow): string | undefined {
+    if (job.task_type !== "listen_repeat") return undefined;
+    try {
+      const attempt = repo.getAttempt(job.attempt_id);
+      const set = attempt ? setStore.readSet(attempt.set_id) : undefined;
+      if (!set || set.kind !== "speaking") return undefined;
+      return set.listenAndRepeat.items.find((i) => i.id === job.item_id)?.sentence;
+    } catch {
+      // The sentence only sharpens a pronunciation measurement; without it the recording is still heard.
+      return undefined;
+    }
+  }
+
   // The one place Ears is called, for a first call, an automatic retry and a manual retry alike.
   // Checks the stored recording first (inside dataDir, present, at its canonical path, same hash as
   // when admitted), then, if `checkItemStillCurrent`, that the Item still points at it: `skip` means a
@@ -525,7 +540,11 @@ export function createTranscriptionRecovery(deps: TranscriptionRecoveryDeps): Tr
     const controller = new AbortController();
     activeEars.set(job.id, controller);
     try {
-      const result = await hearRecording({ audioPath: realPath, mimeType: "audio/webm", context, signal: controller.signal });
+      const reference = buildReference(job);
+      const result = await hearRecording({
+        audioPath: realPath, mimeType: "audio/webm", context, signal: controller.signal,
+        ...(reference ? { reference } : {}),
+      });
       if (controller.signal.aborted || !admissionReady()) throw new TranscriptionExecutionUnavailable();
       return { ok: true, transcript: result.transcript, deliveryReport: result.deliveryReport };
     } catch (err) {

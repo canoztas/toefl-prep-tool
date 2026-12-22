@@ -1,4 +1,4 @@
-import { JudgeReportSchema, type JudgeReport } from "@toefl-prep/shared";
+import { JudgeReportSchema, type JudgeId, type JudgeReport } from "@toefl-prep/shared";
 import { z } from "zod";
 import { toProviderJsonSchema } from "../reasoning/jsonSchema.js";
 import { abortableDelay } from "../../lib/abortableDelay.js";
@@ -7,7 +7,9 @@ import {
   type ProviderResult,
 } from "../reasoning/contracts.js";
 import {
+  runCliText as realRunCliText,
   runOpenAiText as realRunOpenAiText,
+  type CliTextRequest,
 } from "../reasoning/router.js";
 import { composeJudgePrompt } from "./prompts.js";
 // The prompt, not the JSON envelope around it, is what these rows store: the envelope's
@@ -19,7 +21,7 @@ export { composeJudgePrompt };
 
 export type JudgeFailureHint = "audio-structural";
 
-export type JudgeLabel = "gemini" | "openai" | "gemini-vision";
+export type JudgeLabel = JudgeId | "gemini-vision";
 /** An HTTP status from the provider, or why no usable report came back. */
 export type JudgeStatus = number | "config" | "invalid-json" | "unavailable";
 
@@ -69,7 +71,7 @@ type JudgeInput = {
 
 export type EssayJudgeResult = {
   report: JudgeReport;
-  provider: "gemini-http" | "codex" | "openai-http";
+  provider: "gemini-http" | "codex" | "openai-http" | "claude" | "agy";
 };
 
 /** Test seams; each one defaults to the production implementation. */
@@ -78,6 +80,8 @@ export type OpenAiTextJudgeDeps = {
   runOpenAiText?: typeof realRunOpenAiText;
   /** The wait before each HTTP retry (withJudgeRetries). */
   delay?: typeof abortableDelay;
+  /** The single-CLI route a Claude or Antigravity Judge runs on. */
+  runCliText?: typeof realRunCliText;
 };
 
 type HttpReportRequest = (
@@ -91,7 +95,7 @@ type HttpReportRequest = (
  * JudgeError when no report comes back.
  */
 export async function judgeEssay(
-  judge: "gemini" | "openai",
+  judge: JudgeId,
   input: JudgeInput,
   deps: OpenAiTextJudgeDeps = {}
 ): Promise<EssayJudgeResult> {
@@ -101,6 +105,15 @@ export async function judgeEssay(
     input.materials,
     input.responseText
   );
+
+  if (judge === "claude" || judge === "agy") {
+    const report = await runCliJudge(judge, { prompt, ...(input.signal ? { signal: input.signal } : {}) }, deps.runCliText);
+    return { report: stampEssay(report, judge, input.taskType), provider: judge };
+  }
+  if (openAiJudgeIsCodexOnly()) {
+    const report = await runCliJudge("openai", { prompt, ...(input.signal ? { signal: input.signal } : {}) }, deps.runCliText);
+    return { report: stampEssay(report, "openai", input.taskType), provider: "codex" };
+  }
 
   if (judge === "gemini") {
     const report = await requestEssayReport("gemini", prompt, (value) =>
@@ -133,7 +146,7 @@ export async function judgeEssay(
 
 function stampEssay(
   report: JudgeReport,
-  judge: "gemini" | "openai",
+  judge: JudgeId,
   taskType: "email" | "discussion"
 ): JudgeReport {
   return { ...report, judge, taskType };
@@ -158,6 +171,40 @@ async function requestEssayReport(
       `${currentPrompt}\n\n` +
       "Your previous output was invalid. Output ONLY the JSON object.";
   }
+}
+
+/**
+ * Whether the OpenAI Judge has no HTTP side at all on this machine: no key and no Judge model. It
+ * is then the Codex CLI and nothing else, for essays and Speaking alike, and never tries a request
+ * that could only be refused.
+ */
+export function openAiJudgeIsCodexOnly(): boolean {
+  return !config.openaiKey?.trim() && config.openaiJudgeModel.trim().length === 0;
+}
+
+/**
+ * A CLI acting as a Judge: the Judge's own prompt on the Claude or Antigravity CLI, one call, no
+ * fallback to another model (a Judge is one opinion; a stand-in would be a different Judge under
+ * the same name). Any failure is JudgeError(judge, "unavailable").
+ */
+export async function runCliJudge(
+  judge: "claude" | "agy" | "openai",
+  request: Pick<CliTextRequest<JudgeReport>, "prompt" | "attachments" | "signal">,
+  runCliText: typeof realRunCliText = realRunCliText,
+): Promise<JudgeReport> {
+  let result;
+  try {
+    result = await runCliText(judge === "openai" ? "codex" : judge, {
+      ...request,
+      operation: "cli-judge",
+      jsonSchema: toProviderJsonSchema(JudgeReportSchema),
+      parse: (value) => JudgeReportSchema.parse(value),
+    });
+  } catch {
+    throw new JudgeError(judge, "unavailable");
+  }
+  if (!result.ok) throw new JudgeError(judge, "unavailable");
+  return result.value;
 }
 
 export type OpenAiTextJudgeRouteResult = {

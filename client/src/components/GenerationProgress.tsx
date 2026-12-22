@@ -1,3 +1,5 @@
+import type { CliReasoningProvider } from "@toefl-prep/shared";
+import { CLI_PROVIDER_NAME } from "../ui/labels";
 import type { CancellationReason, NoveltyResidualIssue, SceneGenerationOutcome } from "@toefl-prep/shared";
 import type { GenerationJobUiStatus } from "../hooks/useGenerationJob";
 import { cancellationStatusLabel, formatElapsed, noveltyResidualSummary, sceneStepStates, stepState } from "../lib/progressUtils";
@@ -23,8 +25,8 @@ export type GenerationProgressJob = {
   stage: string | null;
   /** The job's structured-reasoning call is waiting for admission to its provider's scheduler. */
   waiting: boolean;
-  provider: "claude" | "codex" | null;
-  fallbackFrom: "claude" | "codex" | null;
+  provider: CliReasoningProvider | null;
+  fallbackFrom: CliReasoningProvider | null;
   /** How many requests are ahead of this one in its provider's queue, as the server counts them. */
   queuePosition: number | null;
   planningAttempt: 1 | 2 | 3 | null;
@@ -89,9 +91,9 @@ function toStepState(state: ReturnType<typeof stepState>): StepState {
   return state === "unavailable" ? "skipped" : state;
 }
 
-function providerName(provider: "claude" | "codex", fallbackFrom: "claude" | "codex" | null): string {
-  if (provider === "codex" && fallbackFrom === "claude") return "Codex, standing in for Claude";
-  return provider === "claude" ? "Claude" : "Codex";
+function providerName(provider: CliReasoningProvider, fallbackFrom: CliReasoningProvider | null): string {
+  const name = CLI_PROVIDER_NAME[provider];
+  return fallbackFrom && fallbackFrom !== provider ? `${name}, standing in for ${CLI_PROVIDER_NAME[fallbackFrom]}` : name;
 }
 
 /**

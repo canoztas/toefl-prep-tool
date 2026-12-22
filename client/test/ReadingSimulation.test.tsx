@@ -357,7 +357,7 @@ describe("Reading Simulation", () => {
     expect(scored[1][1].items).toEqual([{ itemId: "dl-r1-q1", selectedOptionId: "b" }]);
     expect(api.routeAttempt).toHaveBeenCalledTimes(1);
 
-    // Feedback stays deferred: the key and its 錯題解析 are never rendered mid-Attempt.
+    // Feedback stays deferred: the key and its Explanation are never rendered mid-Attempt.
     expect(screen.queryByText("Correct answer")).toBeNull();
 
     // Starting the routed Module starts a genuinely new Module, on its own clock.

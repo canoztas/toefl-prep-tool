@@ -26,13 +26,13 @@ describe("McqQuestion", () => {
     expect(onSelect).toHaveBeenCalledWith("b");
   });
 
-  it("result mode highlights the key vs the chosen option and shows 錯題解析", () => {
+  it("result mode highlights the key vs the chosen option and shows Explanation", () => {
     render(
       <McqQuestion
         stem="Which one?"
         options={options}
         selected="a"
-        result={{ correct: false, key: "b", explanationZh: "正確答案是 B，因為文中明確提到。" }}
+        result={{ correct: false, key: "b", explanation: "The correct answer is B because the passage says so explicitly." }}
         onSelect={vi.fn()}
       />,
     );
@@ -43,7 +43,7 @@ describe("McqQuestion", () => {
     expect(screen.getByText("Correct answer")).toBeInTheDocument();
     expect(screen.getByText("Your Response")).toBeInTheDocument();
     expect(screen.getByText("Incorrect")).toBeInTheDocument();
-    expect(screen.getByText("正確答案是 B，因為文中明確提到。")).toBeInTheDocument();
+    expect(screen.getByText("The correct answer is B because the passage says so explicitly.")).toBeInTheDocument();
   });
 
   it("result mode does not show a 'Your Response' badge when the chosen option was already correct", () => {
@@ -52,7 +52,7 @@ describe("McqQuestion", () => {
         stem="Which one?"
         options={options}
         selected="b"
-        result={{ correct: true, key: "b", explanationZh: "正確。" }}
+        result={{ correct: true, key: "b", explanation: "Correct." }}
         onSelect={vi.fn()}
       />,
     );

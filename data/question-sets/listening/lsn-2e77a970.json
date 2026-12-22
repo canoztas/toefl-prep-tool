@@ -191,7 +191,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "對方表示帶著講義，得體回應是請求看一下；「已找到自己的」「想改問教授」「想課後對筆記」都是另有主張，並未回應此提議，故非正解。"
+        "explanation": "The other person says they brought the handout, so the polite reply asks to take a look. The other replies say they already found their own, will ask the professor, or want to compare notes after class. Each makes a different point and does not respond to the offer."
       },
       {
         "id": "lc02",
@@ -226,7 +226,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "教授提議改到明早九點，得體回應是接受；其餘選項分別表示想維持原時間、嫌太早、或想再往後延，都不是接受此提議。"
+        "explanation": "The professor proposes moving to nine tomorrow morning, so the polite reply accepts. The other replies say they want to keep the original time, that it is too early, or that they want to push it back, and none of them accepts the offer."
       },
       {
         "id": "lc03",
@@ -261,7 +261,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "同事主動提出代班，得體回應是表達感謝；其餘選項分別提議換平日班、已找到其他人代班、或想先確認行程，都不是直接接受。"
+        "explanation": "A coworker offers to cover the shift, so the polite reply is to say thanks. The other replies suggest trading for a weekday, say someone else is already found, or say they need to check their schedule first. None of them directly accepts."
       },
       {
         "id": "lc04",
@@ -296,7 +296,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "店員為訂單延遲道歉，得體回應是接受道歉；其餘選項分別要求折扣、抱怨物流一向慢、或要求下次加快出貨，都非單純接受道歉。"
+        "explanation": "The clerk apologizes for the order delay, so the polite reply accepts the apology. The other replies ask for a discount, complain that deliveries are always slow, or ask for faster shipping next time, so none simply accepts the apology."
       },
       {
         "id": "lc05",
@@ -331,7 +331,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "市府人員為信件延遲道歉，得體回應是接受並致謝；其餘選項分別要求加快申請、誤以為要重新申請、或提出新地址，都非單純接受。"
+        "explanation": "The city office worker apologizes for the delayed letter, so the polite reply accepts and says thanks. The other replies ask to speed up the application, wrongly assume a new application is needed, or give a new address, and none simply accepts."
       },
       {
         "id": "lc06",
@@ -366,7 +366,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "泳池管理員提議加開晚間時段，得體回應是欣然同意；其餘選項分別想改早上、覺得現況已足夠、或要求再加週末時段，都非直接同意。"
+        "explanation": "The pool manager offers to add evening hours, so the polite reply gladly agrees. The other replies prefer a morning hour, say current hours are enough, or ask for weekend hours too, and none directly agrees."
       },
       {
         "id": "lc07",
@@ -401,7 +401,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "研究夥伴為打翻樣本道歉，得體回應是體諒並提議立即重做；其餘選項分別建議先查設備、只記錄此事、或延到明天，都非立即重做。"
+        "explanation": "The research partner apologizes for spilling the sample, so the polite reply is understanding and suggests rerunning it right away. The other replies suggest checking the equipment first, only noting it in a report, or waiting until tomorrow, so none reruns it right away."
       },
       {
         "id": "lc08",
@@ -436,7 +436,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "導覽建議走較短步道以避雨，得體回應是同意；其餘選項分別想走較長步道、想等雨停、或表示昨天已走過，都非直接同意此建議。"
+        "explanation": "The guide suggests the shorter trail to avoid rain, so the polite reply agrees. The other replies want the longer trail, want to wait for the rain to stop, or say they walked it yesterday, and none directly agrees."
       },
       {
         "id": "lc09",
@@ -471,7 +471,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "技術人員主動提議在開會前重灌，得體回應是表達感謝；其餘選項分別想延後處理、要求額外檢查、或改用其他電腦，都非直接接受。"
+        "explanation": "The technician offers to reinstall the system before the meeting, so the polite reply is to say thanks. The other replies want to wait, ask for extra checks, or borrow another laptop, and none directly accepts."
       },
       {
         "id": "lc10",
@@ -506,7 +506,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "主持人邀請來賓更正稍早提到的數字，得體回應是說明正確數字；其餘選項分別想維持原狀、想錄完再查、或誤稱已送出腳本，都非更正。"
+        "explanation": "The host invites the guest to correct a number mentioned earlier, so the polite reply gives the right figure. The other replies want to leave it unedited, check later after recording, or claim a script was already sent, and none corrects the number."
       }
     ],
     "conversations": [
@@ -587,7 +587,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "對話中協調員說，年費對首次承租者免收；澆水時間表是全體共用的規定、堆肥桶只收廚餘無關收費、地圖只是標示地塊的資訊，皆與免收的年費無關。"
+            "explanation": "In the conversation, the coordinator says the yearly fee is waived for first-time renters. The watering schedule is a rule for everyone, the compost bin only takes kitchen scraps and has no fee here, and the map only shows plots, so none relates to the waived fee."
           },
           {
             "id": "cv01-q2",
@@ -612,7 +612,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "協調員說堆肥桶只收廚餘，不收雜草，雜草需另外裝袋；廚餘正是允許丟入堆肥桶的項目，地塊編號與澆水時間表則與堆肥規定無關。"
+            "explanation": "The coordinator says the compost bin takes only kitchen scraps, not weeds, which must be bagged separately. Kitchen scraps are what is allowed in the bin, and plot numbers and watering schedules have nothing to do with the compost rule."
           }
         ]
       },
@@ -701,7 +701,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "編輯指出說明文字上的日期與照片檔案紀錄不符，這才是文中提到需要查核的問題；對話中並未提到照片檔案遺失、記者用錯照片，或文章已在未經審核下提前刊登。"
+            "explanation": "The editor points out that the date in the caption does not match the photo's file record, which is the problem that needs checking. The conversation does not say the photo file is missing, the reporter used the wrong photo, or the article was published without review."
           },
           {
             "id": "cv02-q2",
@@ -726,7 +726,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "記者同意在日期確認前暫緩刊登文章；對話中並未提到要立即刊登、刪除照片，或去採訪攝影師。"
+            "explanation": "The reporter agrees to hold the article until the date is confirmed. The conversation does not mention publishing immediately, deleting the photo, or interviewing the photographer."
           }
         ]
       },
@@ -815,7 +815,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "對話中提到，鎮上檔案帳冊記載的創立年份是1879年，比牌匾上的1884年更早也更可靠；1890年與1875年皆未在對話中出現。"
+            "explanation": "The conversation says the town's archive ledger records the founding year as 1879, which is earlier than the plaque's 1884 and more reliable. 1890 and 1875 never appear in the conversation."
           },
           {
             "id": "cv03-q2",
@@ -840,7 +840,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "編輯決定在文章中加註牌匾年份與檔案紀錄不一致之處；對話中並未提到要忽略牌匾、更換牌匾，或刪除創立年份。"
+            "explanation": "The editor decides to note in the article that the plaque's year and the archive record disagree. The conversation does not mention ignoring the plaque, replacing it, or removing the founding date."
           }
         ]
       }
@@ -884,7 +884,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告說明回收收運日將從星期二改到星期四；星期三、星期六與星期一皆未在公告中提及。"
+            "explanation": "The announcement says recycling pickup moves from Tuesday to Thursday. Wednesday, Saturday, and Monday are not mentioned in the announcement."
           },
           {
             "id": "an01-q2",
@@ -909,7 +909,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "公告要求垃圾桶須在收運日早上七點前放置好，因為新路線的垃圾車提早到達；六點半、傍晚五點與午夜皆未在公告中提及。"
+            "explanation": "The announcement requires bins to be out by seven in the morning on pickup day because the truck on the new route arrives earlier. Six-thirty, five in the evening, and midnight are not mentioned in the announcement."
           }
         ]
       },
@@ -951,7 +951,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "公告說明營養熱線於平日下午提供服務；公告中並未提到週末上午、每天晚上，或僅限星期一。"
+            "explanation": "The announcement says the nutrition hotline operates on weekday afternoons. It does not mention weekend mornings, every evening, or only Mondays."
           },
           {
             "id": "an02-q2",
@@ -976,7 +976,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "公告提醒來電者應準備好飲食紀錄，以便營養師提供更具體的建議；公告中並未要求準備保險卡、醫生轉診單，或藥物清單。"
+            "explanation": "The announcement reminds callers to have their diet log ready so the dietitian can give more specific advice. It does not ask callers to prepare an insurance card, a doctor's referral, or a medication list."
           }
         ]
       },
@@ -1018,7 +1018,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "廣播說明新置物櫃設於第三月台附近；廣播中並未提到售票口、正門外，或第一月台。"
+            "explanation": "The announcement says the new lockers are near platform three. It does not mention the ticket counter, outside the main entrance, or platform one."
           },
           {
             "id": "an03-q2",
@@ -1043,7 +1043,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "廣播說明隔夜未取的行李將依當日歸還政策被移除；廣播中並未提到加倍收費、保留一週，或送交失物招領處。"
+            "explanation": "The announcement says luggage left overnight will be removed under the same-day return policy. It does not mention double charges, keeping it for a week, or sending it to lost and found."
           }
         ]
       }
@@ -1087,7 +1087,7 @@
             ],
             "correctOptionId": "c",
             "skill": "gist",
-            "explanationZh": "講者主要說明專注力會在下午固定時段下降，並提到透過光照可以有效改善此狀況，因此談話主旨為「下午專注力下降的規律性及光照如何改善」。提到喝咖啡提神的選項只是常見對策，並非講者重點；提到設計全新課程架構、以及提到睡眠研究完整發展史的選項，內容皆與原文無關，均無根據。"
+            "explanation": "The speaker mainly explains that attention dips at a regular time in the afternoon and that light exposure can help, so the main topic is the predictable afternoon dip and how light helps. The option about coffee is only a common fix, not the speaker's point. The options about a new curriculum design and a full history of sleep research are unrelated to the talk."
           },
           {
             "id": "at01-q2",
@@ -1112,7 +1112,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "講者明確指出專注力下降的時段落在下午一點到三點之間，這是身體內建生理時鐘的固定週期，故此為答案。提到清晨六點到八點的選項、提到晚上十點的選項，以及提到早餐後隨即發生的選項，皆與原文所述時段不符，缺乏依據。"
+            "explanation": "The speaker clearly says the attention dip falls between one and three in the afternoon, a regular cycle of the body's internal clock, so this is the answer. The options about six to eight in the morning, ten at night, and right after breakfast do not match the time stated in the talk."
           },
           {
             "id": "at01-q3",
@@ -1137,7 +1137,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "講者說明研究比較的是學生在上午與下午測驗時的答對表現，並未提及學期間的睡眠習慣、飲食與專注力的關聯，或教室大小與成績的關係。"
+            "explanation": "The speaker explains that the study compared students' correct answers on morning and afternoon quizzes. It does not mention sleep habits over the semester, diet and attention, or classroom size and grades."
           },
           {
             "id": "at01-q4",
@@ -1162,7 +1162,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "講者說明下午組在短暫光照休息後，分數提升並接近上午組的水準，由此可推論光照有助恢復專注力；並未提到分數下降、學生睡著，或表現變得更差。"
+            "explanation": "The speaker says that after a short light break, the afternoon group's scores rose and came close to the morning group's level, which suggests light helps restore attention. The talk does not say scores fell, students fell asleep, or performance got worse."
           }
         ]
       }
@@ -1204,7 +1204,7 @@
         ],
         "correctOptionId": "b",
         "skill": "function",
-        "explanationZh": "導覽員說改開放陶瓷展廳，得體回應是同意立刻前往；其餘選項分別想等原展廳、表示上次已參觀過、或想改約下週，都非立刻前往。"
+        "explanation": "The guide says the ceramics hall is open instead, so the polite reply agrees to go there right away. The other replies want to wait for the original gallery, say they toured it last time, or want to reschedule for next week, so none agrees to go now."
       },
       {
         "id": "lc12",
@@ -1239,7 +1239,7 @@
         ],
         "correctOptionId": "b",
         "skill": "function",
-        "explanationZh": "主辦人為表演延遲道歉，得體回應是表示理解並願意在原地等候；其餘選項分別想晚點回來、要求退款、或想追問結束時間，都非願意等候。"
+        "explanation": "The organizer apologizes for the delayed performance, so the polite reply is understanding and willing to wait there. The other replies want to come back later, ask for a refund, or ask when the delay ends, so none shows willingness to wait."
       },
       {
         "id": "lc13",
@@ -1274,7 +1274,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "櫃檯人員提供更早的看診時段，得體回應是欣然接受；其餘選項分別想維持原時段、想再問更早的、或需先確認醫生行程，都非直接接受。"
+        "explanation": "The receptionist offers an earlier appointment, so the polite reply gladly accepts. The other replies want to keep the original slot, ask for something even earlier, or need to confirm with the doctor first, and none directly accepts."
       },
       {
         "id": "lc14",
@@ -1309,7 +1309,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "教練建議因肩傷做較輕的訓練，得體回應是同意並說明原因；其餘選項分別想照常訓練、想乾脆休息、或想只做伸展，都非單純同意建議。"
+        "explanation": "The coach suggests a lighter workout because of a shoulder injury, so the polite reply agrees and gives the reason. The other replies want to push through as usual, skip the workout, or only stretch, so none simply agrees with the suggestion."
       },
       {
         "id": "lc15",
@@ -1344,7 +1344,7 @@
         ],
         "correctOptionId": "b",
         "skill": "function",
-        "explanationZh": "飯店櫃檯坦承自己訂房日期弄錯（by mistake），得體回應是請對方更正錯誤；其餘選項分別是直接取消訂房、自行配合改期、或另外詢問套房，都不是要求更正的回應。"
+        "explanation": "The hotel clerk admits getting the booking dates wrong \"by mistake\", so the polite reply asks them to fix it. The other replies cancel the reservation, adjust travel dates themselves, or ask about a suite, and none asks for a correction."
       }
     ],
     "conversations": [
@@ -1433,7 +1433,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "志工說每件工具在借出前都會先檢查，確保狀況良好；對話中並未提到重新上漆、出售，或投保。"
+            "explanation": "The volunteer says every tool is checked before it is lent out to make sure it is in good condition. The conversation does not mention repainting, selling, or insuring them."
           },
           {
             "id": "cv04-q2",
@@ -1458,7 +1458,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "志工提到籬笆剪應在星期一早上歸還，以便檢查後借給下一位借用者；對話中並未提到星期五晚上、下週末，或星期二下午。"
+            "explanation": "The volunteer says the hedge trimmers should be returned on Monday morning so they can be inspected and lent to the next borrower. The conversation does not mention Friday evening, next weekend, or Tuesday afternoon."
           }
         ]
       },
@@ -1535,7 +1535,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "製作人明確指出上集結尾時來賓的麥克風聲音偏小，並非其他選項所述的問題。"
+            "explanation": "The producer clearly says the guest's microphone sounded too quiet at the end of the last episode. The other options describe problems that were not mentioned."
           },
           {
             "id": "cv05-q2",
@@ -1560,7 +1560,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "來賓回答「Sure」並表示精簡結構反而能讓對話更精煉，顯示他樂於接受縮短集數的提議。"
+            "explanation": "The guest answers \"Sure\" and says a tighter structure could make the conversation sharper, showing willingness to accept shorter episodes."
           }
         ]
       }
@@ -1604,7 +1604,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "公告中明確提到新的字幕功能目前支援三種語言，故此為答案。提到十二種語言的選項、提到七種語言的選項，以及提到僅支援一種語言的選項，皆與公告內容不符，缺乏根據。"
+            "explanation": "The announcement clearly says the new caption feature currently supports three languages, so this is the answer. The options saying twelve, seven, or only one language do not match the announcement."
           },
           {
             "id": "an04-q2",
@@ -1629,7 +1629,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "公告說明字幕可在無障礙設定選單中開啟；公告中並未提到帳單設定、首頁橫幅，或致電客服。"
+            "explanation": "The announcement says captions can be turned on in the accessibility settings menu. It does not mention billing settings, the homepage banner, or calling support."
           }
         ]
       },
@@ -1671,7 +1671,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "公告說明宵夜菜單於每晚九點後開始供應；公告中並未提到午夜後、傍晚六點，或僅限週末供應。"
+            "explanation": "The announcement says the late-night menu is served after nine each evening. It does not mention after midnight, six in the evening, or weekends only."
           },
           {
             "id": "an05-q2",
@@ -1696,7 +1696,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告說明宵夜時段僅開放西側入口進出；公告中並未提到東側入口、正門，或裝卸貨區。"
+            "explanation": "The announcement says only the west entrance is open during late-night hours. It does not mention the east entrance, the main entrance, or the loading dock."
           }
         ]
       }
@@ -1739,7 +1739,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "公車司機請乘客往後移動，得體回應是配合照做；其餘選項分別想改搭下一班、想留在前方、或以即將下車為由婉拒，都非配合照做。"
+        "explanation": "The bus driver asks passengers to move toward the back, so the polite reply goes along with it. The other replies prefer waiting for the next bus, ask about room at the front, or refuse because they are getting off soon, so none cooperates."
       },
       {
         "id": "lc17",
@@ -1774,7 +1774,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "導覽指出牌匾年份錯誤，得體回應是詢問正確年份；其餘選項分別猜測是印刷錯誤、覺得無所謂、或建議通報博物館，都非直接詢問。"
+        "explanation": "The guide points out that the plaque's year is wrong, so the polite reply asks what the correct year is. The other replies guess a printing mistake, say it does not matter, or suggest telling the museum, and none asks directly."
       },
       {
         "id": "lc18",
@@ -1809,7 +1809,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "檔案管理員為遺失紀錄道歉，得體回應是請對方稍後再查；其餘選項分別想自己找、表示其實不需要了、或改請查數位檔案，都非請求再查。"
+        "explanation": "The archivist apologizes for the lost record, so the polite reply asks them to check again later. The other replies say they will look themselves, that they no longer need it, or ask to check the digital archive instead, and none asks for another check."
       },
       {
         "id": "lc19",
@@ -1844,7 +1844,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "室友提議把打掃日換到週四，得體回應是同意；其餘選項分別想維持原排班、想改成分攤、或提出改成週五，都非直接同意提議。"
+        "explanation": "The roommate suggests moving cleaning day to Thursday, so the polite reply agrees. The other replies want to keep the usual schedule, split the dishes instead, or swap Friday's, and none directly agrees."
       },
       {
         "id": "lc20",
@@ -1879,7 +1879,7 @@
         ],
         "correctOptionId": "b",
         "skill": "function",
-        "explanationZh": "朋友主動提議週末餵貓，得體回應是表達感謝；其餘選項分別想改請鄰居幫忙、另外要求澆花、或表示週末前就會回來，都非單純接受。"
+        "explanation": "A friend offers to feed the cat on the weekend, so the polite reply is to say thanks. The other replies ask to have the plants watered too, say they will be back before the weekend, or prefer asking a neighbor, and none simply accepts."
       }
     ],
     "conversations": [
@@ -1976,7 +1976,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "負責人說油漆顏色須經文物審核委員會核准後才能開始修復；對話中並未提到學徒的排班、窗戶尺寸，或橡木批次的價格。"
+            "explanation": "The person in charge says the paint color must be approved by the heritage review board before restoration can begin. The conversation does not mention the apprentice's schedule, the window size, or the oak batch price."
           },
           {
             "id": "cv06-q2",
@@ -2001,7 +2001,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "學徒表示他在儲藏室找到與原本橡木同一批的木料，故此為答案。提到向當地木材行購買的選項、提到在另一棟工作坊裡找到的選項，以及提到來自文物保護委員會檔案的選項，皆與對話內容不符，缺乏根據。"
+            "explanation": "The apprentice says he found wood from the same batch as the original oak in storage, so this is the answer. The options about buying from a lumber store, a separate workshop building, and the heritage board's archive do not match the conversation."
           }
         ]
       },
@@ -2098,7 +2098,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "甲住戶表示包裹很重，因此主動提議幫忙搬過去；對話中並未提到乙住戶外出、下雨，或門廊不安全。"
+            "explanation": "The first resident says the package is heavy, so they offer to carry it over. The conversation does not mention the other resident being out of town, rain, or an unsafe porch."
           },
           {
             "id": "cv07-q2",
@@ -2123,7 +2123,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "對話中提到包裹已在甲住戶的門廊放了兩天；對話中並未提到一週、幾小時，或自星期一起算。"
+            "explanation": "The conversation says the package has been on the first resident's porch for two days. It does not mention a week, a few hours, or since Monday."
           }
         ]
       }
@@ -2168,7 +2168,7 @@
             ],
             "correctOptionId": "b",
             "skill": "gist",
-            "explanationZh": "講者整場報告聚焦於以問卷追蹤六週紓壓工作坊的成效，並說明追蹤過程中回覆率下降的挑戰，故此為答案。提到藥物試驗的選項、提到班級經營訓練的選項，以及提到睡眠習慣長期研究的選項，皆未出現於講稿內容中，缺乏根據。"
+            "explanation": "The speaker's talk focuses on using surveys to track a six-week stress-relief workshop and on the challenge of falling response rates, so this is the answer. A medication trial, classroom management training, and a long sleep-habit study do not appear in the talk."
           },
           {
             "id": "at02-q2",
@@ -2193,7 +2193,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "講者明確指出回覆率是在第三週（工作坊中點）之後才驟降，故此為答案。提到第一週、中點之前就下降的選項、提到最後一週、工作坊結束後才下降的選項，以及提到工作坊尚未開始就下降的選項，皆與原文時間點不符。"
+            "explanation": "The speaker clearly says response rates dropped sharply only after the third week, the workshop's midpoint, so this is the answer. The options about the first week, the final week after the workshop ended, and before the workshop started do not match the timing in the talk."
           },
           {
             "id": "at02-q3",
@@ -2218,7 +2218,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "講者推測問卷變得重複，或參與者隨學期進行變忙碌，是回覆率下降的原因；並未提到工作坊被取消、參與者不喜歡講師，或問卷太短。"
+            "explanation": "The speaker suggests the drop in responses happened because the survey became repetitive or participants got busier as the term went on. The talk does not say the workshop was cancelled, participants disliked the instructor, or the survey was too short."
           },
           {
             "id": "at02-q4",
@@ -2243,7 +2243,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "講者說明完成全部六週問卷的參與者，壓力下降幅度最明顯；並未提到壓力沒有變化、壓力上升，或出席率下降。"
+            "explanation": "The speaker says participants who completed all six weekly surveys showed the clearest drop in stress. The talk does not say stress stayed the same, stress rose, or attendance fell."
           }
         ]
       },
@@ -2285,7 +2285,7 @@
             ],
             "correctOptionId": "d",
             "skill": "gist",
-            "explanationZh": "講者主要說明離峰票價如何改變通勤族的出發時間，並減少月台擁擠；並未比較興建成本、票價政策的歷史，或通勤族為何偏好開車。"
+            "explanation": "The speaker mainly explains how off-peak fares shifted commuters' departure times and reduced platform crowding. The talk does not compare construction costs, give a history of fare policy, or explain why commuters prefer driving."
           },
           {
             "id": "at03-q2",
@@ -2310,7 +2310,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "講者提到通勤族平均將行程調整約二十分鐘以享有較低票價；並未提到兩小時、五分鐘，或一小時的調整幅度。"
+            "explanation": "The speaker says commuters shifted their trips by about twenty minutes on average to get the lower fare. The talk does not mention a shift of two hours, five minutes, or one hour."
           },
           {
             "id": "at03-q3",
@@ -2335,7 +2335,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "講者說明政策實施後，總搭乘人數並未明顯改變；月台擁擠程度和通勤族的出發時間都出現變化，票價本身也因政策調整，皆與「未改變」不符。"
+            "explanation": "The speaker says total ridership did not change noticeably after the policy. Platform crowding and commuter departure times did change, and ticket prices were themselves adjusted by the policy, so none of those fits \"did not change\"."
           },
           {
             "id": "at03-q4",
@@ -2360,7 +2360,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "由研究結果可推論，價格誘因能在不增加運能的情況下改變出行時間；並非對通勤行為毫無影響、也不需搭配新增列車才有效，且總搭乘人數並未顯著增加。"
+            "explanation": "The study results imply that price incentives can shift travel times without adding capacity. It is not true that they have no effect on commuter behavior or that they only work with new trains, and total ridership did not rise significantly."
           }
         ]
       },
@@ -2402,7 +2402,7 @@
             ],
             "correctOptionId": "c",
             "skill": "gist",
-            "explanationZh": "講者主要說明鑄鐵鍋為何受熱不均，以及鍋具厚度對此的影響；並未討論鑄鐵鍋的製造歷史、如何養鍋，或瓦斯爐與電爐的比較。"
+            "explanation": "The speaker mainly explains why cast-iron pans heat unevenly and how pan thickness affects this. The talk does not discuss the history of making cast iron, how to season a pan, or gas versus electric stoves."
           },
           {
             "id": "at04-q2",
@@ -2427,7 +2427,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "講者說明厚金屬導熱速度較慢，因此鍋緣升溫較慢；並非因為鍋緣材質不同、火焰不均勻，或鍋面塗有油。"
+            "explanation": "The speaker explains that thick metal conducts heat slowly, so the edges warm up more slowly. It is not because the edges are a different metal, the flame is uneven, or the pan is coated in oil."
           },
           {
             "id": "at04-q3",
@@ -2452,7 +2452,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "講者說許多家庭廚師會多預熱幾分鐘，讓熱度更均勻分布再開始烹煮；並未提到改用較小爐火、多加油，或用較低溫度烹煮。"
+            "explanation": "The speaker says many home cooks preheat for a few extra minutes so the heat spreads more evenly before cooking. The talk does not mention using a smaller burner, adding more oil, or cooking at a lower temperature."
           },
           {
             "id": "at04-q4",
@@ -2477,7 +2477,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "講者說明薄鍋整體升溫較快，但鍋緣散熱也較快；並非受熱更均勻、需要更長預熱時間，或比厚鍋更能保溫。"
+            "explanation": "The speaker explains that thin pans heat up faster overall but also lose heat faster at the edges. It is not true that they heat more evenly, need longer preheating, or hold heat better than thick pans."
           }
         ]
       }

@@ -85,7 +85,7 @@ export function textDifficulty(texts: readonly string[]): ModuleDifficulty {
 /**
  * A Listening module's spoken text: every Listen and Choose a Response utterance and every Stimulus
  * transcript. Questions, options and Explanations are excluded — the module's difficulty is the
- * LISTENING load, and an Explanation is 繁體中文 prose the User reads only after answering.
+ * LISTENING load, and an Explanation is prose the User reads only after answering.
  */
 export function listeningModuleText(module: ListeningModule): string[] {
   return [

@@ -281,7 +281,7 @@
         ],
         "correctOptionId": "lcr-r1-a",
         "skill": "function",
-        "explanationZh": "學生說「retake the exam I missed」是請求補考，回覆應提供具體時間；提到註冊組、免除規定或直接調降成績的說法都沒有安排補考，不符合情境。"
+        "explanation": "The student asks to \"retake the exam I missed,\" so the reply should offer a specific time. Mentioning the registrar, saying extra credit is unavailable, or lowering the grade does not arrange a retake."
       },
       {
         "id": "lcr-r2",
@@ -316,7 +316,7 @@
         ],
         "correctOptionId": "lcr-r2-c",
         "skill": "function",
-        "explanationZh": "房務人員表示本週可審核換房需求，貼切回覆應詢問方便時間；提到自行解決噪音、要求修暖氣或取消合約的說法都文不對題。"
+        "explanation": "The housing staff say they can review room swaps this week, so the natural reply asks what day works. Saying you fixed the noise yourself, asking for a heater repair, or canceling the contract does not fit."
       },
       {
         "id": "lcr-r3",
@@ -351,7 +351,7 @@
         ],
         "correctOptionId": "lcr-r3-a",
         "skill": "function",
-        "explanationZh": "員工詢問新的報告截止日是否確定，回覆應直接給出具體日期；提到報帳收據、報告格式未定或需其他部門核准都沒有回答截止日的問題。"
+        "explanation": "The employee asks whether the new report deadline is confirmed, so the reply should give a specific date. Mentioning expense receipts, an undecided format, or another department's approval does not answer about the deadline."
       },
       {
         "id": "lcr-r4",
@@ -386,7 +386,7 @@
         ],
         "correctOptionId": "lcr-r4-d",
         "skill": "function",
-        "explanationZh": "客服提到因缺少序號導致理賠延遲，顧客合理回覆是願意補寄資料；要求取消訂單、抱怨運費或升級方案都沒有回應缺資料這件事。"
+        "explanation": "Customer service says the claim is delayed because the serial number is missing, so the customer sensibly offers to send it. Canceling the order, complaining about shipping, or upgrading a plan does not respond to the missing information."
       },
       {
         "id": "lcr-r5",
@@ -421,7 +421,7 @@
         ],
         "correctOptionId": "lcr-r5-d",
         "skill": "function",
-        "explanationZh": "市府人員說下季停車證費用將調漲，居民合理回覆是詢問是否有優惠；提到資源回收桶、免驗排氣或圖書館開放時間都文不對題。"
+        "explanation": "The city worker says parking permit fees will rise next quarter, so the resident sensibly asks about a discount. Mentioning recycling bins, skipping an emissions test, or library hours is off topic."
       },
       {
         "id": "lcr-r6",
@@ -456,7 +456,7 @@
         ],
         "correctOptionId": "lcr-r6-d",
         "skill": "function",
-        "explanationZh": "讀者說本週弄丟圖書證，館員應提供補發方案；提到閉館時間、遲還罰款或路燈維修都沒有回應補發證件的需求。"
+        "explanation": "The reader says they lost their library card this week, so the librarian should offer a replacement. Closing times, late fees, and streetlight repairs do not respond to the need for a new card."
       },
       {
         "id": "lcr-r7",
@@ -491,7 +491,7 @@
         ],
         "correctOptionId": "lcr-r7-d",
         "skill": "function",
-        "explanationZh": "巡管員說步道因土壤侵蝕而封閉，遊客合理回覆是詢問何時重新開放；提到感測線路、湖泊游泳或停車證都與步道封閉無關。"
+        "explanation": "The ranger says the trail is closed because of erosion, so the visitor sensibly asks when it will reopen. Sensor wiring, swimming in the lake, or a parking permit has nothing to do with the closure."
       },
       {
         "id": "lcr-r8",
@@ -526,7 +526,7 @@
         ],
         "correctOptionId": "lcr-r8-c",
         "skill": "function",
-        "explanationZh": "研究員反映磅秤讀數近來不準，實驗室主管合理回覆是安排技師檢修；提到溫控器已換、重新充電或添購護目鏡都沒有處理磅秤校正問題。"
+        "explanation": "The researcher says the scale's readings have been off, so the lab manager sensibly arranges a technician. A replaced thermostat, recharging a battery, or new goggles does not address the scale's calibration."
       },
       {
         "id": "lcr-r9",
@@ -561,7 +561,7 @@
         ],
         "correctOptionId": "lcr-r9-c",
         "skill": "function",
-        "explanationZh": "訂閱者說本月被重複扣款，客服合理回覆是立即辦理退款；提到檔案同步、重啟應用程式或新增紀錄片都沒有處理扣款問題。"
+        "explanation": "The subscriber says they were charged twice this month, so customer service sensibly offers an immediate refund. File syncing, restarting the app, or a new documentary section does not deal with the double charge."
       },
       {
         "id": "lcr-r10",
@@ -596,7 +596,7 @@
         ],
         "correctOptionId": "lcr-r10-b",
         "skill": "function",
-        "explanationZh": "使用者反映開啟相片時應用程式當機，技術支援合理回覆是詢問裝置型號以便排查；提到匯出影片、更新帳單或功能延後上線都答非所問。"
+        "explanation": "The user says the app crashes when opening photos, so tech support sensibly asks for the device model to troubleshoot. Exporting video, updating billing, or a delayed feature launch does not answer the problem."
       }
     ],
     "conversations": [
@@ -681,7 +681,7 @@
             ],
             "correctOptionId": "conv-r1-q1-b",
             "skill": "detail",
-            "explanationZh": "客戶說顏色「feels a little flat」，希望改用更飽和、更深的藍色，顯示色彩需要更大膽；並未要求簡化形狀、換字體或調整尺寸。"
+            "explanation": "The client says the color \"feels a little flat\" and wants a more saturated, deeper blue, so the color needs to be bolder. Simplifying the shapes, changing the font, or resizing was not requested."
           },
           {
             "id": "conv-r1-q2",
@@ -706,7 +706,7 @@
             ],
             "correctOptionId": "conv-r1-q2-b",
             "skill": "detail",
-            "explanationZh": "設計師表示會準備兩份修改稿並於週五前寄出，而非展示目前版本、改用全新概念或只交一份定稿。"
+            "explanation": "The designer says they will prepare two revised drafts and send them by Friday. They do not agree to show the current version, switch to a new concept, or deliver one final draft."
           }
         ]
       },
@@ -799,7 +799,7 @@
             ],
             "correctOptionId": "conv-r2-q1-c",
             "skill": "detail",
-            "explanationZh": "諮詢師指出學生的回答「a bit vague」，缺乏具體例子，因此正確答案為此。提到答非所問的選項不符，因學生確實回答了問題；提到冗長離題的選項也不符，原回答其實很簡短；提到只談過去失敗的選項同樣無據，原文談的是優點而非失敗。"
+            "explanation": "The counselor says the student's answer was \"a bit vague\" and lacked a specific example. The claim that it ignored the question is wrong because the student did answer. The claim that it was long and rambling is wrong because it was short. The claim that it dwelt on past failures has no basis; the answer was about strengths."
           },
           {
             "id": "conv-r2-q2",
@@ -824,7 +824,7 @@
             ],
             "correctOptionId": "conv-r2-q2-c",
             "skill": "detail",
-            "explanationZh": "諮詢師建議用募款活動的具體故事並加入數字佐證，故此為正確答案。提到學業榮譽列表、正式推薦信、與其他候選人比較的選項，原文均未提及，皆無根據。"
+            "explanation": "The counselor suggests a concrete story from the fundraising event, backed up with numbers. A list of academic honors, a formal recommendation letter, and a comparison with other candidates are never mentioned, so they have no basis."
           }
         ]
       },
@@ -917,7 +917,7 @@
             ],
             "correctOptionId": "conv-r3-q1-d",
             "skill": "gist",
-            "explanationZh": "對話核心是標籤與實際採集地點不符，顯示岩石樣本可能被貼錯標籤，而非樣本遺失、設備打包錯誤或地圖記錄錯誤。"
+            "explanation": "The core of the conversation is that the labels do not match the actual collection sites, which suggests the rock samples were mislabeled. It is not about missing samples, wrongly packed equipment, or a map error."
           },
           {
             "id": "conv-r3-q2",
@@ -942,7 +942,7 @@
             ],
             "correctOptionId": "conv-r3-q2-c",
             "skill": "detail",
-            "explanationZh": "地質學家請助理核對野外筆記本上的樣本編號以確認來源，而非重貼標籤、重返峽谷採樣或聯絡倉儲管理員。"
+            "explanation": "The geologist asks the assistant to check the sample numbers against the field notebook to confirm where they came from. They do not ask to relabel samples, return to the canyon, or contact the storage manager."
           }
         ]
       }
@@ -986,7 +986,7 @@
             ],
             "correctOptionId": "ann-r1-q1-c",
             "skill": "detail",
-            "explanationZh": "公告要求員工把桌上物品裝箱並標明部門名稱，而非自行搬家具、申請新桌子或清理休息室。"
+            "explanation": "The announcement asks employees to pack their desk items into boxes labeled with the department name. It does not ask them to move furniture themselves, request a new desk, or clean the break room."
           },
           {
             "id": "ann-r1-q2",
@@ -1011,7 +1011,7 @@
             ],
             "correctOptionId": "ann-r1-q2-c",
             "skill": "detail",
-            "explanationZh": "公告說明家具與共用設備由設施部門人員負責搬運，而非部門主管、外部搬家公司或員工自行處理。"
+            "explanation": "The announcement says facilities staff will move the furniture and shared equipment. Department managers, an outside moving company, or employees themselves are not responsible."
           }
         ]
       },
@@ -1053,7 +1053,7 @@
             ],
             "correctOptionId": "ann-r2-q1-a",
             "skill": "detail",
-            "explanationZh": "公告明確指出行程提早三十分鐘於九點半開始，而非縮短時間、換場地或需要預約。"
+            "explanation": "The announcement clearly says the tour now starts thirty minutes earlier, at nine thirty. It is not shortened, moved to another building, or made reservation-only."
           },
           {
             "id": "ann-r2-q2",
@@ -1078,7 +1078,7 @@
             ],
             "correctOptionId": "ann-r2-q2-b",
             "skill": "inference",
-            "explanationZh": "公告說明提早出發是為了避開中午的高溫，而非人數增加、與其他活動撞期或導覽員另有安排。"
+            "explanation": "The announcement says the earlier start is to avoid the midday heat. It is not because of more visitors, a clash with another event, or the guide's other commitments."
           }
         ]
       },
@@ -1120,7 +1120,7 @@
             ],
             "correctOptionId": "ann-r3-q1-b",
             "skill": "detail",
-            "explanationZh": "公告說明電梯是因例行維護而停用，而非風災損壞、未通過安檢或安裝新電梯。"
+            "explanation": "The announcement says the elevator is out of service for scheduled maintenance. It is not because of storm damage, a failed safety inspection, or a new elevator installation."
           },
           {
             "id": "ann-r3-q2",
@@ -1145,7 +1145,7 @@
             ],
             "correctOptionId": "ann-r3-q2-b",
             "skill": "detail",
-            "explanationZh": "公告建議需要搬運重物的住戶聯絡前台辦公室協助，而非等電梯修好、找鄰居幫忙或使用裝卸電梯。"
+            "explanation": "The announcement advises residents who need help with heavy items to contact the front office. It does not suggest waiting for the repair, asking neighbors, or using the loading dock elevator."
           }
         ]
       }
@@ -1189,7 +1189,7 @@
             ],
             "correctOptionId": "talk-r1-q1-c",
             "skill": "gist",
-            "explanationZh": "講座核心是海獺回歸如何幫助海帶林恢復，並非氣候變遷破壞海帶林、人工種植或海膽養殖外銷。"
+            "explanation": "The core of the talk is how the return of sea otters helped a kelp forest recover. It is not about climate change destroying kelp, replanting by hand, or farming sea urchins for export."
           },
           {
             "id": "talk-r1-q2",
@@ -1214,7 +1214,7 @@
             ],
             "correctOptionId": "talk-r1-q2-b",
             "skill": "detail",
-            "explanationZh": "講者說明海膽數量暴增是海帶林最初衰退的主因，而非過度捕撈、工廠污染或乾旱。"
+            "explanation": "The speaker says a surge in the sea urchin population was the main cause of the kelp forest's initial decline. It was not overfishing, factory pollution, or drought."
           },
           {
             "id": "talk-r1-q3",
@@ -1239,7 +1239,7 @@
             ],
             "correctOptionId": "talk-r1-q3-b",
             "skill": "detail",
-            "explanationZh": "講者提到研究者稱這類幾乎無植被的岩石地帶為「urchin barrens」，而非汙染造成的海帶沙漠、融冰岩石空地或放牧區。"
+            "explanation": "The speaker says researchers call these nearly bare rocky areas \"urchin barrens.\" The terms about pollution-caused kelp deserts, rocky voids from melting ice, and grazing zones are not used."
           },
           {
             "id": "talk-r1-q4",
@@ -1264,7 +1264,7 @@
             ],
             "correctOptionId": "talk-r1-q4-a",
             "skill": "inference",
-            "explanationZh": "講座指出海獺重新出現的地區生物多樣性明顯較高，可推論沒有海獺的區域多樣性較低，而非已完全恢復、完全無海膽或日照較多。"
+            "explanation": "The lecture says biodiversity is much higher where sea otters have returned, so you can infer areas without otters have lower biodiversity. It does not say those areas recovered fully, have no urchins, or get more sunlight."
           }
         ]
       }
@@ -1306,7 +1306,7 @@
         ],
         "correctOptionId": "lcr-lo1-a",
         "skill": "function",
-        "explanationZh": "指揮回覆排練場地改到較小的音樂廳，團員合理回覆是確認時間是否不變；提到壁畫、藝廊座位或釉料配方都與排練地點無關。"
+        "explanation": "The conductor says rehearsal has moved to the smaller hall, so a band member sensibly checks that the time is unchanged. A mural, a gallery seat, or a glaze recipe has nothing to do with the rehearsal location."
       },
       {
         "id": "lcr-lo2",
@@ -1341,7 +1341,7 @@
         ],
         "correctOptionId": "lcr-lo2-d",
         "skill": "function",
-        "explanationZh": "訪客請求週六保留座位聽藝術家講座，館方合理回覆是確認會登記名字；提到保險文件、排練場地或會員暫停都文不對題。"
+        "explanation": "The visitor asks to have a seat saved for Saturday's artist talk, so the venue sensibly says it will add the name. Insurance paperwork, a rehearsal venue, or a membership freeze does not answer."
       },
       {
         "id": "lcr-lo3",
@@ -1376,7 +1376,7 @@
         ],
         "correctOptionId": "lcr-lo3-a",
         "skill": "function",
-        "explanationZh": "病人詢問今天能否領取處方箋補藥，藥師合理回覆是說明需先取得醫師核准；提到會籍暫停、健身房整修或保險表單都沒有回應補藥的問題。"
+        "explanation": "The patient asks whether they can refill a prescription today, so the pharmacist sensibly says doctor approval is needed first. A membership freeze, gym renovation, or insurance forms do not respond to the refill question."
       },
       {
         "id": "lcr-lo4",
@@ -1411,7 +1411,7 @@
         ],
         "correctOptionId": "lcr-lo4-a",
         "skill": "function",
-        "explanationZh": "會員要求暫停健身房會籍，櫃檯合理回覆是詢問暫停開始的時間；提到處方箋、保險加購或補貨自動販賣機都文不對題。"
+        "explanation": "The member wants to freeze the gym membership, so the front desk sensibly asks when the freeze should begin. Prescriptions, an insurance add-on, or restocked vending machines are off topic."
       },
       {
         "id": "lcr-lo5",
@@ -1446,7 +1446,7 @@
         ],
         "correctOptionId": "lcr-lo5-c",
         "skill": "function",
-        "explanationZh": "旅客反映行李超重，櫃檯人員合理回覆是說明將收取額外費用；提到租車、郵輪升等或保險理賠都沒有回應超重行李的問題。"
+        "explanation": "The traveler says the bag is overweight, so the agent sensibly says an extra fee will apply. A rental car, a cruise upgrade, or an insurance claim does not respond to the overweight bag."
       }
     ],
     "conversations": [
@@ -1539,7 +1539,7 @@
             ],
             "correctOptionId": "conv-lo1-q1-b",
             "skill": "detail",
-            "explanationZh": "學徒表示自己加了「twice as much powder」，顯示她把釉料粉末的比例加倍，而非燒製過快、用錯陶土或標示錯誤。"
+            "explanation": "The apprentice says she added \"twice as much powder,\" meaning she doubled the glaze powder ratio. She did not fire too quickly, use the wrong clay, or mislabel anything."
           },
           {
             "id": "conv-lo1-q2",
@@ -1564,7 +1564,7 @@
             ],
             "correctOptionId": "conv-lo1-q2-c",
             "skill": "detail",
-            "explanationZh": "師傅說可以用較薄的一層釉重新燒製來補救，而非直接丟棄、打折出售或浸泡過夜。"
+            "explanation": "The potter says the pieces can be rescued by refiring with a thinner coat of glaze. They need not be thrown away, sold at a discount, or soaked overnight."
           }
         ]
       },
@@ -1657,7 +1657,7 @@
             ],
             "correctOptionId": "conv-lo2-q1-c",
             "skill": "gist",
-            "explanationZh": "學員肩膀仍會痠痛，教練因此調整訓練內容，並非為了加快進度、器材短缺或學員個人排程需求。"
+            "explanation": "The client's shoulder is still sore, so the trainer changes the routine. It is not to speed up progress, because of missing equipment, or for the client's personal scheduling needs."
           },
           {
             "id": "conv-lo2-q2",
@@ -1682,7 +1682,7 @@
             ],
             "correctOptionId": "conv-lo2-q2-b",
             "skill": "detail",
-            "explanationZh": "教練說明會改用不會刺激肩膀的坐姿阻力訓練，而非繼續過頭推舉、整週休息或只做有氧運動。"
+            "explanation": "The trainer says they will switch to seated resistance exercises that do not irritate the shoulder. They will not continue overhead pressing, rest for a week, or do only cardio."
           }
         ]
       }
@@ -1726,7 +1726,7 @@
             ],
             "correctOptionId": "ann-lo1-q1-a",
             "skill": "detail",
-            "explanationZh": "公告指出預算討論項目提前到開場後，而非改地點、延期或取消新增議程。"
+            "explanation": "The announcement says the budget discussion has been moved to right after the opening. The location did not change, the meeting was not postponed, and no agenda item was added."
           },
           {
             "id": "ann-lo1-q2",
@@ -1751,7 +1751,7 @@
             ],
             "correctOptionId": "ann-lo1-q2-c",
             "skill": "detail",
-            "explanationZh": "因議程調整，公開發言時間本次縮短為每人五分鐘，而非取消、只收書面意見或延長時間。"
+            "explanation": "Because of the agenda change, public comment is shortened to five minutes per speaker this time. It is not canceled, written-only, or extended."
           }
         ]
       },
@@ -1793,7 +1793,7 @@
             ],
             "correctOptionId": "ann-lo2-q1-b",
             "skill": "gist",
-            "explanationZh": "公告說明新增的是即時路況提醒功能，而非播客下載、天氣小工具或社群討論區。"
+            "explanation": "The announcement says the new feature is live traffic alerts. It is not a podcast download, a weather widget, or a community forum."
           },
           {
             "id": "ann-lo2-q2",
@@ -1818,7 +1818,7 @@
             ],
             "correctOptionId": "ann-lo2-q2-d",
             "skill": "detail",
-            "explanationZh": "公告指出通知設定已自動更新以納入新提醒，而非重設為預設值、需手動開啟或暫時停用。"
+            "explanation": "The announcement says notification settings were automatically updated to include the new alerts. They were not reset to defaults, left for users to turn on manually, or disabled."
           }
         ]
       }
@@ -1861,7 +1861,7 @@
         ],
         "correctOptionId": "lcr-up1-c",
         "skill": "function",
-        "explanationZh": "顧客詢問保險是否涵蓋輕微刮痕，租車人員合理回覆是說明每日加保費率；提到超重費用、渡輪升等或艙房申請都與刮痕保險無關。"
+        "explanation": "The customer asks whether insurance covers small scratches, so the rental agent sensibly explains the daily add-on rate. An overweight fee, a ferry upgrade, or a cabin request has nothing to do with scratch insurance."
       },
       {
         "id": "lcr-up2",
@@ -1896,7 +1896,7 @@
         ],
         "correctOptionId": "lcr-up2-a",
         "skill": "function",
-        "explanationZh": "訪客詢問文物借展需多久獲董事會核准，館員合理回覆是給出約三週的審查期；提到檔案封存、保險表單或行程提前都文不對題。"
+        "explanation": "The visitor asks how long board approval of the artifact loan takes, so the staff member sensibly gives a review period of about three weeks. Archive sealing, insurance forms, or an earlier tour do not answer."
       },
       {
         "id": "lcr-up3",
@@ -1931,7 +1931,7 @@
         ],
         "correctOptionId": "lcr-up3-b",
         "skill": "function",
-        "explanationZh": "研究者詢問如何取得封存的家族紀錄，檔案員合理回覆是說明需先填寫申請表；提到借展核准、口述歷史錄音或電梯維修都答非所問。"
+        "explanation": "The researcher asks how to access a sealed family record, so the archivist sensibly says to fill out a request form first. Loan approval, an oral history recording, or elevator repairs do not answer."
       },
       {
         "id": "lcr-up4",
@@ -1966,7 +1966,7 @@
         ],
         "correctOptionId": "lcr-up4-a",
         "skill": "function",
-        "explanationZh": "房客詢問能否續簽更長租約，房東合理回覆是提出具體延長月數；提到包裹已重寄、拼車輪值或西裝改衣進度都與租約續簽無關。"
+        "explanation": "The tenant asks about renewing for a longer term, so the landlord sensibly offers a specific number of months. A redelivered package, carpool duty, or a jacket alteration has nothing to do with the lease."
       },
       {
         "id": "lcr-up5",
@@ -2001,7 +2001,7 @@
         ],
         "correctOptionId": "lcr-up5-c",
         "skill": "function",
-        "explanationZh": "顧客詢問改好的外套是否取件，裁縫合理回覆是說明明天完成並提供折扣；提到租約續簽、拼車輪值或包裹已寄出都文不對題。"
+        "explanation": "The customer asks whether the altered jacket is ready, so the tailor sensibly says it will be done tomorrow, with a discount. A lease renewal, a carpool schedule, or a mailed package is off topic."
       }
     ],
     "conversations": [
@@ -2094,7 +2094,7 @@
             ],
             "correctOptionId": "conv-up1-q1-a",
             "skill": "gist",
-            "explanationZh": "乘客一開始就詢問能否升級到有陽台的艙房，並非要求退款、延後登船或參觀餐廳。"
+            "explanation": "The passenger asks right at the start about upgrading to a cabin with a balcony. She does not ask for a refund, a later boarding time, or a tour of the restaurants."
           },
           {
             "id": "conv-up1-q2",
@@ -2119,7 +2119,7 @@
             ],
             "correctOptionId": "conv-up1-q2-c",
             "skill": "detail",
-            "explanationZh": "服務人員說明升等每晚約多收八十美元，而非一次性收費、免費升等或雙倍價格。"
+            "explanation": "The concierge says the upgrade costs about eighty dollars more per night. It is not a one-time fee, free, or double the price."
           }
         ]
       },
@@ -2212,7 +2212,7 @@
             ],
             "correctOptionId": "conv-up2-q1-b",
             "skill": "gist",
-            "explanationZh": "房客一開始就說「有人又占用了我的固定車位」，指的是有陌生車輛停在她的位置，並非車位本身被拖吊、訪客車位滿了，或她的車證過期。"
+            "explanation": "The tenant says at the start that someone has taken her assigned parking spot again, meaning a stranger's car is in her spot. Her spot was not towed, the visitor lot is not full, and her pass has not expired."
           },
           {
             "id": "conv-up2-q2",
@@ -2237,7 +2237,7 @@
             ],
             "correctOptionId": "conv-up2-q2-b",
             "skill": "detail",
-            "explanationZh": "管理員建議暫時使用入口附近的訪客車位，而非停在路邊、與人共用車位或在旁等待。"
+            "explanation": "The manager suggests temporarily using the visitor spot near the entrance. They do not suggest parking on the street, sharing a spot, or waiting nearby."
           }
         ]
       }
@@ -2282,7 +2282,7 @@
             ],
             "correctOptionId": "talk-up1-q1-d",
             "skill": "gist",
-            "explanationZh": "講座主題是修復褪色戶外壁畫的謹慎過程，並非壁畫家生平、新顏料技術或公共補助如何資助壁畫計畫。"
+            "explanation": "The talk is about the careful process of restoring a faded outdoor mural. It is not about a muralist's life, new pigment technology, or public grants funding mural projects."
           },
           {
             "id": "talk-up1-q2",
@@ -2307,7 +2307,7 @@
             ],
             "correctOptionId": "talk-up1-q2-b",
             "skill": "detail",
-            "explanationZh": "修復師在不顯眼角落先測試溶劑，是為了找到能清潔又不傷原始顏料的溶劑，而非決定先修哪一區、判斷年代或測日照量。"
+            "explanation": "A conservator tests solvents on inconspicuous corners to find one that cleans without damaging the original paint. It is not to choose which area to repair first, date the mural, or measure sunlight."
           },
           {
             "id": "talk-up1-q3",
@@ -2332,7 +2332,7 @@
             ],
             "correctOptionId": "talk-up1-q3-b",
             "skill": "detail",
-            "explanationZh": "修復師研究舊照片是為了盡量還原壁畫原本的色彩，而非決定塗層位置、找出原作者或估算清潔所需時間。"
+            "explanation": "The conservator studies old photographs to match the mural's original colors as closely as possible. It is not to decide where to put the coating, find the original artist, or estimate cleaning time."
           },
           {
             "id": "talk-up1-q4",
@@ -2357,7 +2357,7 @@
             ],
             "correctOptionId": "talk-up1-q4-b",
             "skill": "inference",
-            "explanationZh": "講者說明使用可逆顏料是為了讓未來的修復師能在技術進步時撤銷這次修復，而非成本較低、乾得較快或原作者要求。"
+            "explanation": "The speaker says reversible paints are used so future conservators can undo this restoration as technology improves. It is not because they cost less, dry faster, or the original artist demanded them."
           }
         ]
       },
@@ -2399,7 +2399,7 @@
             ],
             "correctOptionId": "talk-up2-q1-c",
             "skill": "gist",
-            "explanationZh": "講座重點是有組織的抵制運動如何迫使公車系統修改歧視政策，並非新路線、立法直接終止歧視或私人公司接管。"
+            "explanation": "The lecture's point is how an organized boycott pressured a bus system to change discriminatory policies. It is not about a new route, legislation ending discrimination at once, or a private company taking over."
           },
           {
             "id": "talk-up2-q2",
@@ -2424,7 +2424,7 @@
             ],
             "correctOptionId": "talk-up2-q2-c",
             "skill": "detail",
-            "explanationZh": "居民以共乘、步行等方式避免搭公車，而非提告、罷駛或只請願降低票價。"
+            "explanation": "Residents avoided the buses by carpooling or walking. They did not file lawsuits, strike as drivers, or only petition for lower fares."
           },
           {
             "id": "talk-up2-q3",
@@ -2449,7 +2449,7 @@
             ],
             "correctOptionId": "talk-up2-q3-b",
             "skill": "detail",
-            "explanationZh": "講者說明票務收入占營運預算很大比例，抵制導致收入銳減造成經濟壓力，而非增聘司機、購買新車或維修成本上升。"
+            "explanation": "The speaker says fares made up a large share of the operating budget, so the sharp loss of revenue caused financial pressure. It was not about hiring more drivers, buying new buses, or higher maintenance costs."
           },
           {
             "id": "talk-up2-q4",
@@ -2474,7 +2474,7 @@
             ],
             "correctOptionId": "talk-up2-q4-b",
             "skill": "inference",
-            "explanationZh": "講者提到公車公司原以為抵制幾週內就會結束，顯示官員低估了抵制持續的時間，而非認為抵制合理、預期載客量上升或打算關閉系統。"
+            "explanation": "The speaker says the bus company expected the boycott to end within weeks, showing officials underestimated how long it would last. It does not show they thought it justified, expected more riders, or planned to close the system."
           }
         ]
       },
@@ -2516,7 +2516,7 @@
             ],
             "correctOptionId": "talk-up3-q1-d",
             "skill": "gist",
-            "explanationZh": "講座主要說明數位加密如何利用金鑰將訊息打亂與還原，而非教做通訊軟體、追蹤資料或密碼儲存方式。"
+            "explanation": "The talk mainly explains how digital encryption uses keys to scramble and unscramble messages. It does not teach how to build a messaging app, how data is tracked, or how passwords are stored."
           },
           {
             "id": "talk-up3-q2",
@@ -2541,7 +2541,7 @@
             ],
             "correctOptionId": "talk-up3-q2-d",
             "skill": "detail",
-            "explanationZh": "講者提到打亂訊息除了數學運算外，還需要一組數位金鑰，而非實體安全裝置、電話號碼或指紋。"
+            "explanation": "The speaker says scrambling a message needs a digital key in addition to a mathematical process. It does not use a physical token, a phone number, or a fingerprint."
           },
           {
             "id": "talk-up3-q3",
@@ -2566,7 +2566,7 @@
             ],
             "correctOptionId": "talk-up3-q3-d",
             "skill": "detail",
-            "explanationZh": "講者說明接收端裝置需要相符的金鑰才能還原訊息，而非更快的網路、寄件者的實體裝置或特殊天線。"
+            "explanation": "The speaker says the recipient's device needs the matching key to reverse the scrambling. It does not need a faster connection, the sender's device, or a special antenna."
           },
           {
             "id": "talk-up3-q4",
@@ -2591,7 +2591,7 @@
             ],
             "correctOptionId": "talk-up3-q4-c",
             "skill": "inference",
-            "explanationZh": "講者指出金鑰交換另用一套數學方法，是為了讓交換過程本身也難以被攔截理解，而非不需金鑰、讓使用者自選加密法或定位裝置位置。"
+            "explanation": "The speaker says key exchange uses a separate mathematical method so the exchange itself is hard for outsiders to intercept and understand. It is not so messages need no key, users pick their own method, or devices find each other's location."
           }
         ]
       }

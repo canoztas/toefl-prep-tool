@@ -1,4 +1,5 @@
-import type { AnySet, ScoreReport, ScoreRequest, ScoringProgressDetail } from "@toefl-prep/shared";
+import type { AnySet, JudgeId, ScoreReport, ScoreRequest, ScoringProgressDetail } from "@toefl-prep/shared";
+import { getAppSettings } from "./appSettings.js";
 import { JudgeError } from "./judges/index.js";
 import type { ArbitrationOptions, ArbitrationResult } from "./arbiter.js";
 import type { ReasoningEvent } from "./reasoning/contracts.js";
@@ -12,7 +13,7 @@ import { wordDiff, type DiffOp } from "./wordDiff.js";
 //              materials a scoreable one is judged against. The /score route calls it before any
 //              scoring job exists, and scoreItems calls it again when the job runs. Throws
 //              NotFound/TranscriptionPending; returns a verdict otherwise.
-//   runJudges  the fixed Gemini-and-OpenAI fan-out: per-settlement progress, per-Judge materials,
+//   runJudges  the fan-out over the Judges the Settings page names: per-settlement progress, per-Judge materials,
 //              and the one piece of provider provenance arbitration may see.
 //   arbitrate  Score Report assembly: the Arbiter call, its progress forwarding, and the single
 //              failure path that marks the Items rescorable.
@@ -121,7 +122,7 @@ function forwardArbitrationProgress(
     onProgress?.({
       stage: "aggregating",
       detail: {
-        arbiterProvider: event.provider,
+        arbiterProvider: isCli(event.provider) ? event.provider : undefined,
         queuePosition: event.queuePosition,
       },
     });
@@ -130,16 +131,16 @@ function forwardArbitrationProgress(
   onProgress?.({
     stage: "aggregating",
     detail: {
-      arbiterProvider:
-        event.provider === "claude" || event.provider === "codex"
-          ? event.provider
-          : undefined,
-      ...(event.fallbackFrom === "claude" ||
-      event.fallbackFrom === "codex"
+      arbiterProvider: isCli(event.provider) ? event.provider : undefined,
+      ...(event.fallbackFrom !== undefined && isCli(event.fallbackFrom)
         ? { fallbackFrom: event.fallbackFrom }
         : {}),
     },
   });
+}
+
+function isCli(provider: string): provider is "claude" | "codex" | "agy" {
+  return provider === "claude" || provider === "codex" || provider === "agy";
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -187,7 +188,7 @@ export function spokenItemPrompt(set: AnySet | undefined, itemId: string): Spoke
 }
 
 const NO_SPEECH_NOTE = "No speech was detected in this recording, so it was scored 0 without being sent to the Judges.";
-const NO_SPEECH_FEEDBACK_ZH = "這段錄音中沒有偵測到語音，因此本題以 0 分計算，與正式考試中沒有作答的題目相同。";
+const NO_SPEECH_FEEDBACK = "No speech was detected in this recording, so this Item scores 0, the same as an unanswered Item on the real test.";
 
 export type NoSpeechReportItem = ScoreReport["items"][number] & { noSpeechDetected: true };
 type SpokenItemMeta = { target: string; diff: DiffOp[] } | { question: string };
@@ -206,7 +207,7 @@ export function noSpeechReportItem(itemId: string): NoSpeechReportItem {
     dimensions: [],
     deductions: [],
     reconciliationNote: NO_SPEECH_NOTE,
-    feedbackZh: NO_SPEECH_FEEDBACK_ZH,
+    feedback: NO_SPEECH_FEEDBACK,
     noSpeechDetected: true,
   };
 }
@@ -235,7 +236,7 @@ export function noSpeechScoreWrite(attemptId: string, itemId: string, prompt: Sp
 // ---------------------------------------------------------------------------------------------
 
 const NO_WORDS_NOTE = "No Response was written for this task, so it was scored 0 without being sent to the Judges.";
-const NO_WORDS_FEEDBACK_ZH = "這篇作答沒有寫下任何文字，因此本題以 0 分計算，與正式考試中沒有作答的題目相同。";
+const NO_WORDS_FEEDBACK = "Nothing was written for this Response, so this Item scores 0, the same as an unanswered Item on the real test.";
 
 export type NoWordsReportItem = ScoreReport["items"][number] & { noWordsWritten: true };
 
@@ -254,7 +255,7 @@ export function noWordsReportItem(itemId: string): NoWordsReportItem {
     dimensions: [],
     deductions: [],
     reconciliationNote: NO_WORDS_NOTE,
-    feedbackZh: NO_WORDS_FEEDBACK_ZH,
+    feedback: NO_WORDS_FEEDBACK,
     noWordsWritten: true,
   };
 }
@@ -401,9 +402,9 @@ export function admit(
 // runJudges
 // ---------------------------------------------------------------------------------------------
 
-export type JudgeName = "gemini" | "openai";
+export type JudgeName = JudgeId;
 export type OpenAiJudgeProvider = "codex" | "openai-http";
-type JudgeProvider = "gemini-http" | OpenAiJudgeProvider;
+type JudgeProvider = "gemini-http" | OpenAiJudgeProvider | "claude" | "agy";
 
 export type JudgeFanOut<V> = {
   fulfilled: Array<{ judge: JudgeName; value: V }>;
@@ -435,9 +436,10 @@ function openAiProvider(judge: JudgeName, provider: JudgeProvider): OpenAiJudgeP
  */
 export async function runJudges<V extends { provider: JudgeProvider }>(
   callJudge: (judge: JudgeName) => Promise<V>,
-  ctx: { onProgress?: OnScoringProgress; signal?: AbortSignal } = {},
+  ctx: { onProgress?: OnScoringProgress; signal?: AbortSignal; judges?: readonly JudgeName[] } = {},
 ): Promise<JudgeFanOut<V>> {
-  const judges = ["gemini", "openai"] as const;
+  // Read once, here: a save on the Settings page while this job runs changes the next job.
+  const judges: readonly JudgeName[] = ctx.judges ?? getAppSettings().judges;
   const done: JudgeName[] = [];
   const failed: JudgeName[] = [];
   let openaiJudgeProvider: OpenAiJudgeProvider | undefined;
@@ -451,6 +453,7 @@ export async function runJudges<V extends { provider: JudgeProvider }>(
   const reportTally = (): void => report({
     stage: "judging",
     detail: {
+      judges: [...judges],
       judgesDone: [...done],
       judgesFailed: [...failed],
       ...(openaiJudgeProvider ? { openaiJudgeProvider } : {}),

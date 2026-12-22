@@ -1,3 +1,4 @@
+import type { CliReasoningProvider, JudgeId } from "@toefl-prep/shared";
 import type {
   AttemptMode,
   AttemptStatus,
@@ -348,7 +349,7 @@ export const ADVISORY_NOTE_TEXT: Record<string, AdvisoryNoteText> = {
     text: (n) => `${CountOf(n, "question has", "questions have")} some wording that is not in English.`,
   },
   "content-gate/explanation-language": {
-    text: (n) => `${CountOf(n, "Explanation is", "Explanations are")} partly not in Traditional Chinese.`,
+    text: (n) => `${CountOf(n, "Explanation is", "Explanations are")} partly not in English.`,
     hidden: "An Explanation is read after answering, and its language changes nothing about the practice.",
   },
   "content-gate/explanation-length": LONG_EXPLANATION,
@@ -614,7 +615,7 @@ export const ATTEMPT_FLAG = {
 } as const;
 
 /** A Judge by its family (CONTEXT.md, Judge). */
-export const JUDGE_LABEL: Record<"gemini" | "openai", string> = { gemini: "Gemini", openai: "OpenAI" };
+export const JUDGE_LABEL: Record<JudgeId, string> = { gemini: "Gemini", openai: "OpenAI", claude: "Claude", agy: "Antigravity" };
 
 export function judgeLabel(raw: string): string {
   return (JUDGE_LABEL as Record<string, string | undefined>)[raw] ?? humanize(raw);
@@ -643,13 +644,13 @@ export const SCORE_CAUTION: Record<ScoreCaution, StatusPresentation & { hint: st
     label: "Scored from the transcript",
     tone: "caution",
     glyph: "caution",
-    hint: "One Judge could not use the recording, so it scored the transcript and the Delivery Report instead of your voice.",
+    hint: "One Judge did not hear the recording, so it scored the transcript and the Delivery Report instead of your voice.",
   },
   "self-arbitrated": {
     label: "Reduced model independence",
     tone: "caution",
     glyph: "caution",
-    hint: "Codex wrote the OpenAI Judge Report and also acted as Arbiter, because the usual Arbiter was unavailable. The score still counts.",
+    hint: "The model that wrote one of the Judge Reports also acted as Arbiter, so that Judge was not checked by a different model. The score still counts.",
   },
 };
 
@@ -659,4 +660,11 @@ export const FULL_TEST_SECTION_STATE: Record<FullTestSectionState, StatusPresent
   "in-progress": { label: "In progress", tone: "caution", glyph: "progress", hint: "Left part-way through." },
   completed: { label: "Complete", tone: "positive", glyph: "check" },
   aborted: { label: "Abandoned", tone: "neutral", glyph: "dash", hint: "Its Attempt was discarded before it was finished, so it has no band." },
+};
+
+/** The reasoning CLIs by the name the UI uses for each. */
+export const CLI_PROVIDER_NAME: Record<CliReasoningProvider, string> = {
+  claude: "Claude",
+  codex: "Codex",
+  agy: "Antigravity",
 };

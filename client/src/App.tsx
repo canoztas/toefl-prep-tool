@@ -15,6 +15,7 @@ import { documentTitle, sectionParamLabel, useRouteDocumentTitle, type RouteHand
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Progress = lazy(() => import("./pages/Progress"));
 const Sets = lazy(() => import("./pages/Sets"));
+const Settings = lazy(() => import("./pages/Settings"));
 const DrillLab = lazy(() => import("./pages/DrillLab"));
 const WritingDrill = lazy(() => import("./pages/WritingDrill"));
 const SpeakingDrill = lazy(() => import("./pages/SpeakingDrill"));
@@ -41,6 +42,7 @@ const routes: TitledRoute[] = [
   { path: "/", handle: { title: "Practice" }, element: <Dashboard /> },
   { path: "/progress", handle: { title: "Progress" }, element: <Progress /> },
   { path: "/sets", handle: { title: "Sets" }, element: <Sets /> },
+  { path: "/settings", handle: { title: "Settings" }, element: <Settings /> },
   // Backward buildup practice. Keeps AppNav: it is not an Attempt (DrillLab.tsx).
   { path: "/drill-lab", handle: { title: "Drill Lab" }, element: <DrillLab /> },
   { path: "/writing/:setId", handle: { title: "Writing Drill" }, element: <WritingDrill /> },

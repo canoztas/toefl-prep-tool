@@ -51,7 +51,7 @@ function writeRecording(attemptId: string, itemId: string): { rel: string; sha: 
   return { rel, sha: crypto.createHash("sha256").update(fs.readFileSync(abs)).digest("hex") };
 }
 
-function judgeReport(judge: "gemini" | "openai", itemIds: string[], taskType: "listen_repeat" | "interview"): JudgeReport {
+function judgeReport(judge: "gemini" | "openai" | "claude" | "agy", itemIds: string[], taskType: "listen_repeat" | "interview"): JudgeReport {
   return {
     judge, taskType,
     items: itemIds.map((itemId) => ({ itemId, score: 4, dimensions: [{ name: "accuracy", score: 4, evidence: "ok" }], deductions: [] })),
@@ -63,7 +63,7 @@ function scoreReport(itemIds: string[], taskType: "listen_repeat" | "interview")
     taskType,
     items: itemIds.map((itemId) => ({
       itemId, ownScore: 4, finalScore: 4, maxScore: 5 as const,
-      dimensions: [{ name: "accuracy", note: "ok" }], deductions: [], reconciliationNote: "agreed", feedbackZh: "很好。",
+      dimensions: [{ name: "accuracy", note: "ok" }], deductions: [], reconciliationNote: "agreed", feedback: "Very good.",
     })),
   };
 }

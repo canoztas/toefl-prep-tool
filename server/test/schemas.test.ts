@@ -510,7 +510,7 @@ describe("score report schema", () => {
         dimensions: [{ name: "elaboration", note: "covers all requested points" }],
         deductions: [],
         reconciliationNote: "The judges differed slightly on elaboration.",
-        feedbackZh: "內容完整，細節可以再具體一些。",
+        feedback: "The content is complete; the details could be more specific.",
         modelRewrite: "Dear Housing Office, ...",
         selfArbitrated: true,
       }],

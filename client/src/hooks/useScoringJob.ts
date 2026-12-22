@@ -1,6 +1,7 @@
 import { useCallback, useRef } from "react";
 import type {
   CancellationReason,
+  CliReasoningProvider,
   ScoringJobDetailVM,
   ScoringJobStatus,
   ScoringProgressDetail,
@@ -34,11 +35,13 @@ export type ScoringJobState = {
   /** The Items the job scores, from its latest snapshot; null until one has arrived. */
   itemIds: string[] | null;
   stage: string | null;
+  /** The Judges the job asked, once its progress has said; absent before that. */
+  judges?: string[];
   judgesDone: string[];
   judgesFailed: string[];
   openaiJudgeProvider: "codex" | "openai-http" | null;
-  arbiterProvider: "claude" | "codex" | null;
-  fallbackFrom: "claude" | "codex" | null;
+  arbiterProvider: CliReasoningProvider | null;
+  fallbackFrom: CliReasoningProvider | null;
   queuePosition: number | null;
   elapsedMs: number;
   result: unknown | null;
@@ -73,7 +76,7 @@ function isScoringTerminal(job: ScoringJobDetailVM): boolean {
   return TERMINAL.has(job.status);
 }
 
-function readJudgeList(key: "judgesDone" | "judgesFailed", progress: ScoringProgressDetail | null): string[] {
+function readJudgeList(key: "judges" | "judgesDone" | "judgesFailed", progress: ScoringProgressDetail | null): string[] {
   const value = progress?.[key];
   return Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
 }
@@ -117,6 +120,8 @@ export function projectScoringJob(
   };
 
   if (job.progress) {
+    const asked = readJudgeList("judges", job.progress);
+    if (asked.length > 0) next.judges = asked;
     next.judgesDone = readJudgeList("judgesDone", job.progress);
     next.judgesFailed = readJudgeList("judgesFailed", job.progress);
     // Read from each snapshot rather than kept from the last one: the server holds the field in a
@@ -129,14 +134,16 @@ export function projectScoringJob(
         : null;
     const arbiterProvider =
       job.progress.arbiterProvider === "claude" ||
-      job.progress.arbiterProvider === "codex"
+      job.progress.arbiterProvider === "codex" ||
+      job.progress.arbiterProvider === "agy"
         ? job.progress.arbiterProvider
         : null;
     const fallbackFrom =
       arbiterProvider !== null &&
       (
         job.progress.fallbackFrom === "claude" ||
-        job.progress.fallbackFrom === "codex"
+        job.progress.fallbackFrom === "codex" ||
+        job.progress.fallbackFrom === "agy"
       ) &&
       job.progress.fallbackFrom !== arbiterProvider
         ? job.progress.fallbackFrom

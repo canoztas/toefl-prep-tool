@@ -11,7 +11,7 @@ import type { DeliveryReport, JudgeReport, ScoreReport } from "@toefl-prep/share
 import type { SkillTaskRequest } from "../src/services/reasoning/router.js";
 import { expectEveryObjectPropertyRequired } from "./schemaAssertions.js";
 
-const judge = (name: "gemini" | "openai", score: number): JudgeReport => ({
+const judge = (name: "gemini" | "openai" | "claude" | "agy", score: number): JudgeReport => ({
   judge: name,
   taskType: "email",
   items: [{
@@ -37,7 +37,7 @@ const reportItem = {
   dimensions: [{ name: "mechanics", note: "ok" }],
   deductions: [],
   reconciliationNote: "agreed",
-  feedbackZh: "寫得不錯。",
+  feedback: "Well written.",
 };
 
 function scoreReport(
@@ -303,7 +303,7 @@ const flatDeliveryReport: DeliveryReport = {
   intonation: "flat",
 };
 
-function speakingJudgeReport(judgeName: "gemini" | "openai", scores: number[]): JudgeReport {
+function speakingJudgeReport(judgeName: "gemini" | "openai" | "claude" | "agy", scores: number[]): JudgeReport {
   return {
     judge: judgeName,
     taskType: "listen_repeat",
@@ -338,7 +338,7 @@ function speakingReportItem(itemId: string, finalScore = 4) {
     dimensions: [{ name: "intelligibility", note: "ok" }],
     deductions: [],
     reconciliationNote: "agreed",
-    feedbackZh: "表現不錯。",
+    feedback: "A solid performance.",
   };
 }
 

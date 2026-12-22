@@ -54,14 +54,14 @@ const ALLOWED: Record<AnySet["kind"], readonly string[]> = {
     "advisoryNotes[].taskType",
     "createdAt", "id", "kind", "source",
     "<module>", "<module>.timeLimitSec",
-    // No `sourceParagraph`, and no gap `completion`/`explanationZh`: the deleted letters.
+    // No `sourceParagraph`, and no gap `completion`/`explanation`: the deleted letters.
     "<module>.ctwPassages", "<module>.ctwPassages[].id", "<module>.ctwPassages[].taskType",
     "<module>.ctwPassages[].topic",
     "<module>.ctwPassages[].gaps", "<module>.ctwPassages[].gaps[].blankLength", "<module>.ctwPassages[].gaps[].id",
     "<module>.ctwPassages[].gaps[].prefix",
     "<module>.ctwPassages[].segments", "<module>.ctwPassages[].segments[].gapId",
     "<module>.ctwPassages[].segments[].text", "<module>.ctwPassages[].segments[].type",
-    // No `correctOptionId`, `skill` or `explanationZh` on any question.
+    // No `correctOptionId`, `skill` or `explanation` on any question.
     "<module>.dailyLife", "<module>.dailyLife[].genre", "<module>.dailyLife[].id", "<module>.dailyLife[].taskType",
     "<module>.dailyLife[].text",
     "<module>.dailyLife[].questions", "<module>.dailyLife[].questions[].id", "<module>.dailyLife[].questions[].stem",

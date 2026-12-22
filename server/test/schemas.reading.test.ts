@@ -22,7 +22,7 @@ function mcqEntry(id: string, correctId: string) {
   return {
     id, stem: `Stem for ${id}?`,
     options: [{ id: "a", text: "A" }, { id: "b", text: "B" }, { id: "c", text: "C" }],
-    correctOptionId: correctId, skill: "detail" as const, explanationZh: "解析",
+    correctOptionId: correctId, skill: "detail" as const, explanation: "An explanation.",
   };
 }
 function dailyLifeEntry(id: string) {
@@ -235,8 +235,8 @@ describe("stripAnswers(reading) leak scan", () => {
     "SEE deriveCtwGaps GOLDEN TEXT", // the sourceParagraph's own value
     "correctOptionId",
     "skill",
-    "explanationZh",
-    "因為文中明確提到", // explanation substring
+    "explanation",
+    "because the passage states it outright", // explanation substring
     "generationPlan",
     READING_PLAN_MARKER, // plan content, not just the field name
   ];
@@ -269,11 +269,11 @@ describe("stripAnswers(reading) leak scan", () => {
     "id", "kind", "source", "createdAt", "router", "lowerModule", "upperModule",
     // ReadingModule
     "timeLimitSec", "ctwPassages", "dailyLife", "academic",
-    // CtwPassage / CtwSegment / CtwGap; completion and explanationZh are stripped, see below
+    // CtwPassage / CtwSegment / CtwGap; completion and explanation are stripped, see below
     "taskType", "topic", "segments", "gaps", "type", "text", "gapId", "prefix", "blankLength",
     // DailyLifeReading / AcademicPassage
     "genre", "title", "discipline", "questions",
-    // MCQ; correctOptionId, skill and explanationZh are stripped, see below
+    // MCQ; correctOptionId, skill and explanation are stripped, see below
     "stem", "options",
     // The advisory notes a Set was published with, and the fields of one note. Kept: see the same
     // list in schemas.listening.test.ts for why a note carries nothing an answer or a passage could
@@ -285,7 +285,7 @@ describe("stripAnswers(reading) leak scan", () => {
     "clipId",
   ]);
   const STRIPPED_KEYS = new Set([
-    "sourceParagraph", "completion", "explanationZh", "correctOptionId", "skill", "generationPlan",
+    "sourceParagraph", "completion", "explanation", "correctOptionId", "skill", "generationPlan",
     // These occur only inside `generationPlan`, which stripAnswers drops whole: the plan's version,
     // its plan-only array names (`dailyLifeTexts` and `academicPassages`; its `ctwPassages` shares
     // the name of a kept module field), each entry's domain, noveltyKey, requiredConcepts and

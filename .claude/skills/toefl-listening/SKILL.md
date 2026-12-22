@@ -57,12 +57,12 @@ the transcript must read identically regardless of which gender the server assig
      otherwise-sound stimulus, OR after the server's own deterministic checks found a question's
      `correctOptionId` that doesn't match any of its own options, or stem/options in the wrong
      language — the `reason` field says which.
-  5. "Rewrite ONLY the 繁體中文 Explanation (錯題解析) of the item(s) below…" → an explanation-only
-     rewrite, run when the server's own deterministic checks found one or more `explanationZh`
-     either running far past the ≤120-字 target, or containing no 繁體中文 (CJK) at all — each
+  5. "Rewrite ONLY the Explanation of the item(s) below…" → an explanation-only
+     rewrite, run when the server's own deterministic checks found one or more `explanation`
+     either running far past the ≤70-word target, or not written in English — each
      flagged item's own `reason` field says which, and what to do about it.
 - Prompt starts with `VERIFY listening` + fenced JSON → Verify procedure.
-- Anything else → interactive coaching (answer in the user's language; ground claims in this
+- Anything else → interactive coaching (answer in English; ground claims in this
   guide's skill breakdown rather than general test-prep advice).
 
 ## Generation procedure (GENERATE)
@@ -83,10 +83,10 @@ Explanation rules it already gives, for every regeneration sub-call too).
   one or more flagged items, each carrying a `reason` — the Verifier's own `"issue"` or `"quality"` reason, or the
   server's own deterministic check explaining the utterance ran too long, was in the wrong language,
   or `correctOptionId` didn't match any of its own options. Rewrite each flagged item's
-  `utterance`/`options`/`correctOptionId`/`skill`/`explanationZh` from scratch to fix the named
+  `utterance`/`options`/`correctOptionId`/`skill`/`explanation` from scratch to fix the named
   issue; keep its `id` and `speaker` untouched. Return ONLY
   `{"items":[{"id","utterance","options":[{"id","text"}, …],"correctOptionId","skill",
-  "explanationZh"}, …]}`, exactly one replacement per flagged item, reusing its own `id`.
+  "explanation"}, …]}`, exactly one replacement per flagged item, reusing its own `id`.
 - **Stimulus transcript regeneration** — the prompt contains a fenced
   `` ```stimulus-regeneration` `` block with one stimulus's `stimulusId`, `taskType`, its existing
   `setting`/`discipline` and speaker role(s), and a `reason` — the Verifier's own `"unanswerable"`
@@ -106,12 +106,12 @@ Explanation rules it already gives, for every regeneration sub-call too).
   explaining the stem/an option was in the wrong language, or `correctOptionId` didn't match any of
   its own options. Keep every other question and the transcript untouched. Return ONLY
   `{"questions":[{"id","stem","options":[{"id","text"}, …],"correctOptionId","skill",
-  "explanationZh"}, …]}`, exactly one replacement per flagged question, reusing its own `id`.
+  "explanation"}, …]}`, exactly one replacement per flagged question, reusing its own `id`.
 - **Explanation rewrite** — the prompt contains a fenced `` ```explanation-rewrite` `` block
   naming one or more items/questions, each with a `reason` explaining what the server measured
-  wrong with its current `explanationZh` draft: too long (cut real content until it is about
-  `targetZh` 字 — cut a whole line of reasoning rather than rephrasing), or missing 繁體中文 entirely
-  (rewrite it genuinely in 繁體中文). Return ONLY `{"explanations":[{"id","explanationZh"}, …]}`,
+  wrong with its current `explanation` draft: too long (cut real content until it is about
+  `targetWords` words — cut a whole line of reasoning rather than rephrasing), or not written in
+  English (rewrite it entirely in English). Return ONLY `{"explanations":[{"id","explanation"}, …]}`,
   one entry per item listed, reusing its own `id`. Nothing else may change.
 
 ## Planning procedure (PLAN listening)
@@ -139,7 +139,7 @@ the key would teach the learner something wrong, and the Set cannot publish unti
 published with a note. `"issue"` takes precedence when both apply.
 
 For each Listen-and-Choose item: verdict `"issue"` if `correctOptionId` is wrong, another option is
-an equally valid response, or `explanationZh` misstates the key or cites a detail the utterance
+an equally valid response, or `explanation` misstates the key or cites a detail the utterance
 does not contain. Verdict `"quality"` if a distractor is not genuinely plausible, one or more
 options effectively echo the utterance's own words back (making the item answerable by matching
 text rather than by understanding the exchange), or the correct option is identifiable by generic
@@ -160,8 +160,8 @@ Announcement.
 For each Conversation/Announcement/Academic Talk **question**: verdict `"issue"` if
 `correctOptionId` is wrong, another option is equally defensible from the transcript, the question
 cannot be answered from the transcript alone even though the transcript itself is otherwise fine,
-or `explanationZh` misstates the key or cites a detail the transcript does not contain. Verdict
-`"quality"` if a distractor is not genuinely plausible or `explanationZh` doesn't cite the
+or `explanation` misstates the key or cites a detail the transcript does not contain. Verdict
+`"quality"` if a distractor is not genuinely plausible or `explanation` doesn't cite the
 transcript line the answer hinges on. Otherwise `"ok"`.
 
 A later round may send only part of the Set: the items, and the Stimuli with all their questions,
@@ -173,7 +173,7 @@ is rejected and requested again.
 
 ## Interactive coaching (no mode prefix)
 
-Answer in the user's language — if they write 中文, reply in 繁體中文. Ground every claim in this
+Answer in English. Ground every claim in this
 guide's skill breakdown (`gist`/`detail`/`inference`/`function`/`attitude`) rather than general
 test-prep advice, and name which task type and skill a weakness maps to so the learner can see the
 standard being applied. There are no numeric Judge scores on this section — coach toward accuracy

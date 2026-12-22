@@ -72,7 +72,7 @@ const report = (itemId: string, over: Record<string, unknown> = {}) => ({
   dimensions: [{ name: "grammar & vocabulary", note: "Mostly accurate." }],
   deductions: [],
   reconciliationNote: "Both Judges gave 4.",
-  feedbackZh: "整體表現穩定。",
+  feedback: "Overall performance is steady.",
   ...over,
 });
 
@@ -134,7 +134,7 @@ describe("a spoken Response with no words in it", () => {
           score: 0,
           scoringStatus: "scored",
           scoreJson: {
-            ...report("int-2", { ownScore: 0, finalScore: 0, dimensions: [], feedbackZh: "這段錄音中沒有偵測到語音。" }),
+            ...report("int-2", { ownScore: 0, finalScore: 0, dimensions: [], feedback: "No speech was detected in this recording." }),
             reconciliationNote: "No speech was detected in this recording, so it was scored 0 without being sent to the Judges.",
             noSpeechDetected: true,
             meta: { question: "What do you do on weekends?" },
@@ -144,7 +144,7 @@ describe("a spoken Response with no words in it", () => {
     );
     const card = screen.getByTestId("item-int-2");
     expect(within(card).getByTestId("no-speech-note")).toHaveTextContent("No speech detected");
-    expect(within(card).getByText("這段錄音中沒有偵測到語音。")).toHaveAttribute("lang", "zh-Hant");
+    expect(within(card).getByText("No speech was detected in this recording.")).not.toHaveAttribute("lang", "zh-Hant");
     expect(within(card).queryByText("One Judge")).toBeNull();
     expect(within(card).queryByText(/Judge warning/)).toBeNull();
   });
@@ -161,7 +161,7 @@ describe("an essay with no words in it", () => {
           score: 0,
           scoringStatus: "scored",
           scoreJson: {
-            ...report("email-1", { ownScore: 0, finalScore: 0, dimensions: [], feedbackZh: "這篇作答沒有寫下任何文字。" }),
+            ...report("email-1", { ownScore: 0, finalScore: 0, dimensions: [], feedback: "No text was written in this response." }),
             reconciliationNote: "No Response was written for this task, so it was scored 0 without being sent to the Judges.",
             noWordsWritten: true,
           },
@@ -171,7 +171,7 @@ describe("an essay with no words in it", () => {
     const card = screen.getByTestId("item-email-1");
     expect(within(card).getByTestId("no-words-note")).toHaveTextContent("No Response written");
     expect(within(card).getByTestId("no-words-note")).toHaveTextContent(/scored 0 without being sent to the Judges/);
-    expect(within(card).getByText("這篇作答沒有寫下任何文字。")).toHaveAttribute("lang", "zh-Hant");
+    expect(within(card).getByText("No text was written in this response.")).not.toHaveAttribute("lang", "zh-Hant");
     expect(within(card).getByText("No Response was submitted.")).toBeInTheDocument();
     expect(within(card).getByText("0")).toBeInTheDocument();
     // Scored, so nothing to re-score; and no Judge was asked, so no caution about the Judges and no

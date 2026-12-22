@@ -31,7 +31,7 @@ const SET_ID = "wri-77af733e";
 const set = readBankSet("writing", SET_ID);
 const emailId = (set as Extract<AnySet, { kind: "writing" }>).email.id;
 
-function makeJudgeReport(judge: "gemini" | "openai", score: number): JudgeReport {
+function makeJudgeReport(judge: "gemini" | "openai" | "claude" | "agy", score: number): JudgeReport {
   return {
     judge,
     taskType: "email",
@@ -40,7 +40,7 @@ function makeJudgeReport(judge: "gemini" | "openai", score: number): JudgeReport
 }
 
 function essayJudgeResult(
-  judge: "gemini" | "openai",
+  judge: "gemini" | "openai" | "claude" | "agy",
   score: number
 ) {
   return {
@@ -63,7 +63,7 @@ const fixedScoreReport: ScoreReport = {
       dimensions: [{ name: "mechanics", note: "solid" }],
       deductions: [],
       reconciliationNote: "judges agreed closely",
-      feedbackZh: "寫得不錯。",
+      feedback: "Well written.",
     },
   ],
 };
@@ -128,7 +128,7 @@ function seedTranscribedSpeakingItem(r: Pick<ReturnType<typeof openSqliteStores>
   });
 }
 
-function makeSpeakingJudgeReport(itemId: string, judgeName: "gemini" | "openai", score = 4): JudgeReport {
+function makeSpeakingJudgeReport(itemId: string, judgeName: "gemini" | "openai" | "claude" | "agy", score = 4): JudgeReport {
   return {
     judge: judgeName, taskType: "listen_repeat",
     items: [{ itemId, score, dimensions: [{ name: "intelligibility", score, evidence: "clear audio" }], deductions: [] }],
@@ -141,7 +141,7 @@ function makeSpeakingScoreReport(itemId: string, finalScore = 4): ScoreReport {
     items: [{
       itemId, ownScore: finalScore, finalScore, maxScore: 5,
       dimensions: [{ name: "intelligibility", note: "ok" }],
-      deductions: [], reconciliationNote: "agreed", feedbackZh: "表現不錯。",
+      deductions: [], reconciliationNote: "agreed", feedback: "A solid performance.",
     }],
   };
 }
@@ -150,7 +150,7 @@ function mockSpeakingSuccess(
   ctx: { judgeSpeaking: ReturnType<typeof vi.fn>; aggregateSpeaking: ReturnType<typeof vi.fn> },
   itemId = lr1Id,
 ): void {
-  ctx.judgeSpeaking.mockImplementation(async (judgeName: "gemini" | "openai") => ({
+  ctx.judgeSpeaking.mockImplementation(async (judgeName: "gemini" | "openai" | "claude" | "agy") => ({
     report: makeSpeakingJudgeReport(itemId, judgeName),
     mode: "audio" as const,
     provider: judgeName === "gemini" ? ("gemini-http" as const) : ("openai-http" as const),
@@ -174,7 +174,7 @@ describe("runScoringJob", () => {
     let started = 0;
     let bothStarted!: () => void;
     const startedPromise = new Promise<void>((resolve) => { bothStarted = resolve; });
-    judgeEssay.mockImplementation(async (_judge: "gemini" | "openai", input: { signal?: AbortSignal }) => {
+    judgeEssay.mockImplementation(async (_judge: "gemini" | "openai" | "claude" | "agy", input: { signal?: AbortSignal }) => {
       const signal = input.signal!;
       seenSignals.push(signal);
       started += 1;
@@ -208,7 +208,7 @@ describe("runScoringJob", () => {
 
     let releaseJudges!: () => void;
     const gate = new Promise<void>((resolve) => { releaseJudges = resolve; });
-    judgeEssay.mockImplementation(async (judge: "gemini" | "openai") => {
+    judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") => {
       await gate;
       return essayJudgeResult(judge, 4);
     });
@@ -280,7 +280,7 @@ describe("runScoringJob", () => {
     const { deps, repo: r, judgeEssay, aggregate } = buildDeps();
     r.createAttempt({ id: "att-progress", kind: "writing", mode: "drill", setId: SET_ID, isRepeat: false });
     r.createScoringJob({ id: "job-progress", attemptId: "att-progress", taskType: "email", itemIds: [emailId] });
-    judgeEssay.mockImplementation(async (judge: "gemini" | "openai") => essayJudgeResult(judge, 4));
+    judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") => essayJudgeResult(judge, 4));
 
     let releaseQueued!: () => void;
     const queuedGate = new Promise<void>((resolve) => { releaseQueued = resolve; });
@@ -314,7 +314,7 @@ describe("runScoringJob", () => {
     await queued;
 
     expect(JSON.parse(r.getScoringJob("job-progress")!.progress!)).toEqual({
-      judgesDone: ["gemini", "openai"],
+      judges: ["gemini", "openai"], judgesDone: ["gemini", "openai"],
       judgesFailed: [],
       openaiJudgeProvider: "codex",
       arbiterProvider: "claude",
@@ -327,7 +327,7 @@ describe("runScoringJob", () => {
     const midFlight = r.getScoringJob("job-progress")!;
     expect(midFlight.stage).toBe("aggregating");
     expect(JSON.parse(midFlight.progress!)).toEqual({
-      judgesDone: ["gemini", "openai"],
+      judges: ["gemini", "openai"], judgesDone: ["gemini", "openai"],
       judgesFailed: [],
       openaiJudgeProvider: "codex",
       arbiterProvider: "codex",
@@ -338,7 +338,7 @@ describe("runScoringJob", () => {
     await runPromise;
     // The providers were live progress; the finished job keeps only which Judges finished.
     expect(JSON.parse(r.getScoringJob("job-progress")!.progress!)).toEqual({
-      judgesDone: ["gemini", "openai"],
+      judges: ["gemini", "openai"], judgesDone: ["gemini", "openai"],
       judgesFailed: [],
     });
     const result = JSON.parse(r.getScoringJob("job-progress")!.result!) as Record<string, unknown>;
@@ -353,7 +353,7 @@ describe("runScoringJob's onTerminal callback", () => {
     const { deps, repo: r, judgeEssay } = buildDeps();
     r.createAttempt({ id: "att-term-done", kind: "writing", mode: "drill", setId: SET_ID, isRepeat: false });
     r.createScoringJob({ id: "job-term-done", attemptId: "att-term-done", taskType: "email", itemIds: [emailId] });
-    judgeEssay.mockImplementation(async (judge: "gemini" | "openai") => essayJudgeResult(judge, 4));
+    judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") => essayJudgeResult(judge, 4));
 
     const onTerminal = vi.fn();
     await runScoringJob(deps, "job-term-done", { attemptId: "att-term-done", set, request: emailRequest() }, onTerminal);
@@ -404,7 +404,7 @@ describe("runScoringJob's onTerminal callback", () => {
     const { deps, repo: r, judgeEssay } = buildDeps();
     r.createAttempt({ id: "att-term-throws", kind: "writing", mode: "drill", setId: SET_ID, isRepeat: false });
     r.createScoringJob({ id: "job-term-throws", attemptId: "att-term-throws", taskType: "email", itemIds: [emailId] });
-    judgeEssay.mockImplementation(async (judge: "gemini" | "openai") => essayJudgeResult(judge, 4));
+    judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") => essayJudgeResult(judge, 4));
 
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     const onTerminal = vi.fn().mockRejectedValue(new Error("onTerminal blew up"));
@@ -458,7 +458,7 @@ describe("runScoringJob's onTerminal callback", () => {
     const { deps, repo: r, judgeEssay } = buildDeps();
     r.createAttempt({ id: "att-no-callback", kind: "writing", mode: "drill", setId: SET_ID, isRepeat: false });
     r.createScoringJob({ id: "job-no-callback", attemptId: "att-no-callback", taskType: "email", itemIds: [emailId] });
-    judgeEssay.mockImplementation(async (judge: "gemini" | "openai") => essayJudgeResult(judge, 4));
+    judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") => essayJudgeResult(judge, 4));
 
     await runScoringJob(deps, "job-no-callback", { attemptId: "att-no-callback", set, request: emailRequest() });
     expect(r.getScoringJob("job-no-callback")?.status).toBe("done");
@@ -468,7 +468,7 @@ describe("runScoringJob's onTerminal callback", () => {
 describe("enqueueScoringJob", () => {
   it("route path (supersedeActive:true): creates the job BEFORE superseding older same-task-type work, launches the runner, and returns the new job id", async () => {
     const { deps, repo: r, judgeEssay } = buildDeps();
-    judgeEssay.mockImplementation(async (judge: "gemini" | "openai") => essayJudgeResult(judge, 4));
+    judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") => essayJudgeResult(judge, 4));
     r.createAttempt({ id: "att-route", kind: "writing", mode: "drill", setId: SET_ID, isRepeat: false });
     const olderJobId = "older-email-job";
     r.createScoringJob({ id: olderJobId, attemptId: "att-route", taskType: "email", itemIds: [emailId] });
@@ -493,7 +493,7 @@ describe("enqueueScoringJob", () => {
 
   it("route path never supersedes a DIFFERENT attempt or a different task type", async () => {
     const { deps, repo: r, judgeEssay } = buildDeps();
-    judgeEssay.mockImplementation(async (judge: "gemini" | "openai") => essayJudgeResult(judge, 4));
+    judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") => essayJudgeResult(judge, 4));
     r.createAttempt({ id: "att-route-a", kind: "writing", mode: "drill", setId: SET_ID, isRepeat: false });
     r.createAttempt({ id: "att-route-b", kind: "writing", mode: "drill", setId: SET_ID, isRepeat: false });
     r.createScoringJob({ id: "other-attempt-job", attemptId: "att-route-b", taskType: "email", itemIds: [emailId] });

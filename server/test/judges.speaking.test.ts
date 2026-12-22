@@ -64,7 +64,7 @@ const INTERVIEW_DIMS = ["topical elaboration", "pace & pausing", "intelligibilit
 function reportFor(
   items: SpeakingJudgeItem[],
   taskType: "listen_repeat" | "interview",
-  judge: "gemini" | "openai" = "gemini"
+  judge: "gemini" | "openai" | "claude" | "agy" = "gemini"
 ) {
   const dims = taskType === "listen_repeat" ? LR_DIMS : INTERVIEW_DIMS;
   return {

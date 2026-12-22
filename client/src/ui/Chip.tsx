@@ -22,7 +22,7 @@ type ChipProps = {
 };
 
 /**
- * A small printed label: a status, a category ("Grammar 文法"), a tag ("Repeat"). Squared, not a
+ * A small printed label: a status, a category ("Grammar"), a tag ("Repeat"). Squared, not a
  * pill. Always words, optionally a glyph — never colour alone. Not interactive; for a choice use
  * SegmentedControl.
  */

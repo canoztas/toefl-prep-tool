@@ -162,7 +162,7 @@ const SWATCHES: { group: string; items: [string, string][] }[] = [
   },
 ];
 
-const TYPE_SPECIMENS: { token: string; className: string; sample: ReactNode; lang?: "zh-Hant" }[] = [
+const TYPE_SPECIMENS: { token: string; className: string; sample: ReactNode }[] = [
   { token: "title · serif", className: "font-serif text-title font-semibold", sample: "Writing Simulation" },
   { token: "heading", className: "text-heading font-semibold", sample: "Recent Attempts" },
   { token: "body", className: "text-body", sample: "Sets you have not attempted yet, three per section." },
@@ -170,10 +170,9 @@ const TYPE_SPECIMENS: { token: string; className: string; sample: ReactNode; lan
   { token: "meta", className: "text-meta text-graphite", sample: "Generated · Nov 9 · Router, Lower and Upper Modules" },
   { token: "caption", className: "text-caption text-graphite", sample: "LAST 20 ATTEMPTS · n = 36" },
   {
-    token: "prose · zh-Hant",
-    className: "text-prose leading-[1.85]",
-    lang: "zh-Hant",
-    sample: "主要扣分在用字的精準度：「request to fix this issue」讀起來像是你要自己修，後半句又換了主詞，兩個請求失去平行結構。",
+    token: "prose",
+    className: "text-prose",
+    sample: "Most of the lost points come from word choice: \"request to fix this issue\" reads as if you would fix it yourself, and the second half changes subject, so the two requests lose their parallel structure.",
   },
   {
     token: "stimulus",
@@ -225,7 +224,7 @@ function PrimitivesView() {
               {TYPE_SPECIMENS.map((s) => (
                 <li key={s.token} className="grid gap-1 px-4 py-3 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-baseline sm:gap-4">
                   <span className="font-mono text-caption text-graphite">{s.token}</span>
-                  <span lang={s.lang} className={cx("min-w-0 text-ink", s.className)}>
+                  <span className={cx("min-w-0 text-ink", s.className)}>
                     {s.sample}
                   </span>
                 </li>
@@ -567,8 +566,8 @@ function PrimitivesView() {
               <Notice tone="caution" title="Reduced model independence">
                 One model wrote a Judge Report and also arbitrated. The score still counts.
               </Notice>
-              <Prose lang="zh-Hant" size="body">
-                這封信三個要點都有交代，語氣也符合寫給客服的禮貌程度。
+              <Prose size="body">
+                The email covers all three points, and its tone suits a polite message to customer service.
               </Prose>
               <div className="flex flex-wrap gap-2">
                 <StatusChip status={ATTEMPT_STATUS.completed} />
@@ -740,8 +739,8 @@ const SAMPLE_REPORT: ScoreReportItem = {
   ownScore: 4,
   finalScore: 4,
   maxScore: 5,
-  feedbackZh:
-    "這封信三個要點都有交代，語氣也符合寫給客服的禮貌程度。主要扣分在用字的精準度：「request to fix this issue」讀起來像是你要自己修，後半句又換了主詞，兩個請求失去平行結構。把請求句改成「Could you either … or …?」的句型，就能往 5 分靠近。",
+  feedback:
+    "The email covers all three points, and its tone suits a polite message to customer service. Most of the lost points come from word choice: \"request to fix this issue\" reads as if you would fix it yourself, and the second half changes subject, so the two requests lose their parallel structure. Recasting the request as \"Could you either … or …?\" would move it toward a 5.",
   modelRewrite: REWRITE,
   reconciliationNote: "Both Judges gave 4; the Arbiter agrees: the requests are clear but not consistently idiomatic.",
   deductions: DEDUCTIONS.map(({ quote, issue, fix, category }) => ({ quote, issue, fix, category })),

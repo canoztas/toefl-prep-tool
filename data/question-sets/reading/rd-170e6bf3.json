@@ -126,70 +126,70 @@
             "prefix": "t",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "此處指前一句已提到的「客服電話排隊」，是特定、已知的隊伍，故需用定冠詞 the，而非不定冠詞 a。"
+            "explanation": "This refers to the customer-service phone queue already mentioned in the previous sentence. It is a specific, known queue, so the definite article \"the\" is needed, not \"a.\""
           },
           {
             "id": "ctw-r1-g2",
             "prefix": "gr",
             "completion": "ows",
             "blankLength": 3,
-            "explanationZh": "主詞 the queue 為單數，且句子描述一般性、反覆發生的情況（現在簡單式），動詞需加 -s，故為 grows，與下文 past a fixed limit（超過固定上限）語意相符。"
+            "explanation": "The subject \"the queue\" is singular and the sentence describes a general, repeated situation in the present simple, so the verb takes -s: grows. It fits the later \"past a fixed limit.\""
           },
           {
             "id": "ctw-r1-g3",
             "prefix": "li",
             "completion": "mit",
             "blankLength": 3,
-            "explanationZh": "片語 a fixed limit 指「一個固定的上限／門檻」，呼應後文 A manager gets notified whenever the line exceeds that threshold 中的 threshold，指同一個排隊人數上限概念。"
+            "explanation": "\"A fixed limit\" means a set upper limit or threshold. It echoes \"threshold\" in the later sentence \"A manager gets notified whenever the line exceeds that threshold,\" which is the same idea of a queue-size limit."
           },
           {
             "id": "ctw-r1-g4",
             "prefix": "plat",
             "completion": "form",
             "blankLength": 4,
-            "explanationZh": "此句主詞需為能「自動轉接」的系統本身，platform（平台系統）呼應前句描述的電話系統，是唯一合理的主詞名詞。"
+            "explanation": "The subject must be the system that can transfer calls automatically. \"Platform\" refers back to the phone system described in the previous sentence and is the only sensible subject noun here."
           },
           {
             "id": "ctw-r1-g5",
             "prefix": "shi",
             "completion": "fts",
             "blankLength": 3,
-            "explanationZh": "主詞 the platform 為單數，句子為現在簡單式描述系統的固定運作方式，動詞需加 -s，故為 shifts，與 automatically（自動地）語意搭配。"
+            "explanation": "The subject \"the platform\" is singular, and the present simple describes how the system normally works, so the verb takes -s: shifts. It goes with \"automatically.\""
           },
           {
             "id": "ctw-r1-g6",
             "prefix": "tra",
             "completion": "ffic",
             "blankLength": 4,
-            "explanationZh": "shifts extra traffic 中 traffic 指「（電話）話務量／來電流量」，是被轉接的對象，呼應前句 customers wait to speak with a representative 所暗示的大量來電。"
+            "explanation": "In \"shifts extra traffic,\" \"traffic\" means the volume of incoming calls that gets rerouted. It echoes the earlier \"customers wait to speak with a representative,\" which implies many calls."
           },
           {
             "id": "ctw-r1-g7",
             "prefix": "te",
             "completion": "am",
             "blankLength": 2,
-            "explanationZh": "traffic 被轉接到的對象應是另一組負責接聽的人員，team（團隊）呼應後文 each crew（每組人員）所指的同一群體。"
+            "explanation": "The calls are sent to another group of staff who answer them. \"Team\" matches \"each crew\" later, which refers to the same group of people."
           },
           {
             "id": "ctw-r1-g8",
             "prefix": "ano",
             "completion": "ther",
             "blankLength": 4,
-            "explanationZh": "in another location 指「在另一個（不同的）地點」，another 表示與原本地點不同的第二個地點，符合「二次轉接到另一據點」的語意。"
+            "explanation": "\"In another location\" means in a different place. \"Another\" indicates a second location different from the original, which fits the idea of rerouting calls to another site."
           },
           {
             "id": "ctw-r1-g9",
             "prefix": "Th",
             "completion": "is",
             "blankLength": 2,
-            "explanationZh": "This 指代前一句整個「將話務自動轉接到另一地點團隊」的做法，作為下一句 keeps hold times short 的主詞，指涉前述整個動作/機制。"
+            "explanation": "\"This\" refers to the whole practice in the previous sentence of automatically rerouting calls to a team elsewhere. It serves as the subject of the next sentence, \"keeps hold times short.\""
           },
           {
             "id": "ctw-r1-g10",
             "prefix": "ho",
             "completion": "ld",
             "blankLength": 2,
-            "explanationZh": "hold times 是固定搭配，指「客戶等待接聽的時間」，呼應第一句 customers wait to speak with a representative 所描述的等待情境。"
+            "explanation": "\"Hold times\" is a fixed phrase for how long customers wait to be answered. It echoes the first sentence's \"customers wait to speak with a representative.\""
           }
         ],
         "sourceParagraph": "Many companies operate phone lines where customers wait to speak with a representative. When the queue grows past a fixed limit, the platform automatically shifts extra traffic to a secondary team in another location. This keeps hold times short during peak hours. A manager gets notified whenever the line exceeds that threshold, allowing quick adjustments. The system also logs how long each crew takes to answer inquiries on average. Leaders examine this data weekly to detect trends and plan staffing before delays grow worse."
@@ -290,70 +290,70 @@
             "prefix": "fi",
             "completion": "rst",
             "blankLength": 3,
-            "explanationZh": "此處描述修復流程的第一個步驟,句意為「技術人員首先剝除…」,搭配下文一連串按順序進行的動作(先去除舊層、再上新銅綠、最後上蠟封層),故須填入表示「首先」的 first,呼應整段的步驟順序。"
+            "explanation": "This is the first step of the repair process: the technicians \"first\" strip away something. It matches the sequence of steps that follows, removing the old layer, applying fresh patina, and sealing with wax, so the answer is first."
           },
           {
             "id": "ctw-r2-g2",
             "prefix": "aw",
             "completion": "ay",
             "blankLength": 2,
-            "explanationZh": "動詞片語 strip away 意為「剝除、去除」,是描述去除外層氧化物的固定搭配,away 表示將舊表層完全移除,與後文「using a mild chemical wash」呼應,說明是用化學方式清除掉表層。"
+            "explanation": "\"Strip away\" is a fixed verb phrase meaning remove. \"Away\" shows the old surface is removed completely, and it fits \"using a mild chemical wash,\" which says the surface is cleaned off chemically."
           },
           {
             "id": "ctw-r2-g3",
             "prefix": "ou",
             "completion": "ter",
             "blankLength": 3,
-            "explanationZh": "outer 修飾 layer,指「最外層」被氧化的部分,與內部尚未氧化的金屬相對,符合修復流程中先處理表面氧化層的邏輯,故填入 outer。"
+            "explanation": "\"Outer\" modifies \"layer\" and means the outermost oxidized part, as opposed to the unoxidized metal inside. It fits the logic of treating the surface oxide first, so the answer is outer."
           },
           {
             "id": "ctw-r2-g4",
             "prefix": "la",
             "completion": "yer",
             "blankLength": 3,
-            "explanationZh": "layer 與 oxidized 搭配,構成 oxidized layer(氧化層),指青銅表面因氧化而形成的一層物質,是 strip away 的受詞,故此處應填入名詞 layer。"
+            "explanation": "\"Layer\" goes with \"oxidized\" to make \"oxidized layer,\" the film formed on the bronze surface by oxidation. It is the object of \"strip away,\" so a noun is needed."
           },
           {
             "id": "ctw-r2-g5",
             "prefix": "chem",
             "completion": "ical",
             "blankLength": 4,
-            "explanationZh": "chemical 修飾 wash,構成 chemical wash(化學清洗劑),說明技術人員使用溫和的化學藥劑去除氧化層,呼應前句用溫和方式清除表層的描述。"
+            "explanation": "\"Chemical\" modifies \"wash\" to make \"chemical wash.\" It says the technicians use a mild chemical agent to remove the oxidized layer, matching the previous sentence's gentle removal of the surface."
           },
           {
             "id": "ctw-r2-g6",
             "prefix": "Fr",
             "completion": "esh",
             "blankLength": 3,
-            "explanationZh": "Fresh 修飾 patina,意為「新的、新塗上的銅綠」,與前一句剛清除掉舊氧化層形成對比,說明接下來要塗上全新的一層銅綠,故填入 Fresh。"
+            "explanation": "\"Fresh\" modifies \"patina,\" meaning newly applied patina. It contrasts with the old oxidized layer just removed and says a brand-new layer of patina is applied next, so the answer is Fresh."
           },
           {
             "id": "ctw-r2-g7",
             "prefix": "go",
             "completion": "es",
             "blankLength": 2,
-            "explanationZh": "goes on 是描述塗料被「塗上、施加」的常用片語,主詞是 Fresh patina,故需搭配動詞 goes,構成「新銅綠接著被塗上」的語意。"
+            "explanation": "\"Goes on\" is a common phrase for paint or coating being applied. The subject is \"Fresh patina,\" so the verb is \"goes,\" meaning the new patina is then applied."
           },
           {
             "id": "ctw-r2-g8",
             "prefix": "ne",
             "completion": "xt",
             "blankLength": 2,
-            "explanationZh": "next 表示「接下來」,銜接上一句「剝除舊層」與此句「塗上新銅綠」兩個修復步驟,顯示動作發生的先後順序,故填入 next。"
+            "explanation": "\"Next\" means the following step. It links the previous step, stripping the old layer, to this one, applying new patina, and shows the order of actions, so the answer is next."
           },
           {
             "id": "ctw-r2-g9",
             "prefix": "i",
             "completion": "n",
             "blankLength": 1,
-            "explanationZh": "in 與 applied 搭配構成 applied in several thin, even coats,意為「以數層薄且均勻的塗層方式塗抹」,描述銅綠塗佈的方式,故填入介系詞 in。"
+            "explanation": "\"In\" goes with \"applied\" to form \"applied in several thin, even coats,\" meaning put on as several thin, even layers. It describes how the patina is applied, so the answer is the preposition in."
           },
           {
             "id": "ctw-r2-g10",
             "prefix": "th",
             "completion": "in",
             "blankLength": 2,
-            "explanationZh": "thin 修飾 coats,指塗層「薄」,與 even(均勻)並列,說明為了呈現一致的外觀,塗料須分成多層薄薄地塗上,故填入 thin。"
+            "explanation": "\"Thin\" modifies \"coats\" and is paired with \"even.\" It explains that for a consistent look the coating must be put on in several thin layers, so the answer is thin."
           }
         ],
         "sourceParagraph": "A conservator carefully studies a bronze sculpture before deciding how to bring back its original surface. Technicians first strip away the outer oxidized layer using a mild chemical wash. Fresh patina goes on next, applied in several thin, even coats for a consistent look. It needs time to fully dry before a clear protective wax is rubbed across the whole piece. It then seals everything in, helping the object last for many more years on display."
@@ -389,7 +389,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "收據的「Pickup Time」欄位清楚寫著當日下午4:30取件，其餘選項的時間或日期皆與收據不符。"
+            "explanation": "The \"Pickup Time\" line of the receipt clearly says 4:30 PM the same day. The times and dates in the other options do not match the receipt."
           },
           {
             "id": "dl-r1-q2",
@@ -414,7 +414,7 @@
             ],
             "correctOptionId": "c",
             "skill": "vocabulary",
-            "explanationZh": "收據上標示為「Rush Service Fee」的$9.00，是為了加速完成訂單而額外收取的費用。封面材質費、稅金與精裝升級費用在收據上各有獨立項目，金額皆不同，均與此加急費無關。"
+            "explanation": "The $9.00 is labeled \"Rush Service Fee,\" an extra charge for speeding up the order. The cover material, tax, and hardcover upgrade each have separate lines with different amounts, so none of them is this rush fee."
           }
         ]
       },
@@ -447,7 +447,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "對話中Mia提到「swing by the booth at 12:45」，表示Jordan會在12:45取走識別證掃描器，而非其他時間。"
+            "explanation": "Mia mentions \"swing by the booth at 12:45,\" meaning Jordan will take the badge scanner at 12:45, not at any other time."
           },
           {
             "id": "dl-r2-q2",
@@ -472,7 +472,7 @@
             ],
             "correctOptionId": "d",
             "skill": "inference",
-            "explanationZh": "Mia一開始就說「I have a client call」，說明她需要人代班的原因是要接客戶電話，並非其他選項所述情況。"
+            "explanation": "Mia says right at the start, \"I have a client call,\" which is why she needs someone to cover. The other options describe situations that are not in the conversation."
           },
           {
             "id": "dl-r2-q3",
@@ -497,7 +497,7 @@
             ],
             "correctOptionId": "b",
             "skill": "purpose",
-            "explanationZh": "對話中兩人協調攤位代班時間、識別證掃描器的交接地點與午休代班安排，主旨在於協調彼此的值班與物品交接，其餘選項均非對話重點。"
+            "explanation": "The two people arrange booth coverage, where to hand over the badge scanner, and lunch-break cover. Its main purpose is to coordinate shifts and the equipment handoff; the other options are not the focus of the conversation."
           }
         ]
       },
@@ -530,7 +530,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告明確指出「Returning members get first priority」，代表舊會員優先取得空出的園圃，而非新申請者或委員會成員。"
+            "explanation": "The notice clearly states \"Returning members get first priority,\" so existing members get open plots first, not new applicants or committee members."
           },
           {
             "id": "dl-r3-q2",
@@ -555,7 +555,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告寫明「Waitlist reviewed on the first Saturday of next month」，即下個月的第一個星期六審核，而非本月、每週或開放當天。"
+            "explanation": "The notice says \"Waitlist reviewed on the first Saturday of next month,\" so the review is on the first Saturday of next month, not this month, weekly, or the day plots open."
           }
         ]
       }
@@ -591,7 +591,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "文中說明，當一段街道的多棵樹被移除後，原本被樹冠減緩、分散的風會改從缺口處通過並加速，而非其餘選項所述的建築物、樹枝或官員行為。"
+            "explanation": "The passage says that when several trees on a street section are removed, wind that the canopy used to slow and spread now passes through the gap and speeds up. The other options about buildings, branches, or officials are not what it says."
           },
           {
             "id": "ap-r1-q2",
@@ -616,7 +616,7 @@
             ],
             "correctOptionId": "c",
             "skill": "vocabulary",
-            "explanationZh": "文中的「funnels」用來形容風被引導、集中通過一個狹窄空間的動作，意思接近「narrowly channels」，而非「均勻擴散」、「逐漸減弱」或「轉向」。"
+            "explanation": "\"Funnels\" describes wind being guided and concentrated through a narrow space, so it is close to \"channels narrowly.\" It does not mean spreading evenly, weakening gradually, or reversing direction."
           },
           {
             "id": "ap-r1-q3",
@@ -641,7 +641,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "文章描述樹冠完整的路段能有效減緩風速，因此可推論行人層級的風速在樹冠連續的街道上應較低，而非其餘選項所述的修剪頻率、人潮或維護成本。"
+            "explanation": "The passage says streets with a complete canopy effectively slow the wind, so we can infer that wind at pedestrian level is lower on streets with continuous cover. The other options about trimming, foot traffic, or maintenance cost are not supported."
           },
           {
             "id": "ap-r1-q4",
@@ -666,7 +666,7 @@
             ],
             "correctOptionId": "d",
             "skill": "rhetorical_structure",
-            "explanationZh": "文章先描述樹冠完整時的正常狀態，再說明缺口造成的改變，最後提出以補植樹木解決此問題的做法，呈現先常態、再變化、後對策的鋪陳方式。"
+            "explanation": "The passage first describes the normal condition with a full canopy, then explains what changes when gaps appear, and finally proposes replanting trees as a solution. It goes from normal state to change to remedy."
           },
           {
             "id": "ap-r1-q5",
@@ -691,7 +691,7 @@
             ],
             "correctOptionId": "d",
             "skill": "purpose",
-            "explanationZh": "提到缺口越窄、風洞效應越強的句子，是為了說明影響此現象嚴重程度的一項因素，而非主張所有缺口都該一樣寬或批評都市規劃者。"
+            "explanation": "The sentence saying narrower gaps give a stronger funneling effect explains one factor affecting how severe the phenomenon is. It does not argue that all gaps should be equally wide or criticize planners."
           }
         ]
       }
@@ -796,70 +796,70 @@
             "prefix": "ti",
             "completion": "me",
             "blankLength": 2,
-            "explanationZh": "此處為「Each time a button is pressed」，意指「每次按鈕被按下時」，與後句描述系統會記錄動作相呼應，故填入 time 構成「Each time」（每當）這個時間副詞片語，符合上下文因果邏輯。"
+            "explanation": "The phrase is \"Each time a button is pressed,\" meaning every time the button is pushed. It matches the next sentence, which says the system records the action. \"Each time\" is the adverbial phrase here, so the answer is time."
           },
           {
             "id": "ctw-lo1-g2",
             "prefix": "but",
             "completion": "ton",
             "blankLength": 3,
-            "explanationZh": "句子描述呼叫燈系統的運作方式，患者透過按下某個裝置來求助，前句已提及 call light（呼叫燈），此處應填入 button（按鈕），指患者實際按下的物件，與「is pressed」搭配合理。"
+            "explanation": "The sentence describes how the call light system works: a patient asks for help by pressing a device. The previous sentence mentioned the \"call light,\" so the answer is button, the thing actually pressed, which fits \"is pressed.\""
           },
           {
             "id": "ctw-lo1-g3",
             "prefix": "pre",
             "completion": "ssed",
             "blankLength": 4,
-            "explanationZh": "「a button is pressed」為被動語態，描述按鈕被按下這個動作，pressed 是 press 的過去分詞，與 be 動詞 is 搭配構成被動式，符合文法與語意，說明觸發系統記錄的事件。"
+            "explanation": "\"A button is pressed\" is a passive construction. \"Pressed\" is the past participle of \"press,\" and with \"is\" it forms the passive, describing the event that triggers the system to log."
           },
           {
             "id": "ctw-lo1-g4",
             "prefix": "sys",
             "completion": "tem",
             "blankLength": 3,
-            "explanationZh": "此句主詞需為能執行「logs it」（記錄它）這個動作的主體，對應段落主題「call-light response time tracking」，指的是醫院的呼叫系統，故填入 system，與後文的 clock、tracks 等追蹤機制相呼應。"
+            "explanation": "The subject must be something that can \"log it.\" It refers to the hospital's call system, which is the topic of call-light response time tracking, so the answer is system. It also fits the later \"clock\" and \"tracks.\""
           },
           {
             "id": "ctw-lo1-g5",
             "prefix": "i",
             "completion": "t",
             "blankLength": 1,
-            "explanationZh": "此處 it 為代名詞，指代前面提到「按鈕被按下」這個事件，system logs it 即「系統記錄下這個動作」，避免重複用詞，符合英文代名詞指代邏輯。"
+            "explanation": "\"It\" is a pronoun standing for the event of the button being pressed. \"System logs it\" means the system records that action, and the pronoun avoids repeating the phrase."
           },
           {
             "id": "ctw-lo1-g6",
             "prefix": "aw",
             "completion": "ay",
             "blankLength": 2,
-            "explanationZh": "「logs it right away」表示系統「立刻」記錄下按鈕被按下的動作，away 與 right 搭配構成慣用片語 right away（立即），呼應段落強調即時追蹤反應時間的主題。"
+            "explanation": "\"Logs it right away\" means the system records the button press immediately. \"Away\" combines with \"right\" in the idiom \"right away,\" which fits the paragraph's focus on tracking response time instantly."
           },
           {
             "id": "ctw-lo1-g7",
             "prefix": "cl",
             "completion": "ock",
             "blankLength": 3,
-            "explanationZh": "下一句主詞需能執行「tracks how many minutes pass」的動作，指計時裝置，故填入 clock（時鐘），與前句系統記錄按鈕按下的時間點銜接，說明如何測量回應時間。"
+            "explanation": "The next sentence needs a subject that can \"track how many minutes pass,\" a timing device, so the answer is clock. It follows the previous sentence about the system logging the moment the button is pressed and explains how response time is measured."
           },
           {
             "id": "ctw-lo1-g8",
             "prefix": "tra",
             "completion": "cks",
             "blankLength": 3,
-            "explanationZh": "主詞 clock 之後需接動詞，說明時鐘「追蹤」經過的分鐘數，故填入 tracks（第三人稱單數動詞形式），符合主謂一致，並呼應全段「response time tracking」的主旨。"
+            "explanation": "After the subject \"clock\" a verb is needed saying the clock tracks the minutes that pass. \"Tracks\" is the third person singular form, agreeing with the subject, and matches the theme of response time tracking."
           },
           {
             "id": "ctw-lo1-g9",
             "prefix": "ma",
             "completion": "ny",
             "blankLength": 2,
-            "explanationZh": "此處為「how many minutes pass」的疑問詞結構，many 與 how 搭配構成 how many（多少），用來修飾可數名詞 minutes，符合文法規則且表達計算經過分鐘數的概念。"
+            "explanation": "This is the question-word structure in \"how many minutes pass.\" \"Many\" goes with \"how\" to make \"how many,\" which modifies the countable noun \"minutes\" and expresses counting elapsed minutes."
           },
           {
             "id": "ctw-lo1-g10",
             "prefix": "pa",
             "completion": "ss",
             "blankLength": 2,
-            "explanationZh": "「how many minutes pass」中 pass 為動詞，表示分鐘「經過、流逝」，與主詞 minutes（複數）搭配需用原形動詞 pass，說明時間流逝直到有人回應為止，符合語意與文法一致性。"
+            "explanation": "In \"how many minutes pass,\" \"pass\" is the verb meaning minutes go by. With the plural subject \"minutes\" it takes the base form, showing time going by until someone responds."
           }
         ],
         "sourceParagraph": "A hospital call light lets a patient ask for help from the nursing staff. Each time a button is pressed, the system logs it right away. A clock then tracks how many minutes pass before someone answers it. Workers on each floor are checked to see if they respond fast enough. A slow response gets flagged so a manager can look into it later. This allows the clinic to find problems early and keep everyone safe and happy."
@@ -895,7 +895,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "帳單上列出「Late Return Fee (2 hours)」，說明是因車輛歸還時間比預定時間晚了兩小時才產生此費用，並非延長租期、退保險或換車所致。"
+            "explanation": "The invoice lists \"Late Return Fee (2 hours),\" meaning the fee was charged because the car came back two hours after the scheduled time. It was not caused by an extended rental, declined insurance, or a car swap."
           },
           {
             "id": "dl-lo1-q2",
@@ -920,7 +920,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "帳單標示「TOTAL DUE BY June 14」，即付款截止日為6月14日，而非其他日期。"
+            "explanation": "The invoice says \"TOTAL DUE BY June 14,\" so the payment deadline is June 14, not any other date."
           }
         ]
       },
@@ -953,7 +953,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "三間診所中Riverside Clinic的等待時間標示為10分鐘，是三者之中最短的，其餘診所等待時間皆較長。"
+            "explanation": "Of the three clinics, Riverside Clinic shows a wait of 10 minutes, the shortest. The other clinics have longer waits."
           },
           {
             "id": "dl-lo2-q2",
@@ -978,7 +978,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "頁面提醒「Call ahead to confirm your specific plan」，代表病患應事先致電診所確認保險是否適用，而非其餘選項所述做法。"
+            "explanation": "The page says \"Call ahead to confirm your specific plan,\" so patients should phone the clinic beforehand to check whether their insurance is accepted, not do any of the other things listed."
           }
         ]
       }
@@ -1014,7 +1014,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "文中提到，若某公司在忙碌月份需要額外使用機台的時間，通常必須先徵得其他公司同意，而非其餘選項所述情況。"
+            "explanation": "The passage says that if one company needs extra machine time in a busy month, it usually has to get the other companies' agreement first. The other options describe situations the passage does not mention."
           },
           {
             "id": "ap-lo1-q2",
@@ -1039,7 +1039,7 @@
             ],
             "correctOptionId": "a",
             "skill": "vocabulary",
-            "explanationZh": "文中的「upkeep」指持續維持機器正常運作所需的照顧與保養工作，意思接近「日常維護保養」，而非價格、合約或排班表。"
+            "explanation": "\"Upkeep\" means the ongoing care and maintenance needed to keep a machine working, close to routine maintenance. It does not mean a price, a contract, or a schedule."
           },
           {
             "id": "ap-lo1-q3",
@@ -1064,7 +1064,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "文章說明小公司可透過共同租賃機制使用單獨負擔不起的設備，因此可推論該公司仍有機會使用該機器，而非必然倒閉或完全無法競爭。"
+            "explanation": "The passage explains that small companies can use equipment they cannot afford alone through a shared lease, so we can infer such a company could still gain access to the machine. It does not say the company must fail or cannot compete."
           },
           {
             "id": "ap-lo1-q4",
@@ -1089,7 +1089,7 @@
             ],
             "correctOptionId": "a",
             "skill": "organization",
-            "explanationZh": "文章透過說明各公司如何共同分攤維修與保養責任，來解釋成本公平性如何被維持，而非描述由單一公司或製造商負擔全部費用。"
+            "explanation": "The passage explains how companies share responsibility for repairs and maintenance, which keeps costs fair. It does not say one company or the manufacturer pays everything."
           },
           {
             "id": "ap-lo1-q5",
@@ -1114,7 +1114,7 @@
             ],
             "correctOptionId": "b",
             "skill": "purpose",
-            "explanationZh": "提到許多小型製造商藉由共享租賃維持競爭力，是為了呈現這種租賃安排帶來的實際效益，而非警告租賃不佳或主張都該停止自行購買設備。"
+            "explanation": "Mentioning that many small manufacturers stay competitive through shared leasing shows a practical benefit of the arrangement. It is not meant to warn that leasing is bad or to argue that companies should stop buying equipment."
           }
         ]
       }
@@ -1219,70 +1219,70 @@
             "prefix": "photo",
             "completion": "graph",
             "blankLength": 5,
-            "explanationZh": "此處主詞是 Archivists（檔案研究員),其動作對象是 each fragile page,唯一合理的及物動詞是「拍照記錄」,故填 photograph,呼應下一句「先拍照存證再進行任何處理」的邏輯順序。"
+            "explanation": "The subject is \"Archivists\" and the object is \"each fragile page.\" The only sensible transitive verb is one meaning to take a picture of, so the answer is photograph. It matches the next sentence's logic of photographing before any handling."
           },
           {
             "id": "ctw-up1-g2",
             "prefix": "fra",
             "completion": "gile",
             "blankLength": 4,
-            "explanationZh": "此形容詞修飾 page,說明船難沉船文件年代久遠、經海水浸泡後狀態,故用 fragile（脆弱易碎的）,與後文「因水損而變色」及「處理前須先拍照」的謹慎程序相呼應。"
+            "explanation": "This adjective modifies \"page\" and describes how old shipwreck documents are after soaking in seawater. \"Fragile\" fits the cautious procedure that follows, with water-darkened pages and photographing before handling."
           },
           {
             "id": "ctw-up1-g3",
             "prefix": "dark",
             "completion": "ened",
             "blankLength": 4,
-            "explanationZh": "此處描述 page 被 water damage 造成的外觀變化,darkened（變暗、變色）符合「泡水受損文件顏色變深」的自然現象,故為正確答案。"
+            "explanation": "This describes how the page's appearance changed because of water damage. \"Darkened\" fits the natural effect of waterlogged documents turning darker, so it is the correct answer."
           },
           {
             "id": "ctw-up1-g4",
             "prefix": "wa",
             "completion": "ter",
             "blankLength": 3,
-            "explanationZh": "此處與 damage 組成複合名詞 water damage（水損）,呼應句首「沉船在水下」的情境,說明頁面變暗的成因是海水浸泡造成的損害。"
+            "explanation": "This forms the compound noun \"water damage,\" echoing the sentence's opening situation of a wreck under water. It says the pages darkened because of damage from soaking in water."
           },
           {
             "id": "ctw-up1-g5",
             "prefix": "bef",
             "completion": "ore",
             "blankLength": 3,
-            "explanationZh": "此處表示拍照動作發生在「任何處理程序（handling）」之前,before 建立正確的時間順序,強調保存文件時必須遵守的先後步驟。"
+            "explanation": "This shows the photographing happens before any handling. \"Before\" sets the correct time order and stresses the steps that must be followed to preserve the documents."
           },
           {
             "id": "ctw-up1-g6",
             "prefix": "hand",
             "completion": "ling",
             "blankLength": 4,
-            "explanationZh": "此處指對脆弱文件進行實際「操作、觸碰」的動作,handling（處理）與前面 before any 搭配,說明在正式處理文件前必須先完成拍照存證。"
+            "explanation": "This refers to actually touching or working with the fragile documents. \"Handling\" goes with \"before any\" and means the photographs must be taken before the documents are handled."
           },
           {
             "id": "ctw-up1-g7",
             "prefix": "T",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "此句主詞為 handwriting,前面須加上定冠詞 The 以特指前一句剛提到、已拍照記錄的「褪色字跡」,符合英文語法上定冠詞用於已知事物的用法。"
+            "explanation": "The subject is \"handwriting,\" which needs the definite article \"The\" to refer to the faded writing just mentioned and already photographed. Definite articles are used for things already known."
           },
           {
             "id": "ctw-up1-g8",
             "prefix": "handw",
             "completion": "riting",
             "blankLength": 6,
-            "explanationZh": "此處主詞需與形容詞 faded（褪色的）搭配,指船難文件上「手寫字跡」,handwriting 符合「字跡需與其他軍官的紀錄比對」的後續動作。"
+            "explanation": "The subject must go with the adjective \"faded\" and refer to the handwritten text on the shipwreck documents. \"Handwriting\" fits the next step of comparing it with other officers' records."
           },
           {
             "id": "ctw-up1-g9",
             "prefix": "th",
             "completion": "en",
             "blankLength": 2,
-            "explanationZh": "此處表示動作的時間順序,承接前面「先拍照」的步驟,then（接著）說明字跡接下來被拿去與其他紀錄比對,符合邏輯連貫性。"
+            "explanation": "This shows time order, following the earlier step of photographing first. \"Then\" says the handwriting is next compared with other records, which keeps the sequence logical."
           },
           {
             "id": "ctw-up1-g10",
             "prefix": "aga",
             "completion": "inst",
             "blankLength": 4,
-            "explanationZh": "此處動詞 compared 需搭配介系詞 against,構成慣用搭配 compared against（與……相比對),指字跡與同航次其他軍官保存的紀錄進行核對。"
+            "explanation": "The verb \"compared\" takes the preposition \"against,\" giving the usual phrase \"compared against.\" It means the handwriting is checked against records kept by other officers on the same voyage."
           }
         ],
         "sourceParagraph": "Cargo manifests recovered from a nineteenth-century shipwreck rarely survive their time underwater in readable condition. Archivists photograph each fragile page darkened by water damage before any handling occurs. The faded handwriting is then compared against logs kept by other officers from the same voyage. Names, dates, and shipped quantities are checked one by one for consistency across both sources. Once verified, the resulting record is linked to an existing catalog entry maintained by the museum."
@@ -1320,7 +1320,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "文中指出學徒登記通常記錄姓名、家鄉、學習的技藝與登記日期，而非薪資、家庭收入或先前雇主等資訊。"
+            "explanation": "The passage says apprenticeship registers typically recorded the apprentice's name, hometown, trade, and registration date, not wages, family income, or previous employers."
           },
           {
             "id": "ap-up1-q2",
@@ -1345,7 +1345,7 @@
             ],
             "correctOptionId": "d",
             "skill": "vocabulary",
-            "explanationZh": "文中的「meticulous」意指極為仔細、詳盡。提到「刻意模糊、缺乏細節」的選項恰為反義；提到「僅限法律人員使用」及「僅偶爾更新」的選項則描述的是完全不同的性質，均與原意不符。"
+            "explanation": "\"Meticulous\" means extremely careful and detailed. The option about being deliberately vague and lacking detail is the opposite. The ones about legal officials only and updating every few years describe entirely different qualities."
           },
           {
             "id": "ap-up1-q3",
@@ -1370,7 +1370,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "文章說明歷史學家會比對兩地登記記錄以推論工匠遷居受訓後前往第二座城市。提到「兩筆記錄其實指不同人」、「登記有謄寫錯誤」或「工匠已放棄該行業」的選項皆缺乏根據，且後者與出師登記的存在相矛盾。"
+            "explanation": "The passage explains that historians compare registers from two places to infer that a craftworker moved after training to a second city. The options claiming the two records are different people, a copying error, or giving up the trade have no support, and the last contradicts the existence of the journeyman registration."
           },
           {
             "id": "ap-up1-q4",
@@ -1395,7 +1395,7 @@
             ],
             "correctOptionId": "c",
             "skill": "organization",
-            "explanationZh": "文章先解釋歷史學家如何連結不同登記紀錄的研究方法，再舉出由此方法得出的更廣泛遷徙型態作為說明，呈現先講方法、再舉例延伸的鋪陳方式。"
+            "explanation": "The passage first explains the method historians use to link different registers, then gives the broader migration patterns that result as illustration. It moves from method to examples that extend it."
           },
           {
             "id": "ap-up1-q5",
@@ -1420,7 +1420,7 @@
             ],
             "correctOptionId": "a",
             "skill": "purpose",
-            "explanationZh": "提到這類重建工作必然不完整，是為了坦承此研究方法本身的限制，而非否定公會紀錄的價值或宣稱從未有學者成功運用過。"
+            "explanation": "Noting that such reconstructions are necessarily incomplete admits a limitation of this research method. It does not dismiss the value of guild records or claim no scholar has used them successfully."
           }
         ]
       }

@@ -192,7 +192,7 @@ const openaiCodexResult: FakeJudgeResult = { report: "openai-report", provider: 
 
 describe("runJudges — the fixed Gemini-then-OpenAI fan-out", () => {
   it("fans out over the fixed tuple and takes provenance from the OpenAI settlement", async () => {
-    const callJudge = vi.fn(async (judge: "gemini" | "openai") =>
+    const callJudge = vi.fn(async (judge: "gemini" | "openai" | "claude" | "agy") =>
       judge === "gemini" ? geminiResult : openaiCodexResult);
     const result = await runJudges(callJudge);
     expect(callJudge.mock.calls.map((c) => c[0])).toEqual(["gemini", "openai"]);
@@ -212,8 +212,8 @@ describe("runJudges — the fixed Gemini-then-OpenAI fan-out", () => {
     );
     expect(progress).toEqual([
       { stage: "judging" },
-      { stage: "judging", detail: { judgesDone: ["gemini"], judgesFailed: [] } },
-      { stage: "judging", detail: { judgesDone: ["gemini", "openai"], judgesFailed: [], openaiJudgeProvider: "codex" } },
+      { stage: "judging", detail: { judges: ["gemini", "openai"], judgesDone: ["gemini"], judgesFailed: [] } },
+      { stage: "judging", detail: { judges: ["gemini", "openai"], judgesDone: ["gemini", "openai"], judgesFailed: [], openaiJudgeProvider: "codex" } },
     ]);
   });
 
@@ -230,7 +230,7 @@ describe("runJudges — the fixed Gemini-then-OpenAI fan-out", () => {
     expect(result.judgesFailed).toEqual(["gemini"]);
     expect(result.openaiJudgeProvider).toBe("codex");
     expect(progress.at(-1)?.detail).toEqual({
-      judgesDone: ["openai"],
+      judges: ["gemini", "openai"], judgesDone: ["openai"],
       judgesFailed: ["gemini"],
       openaiJudgeProvider: "codex",
     });
@@ -263,7 +263,7 @@ const arbitratedReport: ScoreReport = {
     dimensions: [{ name: "mechanics", note: "ok" }],
     deductions: [],
     reconciliationNote: "agreed",
-    feedbackZh: "寫得不錯。",
+    feedback: "Well written.",
   }],
 };
 

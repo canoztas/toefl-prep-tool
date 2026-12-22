@@ -110,70 +110,70 @@
             "prefix": "stu",
             "completion": "dent",
             "blankLength": 4,
-            "explanationZh": "此處需要一個名詞作為子句主詞，指「借書逾期的人」。後文以 who 引導的關係子句描述其行為（brings a title back past its deadline），且與圖書館情境相符，故填入 student（學生）。"
+            "explanation": "The blank needs a noun as the clause subject, meaning the person who returns a book late. The later who-clause describes that behavior (brings a title back past its deadline), and it fits the library setting, so the answer is student."
           },
           {
             "id": "ctw-r1-g2",
             "prefix": "bri",
             "completion": "ngs",
             "blankLength": 3,
-            "explanationZh": "此處需要及物動詞，與主詞 A student（第三人稱單數）搭配現在式，並與後方 back 構成片語動詞 bring...back（歸還），故填入 brings，時態上也與同句稍後的 receives 一致。"
+            "explanation": "The blank needs a transitive verb in the present tense to agree with the third-person singular subject A student. It also forms the phrasal verb bring...back (return) with the later back, and it matches the tense of receives later in the sentence. The answer is brings."
           },
           {
             "id": "ctw-r1-g3",
             "prefix": "ti",
             "completion": "tle",
             "blankLength": 3,
-            "explanationZh": "此處需要名詞作為動詞 brings back 的受詞，指被歸還的物品。因主題是圖書館逾期還書政策，借閱物在圖書館語境中常稱為 title（書名／書籍），故填入 title。"
+            "explanation": "The blank needs a noun as the object of brings back, naming the item returned. Since the topic is a library's late-return policy, a borrowed item is commonly called a title (a book). The answer is title."
           },
           {
             "id": "ctw-r1-g4",
             "prefix": "pa",
             "completion": "st",
             "blankLength": 2,
-            "explanationZh": "此處需要介系詞，表示「超過期限」之意，與後方名詞 deadline 搭配構成 past its deadline（超過截止日），故填入 past。"
+            "explanation": "The blank needs a preposition meaning \"beyond the time limit\". With the noun deadline it forms past its deadline (after the due date). The answer is past."
           },
           {
             "id": "ctw-r1-g5",
             "prefix": "dead",
             "completion": "line",
             "blankLength": 4,
-            "explanationZh": "此處需要名詞作為介系詞 past 的受詞，指還書的截止日期，與句意「逾期歸還」直接對應，故填入 deadline。"
+            "explanation": "The blank needs a noun as the object of the preposition past, naming the return due date. It matches the meaning \"returned late\" directly. The answer is deadline."
           },
           {
             "id": "ctw-r1-g6",
             "prefix": "t",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "此處需要定冠詞，用於片語 for the very first time（第一次），因為此為特定、獨一無二的「第一次」概念，須用 the 而非不定冠詞，故填入 the。"
+            "explanation": "The blank needs the definite article in the phrase for the very first time. This is a specific, unique \"first time\", so the is required rather than an indefinite article. The answer is the."
           },
           {
             "id": "ctw-r1-g7",
             "prefix": "fi",
             "completion": "rst",
             "blankLength": 3,
-            "explanationZh": "此處需要序數詞，與 very 搭配構成強調語氣的 very first time（真正的第一次），呼應段首提到的「首次逾期」政策差異，故填入 first。"
+            "explanation": "The blank needs an ordinal word. Together with very it forms the emphatic very first time (truly the first time), echoing the policy difference for a first late return mentioned at the start. The answer is first."
           },
           {
             "id": "ctw-r1-g8",
             "prefix": "n",
             "completion": "ow",
             "blankLength": 2,
-            "explanationZh": "此處需要副詞，表示與「以前」（than before）相對的「現在」，凸顯新政策生效後的當下情況，與句首 recently introduced 及 far more gently than before 形成時間對比，故填入 now。"
+            "explanation": "The blank needs an adverb meaning \"at present\", in contrast with \"before\" (than before). It highlights the situation once the new policy applies, and contrasts in time with recently introduced and far more gently than before. The answer is now."
           },
           {
             "id": "ctw-r1-g9",
             "prefix": "a",
             "completion": "n",
             "blankLength": 1,
-            "explanationZh": "此處需要不定冠詞，置於以母音開頭的形容詞 automatic 之前，依英文文法須用 an 而非 a，故填入 an。"
+            "explanation": "The blank needs an indefinite article before automatic, which begins with a vowel sound. English grammar requires an rather than a. The answer is an."
           },
           {
             "id": "ctw-r1-g10",
             "prefix": "par",
             "completion": "don",
             "blankLength": 3,
-            "explanationZh": "此處需要名詞，作為動詞 receives 的受詞，指學生獲得的處置結果。後文說明「fee simply disappears instead of being charged」，正是「被免除、獲得寬恕」之意，故填入 pardon（免罰／寬恕）。"
+            "explanation": "The blank needs a noun as the object of receives, naming what the student gets. The later text says the fee simply disappears instead of being charged, which means being excused or forgiven. The answer is pardon."
           }
         ],
         "sourceParagraph": "The campus library recently introduced a policy that treats a first late return far more gently than before. A student who brings a title back past its deadline for the very first time now receives an automatic pardon, since the fee simply disappears instead of being charged. This result gets logged quietly on the account, so staff can spot a pattern if it happens again. A second late return works differently: that same record gains a temporary hold, and no further items can be borrowed until the charge from that visit is settled."
@@ -274,70 +274,70 @@
             "prefix": "wor",
             "completion": "ker",
             "blankLength": 3,
-            "explanationZh": "前方主詞是「Each」,表示指涉單一個體,後面應接單數名詞「worker」(員工),與動詞 spends 的單數主詞一致,語意上呼應前句提到每位員工被訓練支援多個部門。"
+            "explanation": "The subject starts with Each, which refers to one individual, so a singular noun must follow. Worker agrees with the singular verb spends, and it matches the previous sentence about each worker being trained to support several departments."
           },
           {
             "id": "ctw-r2-g2",
             "prefix": "per",
             "completion": "iod",
             "blankLength": 3,
-            "explanationZh": "「a short ___」需要一個可被 short 修飾的單數名詞,「period」(一段時間)符合語意,表示員工花一小段時間學習任務,且與後面的動名詞 learning 銜接自然。"
+            "explanation": "The phrase a short ___ needs a singular noun that short can modify. Period (a length of time) fits the meaning of a worker spending a short time learning tasks, and it connects naturally to the following gerund learning."
           },
           {
             "id": "ctw-r2-g3",
             "prefix": "ta",
             "completion": "sks",
             "blankLength": 3,
-            "explanationZh": "動詞 learning 之後需要受詞,「tasks」(任務、工作項目)符合語境,指員工在不同部門學習的具體工作內容,且與前後複數用法一致。"
+            "explanation": "The verb learning needs an object. Tasks fits the context, meaning the specific work a worker learns in different departments, and it agrees with the plural usage around it."
           },
           {
             "id": "ctw-r2-g4",
             "prefix": "sec",
             "completion": "tion",
             "blankLength": 4,
-            "explanationZh": "「in a different ___」需要單數名詞作介系詞受詞,「section」(部門、區域)符合語意,呼應前句提到的 department,表示員工在不同區域學習任務。"
+            "explanation": "The phrase in a different ___ needs a singular noun as the object of the preposition. Section (area of a workplace) fits and echoes the department mentioned earlier: the worker learns tasks in a different area."
           },
           {
             "id": "ctw-r2-g5",
             "prefix": "rota",
             "completion": "ting",
             "blankLength": 4,
-            "explanationZh": "「before ___ to another area」中 before 為介系詞,後面須接動名詞,「rotating」(輪調)符合語法與語意,表示學習完後接著輪調到另一個區域。"
+            "explanation": "In before ___ to another area, before is a preposition, so a gerund must follow. Rotating (moving between jobs) fits grammar and meaning: after learning, the worker rotates to another area."
           },
           {
             "id": "ctw-r2-g6",
             "prefix": "ano",
             "completion": "ther",
             "blankLength": 4,
-            "explanationZh": "「to ___ area completely」需要限定詞修飾單數名詞 area,「another」(另一個)符合語意,表示員工完全輪調到另一個不同的工作區域。"
+            "explanation": "The phrase to ___ area completely needs a determiner for the singular noun area. Another fits the meaning: the worker moves completely to a different work area."
           },
           {
             "id": "ctw-r2-g7",
             "prefix": "compl",
             "completion": "etely",
             "blankLength": 5,
-            "explanationZh": "「another area ___」需要副詞修飾整個輪調動作,「completely」(完全地)符合語意,強調員工是完全轉換到新的區域而非部分兼顧原區域。"
+            "explanation": "The phrase another area ___ needs an adverb modifying the whole act of rotating. Completely emphasizes a full move to the new area, not a partial split with the old one."
           },
           {
             "id": "ctw-r2-g8",
             "prefix": "rota",
             "completion": "tion",
             "blankLength": 4,
-            "explanationZh": "句首「A ___ of this kind」需要單數名詞作主詞,「rotation」(輪調制度)呼應前文描述的員工輪流學習不同部門任務的做法,並與後面單數動詞 guarantees 一致。"
+            "explanation": "The sentence-opening A ___ of this kind needs a singular noun as subject. Rotation (a job-rotation system) echoes the earlier description of workers taking turns learning different departments' tasks, and agrees with the singular verb guarantees."
           },
           {
             "id": "ctw-r2-g9",
             "prefix": "th",
             "completion": "is",
             "blankLength": 2,
-            "explanationZh": "「of ___ kind」需要指示詞修飾 kind,「this」(這種)符合語意,指涉前文剛描述過的輪調方式,屬於指示代名詞的典型用法。"
+            "explanation": "The phrase of ___ kind needs a demonstrative before kind. This (this kind) fits the meaning and refers to the rotation method just described, a typical use of a demonstrative."
           },
           {
             "id": "ctw-r2-g10",
             "prefix": "guara",
             "completion": "ntees",
             "blankLength": 5,
-            "explanationZh": "主詞「A rotation of this kind」為單數,動詞須用第三人稱單數形式,「guarantees」(保證)符合語法,且語意上表示這種輪調制度確保總有人能代班。"
+            "explanation": "The subject A rotation of this kind is singular, so the verb needs its third-person singular form. Guarantees is grammatical, and it means this rotation system ensures someone can always cover for others."
           }
         ],
         "sourceParagraph": "Many retail stores now train employees to work in more than one department instead of just one fixed role. Each worker spends a short period learning tasks in a different section before rotating to another area completely. A rotation of this kind guarantees that someone besides the regular person can always cover a shift when a coworker is sick or away. Managers publish the upcoming schedule roughly seven days ahead, so every employee already knows which assignment they will support next."
@@ -373,7 +373,7 @@
             ],
             "correctOptionId": "o2",
             "skill": "purpose",
-            "explanationZh": "網頁重點在說明每月導覽團的時間與報名流程，提及的會員方案、courthouse整修關閉、餐廳推薦等內容原文並未提及。"
+            "explanation": "The page is mainly about the times and sign-up process for the monthly tour. The membership packages, courthouse renovation closure and restaurant recommendations are not mentioned in the text."
           },
           {
             "id": "dl-r1-q2",
@@ -398,7 +398,7 @@
             ],
             "correctOptionId": "o1",
             "skill": "detail",
-            "explanationZh": "原文明確寫出集合地點為old courthouse steps，其餘地點皆未在原文中出現。"
+            "explanation": "The text clearly gives the meeting place as the old courthouse steps. The other places do not appear in the text."
           },
           {
             "id": "dl-r1-q3",
@@ -423,7 +423,7 @@
             ],
             "correctOptionId": "o2",
             "skill": "inference",
-            "explanationZh": "原文提到spots fill quickly during the summer months，暗示夏季名額可能在報名截止前額滿；提及活動取消、擴大人數、移至室內的選項原文皆無根據。"
+            "explanation": "The text says spots fill quickly during the summer months, which suggests summer places may be full before the sign-up deadline. Nothing in the text supports cancellation, a larger group or moving indoors."
           }
         ]
       },
@@ -456,7 +456,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "purpose",
-            "explanationZh": "Mia說明沙發配送再度延誤，並提供新的到貨時段供Jordan選擇；她並未要求Jordan自行取貨、抱怨公司，也未取消訂單。"
+            "explanation": "Mia says the couch delivery has been delayed again and gives new delivery time slots for Jordan to choose from. She does not ask Jordan to pick it up himself, complain about the company, or cancel the order."
           },
           {
             "id": "dl-r2-q2",
@@ -481,7 +481,7 @@
             ],
             "correctOptionId": "o3",
             "skill": "detail",
-            "explanationZh": "對話中明確提到公司提供Thursday between 1 and 4 pm或Saturday morning兩個選項。"
+            "explanation": "The conversation clearly says the company offers Thursday between 1 and 4 pm or Saturday morning."
           },
           {
             "id": "dl-r2-q3",
@@ -506,7 +506,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "inference",
-            "explanationZh": "Jordan提到That's the third time，可推知這已是本次配送第三度延誤，其餘選項原文並未提及。"
+            "explanation": "Jordan says That's the third time, so we can infer the delivery has already been delayed several times. The other options are not mentioned in the text."
           }
         ]
       },
@@ -539,7 +539,7 @@
             ],
             "correctOptionId": "o3",
             "skill": "purpose",
-            "explanationZh": "海報邀請居民本週末協助清潔社區公園，並未提及會員申請、公園整修關閉或中心營業時間變更。"
+            "explanation": "The poster invites residents to help clean up the community park this weekend. It does not mention membership applications, a park closure for renovation, or a change in the center's hours."
           },
           {
             "id": "dl-r3-q2",
@@ -564,7 +564,7 @@
             ],
             "correctOptionId": "o2",
             "skill": "detail",
-            "explanationZh": "原文寫明Gloves and trash bags provided on site，其餘物品原文皆未提到。"
+            "explanation": "The text says Gloves and trash bags provided on site. The other items are not mentioned."
           },
           {
             "id": "dl-r3-q3",
@@ -589,7 +589,7 @@
             ],
             "correctOptionId": "o3",
             "skill": "inference",
-            "explanationZh": "原文提到「or just show up Saturday morning」，暗示不需事先報名也能參加。會員資格、提前一週報名、年齡限制原文皆未提及，屬無根據的推論。"
+            "explanation": "The text says \"or just show up Saturday morning\", implying you can take part without signing up in advance. Membership, a week's notice and age limits are not mentioned, so those inferences have no support."
           }
         ]
       }
@@ -625,7 +625,7 @@
             ],
             "correctOptionId": "o2",
             "skill": "main_idea",
-            "explanationZh": "全文說明判斷力如何隨著一天推移而逐漸減弱，此為文章核心主旨，其餘選項僅涉及次要或非重點內容。"
+            "explanation": "The whole passage explains how judgment gradually weakens as the day goes on, which is its central idea. The other options cover only minor or unimportant points."
           },
           {
             "id": "ap-r1-q2",
@@ -650,7 +650,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "vocabulary",
-            "explanationZh": "cumulative指效果隨時間逐漸累積疊加，而非單次、突然或可被單一動作逆轉，符合上下文描述決定持續累積的意涵。"
+            "explanation": "Cumulative means effects build up gradually over time, not one-time, sudden, or reversible by a single action. This fits the context of decisions steadily piling up."
           },
           {
             "id": "ap-r1-q3",
@@ -675,7 +675,7 @@
             ],
             "correctOptionId": "o3",
             "skill": "inference",
-            "explanationZh": "文章指出經過多次選擇後判斷力下降，經理為求盡快結束會議而同意請求，可推知其判斷力已因先前決定而受影響。"
+            "explanation": "The passage says judgment declines after many choices. A manager who agrees to a request just to end a meeting has therefore probably had their judgment affected by earlier decisions."
           },
           {
             "id": "ap-r1-q4",
@@ -700,7 +700,7 @@
             ],
             "correctOptionId": "o1",
             "skill": "organization",
-            "explanationZh": "文章先描述一天中累積的大量小決定，再說明它們如何逐漸導致判斷力下降，呈現因果鋪陳的組織方式。"
+            "explanation": "The passage first describes the many small decisions made during a day, then explains how they gradually lead to weaker judgment. This is a cause-and-effect organization."
           },
           {
             "id": "ap-r1-q5",
@@ -725,7 +725,7 @@
             ],
             "correctOptionId": "o3",
             "skill": "purpose",
-            "explanationZh": "作者舉出安排休息時段的職場為例，說明這是根據前述現象所採取的實際因應做法。"
+            "explanation": "The author gives workplaces that schedule rest periods as an example, showing a practical response based on the phenomenon described earlier."
           }
         ]
       }
@@ -830,70 +830,70 @@
             "prefix": "tr",
             "completion": "ee",
             "blankLength": 2,
-            "explanationZh": "前一句已提到 planners 種植的是 shade trees，本句要指稱其中「一棵樹」擋住陽光，故單數主詞須填 tree，與後面单数動詞 blocks 一致。"
+            "explanation": "The previous sentence mentions that planners planted shade trees. This sentence refers to one of those trees blocking the sun, so the singular subject must be tree, agreeing with the singular verb blocks."
           },
           {
             "id": "ctw-lo1-g2",
             "prefix": "dir",
             "completion": "ect",
             "blankLength": 3,
-            "explanationZh": "句意是樹擋住「直射」的陽光才會在地面形成陰影降溫，所以要用 direct 修飾 sun，表示未經遮蔽、直接照射的陽光。"
+            "explanation": "The sentence means the tree blocks direct sunlight, which creates shade and cools the ground. So direct modifies sun, meaning sunlight that shines straight down without cover."
           },
           {
             "id": "ctw-lo1-g3",
             "prefix": "fr",
             "completion": "om",
             "blankLength": 2,
-            "explanationZh": "此處為固定搭配 block A from Ving，表示「阻止陽光照到地面」，故填 from，銜接後面的動名詞 hitting。"
+            "explanation": "This is the fixed pattern block A from Ving, meaning to stop sunlight from reaching the ground. So the answer is from, which leads into the gerund hitting."
           },
           {
             "id": "ctw-lo1-g4",
             "prefix": "t",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "ground 指的是樹下那塊特定的地面（人行道路面），屬於上文已界定的特定對象，故須用定冠詞 the，而非泛指的 a。"
+            "explanation": "Ground refers to the specific ground under the tree (the sidewalk surface), something already identified earlier, so the definite article the is needed rather than the general a."
           },
           {
             "id": "ctw-lo1-g5",
             "prefix": "be",
             "completion": "low",
             "blankLength": 3,
-            "explanationZh": "樹遮蔭的位置是在樹「下方」的地面，below 表示位於樹冠之下，符合前句樹擋住陽光落在地面的空間關係。"
+            "explanation": "The tree shades the ground below it. Below means under the tree's canopy, which fits the spatial relationship of the tree blocking sunlight from the ground."
           },
           {
             "id": "ctw-lo1-g6",
             "prefix": "Wor",
             "completion": "kers",
             "blankLength": 4,
-            "explanationZh": "本句新引入执行檢查工作的人，作句子主詞，且與後面動詞 check（無第三人稱單數 s）搭配，故用複數名詞 Workers。"
+            "explanation": "This sentence introduces the people who do the checking as its subject. Because the later verb check has no third-person -s, a plural noun is needed, so Workers."
           },
           {
             "id": "ctw-lo1-g7",
             "prefix": "ch",
             "completion": "eck",
             "blankLength": 3,
-            "explanationZh": "主詞 Workers 為複數，動詞不加 s，且語意是工人「檢查」路面溫度，故填 check，與 often 副詞搭配的一般現在式動詞。"
+            "explanation": "The subject Workers is plural, so the verb takes no -s. The meaning is that workers check the pavement temperature, so the answer is check, a present-tense verb used with the adverb often."
           },
           {
             "id": "ctw-lo1-g8",
             "prefix": "sur",
             "completion": "face",
             "blankLength": 4,
-            "explanationZh": "工人測量的是路面（人行道）表層的溫度，而非空氣溫度，故用 surface temperature 表示「表面溫度」。"
+            "explanation": "The workers measure the temperature of the pavement surface, not the air temperature, so surface temperature is used to mean the temperature of the surface."
           },
           {
             "id": "ctw-lo1-g9",
             "prefix": "aro",
             "completion": "und",
             "blankLength": 3,
-            "explanationZh": "此處表示檢查的時間大約在中午，並非精確時刻，故用 around noon 表示「大約中午時分」。"
+            "explanation": "This gives the checking time as approximately noon, not an exact moment. So around noon means about midday."
           },
           {
             "id": "ctw-lo1-g10",
             "prefix": "o",
             "completion": "n",
             "blankLength": 1,
-            "explanationZh": "on a hot day 是固定的時間介系詞搭配，表示「在炎熱的一天」，用 on 銜接特定的一天。"
+            "explanation": "On a hot day is a fixed time-preposition phrase meaning during a hot day. On is used with a specific day."
           }
         ],
         "sourceParagraph": "City planners often plant shade trees along busy sidewalks to help cool hot pavement. A tree blocks direct sun from hitting the ground below it. Workers often check the surface temperature around noon on a hot day. One with a wider canopy can cool a longer stretch of sidewalk. This simple method lowers cost while keeping streets more pleasant to walk on. Many towns now choose trees that grow quickly so shade arrives sooner."
@@ -929,7 +929,7 @@
             ],
             "correctOptionId": "o1",
             "skill": "detail",
-            "explanationZh": "時刻表清楚列出Walk-In Hours為Tuesday與Thursday，且註明無需預約。"
+            "explanation": "The schedule clearly lists Walk-In Hours as Tuesday and Thursday and states that no appointment is needed."
           },
           {
             "id": "dl-lo1-q2",
@@ -954,7 +954,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "inference",
-            "explanationZh": "流感疫苗僅在Monday與Wednesday下午提供，Tuesday並無此服務，故需改期前往。"
+            "explanation": "Flu shots are offered only on Monday and Wednesday afternoons, and there is no such service on Tuesday, so the patient should come back on another day."
           }
         ]
       },
@@ -987,7 +987,7 @@
             ],
             "correctOptionId": "o3",
             "skill": "detail",
-            "explanationZh": "收據列出Ceramic Glaze - Clear (1 jar)價格為$9.00，其餘金額對應其他品項。"
+            "explanation": "The receipt lists Ceramic Glaze - Clear (1 jar) at $9.00. The other amounts match other items."
           },
           {
             "id": "dl-lo2-q2",
@@ -1012,7 +1012,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "purpose",
-            "explanationZh": "收據列出各項購買品項、數量與價格，並註明取貨時應付總額，故此文件的主要目的是記錄消費明細與應付款項，而非說明保管政策、廣告折扣或退款事宜。"
+            "explanation": "The receipt lists each item bought with quantity and price and states the total due at pickup. So its main purpose is to record the purchases and amount due, not to explain a holding policy, advertise a discount, or confirm a refund."
           }
         ]
       }
@@ -1048,7 +1048,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "detail",
-            "explanationZh": "原文提到特定木材becoming harder to find，導致成本上升，其餘原因（家具需求、進口法規、工匠短缺）原文皆未提及。"
+            "explanation": "The text says certain woods are becoming harder to find, which raises costs. The other causes (furniture demand, import rules, a shortage of craftspeople) are not mentioned."
           },
           {
             "id": "ap-lo1-q2",
@@ -1073,7 +1073,7 @@
             ],
             "correctOptionId": "o2",
             "skill": "vocabulary",
-            "explanationZh": "abandoned在此指嘗試失敗後被放棄，而非經多輪測試改良、降價出售或通報主管機關。"
+            "explanation": "Abandoned here means given up after an attempt failed. It does not mean refined through more testing, sold at a discount, or reported to regulators."
           },
           {
             "id": "ap-lo1-q3",
@@ -1098,7 +1098,7 @@
             ],
             "correctOptionId": "o2",
             "skill": "inference",
-            "explanationZh": "原文指出通過測試才會被視為成功，可推知未通過音色比較的樂器通常不會上市銷售。"
+            "explanation": "The text says an instrument is considered successful only if it passes the test, so we can infer an instrument that fails the sound comparison is usually not released for sale."
           },
           {
             "id": "ap-lo1-q4",
@@ -1123,7 +1123,7 @@
             ],
             "correctOptionId": "o2",
             "skill": "organization",
-            "explanationZh": "文章先介紹材質轉變，再說明如何測試音色是否合格，最後解釋成本為何促成此轉變，屬於先陳述現象、再解釋原因與驗證方式的組織方式。"
+            "explanation": "The passage first introduces the change in materials, then explains how tone is tested for acceptability, and finally explains why cost drove the change. It states the phenomenon first, then gives the cause and the way it is verified."
           },
           {
             "id": "ap-lo1-q5",
@@ -1148,7 +1148,7 @@
             ],
             "correctOptionId": "o1",
             "skill": "purpose",
-            "explanationZh": "作者提及與純木製樂器比較音色，用意在說明工匠如何確保改變材質後仍保留傳統音色品質。"
+            "explanation": "The author mentions comparing tone with fully wooden instruments to show how makers keep the traditional sound quality after changing materials."
           }
         ]
       }
@@ -1253,70 +1253,70 @@
             "prefix": "ear",
             "completion": "lier",
             "blankLength": 4,
-            "explanationZh": "此處填 earlier 修飾 clicks（點擊行為),表示「較早期的點擊」，並與後文 subsequent（後續的）建立時間對比，說明系統之所以能被早期行為左右，正是因為那些點擊發生在「較早」的時間點。"
+            "explanation": "Earlier modifies clicks, meaning clicks made earlier. It sets up a time contrast with the later subsequent, explaining that the system can be swayed by early behavior because those clicks happened earlier."
           },
           {
             "id": "ctw-up1-g2",
             "prefix": "ca",
             "completion": "rry",
             "blankLength": 3,
-            "explanationZh": "主詞 earlier clicks 為複數，需搭配動詞原形 carry（而非 carries）以符合主動詞一致；carry heavy influence 意為「帶有強大影響力」，銜接後面 inside the underlying system。"
+            "explanation": "The subject earlier clicks is plural, so the base form carry (not carries) is needed for agreement. Carry heavy influence means have strong influence, leading into inside the underlying system."
           },
           {
             "id": "ctw-up1-g3",
             "prefix": "infl",
             "completion": "uence",
             "blankLength": 5,
-            "explanationZh": "influence 作為 carry 的受詞（carry heavy influence），指「早期點擊在系統內部具有的影響力」，是整句「早期行為主導後續推薦」論點的關鍵名詞。"
+            "explanation": "Influence is the object of carry (carry heavy influence), meaning the power early clicks have inside the system. It is the key noun in the claim that early behavior dominates later recommendations."
           },
           {
             "id": "ctw-up1-g4",
             "prefix": "t",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "the 為定冠詞，用於修飾後面特定且前文已暗示的名詞 underlying system（推薦引擎背後運作的系統），指涉前一句提到的 recommendation engines，故需用定冠詞而非不定冠詞。"
+            "explanation": "The is the definite article before the specific noun underlying system (the system behind the recommendation engines), which the previous sentence already implies. So the definite article is needed, not an indefinite one."
           },
           {
             "id": "ctw-up1-g5",
             "prefix": "sys",
             "completion": "tem",
             "blankLength": 3,
-            "explanationZh": "system 承接 the underlying，構成 the underlying system（底層運作的系統），呼應上一句 recommendation engines 背後的運作機制，是本句主要討論的對象。"
+            "explanation": "System follows the underlying to form the underlying system, the system working underneath. It echoes the mechanism behind the recommendation engines in the previous sentence, the main thing this sentence discusses."
           },
           {
             "id": "ctw-up1-g6",
             "prefix": "han",
             "completion": "dful",
             "blankLength": 4,
-            "explanationZh": "handful 與 a...of 搭配構成片語 a handful of initial choices（少數幾個最初的選擇），強調只需極少數的早期選擇即可產生長期影響，符合全文「少量早期行為造成大範圍偏移」的論點。"
+            "explanation": "Handful pairs with a...of to form the phrase a handful of initial choices (a very small number of early choices). It stresses that very few early choices can have long-term effects, matching the passage's claim that a small number of early actions cause a wide shift."
           },
           {
             "id": "ctw-up1-g7",
             "prefix": "ini",
             "completion": "tial",
             "blankLength": 4,
-            "explanationZh": "initial 修飾 choices，意為「最初的選擇」，與前句 earlier clicks 語意呼應，同時與後文 subsequent suggestions 形成時間先後對比。"
+            "explanation": "Initial modifies choices, meaning the earliest choices. It echoes earlier clicks in the previous sentence and contrasts in time with the later subsequent suggestions."
           },
           {
             "id": "ctw-up1-g8",
             "prefix": "of",
             "completion": "ten",
             "blankLength": 3,
-            "explanationZh": "often 為副詞，修飾動詞 steers，表示「常常主導、影響」後續數月的建議內容，說明此現象並非偶發，而是具有一定頻率的普遍模式。"
+            "explanation": "Often is an adverb modifying steers, meaning frequently directs the following months of suggestions. It shows this is not an occasional event but a fairly common pattern."
           },
           {
             "id": "ctw-up1-g9",
             "prefix": "mon",
             "completion": "ths",
             "blankLength": 3,
-            "explanationZh": "months 作為 steers 的受詞核心（months of subsequent suggestions），表示最初的選擇會左右「數個月」的後續推薦內容，凸顯影響時間之長。"
+            "explanation": "Months is the core object of steers (months of subsequent suggestions), meaning the earliest choices shape several months of later recommendations. It highlights how long the influence lasts."
           },
           {
             "id": "ctw-up1-g10",
             "prefix": "subse",
             "completion": "quent",
             "blankLength": 5,
-            "explanationZh": "subsequent 修飾 suggestions，意為「後續的建議」，與前文 earlier clicks、initial choices 形成時間對比，說明早期行為如何持續影響之後的推薦結果。"
+            "explanation": "Subsequent modifies suggestions, meaning later suggestions. It contrasts in time with earlier clicks and initial choices, showing how early behavior keeps affecting later recommendations."
           }
         ],
         "sourceParagraph": "Digital media platforms increasingly rely on recommendation engines that quietly reshape what each user later encounters online. Because earlier clicks carry heavy influence inside the underlying system, a handful of initial choices often steers months of subsequent suggestions. Once this pattern takes hold, recommended options increasingly converge toward a single narrow category rather than reflecting broader interests. Consequently, unfamiliar genres and unexpected viewpoints surface far less often, even when a viewer might have genuinely valued them."
@@ -1352,7 +1352,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "detail",
-            "explanationZh": "發票標明為42-passenger coach，其餘數字皆未出現於原文。"
+            "explanation": "The invoice states a 42-passenger coach. The other numbers do not appear in the text."
           },
           {
             "id": "dl-up1-q2",
@@ -1377,7 +1377,7 @@
             ],
             "correctOptionId": "o3",
             "skill": "detail",
-            "explanationZh": "發票中Route Fee旁註明為mountain pass surcharge，其餘選項原文並未提及。"
+            "explanation": "The invoice notes next to Route Fee that it is a mountain pass surcharge. The other options are not mentioned in the text."
           },
           {
             "id": "dl-up1-q3",
@@ -1402,7 +1402,7 @@
             ],
             "correctOptionId": "o1",
             "skill": "inference",
-            "explanationZh": "發票在Driver Gratuity旁標註optional，可推知此費用並非強制支付。"
+            "explanation": "The invoice marks Driver Gratuity as optional, so we can infer this charge is not mandatory."
           }
         ]
       }
@@ -1438,7 +1438,7 @@
             ],
             "correctOptionId": "o3",
             "skill": "detail",
-            "explanationZh": "原文明確指出，每月提撥的準備金與utilities、staff wages等日常營運費用分開處理，以便長期累積用於重大維修。"
+            "explanation": "The text clearly says the monthly reserve contribution is handled separately from routine operating costs such as utilities and staff wages, so it can build up over time for major repairs."
           },
           {
             "id": "ap-up1-q2",
@@ -1463,7 +1463,7 @@
             ],
             "correctOptionId": "o2",
             "skill": "vocabulary",
-            "explanationZh": "Proponents在文中與批評者critics相對，指支持此制度安排的人，而非反對者或新住戶。"
+            "explanation": "In the text, proponents contrasts with critics, meaning people who support this arrangement. It does not mean opponents or new residents."
           },
           {
             "id": "ap-up1-q3",
@@ -1488,7 +1488,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "inference",
-            "explanationZh": "文章指出儲備金可避免sudden, disruptive assessment；若缺乏此基金，重大維修恐需一次性向住戶收取費用。"
+            "explanation": "The passage says the reserve avoids a sudden, disruptive assessment. Without the fund, major repairs would probably require a one-time charge to residents."
           },
           {
             "id": "ap-up1-q4",
@@ -1513,7 +1513,7 @@
             ],
             "correctOptionId": "o1",
             "skill": "organization",
-            "explanationZh": "文章先提出對此制度的批評，接著提出支持者的反駁論點，呈現先陳述異議再回應的組織方式。"
+            "explanation": "The passage first raises criticism of the system, then gives supporters' counterargument. It states the objection and then responds to it."
           },
           {
             "id": "ap-up1-q5",
@@ -1538,7 +1538,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "purpose",
-            "explanationZh": "全文旨在說明住宅合作社如何透過共同儲備金分攤建物維護成本，而非比較租金或建議制度轉換。"
+            "explanation": "The whole passage explains how housing cooperatives share building maintenance costs through a common reserve fund. It does not compare rents or recommend converting buildings."
           }
         ]
       }

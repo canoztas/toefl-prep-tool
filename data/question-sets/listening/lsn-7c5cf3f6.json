@@ -120,7 +120,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "對方問「有沒有多的筆可以借」，正確回應是直接答應並遞出筆。拒絕交談的選項答非所問；道謝的選項像是收到幫助後的回應，而非借出前的回覆；提到已繳交的選項則與借筆情境無關。"
+        "explanation": "The speaker asks to borrow a spare pen, so the right reply is to agree and hand one over. The reply refusing to talk does not answer the question. The thanking reply fits after receiving help, not before lending. The reply about turning something in has nothing to do with borrowing a pen."
       },
       {
         "id": "lcr-r2",
@@ -155,7 +155,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "主管告知印表機碳粉又用完了，合理回應是承諾訂購新的碳粉匣處理問題。恭喜升遷的選項語氣完全不搭；改期會議與簽收送貨單的選項都與碳粉短缺無關，屬答非所問。"
+        "explanation": "The manager says the printer is out of toner, so a sensible reply promises to order a new cartridge. The congratulations reply has the wrong tone. Rescheduling the meeting and signing the delivery form are unrelated to the toner shortage."
       },
       {
         "id": "lcr-r3",
@@ -190,7 +190,7 @@
         ],
         "correctOptionId": "b",
         "skill": "function",
-        "explanationZh": "對方主動提議幫忙澆花圃，得體的回應是感謝這份好意。借錢、公車時間、已修好籬笆等選項都答非所問，與澆水提議無關。"
+        "explanation": "The speaker offers to water the garden plot, so a polite reply thanks them for the kindness. The replies about lending money, the bus time, and a fixed fence all ignore the offer."
       },
       {
         "id": "lcr-r4",
@@ -225,7 +225,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "對方請求重新確認讀數，合適回應是答應立刻查看。樣本送達、清洗玻璃器材、報告截止日等選項都與重新檢查讀數的請求無關，均非恰當回覆。"
+        "explanation": "The speaker asks for the reading to be rechecked, so a fitting reply agrees to look right away. The replies about the samples arriving, cleaning glassware, and the report deadline have nothing to do with rechecking the reading."
       },
       {
         "id": "lcr-r5",
@@ -260,7 +260,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "使用者反映裝置整晚都充不了電，合理建議是換一條充電線試試。帳戶驗證完成、更新成功、寄發帳單等選項都與充電問題無關，屬答非所問。"
+        "explanation": "The user says the device won't charge overnight, so the sensible suggestion is to try a different cable. Account verification, a successful update, and sending an invoice are unrelated to the charging problem."
       },
       {
         "id": "lcr-r6",
@@ -295,7 +295,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "對方邀請一起去看新展覽，得體回應是欣然答應並詢問開放時間。取消導覽、已繳會費、遺失識別證等選項皆與邀約看展無關，答非所問。"
+        "explanation": "The speaker invites the listener to see the new exhibit, so a polite reply happily accepts and asks when it is open. Cancelling the tour, paying the membership fee, and losing a badge are unrelated to the invitation."
       },
       {
         "id": "lcr-r7",
@@ -330,7 +330,7 @@
         ],
         "correctOptionId": "b",
         "skill": "function",
-        "explanationZh": "對方提醒別忘了明天的療程，合宜回應是致謝並確認會準時到場。藥物已備好、繳完停車費、候診室重新開放等選項都與提醒赴約無關，答非所問。"
+        "explanation": "The speaker reminds the listener about tomorrow's session, so a fitting reply thanks them and confirms arriving on time. The prescription being ready, the parking fee, and the waiting room reopening have nothing to do with the reminder."
       },
       {
         "id": "lcr-r8",
@@ -365,7 +365,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "列車長告知座位已改為12B，得體回應是表示會前往新座位，顯示聽懂這是座位變更的通知。餐車開放時間、尚未拿到座位、初次搭乘臥鋪等選項都沒有回應「座位改到12B」這項具體內容，屬答非所問。"
+        "explanation": "The conductor says the seat has changed to 12B, so a polite reply says the passenger will move to the new seat, showing they understood the change. The dining car hours, not having a seat number, and a first sleeper trip do not respond to the seat change."
       },
       {
         "id": "lcr-r9",
@@ -400,7 +400,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "對方詢問這張照片的年代，合理回應是表示會查閱捐贈紀錄。信件已編目、相框需換玻璃、檔案館幾點關門等選項都沒有回答照片年代的提問，答非所問。"
+        "explanation": "The speaker asks when the photo is from, so a sensible reply says the donation records will be checked. The replies about cataloged letters, a frame needing glass, and the archive's closing time do not answer the question about the photo's date."
       },
       {
         "id": "lcr-r10",
@@ -435,7 +435,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "室友詢問咖啡是不是用完了，合適回應是確認並表示會再買。房租到期日、洗好碗盤、鄰居搬走等選項均與咖啡用完與否無關，屬答非所問。"
+        "explanation": "The roommate asks whether the coffee ran out, so a fitting reply confirms it and says more will be bought. The rent due date, washed dishes, and neighbors moving out are unrelated to the coffee."
       }
     ],
     "conversations": [
@@ -520,7 +520,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "住宿生表示每週那個時間都有讀書會，所以週二晚上無法配合，故答案為此項。工作、外出、已有其他志工班次等選項原文皆未提及，均為干擾。"
+            "explanation": "The resident says he has a weekly study group at that time, so Tuesday evenings do not work, and this is the answer. Working, being out of town, and having another volunteer shift are not mentioned."
           },
           {
             "id": "conv-r1-q2",
@@ -545,7 +545,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "協調員說只要本人來就好，會在第一天訓練，代表不需要額外攜帶物品。簽署同意書、學生證、傳單影本等選項原文都未提到，屬於干擾。"
+            "explanation": "The coordinator says he only needs to show up, since training happens on the first day, so he needs to bring nothing. A signed form, a student ID, and a copy of the flyer are not mentioned."
           }
         ]
       },
@@ -630,7 +630,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "借用者說用到週四之前，符合限額三天內，故正確答案為此項。原文並未提到一整週、僅一天或整學期，其餘選項均為干擾。"
+            "explanation": "The borrower says he will keep the camera through Thursday, which fits the three-day limit, so this is the answer. A full week, just one day, and the whole semester are not mentioned."
           },
           {
             "id": "conv-r2-q2",
@@ -655,7 +655,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "技術員說明每台相機歸還前都要檢查才能登記入庫，所以必須親自交回櫃檯。原文未提到還書箱只收筆電和平板、箱子故障或要送到別棟大樓，均為干擾。"
+            "explanation": "The technician explains that every camera must be inspected before it is logged back in, so it has to be handed over at the desk. The drop box accepting only laptops and tablets, being broken, or another building are not mentioned."
           }
         ]
       },
@@ -740,7 +740,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "研究者詢問能不能拍幾張比較脆弱的頁面，故答案為此項。原文未提到外借整箱信件過夜、影印或用筆電謄寫，均為干擾選項。"
+            "explanation": "The researcher asks whether she can photograph some of the more fragile pages, so this is the answer. Borrowing a box of letters overnight, photocopying, and transcribing on a laptop are not mentioned."
           },
           {
             "id": "conv-r3-q2",
@@ -765,7 +765,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "助理表示只要用架子而不是用手拿著就可以，此為拍照的條件。原文未要求全程戴手套、限拍五頁或先取得館長同意，均為干擾。"
+            "explanation": "The assistant says it is fine as long as a stand is used instead of holding the pages by hand, which is the condition for photographing. Wearing gloves throughout, a five-page limit, and the head archivist's approval are not mentioned."
           }
         ]
       }
@@ -809,7 +809,7 @@
             ],
             "correctOptionId": "a",
             "skill": "gist",
-            "explanationZh": "公告說明媒體實驗室的開放與關閉時間都提早一小時，故答案為此項。提到全天開放、週末完全不開放、只在下午開放的選項，原文皆未提及，均為干擾選項。"
+            "explanation": "The announcement says the media lab will both open and close one hour earlier, so this is the answer. Opening all day, closing on weekends, and opening only in the afternoon are not mentioned."
           },
           {
             "id": "ann-r1-q2",
@@ -834,7 +834,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告提到歸還設備的新期限是六點整，不再是七點，故答案為此項。七點、八點、九點等選項與原文不符，均為干擾。"
+            "explanation": "The announcement says the new deadline for returning equipment is six o'clock instead of seven, so this is the answer. Seven, eight, and nine o'clock do not match."
           }
         ]
       },
@@ -876,7 +876,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "公告說明失物招領處就在服務台過去一點，靠近販賣機，故答案為此項。演講廳內、東側樓梯旁、二樓電梯附近等選項原文皆未提及，均為干擾。"
+            "explanation": "The announcement says the lost and found is just past the information desk, near the vending machines, so this is the answer. Inside the lecture hall, by the east stairwell, and near the second-floor elevators are not mentioned."
           },
           {
             "id": "ann-r2-q2",
@@ -901,7 +901,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "公告提到走廊暫時封閉是因為要清潔地板，故答案為此項。施工、消防演習、設備運送等選項原文未提到，均為干擾。"
+            "explanation": "The announcement says the hallway is temporarily closed for floor cleaning, so this is the answer. Construction, a fire drill, and an equipment delivery are not mentioned."
           }
         ]
       },
@@ -943,7 +943,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "公告說明插座打烊時會被檢查並關閉，所以裝置不能整晚充電，故答案為此項。過熱、房間鎖起來、電費太高等選項原文皆未提及，均為干擾。"
+            "explanation": "The announcement says the outlets are checked and switched off at closing, so devices cannot charge overnight. Overheating, a locked room, and a high electricity bill are not mentioned."
           },
           {
             "id": "ann-r3-q2",
@@ -968,7 +968,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "公告提到借用的設備就算專案還沒做完，也要在週五五點前歸還，故答案為此項。等專案完成、學期末、週一早上等選項與原文不符，均為干擾。"
+            "explanation": "The announcement says borrowed equipment must be returned by five on Friday even if the project is not finished, so this is the answer. Waiting until the project is done, the end of the semester, and Monday morning do not match."
           }
         ]
       }
@@ -1012,7 +1012,7 @@
             ],
             "correctOptionId": "a",
             "skill": "gist",
-            "explanationZh": "本篇主要說明肌肉痠痛如何產生，以及身體如何透過訓練逐漸適應，故答案為此項。原文並未主張乳酸造成長期損傷、討論飲食或說明專業選手很少痠痛，均為干擾。"
+            "explanation": "The talk is mainly about how muscle soreness arises and how the body gradually adapts through training, so this is the answer. The talk does not claim lactic acid causes lasting damage, discuss diet, or say professionals rarely get sore."
           },
           {
             "id": "talk-r1-q2",
@@ -1037,7 +1037,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "講者說明痠痛來自修復過程本身，而不是殘留的化學物質，故答案為此項。乳酸堆積、脫水、伸展不當造成發炎等選項原文明確否定或未提及，均為干擾。"
+            "explanation": "The lecturer explains that soreness comes from the repair process itself, not from leftover chemicals, so this is the answer. Lactic acid buildup is explicitly denied, and dehydration or poor stretching causing inflammation is not mentioned."
           },
           {
             "id": "talk-r1-q3",
@@ -1062,7 +1062,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "講者說明：逐漸增加運動強度能讓肌肉在每次訓練之間累積的損傷維持輕微、可控，因此答案是提到損傷可控可管理的選項。提到略過恢復時間就能增加耐力的選項，忽略了原文強調的恢復過程；提到讓乳酸有時間從肌肉組織完全消散的選項，與原文明確澄清「痠痛並非乳酸堆積所致」相矛盾；提到避免訓練枯燥乏味的選項，原文完全未提及，皆為干擾項。"
+            "explanation": "The lecturer says increasing intensity gradually keeps the damage built up between sessions mild and manageable, so the option about manageable damage is correct. The option about skipping recovery ignores the talk's emphasis on recovery. The option about letting lactic acid dissipate contradicts the clarification that soreness is not from lactic acid. Avoiding boredom is not mentioned."
           },
           {
             "id": "talk-r1-q4",
@@ -1087,7 +1087,7 @@
             ],
             "correctOptionId": "b",
             "skill": "inference",
-            "explanationZh": "講者提到跳太快太猛，損傷可能嚴重到恢復時間拉長，也更容易讓人氣餒放棄，可推知驟然加大強度風險較高，故答案為此項。其餘選項與原文邏輯相反或無根據，均為干擾。"
+            "explanation": "The lecturer says jumping ahead too fast can cause damage severe enough to lengthen recovery and make people give up, so we can infer that a sudden jump is riskier. The other options reverse the talk's logic or have no support."
           }
         ]
       }
@@ -1129,7 +1129,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "客服人員為貨件延誤致歉，得體回應是詢問新的到貨時間，顯示理解這是關於貨件延遲的通知。要求退款針對的是商品損壞、店面營業時間、已親自取貨等選項均與「貨件延誤」無關，屬答非所問。"
+        "explanation": "The agent apologizes for the late shipment, so a polite reply asks about the new delivery date, showing the listener understood it was about a delay. The refund for the item, picking up in person, and the store's closing time are unrelated to the delay."
       },
       {
         "id": "lcr-lo2",
@@ -1164,7 +1164,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "對方詢問冷凍庫警報是否響過，合理回應是報告整晚狀況正常。樣本已貼標籤、儲藏室已上鎖、報告截止日等選項均未回答警報是否響起，屬答非所問。"
+        "explanation": "The speaker asks whether the freezer alarm went off, so a sensible reply reports that everything stayed normal overnight. The labeled samples, the locked storage room, and the report deadline do not say whether the alarm sounded."
       },
       {
         "id": "lcr-lo3",
@@ -1199,7 +1199,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "老師主動提議下一批一起入窯燒製，得體回應是詢問該批何時入窯，顯示聽懂「fire」是指燒窯排程。釉料未乾、尚未選色、轆轤需換皮帶等選項均與這項燒窯排程提議無關，屬答非所問。"
+        "explanation": "The teacher offers to fire the piece in the next batch, so a polite reply asks when that batch goes in, showing the listener understood \"fire\" means kiln scheduling. The glaze drying, an unchosen color, and the wheel belt are unrelated to this offer."
       },
       {
         "id": "lcr-lo4",
@@ -1234,7 +1234,7 @@
         ],
         "correctOptionId": "b",
         "skill": "function",
-        "explanationZh": "調度員告知轉乘的巴士會晚幾分鐘，合適回應是表示會在候車處等候。車票漲價、上錯車、航廈幾點關閉等選項均與轉乘延遲的告知無關，答非所問。"
+        "explanation": "The dispatcher says the connecting bus is a few minutes late, so a fitting reply says the traveler will wait at the gate. The ticket price rising, boarding the wrong bus, and the terminal closing time are unrelated to the delay notice."
       },
       {
         "id": "lcr-lo5",
@@ -1269,7 +1269,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "家人提議今晚要不要分一份披薩，合宜回應是答應並提議口味。鑰匙放在哪裡、已寄出包裹、圖書館幾點關門等選項皆與分享披薩的提議無關，答非所問。"
+        "explanation": "A family member suggests splitting a pizza tonight, so a fitting reply agrees and suggests a topping. The location of the keys, a mailed package, and the library's closing time are unrelated to sharing a pizza."
       }
     ],
     "conversations": [
@@ -1354,7 +1354,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "志工說明請願書是要求市政府資助新的垃圾桶和長椅，故答案為此項。禁止車輛進入公園、延長開放時間、增設停車場等選項原文皆未提及，均為干擾。"
+            "explanation": "The volunteer explains that the petition asks the city to fund new trash bins and benches, so this is the answer. A car ban in the park, longer hours, and a new parking lot are not mentioned, so they are distractors."
           },
           {
             "id": "conv-lo1-q2",
@@ -1379,7 +1379,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "志工表示會把訪客的電子郵件加入名單，開會前幾天會提醒，故答案為此項。公佈欄、致電辦公室、報紙等選項原文未提到，均為干擾。"
+            "explanation": "The volunteer says the visitor's email will be added to the list and a reminder sent a few days before the meeting, so this is the answer. A bulletin board, calling the office, and the newspaper are not mentioned."
           }
         ]
       },
@@ -1464,7 +1464,7 @@
             ],
             "correctOptionId": "c",
             "skill": "function",
-            "explanationZh": "技術員請客人聊聊今天早上的狀況，目的是為了檢查音量，故答案為此項。並非為了讓他放鬆、填補時間或測試備用麥克風，這些原文都未提及，均為干擾。"
+            "explanation": "The technician asks the guest to talk about his morning in order to check the sound levels, so this is the answer. Helping him relax, filling time, and testing a backup microphone are not mentioned."
           },
           {
             "id": "conv-lo2-q2",
@@ -1489,7 +1489,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "技術員建議講話時稍微側向麥克風，故答案為此項。原文未提到放慢語速、換椅子或降低音量，均為干擾選項。"
+            "explanation": "The technician suggests turning slightly toward the microphone, so this is the answer. Speaking more slowly, changing chairs, and lowering his voice are not mentioned."
           }
         ]
       }
@@ -1533,7 +1533,7 @@
             ],
             "correctOptionId": "b",
             "skill": "gist",
-            "explanationZh": "公告說明辯論社在上週末的地區賽奪得第一名，故答案為此項。全國賽第二名、全勤獎、設備補助等選項原文皆未提及，均為干擾。"
+            "explanation": "The announcement says the debate club won first place at last weekend's regional tournament, so this is the answer. Second place at a national tournament, a perfect attendance award, and an equipment grant are not mentioned."
           },
           {
             "id": "ann-lo1-q2",
@@ -1558,7 +1558,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "公告提到慶祝活動是這週五下午，就在前廳，故答案為此項。週一早上禮堂、週五晚上餐廳、週六辯論社教室等選項與原文不符，均為干擾。"
+            "explanation": "The announcement says the celebration is this Friday afternoon in the front hallway, so this is the answer. Monday morning in the auditorium, Friday evening in the cafeteria, and Saturday in the debate classroom do not match."
           }
         ]
       },
@@ -1600,7 +1600,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "公告說明時間延後是為了配合大多數學生前來詢問的時段，故答案為此項。人手不足、節省電費、大樓提早關門等選項原文皆未提及，均為干擾。"
+            "explanation": "The announcement says the hours are moving later to match when most students come in, so this is the answer. A staffing shortage, saving electricity, and the building closing early are not mentioned."
           },
           {
             "id": "ann-lo2-q2",
@@ -1625,7 +1625,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "公告提到十一點前若有緊急問題，請改聯絡主要的資訊室，故答案為此項。等到服務台開門、寄信等回覆、去圖書館技術角等選項與原文不符，均為干擾。"
+            "explanation": "The announcement says that for urgent issues before eleven, people should contact the main IT office, so this is the answer. Waiting for the help desk, waiting for an email reply, and visiting the library's tech corner do not match."
           }
         ]
       }
@@ -1668,7 +1668,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "對方詢問圖書館是否延長開放時間，合理回應是說明現在幾點打烊。印表機缺紙、已還書、電梯維修等選項都沒有回答開放時間是否延長，屬答非所問。"
+        "explanation": "The speaker asks whether the library extended its hours, so a fitting reply says it now closes at midnight. The printer being out of paper, returned books, and elevator repairs do not answer whether hours were extended."
       },
       {
         "id": "lcr-up2",
@@ -1703,7 +1703,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "對方詢問新的回收桶會放在哪裡，恰當回應是說明具體位置。許可費用調整、辦公室今日提早關門、會議改期等選項均與回收桶擺放地點無關，答非所問。"
+        "explanation": "The speaker asks where the new recycling bin is going, so a fitting reply gives a specific place. A permit fee change, the office closing early, and a rescheduled meeting have nothing to do with where the bin goes."
       },
       {
         "id": "lcr-up3",
@@ -1738,7 +1738,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "對方詢問鍵盤設定是否已同步，合理回應是確認兩台裝置已一致。電池續航力、已重設密碼、螢幕亮度等選項都與鍵盤設定同步與否無關，答非所問。"
+        "explanation": "The speaker asks whether the keyboard settings have synced, so a fitting reply confirms that both devices now match. Battery life, a password reset, and screen brightness are unrelated to syncing."
       },
       {
         "id": "lcr-up4",
@@ -1773,7 +1773,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "營養師建議在飲食計畫中加一些蛋白質，得體回應是表示同意並詢問建議。健身房關門時間、已跳過早餐、下次預約時間等選項均未回應這項飲食調整建議，答非所問。"
+        "explanation": "The dietitian suggests adding more protein to the plan, so a polite reply agrees and asks for suggestions. The gym's closing time, a skipped breakfast, and the next appointment do not respond to the diet suggestion."
       },
       {
         "id": "lcr-up5",
@@ -1808,7 +1808,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "對方詢問創立週年是否有傳統活動，合適回應是說明仍保留敲鐘的習俗。展覽週五重新開放、已掃描文件、雕像需清潔等選項均與週年傳統無關，屬答非所問。"
+        "explanation": "The speaker asks whether there is an anniversary tradition, so a fitting reply says the bell-ringing custom continues. The exhibit reopening, scanned documents, and a statue needing cleaning are unrelated to the anniversary tradition."
       }
     ],
     "conversations": [
@@ -1893,7 +1893,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "修復師說明傳統動物膠是可逆的，日後若需重新修復時可以還原，故選「日後修復若需更動，可以還原」。原文並未提及黏著力更持久、顏色更相配或價格更便宜，皆為干擾選項。"
+            "explanation": "The conservator explains that traditional hide glue is reversible, so it can be undone if the chair needs repair again later. Stronger bonding, a better color match, and a lower price are not mentioned, so they are distractors."
           },
           {
             "id": "conv-up1-q2",
@@ -1918,7 +1918,7 @@
             ],
             "correctOptionId": "c",
             "skill": "gist",
-            "explanationZh": "修復師指示先從各角度拍照，下週再規劃實際修復，故答案為此項。訂購替換木料、用溶劑清潔、測量尺寸等選項原文皆未提及，均為干擾。"
+            "explanation": "The conservator tells the intern to photograph the chair from every angle first and plan the actual repair next week, so this is the answer. Ordering replacement wood, cleaning with solvent, and measuring are not mentioned."
           }
         ]
       },
@@ -2003,7 +2003,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "幹部說明每個月開一次會，通常在第一個週四晚上，故答案為此項。每兩週、一年兩次、每週四等選項原文皆未提及，均為干擾。"
+            "explanation": "The officer says the association meets once a month, usually on the first Thursday evening, so this is the answer. Every other week, twice a year, and every Thursday are not mentioned."
           },
           {
             "id": "conv-up2-q2",
@@ -2028,7 +2028,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "幹部提到去年春天辦了溪邊的清理活動，還重新粉刷了社區公佈欄，故答案為此項。建遊樂場、重鋪停車場、種樹等選項原文未提到，均為干擾。"
+            "explanation": "The officer mentions last spring's cleanup along the creek, which also included repainting the community bulletin board, so this is the answer. Building a playground, repaving the parking lot, and planting trees are not mentioned."
           }
         ]
       }
@@ -2073,7 +2073,7 @@
             ],
             "correctOptionId": "b",
             "skill": "gist",
-            "explanationZh": "本篇主旨在說明窯內溫度與含氧量如何改變陶瓷釉的顏色，故正確答案為說明窯內溫度與含氧量如何改變釉色的選項。談論如何設計省能窯爐的選項、談論傳統上釉技術起源的選項，以及談論黏土成分如何影響陶器形狀與強度的選項，原文皆未提及，均為干擾。"
+            "explanation": "The talk is mainly about how temperature and oxygen in the kiln change the color of ceramic glaze, so the option saying this is correct. Designing an energy-efficient kiln, the origins of glazing, and how clay composition affects shape and strength are not mentioned."
           },
           {
             "id": "talk-up1-q2",
@@ -2098,7 +2098,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "講者指出氧化燒成中銅會產生柔和的綠色，故答案為此項。深紅色是還原燒成的結果，藍色、灰色原文未提及，均為干擾。"
+            "explanation": "The lecturer says copper gives a soft green in an oxidation firing, so this is the answer. Deep red comes from a reduction firing, and blue and gray are not mentioned."
           },
           {
             "id": "talk-up1-q3",
@@ -2123,7 +2123,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "講者說明陶藝師會先在小磚上測試新配方，是因為萬一產生非預期反應（如龜裂、起泡或顏色不對），損失的只是一塊測試磚，而不是整件完成品，故正確答案為說明測試磚可將風險限制在磚本身、不影響成品的選項。提到磚需事先正式核准的選項、提到窯室只能容納小磚的選項，以及提到用回收黏土做磚可省材料費的選項，原文均未提及，皆為干擾。"
+            "explanation": "The lecturer explains that if a new recipe reacts unexpectedly, such as cracking, bubbling, or the wrong color, only a tile is lost, not a finished piece, so the option about limiting the risk to the tile is correct. Official approval of tiles, a kiln that only fits small tiles, and saving money with recycled clay are not mentioned."
           },
           {
             "id": "talk-up1-q4",
@@ -2148,7 +2148,7 @@
             ],
             "correctOptionId": "b",
             "skill": "inference",
-            "explanationZh": "由同樣的銅在還原燒成中會變成深紅色而非綠色，可推知還原燒成會改變釉中金屬氧化物的反應方式。原文未提及需換用不同黏土、一定會產生裂損，也未提到還原燒成溫度較低，均為干擾選項。"
+            "explanation": "Since the same copper turns deep red instead of green in a reduction firing, we can infer that reduction firing changes how the glaze's metal oxides react. Switching clay bodies, a lower temperature, and always-damaged pieces are not mentioned."
           }
         ]
       },
@@ -2190,7 +2190,7 @@
             ],
             "correctOptionId": "b",
             "skill": "gist",
-            "explanationZh": "本篇主要說明流線型車頭如何降低空氣阻力，故答案為此項。原文未討論票價制定、高鐵發展史或供電方式，均為干擾。"
+            "explanation": "The talk is mainly about how a tapered nose reduces a train's air resistance, so this is the answer. Ticket pricing, the history of high-speed rail, and how trains are powered are not discussed."
           },
           {
             "id": "talk-up2-q2",
@@ -2215,7 +2215,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "講者提到空氣阻力大約隨速度的平方增加，故答案為此項。維持不變、隨速度下降、僅五百公里以上才有影響等選項與原文不符，均為干擾。"
+            "explanation": "The lecturer says air resistance rises roughly with the square of the speed, so this is the answer. Staying constant, decreasing with speed, or mattering only above five hundred kilometers per hour do not match."
           },
           {
             "id": "talk-up2-q3",
@@ -2240,7 +2240,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "講者說明兩列車交會時壓力驟變會產生巨大聲響，甚至讓車廂晃動，故答案為此項。減速、無感覺、密封車窗等選項原文皆未提及，均為干擾。"
+            "explanation": "The lecturer explains that when two trains pass, the sudden pressure change makes a loud pop and can shake the cars, so this is the answer. Slowing down, feeling nothing, and sealed windows are not mentioned."
           },
           {
             "id": "talk-up2-q4",
@@ -2265,7 +2265,7 @@
             ],
             "correctOptionId": "d",
             "skill": "inference",
-            "explanationZh": "由精心設計的車頭可省下可觀能源可推知方正設計的高速列車耗能較高，故答案為此項。無法超速、不需考慮空氣力學、阻力較小等選項與原文邏輯相反，均為干擾。"
+            "explanation": "Since a carefully designed nose saves considerable energy, we can infer that a boxier high-speed train uses more energy, so this is the answer. Being unable to speed up, ignoring aerodynamics, and having less drag contradict the logic of the talk."
           }
         ]
       },
@@ -2307,7 +2307,7 @@
             ],
             "correctOptionId": "b",
             "skill": "gist",
-            "explanationZh": "講者指出圖書館應同時提供開放與獨立空間，以滿足不同讀書需求，故答案為此項。原文並未主張獨立空間絕對優於開放空間、應完全取消小組讀書區，或噪音是唯一影響因素，均為干擾選項。"
+            "explanation": "The lecturer says libraries should offer both open and enclosed spaces to suit different study needs, so this is the answer. The talk does not claim enclosed spaces are always better, that group areas should be removed, or that noise is the only factor."
           },
           {
             "id": "talk-up3-q2",
@@ -2332,7 +2332,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "講者指出開放式共用桌設計容易產生更多干擾，故答案為此項。較長讀書時間、較少中斷、較不焦慮等描述屬於獨立空間的結果，而非開放空間，均為干擾。"
+            "explanation": "The lecturer says open shared tables tend to cause more distraction, so this is the answer. Longer sessions, fewer interruptions, and less anxiety describe enclosed spaces, not open ones."
           },
           {
             "id": "talk-up3-q3",
@@ -2357,7 +2357,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "講者說明獨立空間的學生比較不擔心被看到或被評價，故答案為此項。能自由交談、書籍較多、讀書時間較短等選項原文皆未提及，均為干擾。"
+            "explanation": "The lecturer says students in enclosed spaces worry less about being watched or judged, so this is the answer. Talking freely, having more books nearby, and studying less are not mentioned."
           },
           {
             "id": "talk-up3-q4",
@@ -2382,7 +2382,7 @@
             ],
             "correctOptionId": "d",
             "skill": "inference",
-            "explanationZh": "由只提供一種空間類型的圖書館，往往會讓相當一部分學生的需求無法被滿足可推知只有開放桌型空間會讓需要安靜空間的學生受影響，故答案為此項。其餘選項原文未支持，均為干擾。"
+            "explanation": "Since a library with only one type of space often leaves a sizable group of students underserved, we can infer that offering only open shared tables would leave out students who need quiet, enclosed space. The other options have no support in the talk."
           }
         ]
       }

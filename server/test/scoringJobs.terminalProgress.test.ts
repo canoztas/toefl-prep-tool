@@ -20,11 +20,11 @@ const report: ScoreReport = {
   taskType: "email",
   items: [{
     itemId: emailId, ownScore: 4, finalScore: 4, maxScore: 5, dimensions: [{ name: "mechanics", note: "solid" }],
-    deductions: [], reconciliationNote: "judges agreed", feedbackZh: "寫得不錯。",
+    deductions: [], reconciliationNote: "judges agreed", feedback: "Well written.",
   }],
 };
 
-function judgeReport(judge: "gemini" | "openai"): JudgeReport {
+function judgeReport(judge: "gemini" | "openai" | "claude" | "agy"): JudgeReport {
   return { judge, taskType: "email", items: [{ itemId: emailId, score: 4, dimensions: [{ name: "mechanics", score: 4, evidence: "clean" }], deductions: [] }] };
 }
 
@@ -36,7 +36,7 @@ function harness(jobId: string) {
   const repo = openSqliteStores();
   repo.createAttempt({ id: "att", kind: "writing", mode: "drill", setId: SET_ID, isRepeat: false });
   repo.createScoringJob({ id: jobId, attemptId: "att", taskType: "email", itemIds: [emailId] });
-  const judgeEssay = vi.fn(async (judge: "gemini" | "openai") => ({ report: judgeReport(judge), provider: judge === "gemini" ? "gemini-http" as const : "codex" as const }));
+  const judgeEssay = vi.fn(async (judge: "gemini" | "openai" | "claude" | "agy") => ({ report: judgeReport(judge), provider: judge === "gemini" ? "gemini-http" as const : "codex" as const }));
   const aggregate = vi.fn(async (_input: AggregateInput, options?: AggregateOptions) => {
     options?.onEvent?.({ state: "fallback", provider: "codex", fallbackFrom: "claude", failureKind: "quota" });
     options?.onEvent?.({ state: "running", provider: "codex", fallbackFrom: "claude" });
@@ -56,7 +56,7 @@ describe("a finished scoring job's progress", () => {
     await runScoringJob(h.deps, "job-done", { attemptId: "att", set, request });
 
     expect(h.repo.getScoringJob("job-done")!.status).toBe("done");
-    expect(h.progress()).toEqual({ judgesDone: expect.arrayContaining(["gemini", "openai"]), judgesFailed: [] });
+    expect(h.progress()).toEqual({ judges: ["gemini", "openai"], judgesDone: expect.arrayContaining(["gemini", "openai"]), judgesFailed: [] });
   });
 
   it("names no provider once the job has failed", async () => {

@@ -75,7 +75,7 @@ afterEach(() => {
   createdResponseDirs = [];
 });
 
-function makeSpeakingJudgeReport(taskType: "listen_repeat" | "interview", itemId: string, judgeName: "gemini" | "openai", score = 4): JudgeReport {
+function makeSpeakingJudgeReport(taskType: "listen_repeat" | "interview", itemId: string, judgeName: "gemini" | "openai" | "claude" | "agy", score = 4): JudgeReport {
   return {
     judge: judgeName, taskType,
     items: [{ itemId, score, dimensions: [{ name: "intelligibility", score, evidence: "clear audio" }], deductions: [] }],
@@ -88,7 +88,7 @@ function makeSpeakingScoreReport(taskType: "listen_repeat" | "interview", itemId
     items: [{
       itemId, ownScore: finalScore, finalScore, maxScore: 5,
       dimensions: [{ name: "intelligibility", note: "ok" }],
-      deductions: [], reconciliationNote: "agreed", feedbackZh: "表現不錯。",
+      deductions: [], reconciliationNote: "agreed", feedback: "A solid performance.",
     }],
   };
 }
@@ -98,7 +98,7 @@ function mockJudgesSucceed(
   taskType: "listen_repeat" | "interview",
   itemId: string,
 ): void {
-  ctx.judgeSpeaking.mockImplementation(async (judgeName: "gemini" | "openai") => ({
+  ctx.judgeSpeaking.mockImplementation(async (judgeName: "gemini" | "openai" | "claude" | "agy") => ({
     report: makeSpeakingJudgeReport(taskType, itemId, judgeName),
     mode: "audio" as const,
     provider: judgeName === "gemini" ? ("gemini-http" as const) : ("openai-http" as const),
@@ -808,7 +808,7 @@ describe("score-job handoff coordination", () => {
     let releaseBlockingJob!: () => void;
     const blockingGate = new Promise<void>((resolve) => { releaseBlockingJob = resolve; });
     judgeSpeaking.mockImplementation(async (
-      judgeName: "gemini" | "openai",
+      judgeName: "gemini" | "openai" | "claude" | "agy",
       input: { taskType: "listen_repeat" | "interview"; items: { itemId: string }[] },
     ) => {
       await blockingGate;
@@ -827,7 +827,7 @@ describe("score-job handoff coordination", () => {
         items: input.items.map((it) => ({
           itemId: it.itemId, ownScore: 4, finalScore: 4, maxScore: 5,
           dimensions: [{ name: "intelligibility", note: "ok" }],
-          deductions: [], reconciliationNote: "agreed", feedbackZh: "表現不錯。",
+          deductions: [], reconciliationNote: "agreed", feedback: "A solid performance.",
         })),
       },
       provider: "claude" as const,
@@ -1172,9 +1172,14 @@ describe("an automatic retry_wait schedule", () => {
 describe("scheduler resilience", () => {
   it("an unexpected synchronous throw while processing one due job does not abort the pass for other due jobs, and the call still resolves", async () => {
     let readSetCalls = 0;
+    // Armed after the two admissions, so the throw lands on the due pass's first read of the Set.
+    let armed = false;
     const throwingReadSet = (id: string) => {
       readSetCalls += 1;
-      if (readSetCalls === 1) throw new Error("simulated unexpected failure reading the set");
+      if (armed) {
+        armed = false;
+        throw new Error("simulated unexpected failure reading the set");
+      }
       return realSetStore.readSet(id);
     };
     const { recovery, repo: r, hearRecording, advance } = buildHarness({ setStore: { readSet: throwingReadSet } });
@@ -1192,6 +1197,8 @@ describe("scheduler resilience", () => {
     advance(15_000);
     hearRecording.mockResolvedValue({ transcript: "recovered", deliveryReport: flatDeliveryReport });
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    readSetCalls = 0;
+    armed = true;
     await expect(recovery.runDueAndReconcile()).resolves.toBeUndefined();
     errorSpy.mockRestore();
 

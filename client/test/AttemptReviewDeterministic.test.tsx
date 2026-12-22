@@ -75,9 +75,9 @@ function readingDetail(over: Partial<AttemptDetailVM> = {}): AttemptDetailVM {
     bandStatus: { status: "not-applicable", reason: "drill" },
     activeJobs: [],
     deterministicReview: [
-      { itemId: "g1", taskType: "complete_words", correct: true, key: "th", explanationZh: "月份。" },
-      { itemId: "g2", taskType: "complete_words", correct: false, key: "avel", explanationZh: "礫石。" },
-      { itemId: "q1", taskType: "daily_life", correct: false, key: "b", explanationZh: "她想搭便車。" },
+      { itemId: "g1", taskType: "complete_words", correct: true, key: "th", explanation: "A month." },
+      { itemId: "g2", taskType: "complete_words", correct: false, key: "avel", explanation: "Gravel." },
+      { itemId: "q1", taskType: "daily_life", correct: false, key: "b", explanation: "She wants a ride." },
     ],
     ...over,
   };
@@ -119,7 +119,7 @@ describe("a completed Reading Attempt", () => {
     expect(row).toHaveTextContent("Your Response: A. To sell a bicycle");
     expect(row).toHaveTextContent("Key: B. To ask for a ride");
     expect(within(row).getByText("Incorrect")).toBeInTheDocument();
-    expect(within(row).getByText("她想搭便車。")).toHaveAttribute("lang", "zh-Hant");
+    expect(within(row).getByText("She wants a ride.")).not.toHaveAttribute("lang", "zh-Hant");
     expect(row.querySelector("details")).toHaveAttribute("open");
   });
 
@@ -156,7 +156,7 @@ describe("a Reading Simulation still in progress", () => {
     expect(row).not.toHaveTextContent("Why does Mia write?");
     expect(row).not.toHaveTextContent("Key:");
     expect(screen.queryByText(/To ask for a ride|To cancel a meeting|To book a room/)).toBeNull();
-    expect(screen.queryByText("她想搭便車。")).toBeNull();
+    expect(screen.queryByText("She wants a ride.")).toBeNull();
     expect(screen.getByText(/appear once this Attempt is complete/)).toBeInTheDocument();
     expect(screen.queryByText(/its Set could not be read/)).toBeNull();
   });
@@ -278,7 +278,7 @@ describe("a discarded Reading Simulation", () => {
     // The option the User picked is theirs to see; the key (B) is not.
     expect(screen.getByTestId("item-q1")).toHaveTextContent("Your Response: A. To sell a bicycle");
     expect(screen.queryByText(/To ask for a ride/)).toBeNull();
-    expect(screen.queryByText("她想搭便車。")).toBeNull();
+    expect(screen.queryByText("She wants a ride.")).toBeNull();
   });
 });
 
@@ -339,12 +339,12 @@ function textsDetail(over: Partial<AttemptDetailVM> = {}): AttemptDetailVM {
       scored("q3", "academic_passage", false, MCQ_UNANSWERED_SENTINEL),
     ],
     deterministicReview: [
-      { itemId: "g1", taskType: "complete_words", correct: true, key: "th", explanationZh: "月份。" },
-      { itemId: "g2", taskType: "complete_words", correct: false, key: "avel", explanationZh: "礫石。" },
-      { itemId: "g3", taskType: "complete_words", correct: false, key: "ove", explanationZh: "移除。" },
-      { itemId: "q1", taskType: "daily_life", correct: false, key: "b", explanationZh: "她想搭便車。" },
-      { itemId: "q2", taskType: "academic_passage", correct: true, key: "p2", explanationZh: "沉積物。" },
-      { itemId: "q3", taskType: "academic_passage", correct: false, key: "r0", explanationZh: "水壩。" },
+      { itemId: "g1", taskType: "complete_words", correct: true, key: "th", explanation: "A month." },
+      { itemId: "g2", taskType: "complete_words", correct: false, key: "avel", explanation: "Gravel." },
+      { itemId: "g3", taskType: "complete_words", correct: false, key: "ove", explanation: "To remove." },
+      { itemId: "q1", taskType: "daily_life", correct: false, key: "b", explanation: "She wants a ride." },
+      { itemId: "q2", taskType: "academic_passage", correct: true, key: "p2", explanation: "Sediment." },
+      { itemId: "q3", taskType: "academic_passage", correct: false, key: "r0", explanation: "A dam." },
     ],
     ...over,
   });
@@ -407,7 +407,7 @@ describe("a completed Reading Attempt's Stimuli", () => {
     expect(within(group(right)).getAllByRole("radio")).toHaveLength(4);
     expect(within(right).getByRole("radio", { name: "To cancel a meeting" })).toBeChecked();
     expect(group(right)).toHaveTextContent(/To cancel a meeting.*Key/);
-    expect(within(right).getByText("沉積物。")).toBeInTheDocument();
+    expect(within(right).getByText("Sediment.")).toBeInTheDocument();
 
     const none = screen.getByTestId("item-q3");
     expect(none).toHaveTextContent("Your Response: No Response");
@@ -503,10 +503,10 @@ function listeningDetail(over: Partial<AttemptDetailVM> = {}): AttemptDetailVM {
     deterministicReview: [
       // The server never sends a transcript for a Listen and Choose a Response; one is here to show
       // it would not be drawn if it did.
-      { itemId: "lc-1", taskType: "listen_choose", correct: false, key: "l1", explanationZh: "室友詢問咖啡。", transcript: "Did we run out of coffee?" },
-      { itemId: "lc-2", taskType: "listen_choose", correct: true, key: "m3", explanationZh: "回應邀請。" },
-      { itemId: "cq1", taskType: "conversation", correct: false, key: "o2", explanationZh: "學生想搭便車。", transcript: "student: Could I get a ride?\nclerk: Sure." },
-      { itemId: "aq1", taskType: "announcement", correct: true, key: "a4", explanationZh: "電梯關閉。", transcript: "The east elevator is closed." },
+      { itemId: "lc-1", taskType: "listen_choose", correct: false, key: "l1", explanation: "The roommate asks about coffee.", transcript: "Did we run out of coffee?" },
+      { itemId: "lc-2", taskType: "listen_choose", correct: true, key: "m3", explanation: "It responds to the invitation." },
+      { itemId: "cq1", taskType: "conversation", correct: false, key: "o2", explanation: "The student wants a ride.", transcript: "student: Could I get a ride?\nclerk: Sure." },
+      { itemId: "aq1", taskType: "announcement", correct: true, key: "a4", explanation: "The elevator is closed.", transcript: "The east elevator is closed." },
     ],
     ...over,
   };
@@ -612,7 +612,7 @@ describe("an unfinished or discarded Drill's scored Items", () => {
       expect(q1).toHaveTextContent("Why does Mia write?");
       expect(q1).toHaveTextContent("Key: B. To ask for a ride");
       expect(within(within(q1).getByRole("radiogroup", { name: "Options" })).getAllByRole("radio")).toHaveLength(4);
-      expect(within(q1).getByText("她想搭便車。")).toBeInTheDocument();
+      expect(within(q1).getByText("She wants a ride.")).toBeInTheDocument();
       // The text it was asked about, and the filled-in passage, as a completed review shows them.
       expect(within(screen.getByRole("region", { name: "Text-message chain" })).getByText("The text")).toBeInTheDocument();
       expect(screen.getByTestId("gap-g2")).toHaveTextContent("Item 2: grass Incorrect The word is gravel");
@@ -620,7 +620,7 @@ describe("an unfinished or discarded Drill's scored Items", () => {
       // The passage nobody checked: no text, no stem, no key, no Explanation, no options.
       const academic = screen.getByRole("region", { name: "Beavers as engineers" });
       expect(within(academic).queryByText("The passage")).toBeNull();
-      expect(academic).not.toHaveTextContent(/What do the ponds store\?|Key:|沉積物。|水壩。/);
+      expect(academic).not.toHaveTextContent(/What do the ponds store\?|Key:|Sediment.|A dam./);
       expect(within(academic).queryByRole("radiogroup")).toBeNull();
       // The review is there, so the page does not say it is withheld.
       expect(screen.queryByText(/appear once this Attempt is complete|so its key and Explanations are not shown/)).toBeNull();
@@ -809,7 +809,7 @@ describe("an Attempt's marks, as the server sends them", () => {
       attempt: { ...readingDetail().attempt, kind: "listening", mode: "simulation", setId: "lsn-1", status: "completed" },
       items: [scored("cq1", "conversation", false, "o1")],
       bandStatus: { status: "incomplete", unscored: [], absent: [] },
-      deterministicReview: [{ itemId: "cq1", taskType: "conversation", correct: false, key: "o2", explanationZh: "他要拿包裹。" }],
+      deterministicReview: [{ itemId: "cq1", taskType: "conversation", correct: false, key: "o2", explanation: "He is picking up a package." }],
     });
     expect(within(screen.getByTestId("item-cq1")).getByText("Incorrect")).toBeInTheDocument();
     expect(screen.getAllByText(/0 of 1 correct/).length).toBeGreaterThan(0);

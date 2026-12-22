@@ -102,70 +102,70 @@
             "prefix": "de",
             "completion": "sks",
             "blankLength": 3,
-            "explanationZh": "此句主詞須為可調整、讓使用者變換姿勢的辦公家具,並與其後動詞「let」的複數形式一致,同時呼應全文主題「人體工學辦公設計」,因此應填入複數名詞「desks」(辦公桌)。"
+            "explanation": "The subject must be adjustable office furniture that lets users change posture, agreeing with the plural verb let and matching the topic of ergonomic office design. So the plural noun desks is needed."
           },
           {
             "id": "ctw-r1-g2",
             "prefix": "wor",
             "completion": "kers",
             "blankLength": 4,
-            "explanationZh": "動詞「let」之後需要受詞,指的是使用辦公桌、必須在坐姿與站姿間切換的人,呼應前文提及要保護的對象「employee health」,故填入「workers」。"
+            "explanation": "The verb let needs an object: the people using the desks who switch between sitting and standing. It echoes employee health, the thing being protected, so the answer is workers."
           },
           {
             "id": "ctw-r1-g3",
             "prefix": "bet",
             "completion": "ween",
             "blankLength": 4,
-            "explanationZh": "「switch between A and B」為固定搭配,意指「在兩者之間切換」,後方接著並列的動名詞「sitting」與「standing」,故此處須填入介系詞「between」。"
+            "explanation": "Switch between A and B is a fixed pattern meaning change back and forth between two things. It is followed by the parallel gerunds sitting and standing, so the preposition between is needed."
           },
           {
             "id": "ctw-r1-g4",
             "prefix": "a",
             "completion": "nd",
             "blankLength": 2,
-            "explanationZh": "承接「between sitting ___ standing」,需要對等連接詞連接兩個並列的動名詞「sitting」與「standing」,因此填入「and」。"
+            "explanation": "After between sitting ___ standing, a coordinating conjunction is needed to join the parallel gerunds sitting and standing, so the answer is and."
           },
           {
             "id": "ctw-r1-g5",
             "prefix": "throu",
             "completion": "ghout",
             "blankLength": 5,
-            "explanationZh": "此處修飾後方的「the day」,「throughout the day」表示「整天之中持續」,符合文意描述員工在一整天工作期間不斷切換坐站姿勢,故填入「throughout」。"
+            "explanation": "This modifies the day: throughout the day means continuously during the whole day, matching workers changing posture all through their working hours. So the answer is throughout."
           },
           {
             "id": "ctw-r1-g6",
             "prefix": "d",
             "completion": "ay",
             "blankLength": 2,
-            "explanationZh": "承接介系詞片語「throughout the ___」,需搭配名詞組成固定用語「throughout the day」(整天之中),指員工整個工作日皆在變換姿勢,故填入「day」。"
+            "explanation": "After the preposition phrase throughout the ___, a noun is needed to form the fixed phrase throughout the day, meaning workers change posture the whole workday. So the answer is day."
           },
           {
             "id": "ctw-r1-g7",
             "prefix": "str",
             "completion": "ain",
             "blankLength": 3,
-            "explanationZh": "此字為動名詞「reducing」的受詞,指因久坐或姿勢不良對身體造成的壓力與緊繃,呼應全文主旨「預防職業傷害」,故填入「strain」。"
+            "explanation": "This is the object of the gerund reducing, meaning the stress and tension on the body from sitting too long or poor posture. It matches the passage's theme of preventing workplace injury, so the answer is strain."
           },
           {
             "id": "ctw-r1-g8",
             "prefix": "t",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "「strain on ___ wrists」後方接的是特定身體部位清單,依英文文法須以定冠詞「the」限定「wrists, neck, and lower back」這組部位,故填入「the」。"
+            "explanation": "A specific list of body parts follows strain on ___ wrists, so grammar requires the definite article the to limit the group wrists, neck, and lower back."
           },
           {
             "id": "ctw-r1-g9",
             "prefix": "ne",
             "completion": "ck",
             "blankLength": 2,
-            "explanationZh": "此處為身體部位並列清單「wrists, ___, and lower back」中的一項,依文意應填入人體部位「neck」(頸部),呼應前文提及久坐姿勢對頸部造成的負擔。"
+            "explanation": "This is one item in the list of body parts wrists, ___, and lower back. By meaning it is neck, echoing the earlier mention of the strain that sitting puts on the neck."
           },
           {
             "id": "ctw-r1-g10",
             "prefix": "lo",
             "completion": "wer",
             "blankLength": 3,
-            "explanationZh": "承接「neck, and ___ back」,「lower back」為固定用語,指「下背部」,並與段落後文提到的「lumbar support(腰部支撐)」相呼應,故填入「lower」。"
+            "explanation": "After neck, and ___ back, lower back is a fixed phrase for the lower part of the back. It also echoes lumbar support (support for the lower back) later in the paragraph, so the answer is lower."
           }
         ],
         "sourceParagraph": "Ergonomic office design has become a major priority for companies seeking to protect employee health and prevent workplace injuries. Adjustable desks let workers switch between sitting and standing throughout the day, reducing strain on the wrists, neck, and lower back. A poor office layout instead traps staff in cramped, fixed postures, and injury rates increase sharply within months. Chairs with lumbar support, screens set at eye level, and keyboard trays angled correctly all lower the physical toll of desk work. Companies that adopt this equipment report fewer medical claims and steadier attendance among staff."
@@ -266,70 +266,70 @@
             "prefix": "lo",
             "completion": "cal",
             "blankLength": 3,
-            "explanationZh": "此處指城市各自擁有的「當地/在地」時間，與後文因各城鎮採用不同 local time 而造成混亂、最終促成 international agreement 統一標準形成對照，故填 local 最符合語境。"
+            "explanation": "This means each city's own local time. It contrasts with the later confusion from towns using different local time and the eventual international agreement that created a single standard, so local fits best."
           },
           {
             "id": "ctw-r2-g2",
             "prefix": "disr",
             "completion": "upted",
             "blankLength": 5,
-            "explanationZh": "主詞為「Confusing local clocks」，需要及物動詞說明其對後面「transport schedules」造成的影響，disrupted（打亂）正確呈現時區混亂導致交通時刻表受干擾的因果關係。"
+            "explanation": "The subject is Confusing local clocks, which needs a transitive verb describing its effect on the transport schedules. Disrupted (threw into disorder) correctly shows time-zone confusion upsetting travel schedules."
           },
           {
             "id": "ctw-r2-g3",
             "prefix": "sche",
             "completion": "dules",
             "blankLength": 5,
-            "explanationZh": "動詞 disrupted 之後需要受詞，指出被打亂的對象，schedules（時刻表）與後句 railway timetables 前後呼應，語意一致。"
+            "explanation": "After the verb disrupted, an object naming what was disrupted is needed. Schedules echoes the next sentence's railway timetables and fits the meaning."
           },
           {
             "id": "ctw-r2-g4",
             "prefix": "trav",
             "completion": "elers",
             "blankLength": 5,
-            "explanationZh": "whenever 子句需要一個能夠「crossed between towns」的主詞，travelers（旅客）與後文 helped travelers avoid missed connections 指涉同一群受時區混亂影響的人。"
+            "explanation": "The whenever clause needs a subject who crossed between towns. Travelers refers to the same people affected by the time confusion as in the later helped travelers avoid missed connections."
           },
           {
             "id": "ctw-r2-g5",
             "prefix": "bet",
             "completion": "ween",
             "blankLength": 4,
-            "explanationZh": "動詞 crossed 之後需要介係詞表示「在……之間」移動，between towns 表達旅客往返於不同城鎮之間，符合語境與慣用搭配。"
+            "explanation": "After crossed, a preposition meaning between is needed to show movement between places. Between towns shows travelers going back and forth between different towns, a normal pairing."
           },
           {
             "id": "ctw-r2-g6",
             "prefix": "th",
             "completion": "at",
             "blankLength": 2,
-            "explanationZh": "towns 之後需要關係代名詞引導修飾子句 each followed a different time，that 作為限定用法的關係代名詞是文法上正確的選擇。"
+            "explanation": "After towns, a relative pronoun is needed to introduce the clause each followed a different time. That is the grammatically correct restrictive relative pronoun."
           },
           {
             "id": "ctw-r2-g7",
             "prefix": "foll",
             "completion": "owed",
             "blankLength": 4,
-            "explanationZh": "關係子句主詞為 each（指每個城鎮），需要動詞說明其所「採用」的時間，followed a different time 呼應前句提到各城鎮時間不一致所造成的混亂。"
+            "explanation": "The subject of the relative clause is each (each town), so a verb is needed to say which time it followed. Followed a different time echoes the previous sentence's confusion from towns keeping different times."
           },
           {
             "id": "ctw-r2-g8",
             "prefix": "diff",
             "completion": "erent",
             "blankLength": 5,
-            "explanationZh": "a __ time 需要形容詞說明時間的性質，different（不同的）呼應前句提到城鎮之間時間各異、造成交通銜接混亂的主旨。"
+            "explanation": "A ___ time needs an adjective describing the time. Different echoes the earlier point that towns kept different times, causing confusing connections."
           },
           {
             "id": "ctw-r2-g9",
             "prefix": "Dur",
             "completion": "ing",
             "blankLength": 3,
-            "explanationZh": "句首需要介係詞引導時間狀語 the late nineteenth century，說明改革者達成共識的歷史時期，During 表示「在……期間」，文法正確。"
+            "explanation": "The sentence needs a preposition introducing the time phrase the late nineteenth century, the historical period when reformers reached agreement. During means in the course of, which is grammatically correct."
           },
           {
             "id": "ctw-r2-g10",
             "prefix": "la",
             "completion": "te",
             "blankLength": 2,
-            "explanationZh": "nineteenth century 前需要形容詞限定其具體階段，late（晚期的）指出時區標準化改革發生於十九世紀晚期。"
+            "explanation": "Before nineteenth century, an adjective is needed to name the specific stage. Late indicates that the time-zone standardization reforms took place in the late nineteenth century."
           }
         ],
         "sourceParagraph": "Cities once kept their own local time by watching the sun and adjusting clocks slightly from one town to the next. Confusing local clocks disrupted transport schedules whenever travelers crossed between towns that each followed a different time. During the late nineteenth century, reformers finally agreed on standard boundaries for each time zone across the world. This international agreement made railway timetables far easier to plan and helped travelers avoid missed connections in busy stations."
@@ -365,7 +365,7 @@
             ],
             "correctOptionId": "b",
             "skill": "purpose",
-            "explanationZh": "通知明確寫出「Saturday morning volunteer sign-up now open」及集合時間地點,目的是招募本週六上午的公園清潔志工,並非感謝過去活動、宣布公園整修或販售園藝器材,故其餘選項均無根據。"
+            "explanation": "The notice clearly says Saturday morning volunteer sign-up now open and gives the meeting time and place. Its purpose is to recruit park cleanup volunteers for this Saturday morning, not to thank past volunteers, announce renovations or sell gardening equipment, so the other options have no support."
           },
           {
             "id": "dl-r1-q2",
@@ -390,7 +390,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告寫明「Gloves and bags provided on site」,清楚說明現場提供的是手套與垃圾袋;點心是清潔後才供應,舊衣與包頭鞋是志工需自備事項,並非現場發放物品,會員資格則完全未提及。"
+            "explanation": "The notice says Gloves and bags provided on site, clearly stating that gloves and trash bags are supplied. Snacks come only after the cleanup, old clothes and closed-toe shoes are things volunteers must bring themselves, and membership is not mentioned at all."
           }
         ]
       },
@@ -423,7 +423,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "時刻表註記寫明「A new station stop was added midweek at Fernbrook Junction」,並在該站旁標示「(new stop)」,可知新增停靠站為Fernbrook Junction,其餘車站原本皆已存在。"
+            "explanation": "The timetable note says A new station stop was added midweek at Fernbrook Junction, and marks that stop (new stop). So the newly added stop is Fernbrook Junction, and the other stations already existed."
           },
           {
             "id": "dl-r2-q2",
@@ -448,7 +448,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "表末說明「Weekend departure times have shifted later to allow for the added stop」,顯示發車時間延後是為了讓列車有時間停靠新增站點,並非施工延誤、縮短車程,平日班表也未取消。"
+            "explanation": "The end of the table says Weekend departure times have shifted later to allow for the added stop, so departures were delayed to give the train time for the new stop, not because of construction delays or a shorter trip, and weekday service was not cancelled."
           },
           {
             "id": "dl-r2-q3",
@@ -473,7 +473,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "表末明確寫出「Weekday timetable unchanged」,代表平日時刻表維持不變,並未延後、公告延遲或新增Fernbrook停靠站,這些變動僅適用於週末班表。"
+            "explanation": "The end of the table clearly says Weekday timetable unchanged, meaning the weekday schedule stays the same. It is not delayed, to be announced, or given the Fernbrook stop; those changes apply only to the weekend schedule."
           }
         ]
       },
@@ -506,7 +506,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "頁面寫道「The budgeting app now adds spending alerts that notify you when a category nears its monthly limit」,說明新功能是類別預算即將超支時發出提醒,並非週報信件、訂閱折扣或自動轉帳儲蓄。"
+            "explanation": "The page says The budgeting app now adds spending alerts that notify you when a category nears its monthly limit, so the new feature is a warning when a category budget is about to be exceeded, not a weekly email, a subscription discount or automatic savings transfers."
           },
           {
             "id": "dl-r3-q2",
@@ -531,7 +531,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "「Fixed」段落指出「A login bug ... has been fixed in this latest update」,可知修正的是登入問題;交易紀錄載入速度屬於「Improved」項目,共享預算是尚未推出的「Coming Soon」功能。"
+            "explanation": "The Fixed section says A login bug ... has been fixed in this latest update, so the fix was for a login problem. Faster loading of transaction history is under Improved, and shared budgets are a Coming Soon feature."
           }
         ]
       }
@@ -567,7 +567,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "文中寫道「these companies now let employees choose morning or evening shifts」,顯示製造商改變的作法是讓員工自選早班或晚班,並非改為遠距工作、調薪或減少班次,這些均未提及。"
+            "explanation": "The passage says these companies now let employees choose morning or evening shifts, so the change in scheduling is letting workers pick morning or evening shifts. Remote work, raises or fewer shifts are not mentioned."
           },
           {
             "id": "ap-r1-q2",
@@ -592,7 +592,7 @@
             ],
             "correctOptionId": "a",
             "skill": "vocabulary",
-            "explanationZh": "文中「retention」與留住員工、降低離職有關,如「a low-cost retention tool」,指留住員工的能力,並非招募新人、衡量產量或調薪,這些概念與原意不符。"
+            "explanation": "In the passage, retention relates to keeping employees and reducing turnover, as in a low-cost retention tool: the ability to keep employees from leaving. It does not mean hiring, measuring output, or raising pay."
           },
           {
             "id": "ap-r1-q3",
@@ -617,7 +617,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "第一段提到員工因托育需求或兼職而受固定班表限制,第二段又說離職員工是「over scheduling conflicts」,兩者合併可推知離職原因與生活安排衝突有關,而非薪資、轉職大公司或考勤問題。"
+            "explanation": "The first paragraph says employees were limited by fixed schedules because of childcare needs or part-time work, and the second says people quit over scheduling conflicts. Together we can infer they left because of conflicts with life arrangements, not pay, moving to bigger firms, or attendance."
           },
           {
             "id": "ap-r1-q4",
@@ -642,7 +642,7 @@
             ],
             "correctOptionId": "b",
             "skill": "organization",
-            "explanationZh": "第三段承接前文,說明彈性排班帶來的產出穩定與顧問建議,屬於總結成果並提出產業建議,並非引入新問題、反駁前段或提供歷史背景。"
+            "explanation": "The third paragraph follows from the earlier text, explaining the stable output flexible scheduling brings and the consultants' advice. It summarizes results and makes an industry recommendation, not introducing a new problem, contradicting the earlier paragraph, or giving history."
           },
           {
             "id": "ap-r1-q5",
@@ -667,7 +667,7 @@
             ],
             "correctOptionId": "b",
             "skill": "purpose",
-            "explanationZh": "全文說明小型製造商如何透過彈性班表降低離職率、提升產出穩定,目的在解釋此作法的成效,並非批評排班方式、比較薪資或警告風險。"
+            "explanation": "The passage explains how small manufacturers used flexible shifts to reduce turnover and stabilize output. Its purpose is to explain the results of this practice, not to criticize scheduling, compare wages or warn of risks."
           }
         ]
       }
@@ -772,70 +772,70 @@
             "prefix": "exer",
             "completion": "cise",
             "blankLength": 4,
-            "explanationZh": "此處為主詞,呼應首句主題「regular exercise」,說明規律運動如何深化夜間睡眠,語意承接自然。"
+            "explanation": "This is the subject, echoing the opening topic regular exercise and explaining how regular exercise deepens sleep at night, so the sentence follows naturally."
           },
           {
             "id": "ctw-lo1-g2",
             "prefix": "nig",
             "completion": "htly",
             "blankLength": 4,
-            "explanationZh": "「nightly sleep」中 nightly 修飾 sleep,表示「每夜的」睡眠,扣合段落「運動改善睡眠」的主題。"
+            "explanation": "In nightly sleep, nightly modifies sleep, meaning sleep each night, which fits the paragraph's theme that exercise improves sleep."
           },
           {
             "id": "ctw-lo1-g3",
             "prefix": "a",
             "completion": "nd",
             "blankLength": 2,
-            "explanationZh": "「deepens...and helps」以 and 連接兩個並列動詞片語,表示運動同時帶來兩項效果,語法上須用連接詞。"
+            "explanation": "In deepens...and helps, and joins two parallel verb phrases to show exercise has two effects at once, so a conjunction is required."
           },
           {
             "id": "ctw-lo1-g4",
             "prefix": "t",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "「the body」中 the 為定冠詞,修飾其後名詞 body,符合英文語法結構,指涉前述已知的身體。"
+            "explanation": "In the body, the is the definite article before the noun body, as English grammar requires, referring to the body already mentioned."
           },
           {
             "id": "ctw-lo1-g5",
             "prefix": "re",
             "completion": "st",
             "blankLength": 2,
-            "explanationZh": "「helps the body rest」中 rest 為 helps 接受詞後的原形動詞補語,表示身體因此得以休息。"
+            "explanation": "In helps the body rest, rest is the base-form verb complement after helps and its object, meaning the body is able to rest as a result."
           },
           {
             "id": "ctw-lo1-g6",
             "prefix": "fu",
             "completion": "lly",
             "blankLength": 3,
-            "explanationZh": "「rest more fully」中 fully 為副詞修飾 rest,表示休息「更加充分」,強化運動提升睡眠品質的語意。"
+            "explanation": "In rest more fully, fully is an adverb modifying rest, meaning rest more completely, reinforcing the idea that exercise improves sleep quality."
           },
           {
             "id": "ctw-lo1-g7",
             "prefix": "ni",
             "completion": "ght",
             "blankLength": 3,
-            "explanationZh": "「each night」為時間片語,表示此休息效果每晚皆發生,呼應段落強調規律運動的持續性。"
+            "explanation": "Each night is a time phrase meaning this resting effect happens every night, echoing the paragraph's emphasis on the continuing nature of regular exercise."
           },
           {
             "id": "ctw-lo1-g8",
             "prefix": "impr",
             "completion": "oved",
             "blankLength": 4,
-            "explanationZh": "「This improved sleep」承接前句所述「睡眠更充分」的內容,improved 指涉那項已被改善的睡眠。"
+            "explanation": "This improved sleep refers back to the previous sentence's more complete sleep. Improved refers to the sleep that has been made better."
           },
           {
             "id": "ctw-lo1-g9",
             "prefix": "low",
             "completion": "ers",
             "blankLength": 3,
-            "explanationZh": "「sleep lowers」中 lowers 為主詞 sleep 的動詞,表示改善後的睡眠會「降低」壓力程度。"
+            "explanation": "In sleep lowers, lowers is the verb for the subject sleep, meaning the improved sleep reduces stress."
           },
           {
             "id": "ctw-lo1-g10",
             "prefix": "lev",
             "completion": "els",
             "blankLength": 3,
-            "explanationZh": "「stress levels」為固定搭配,levels 指壓力的「程度」,與動詞 lowers 搭配描述壓力程度下降。"
+            "explanation": "Stress levels is a fixed phrase where levels means the degree of stress. It pairs with the verb lowers to describe stress dropping."
           }
         ],
         "sourceParagraph": "Doctors often tell patients that regular exercise can improve many parts of daily life. Regular exercise deepens nightly sleep and helps the body rest more fully each night. This improved sleep lowers stress levels during busy daytime hours at work or school. People who sleep well during the night often feel calmer the next day. Many trainers now recommend a short daily walk or a simple workout before dinner. This simple habit costs nothing and often improves mood as well."
@@ -871,7 +871,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "折扣金額為$2.11,恰好是小計(Subtotal)$21.06的10%(21.06×10%≈2.11),折扣是在加稅之前依小計計算,而非依加稅後的TOTAL($20.09)計算。固定5美元、免運或僅限生鮮商品的說法都與收據數字不符。"
+            "explanation": "The discount is $2.11, exactly 10% of the Subtotal of $21.06 (21.06 x 10% is about 2.11). It is calculated on the subtotal before tax, not on the post-tax TOTAL of $20.09. The flat 5 dollars, free shipping or produce-only claims do not match the receipt figures."
           },
           {
             "id": "dl-lo1-q2",
@@ -896,7 +896,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "生鮮區標題註明「LISTED WITH UNIT PRICES」,且每項商品皆標示「@ $0.59/lb」等單位價格,可知價格依重量或件數計算,並非固定$2.49、已含折扣或依整袋計價。"
+            "explanation": "The produce section is headed LISTED WITH UNIT PRICES, and each item shows a unit price such as @ $0.59/lb. So prices are calculated by weight or count, not a flat $2.49, not already discounted, and not by the bag."
           }
         ]
       },
@@ -929,7 +929,7 @@
             ],
             "correctOptionId": "b",
             "skill": "inference",
-            "explanationZh": "Jordan傳訊寫道「Dr. Lin had an emergency. They rebooked us for 3 PM Tuesday」,說明改期原因是醫生臨時有緊急狀況,並非Mia要求延後、診所休診或Jordan忘記確認。"
+            "explanation": "Jordan's message says Dr. Lin had an emergency. They rebooked us for 3 PM Tuesday, so the appointment changed because the doctor had an emergency, not because Mia asked for a later time, the clinic closed, or Jordan forgot to confirm."
           },
           {
             "id": "dl-lo2-q2",
@@ -954,7 +954,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "Jordan提到「You mentioned a stress headache before the exam last week」,可知Mia考前出現的是壓力型頭痛,對話中並未提到感冒、失眠或錯過公車。"
+            "explanation": "Jordan says You mentioned a stress headache before the exam last week, so Mia had a stress headache before her exam. A cold, sleeplessness or a missed bus is not mentioned."
           }
         ]
       }
@@ -990,7 +990,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "文中寫道「These leaves reduce water loss because the waxy coating stops moisture from escaping」,說明厚蠟質葉片的作用是減少水分散失,並非吸收陽光、加速生長或吸引昆蟲授粉。"
+            "explanation": "The passage says These leaves reduce water loss because the waxy coating stops moisture from escaping, so thick waxy leaves help reduce water loss. They are not said to absorb sunlight, speed up growth or attract pollinators."
           },
           {
             "id": "ap-lo1-q2",
@@ -1015,7 +1015,7 @@
             ],
             "correctOptionId": "a",
             "skill": "vocabulary",
-            "explanationZh": "文中「droughts」與缺水、長期無雨相關,如「even during long droughts」,指長時間不下雨,並非暴雨、酷寒或肥沃土壤,這些意思與原文不符。"
+            "explanation": "In the passage, droughts relates to lack of water, as in even during long droughts, meaning long periods without rain. It does not mean heavy storms, extreme cold, or fertile soil."
           },
           {
             "id": "ap-lo1-q3",
@@ -1040,7 +1040,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "文中提到淺根植物「spread their roots wide instead of deep, so they can quickly soak up any rain that does fall」,可推知它們較依賴快速吸收地表降雨,而非長得較高、需人工澆水或開花較多。"
+            "explanation": "The passage says shallow-rooted plants spread their roots wide instead of deep, so they can quickly soak up any rain that does fall. So they likely rely more on quickly taking in surface rainfall, not on growing taller, human watering, or more flowers."
           },
           {
             "id": "ap-lo1-q4",
@@ -1065,7 +1065,7 @@
             ],
             "correctOptionId": "b",
             "skill": "organization",
-            "explanationZh": "文章依序介紹厚蠟葉、深根、莖部儲水三種不同的省水策略,屬於逐一呈現多種適應方式,並非按時間比較其他氣候植物、主張單一方式或聚焦研究歷史。"
+            "explanation": "The passage presents three water-saving strategies in turn: thick waxy leaves, deep roots and water-storing stems. It lists several adaptations one by one, not comparing plants from other climates chronologically, arguing for a single method, or focusing on research history."
           },
           {
             "id": "ap-lo1-q5",
@@ -1090,7 +1090,7 @@
             ],
             "correctOptionId": "b",
             "skill": "purpose",
-            "explanationZh": "全文說明沙漠植物如何透過葉片、根系與莖部等不同方式節水並取得水分,目的是介紹這些適應策略,並非批評農法、描述地質成因或比較動植物。"
+            "explanation": "The passage explains how desert plants save and obtain water through leaves, roots and stems. Its purpose is to introduce these adaptation strategies, not to criticize farming, describe geology or compare animals and plants."
           }
         ]
       }
@@ -1195,70 +1195,70 @@
             "prefix": "care",
             "completion": "fully",
             "blankLength": 5,
-            "explanationZh": "carefully 是副詞,修飾動詞 stabilize,說明 conservators 進行穩定化處理的方式是「小心地」進行,呼應文末 meticulous restoration work 所描述的謹慎細緻態度,故此處須填副詞而非其他詞類。"
+            "explanation": "Carefully is an adverb modifying the verb stabilize, saying the conservators do the stabilizing carefully. It echoes the careful, detailed attitude in meticulous restoration work at the end, so an adverb is needed here."
           },
           {
             "id": "ctw-up1-g2",
             "prefix": "t",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "the 是定冠詞,用於 cracked ceramic glaze 之前,因為此片語被 cracked 這個限定性修飾語鎖定為「這些正在被搶救之古陶器容器上、已產生裂痕的那層特定釉面」,是可辨識的特定對象,而非泛指任一陶瓷釉面,故須用定冠詞 the 而非不定冠詞。"
+            "explanation": "The is the definite article before cracked ceramic glaze, because the word cracked pins the phrase down to the particular cracked glaze layer on the vessels being rescued, an identifiable thing rather than any glaze. So the definite article is needed."
           },
           {
             "id": "ctw-up1-g3",
             "prefix": "cer",
             "completion": "amic",
             "blankLength": 4,
-            "explanationZh": "ceramic 是形容詞,修飾名詞 glaze,說明所穩定的釉面材質為「陶瓷」釉,與句子主詞 ceramic vessels 及全文陶器修復主題一致,故填入 ceramic 以精確描述釉面種類。"
+            "explanation": "Ceramic is an adjective modifying the noun glaze, saying the stabilized surface is a ceramic glaze. It matches the subject ceramic vessels and the overall pottery-restoration topic."
           },
           {
             "id": "ctw-up1-g4",
             "prefix": "us",
             "completion": "ing",
             "blankLength": 3,
-            "explanationZh": "using 是現在分詞,引導 using specialized adhesives 這個分詞片語,說明 conservators 穩定裂痕釉面時所採用的方法或工具(黏著劑),文法上承接主要動詞 stabilize,表示伴隨的手段,故須用現在分詞 using。"
+            "explanation": "Using is a present participle introducing the phrase using specialized adhesives, giving the method or tool (adhesives) the conservators use to stabilize the cracked glaze. It follows the main verb stabilize and shows the means, so using is needed."
           },
           {
             "id": "ctw-up1-g5",
             "prefix": "adhe",
             "completion": "sives",
             "blankLength": 5,
-            "explanationZh": "adhesives 是複數名詞,作為 using 的受詞,指的是 specialized adhesives that penetrate fine fractures 中「滲入細小裂縫」的專用黏著劑,是修復裂痕釉面所使用的具體材料,故填 adhesives。"
+            "explanation": "Adhesives is a plural noun, the object of using, meaning the specialized adhesives that penetrate fine fractures. They are the specific material used to repair the cracked glaze, so the answer is adhesives."
           },
           {
             "id": "ctw-up1-g6",
             "prefix": "pene",
             "completion": "trate",
             "blankLength": 5,
-            "explanationZh": "penetrate 是關係子句 that penetrate fine fractures 中的動詞,主詞是複數的 adhesives,說明這些黏著劑的作用是「滲入」細小的裂縫,故用複數動詞形式 penetrate 而非單數的 penetrates。"
+            "explanation": "Penetrate is the verb in the relative clause that penetrate fine fractures. Its subject is the plural adhesives, saying they seep into tiny cracks, so the plural verb penetrate is used, not penetrates."
           },
           {
             "id": "ctw-up1-g7",
             "prefix": "frac",
             "completion": "tures",
             "blankLength": 5,
-            "explanationZh": "fractures 是複數名詞,作為動詞 penetrate 的受詞,指黏著劑所滲入的「細小裂縫」,與句首提到釉面已 cracked(產生裂痕)相呼應,故填入 fractures 描述這些裂縫本身。"
+            "explanation": "Fractures is a plural noun, the object of penetrate, meaning the fine cracks the adhesive seeps into. It echoes the earlier statement that the glaze is cracked, so fractures names the cracks themselves."
           },
           {
             "id": "ctw-up1-g8",
             "prefix": "alte",
             "completion": "ring",
             "blankLength": 4,
-            "explanationZh": "altering 是現在分詞,接在介系詞 without 之後(without altering the original surface),因為介系詞後須接動名詞形式,說明黏著劑滲入裂縫時「不改變」原始表面的特性,故填 altering。"
+            "explanation": "Altering is a present participle after the preposition without (without altering the original surface), since a preposition must be followed by a gerund. It says the adhesive seeps into cracks without changing the surface's original character."
           },
           {
             "id": "ctw-up1-g9",
             "prefix": "orig",
             "completion": "inal",
             "blankLength": 4,
-            "explanationZh": "original 是形容詞,修飾名詞 surface,說明黏著劑滲入裂縫時所保留的是文物「原始的」表面,呼應前面 without altering 強調修復過程不破壞文物本來樣貌,故填 original。"
+            "explanation": "Original is an adjective modifying surface, meaning the artifact's original surface is preserved while the adhesive seeps into cracks. It echoes without altering, stressing that the repair does not damage the object's true appearance."
           },
           {
             "id": "ctw-up1-g10",
             "prefix": "Af",
             "completion": "ter",
             "blankLength": 3,
-            "explanationZh": "After 是介系詞,開啟 After stabilization, restored artifacts return to museum display 這句,表示「穩定化處理完成之後」的時間順序,承接前一句描述的釉面修復程序,引出後續文物重返展示的結果,故填 After。"
+            "explanation": "After is a preposition starting the sentence After stabilization, restored artifacts return to museum display, giving the time order: once stabilization is complete. It follows the previous sentence's glaze repair procedure and introduces the result of objects going back on display."
           }
         ],
         "sourceParagraph": "Museum conservators frequently encounter ancient ceramic vessels whose surfaces have deteriorated significantly after centuries of burial or exposure to humidity. Conservators carefully stabilize the cracked ceramic glaze using specialized adhesives that penetrate fine fractures without altering the original surface. After stabilization, restored artifacts return to museum display where visitors can appreciate their preserved craftsmanship and enduring historical value. Such meticulous restoration work demonstrates how scientific analysis and traditional craftsmanship together preserve cultural heritage for future generations to study and admire."
@@ -1294,7 +1294,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "廣告寫明「Discounted pricing for early reservations — save 20% when you book before September 20」,說明折扣條件是9月20日前訂票,並非限定場次、達到團體人數或提及廣告內容。"
+            "explanation": "The advertisement says Discounted pricing for early reservations - save 20% when you book before September 20, so the discount applies to booking before September 20. It is not limited to one show, a group size, or mentioning the ad."
           },
           {
             "id": "dl-up1-q2",
@@ -1319,7 +1319,7 @@
             ],
             "correctOptionId": "b",
             "skill": "purpose",
-            "explanationZh": "廣告列出首演場次、票價與訂票折扣資訊,目的是宣傳新劇售票,並非評論過往演出、宣布歇業或招募演員,文中完全未提及這些內容。"
+            "explanation": "The advertisement lists the opening-night show, ticket prices and booking discounts. Its purpose is to promote ticket sales for a new play, not to review a past show, announce closure or recruit actors, which are not mentioned at all."
           }
         ]
       }
@@ -1355,7 +1355,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "文中寫道「goods once considered too perishable or too heavy...became viable commodities」,說明運河縮短運輸時間使易腐或笨重貨物得以獲利運輸,並非鐵路被淘汰、陸運遭禁或通行費全免。"
+            "explanation": "The passage says goods once considered too perishable or too heavy...became viable commodities, meaning canals' shorter shipping times made it profitable to carry perishable or heavy goods. It does not say railroads became obsolete, overland transport was banned, or tolls were abolished."
           },
           {
             "id": "ap-up1-q2",
@@ -1380,7 +1380,7 @@
             ],
             "correctOptionId": "a",
             "skill": "vocabulary",
-            "explanationZh": "文中「friction」指新局勢帶來的摩擦與衝突,如「did not emerge without friction」,並非船體與水的物理摩擦力、貿易利潤或建材種類,這些屬於字面或不相關意涵。"
+            "explanation": "In the passage, friction means the tension and conflict that come with a new situation, as in did not emerge without friction. It does not mean the physical drag between a boat and water, trade profit, or a building material."
           },
           {
             "id": "ap-up1-q3",
@@ -1405,7 +1405,7 @@
             ],
             "correctOptionId": "b",
             "skill": "inference",
-            "explanationZh": "文中提到「inconsistent regulations between competing canal companies frequently caused costly delays and disputes」,可推知標準化前各公司規定不一,導致摩擦與效率低落,並非合作定價、同屬單一政府或拒絕使用。"
+            "explanation": "The passage says inconsistent regulations between competing canal companies frequently caused costly delays and disputes, so before standardization their differing rules created conflict and inefficiency. It does not say they cooperated on prices, shared one government owner, or refused merchants."
           },
           {
             "id": "ap-up1-q4",
@@ -1430,7 +1430,7 @@
             ],
             "correctOptionId": "a",
             "skill": "organization",
-            "explanationZh": "第二段承接第一段運河帶來的效率提升,說明隨之而來的規範不一問題與商人推動標準化的過程,屬於呈現新產生的複雜情況,並非反駁前段或轉向鐵路話題。"
+            "explanation": "The second paragraph follows from the efficiency gains canals brought in the first paragraph and explains the resulting problem of inconsistent rules and merchants pushing for standardization. It presents a new complication, not a contradiction or a shift to railroads."
           },
           {
             "id": "ap-up1-q5",
@@ -1455,7 +1455,7 @@
             ],
             "correctOptionId": "b",
             "skill": "purpose",
-            "explanationZh": "全文說明十九世紀運河擴張如何縮短運輸時間、促成標準化規範並擴大區域貿易網絡,目的在解釋這段歷史轉變,並非主張鐵路更重要或批評商人。"
+            "explanation": "The passage explains how nineteenth-century canal expansion shortened shipping times, led to standardized rules and widened regional trade networks. Its purpose is to explain this historical change, not to argue railroads mattered more or to criticize merchants."
           }
         ]
       }

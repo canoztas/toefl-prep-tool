@@ -300,7 +300,7 @@ export const READING_ADVISORY_KINDS: ReadonlySet<ReadingViolationKind> = new Set
  * The degrading kinds, in both sections, degrade for the same reason: the Item is answerable and
  * correctly keyed, and what the check guards is length, the language of a single field, or a cue that
  * makes practice easier — `explanation-length*` and `explanation-language` (an Explanation too long
- * or not in 繁體中文), `item-language` (a stem or option not in English), `option-length-bias` (the
+ * or not in English), `item-language` (a stem or option not in English), `option-length-bias` (the
  * key is too often the longest option), `word-count`/`syllable-estimate` (a Stimulus or utterance off
  * its length target), `ctw-gap-leak` (a blanked word also readable elsewhere in the passage, our rule
  * rather than ETS's), and `explanation-position-reference` (an Explanation naming an option by its

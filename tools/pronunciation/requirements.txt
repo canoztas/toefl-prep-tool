@@ -1,0 +1,9 @@
+# torch and torchaudio are NOT listed here: they must come from the PyTorch
+# CUDA wheel index (setup.ps1 installs torch==2.11.0 / torchaudio==2.11.0 from
+# https://download.pytorch.org/whl/cu128). Everything below comes from PyPI.
+numpy>=1.26
+transformers>=4.48,<6
+huggingface_hub>=0.26
+faster-whisper>=1.1.0
+phonemizer-fork>=3.3.1
+espeakng-loader>=0.2.4

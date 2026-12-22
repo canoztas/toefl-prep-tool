@@ -189,7 +189,7 @@ export interface SupersededSetRow {
   superseded_at: string;
 }
 
-export type ModelCallProvider = "claude" | "codex" | "openai-http" | "gemini-http";
+export type ModelCallProvider = "claude" | "codex" | "agy" | "openai-http" | "gemini-http";
 
 export interface ModelCallRow {
   id: string;

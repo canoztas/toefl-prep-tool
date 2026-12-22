@@ -1,4 +1,4 @@
-import type { BuildupDiffOp, FocusRegion, ServedSpeakingSet, TranscriptionJobVM } from "@toefl-prep/shared";
+import type { BuildupDiffOp, FocusRegion, JudgeId, ServedSpeakingSet, TranscriptionJobVM } from "@toefl-prep/shared";
 import type { RunnableItem } from "../../components/ItemRecorder";
 import type { JudgeSummary, ScoreReportItem } from "../../components/ScoreCard";
 
@@ -18,7 +18,7 @@ type SpeakingJudgeItemScore = {
   dimensions: { name: string; score: number; evidence: string }[];
   deductions: ScoreReportItem["deductions"];
 };
-type SpeakingJudgeBatch = { judge: "gemini" | "openai"; mode: "audio" | "text-fallback"; items: SpeakingJudgeItemScore[] };
+type SpeakingJudgeBatch = { judge: JudgeId; mode: "audio" | "text-fallback"; items: SpeakingJudgeItemScore[] };
 type SpeakingScoreItemMeta = { itemId: string; target?: string; diff?: BuildupDiffOp[]; question?: string };
 
 /**

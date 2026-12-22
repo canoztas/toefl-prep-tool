@@ -29,7 +29,7 @@ function mcqEntry(id: string, correctId: string) {
   return {
     id, stem: `Stem for ${id}?`,
     options: [{ id: "a", text: "A" }, { id: "b", text: "B" }, { id: "c", text: "C" }],
-    correctOptionId: correctId, skill: "detail" as const, explanationZh: "解析",
+    correctOptionId: correctId, skill: "detail" as const, explanation: "An explanation.",
   };
 }
 function listenChooseEntry(id: string) {
@@ -40,7 +40,7 @@ function listenChooseEntry(id: string) {
     options: [
       { id: "a", text: "A" }, { id: "b", text: "B" }, { id: "c", text: "C" }, { id: "d", text: "D" },
     ],
-    correctOptionId: "a", skill: "function" as const, explanationZh: "解析",
+    correctOptionId: "a", skill: "function" as const, explanation: "An explanation.",
   };
 }
 function conversationEntry(id: string) {
@@ -225,12 +225,12 @@ describe("stripAnswers(listening) leak scan", () => {
     "transcript",
     "correctOptionId",
     "skill",
-    "explanationZh",
+    "explanation",
     "voice",
     "provider",
     "audioProfile",
     "generationPlan",
-    "因為錄音明確提到", // explanation substring
+    "because the recording states it outright", // explanation substring
     LISTENING_PLAN_MARKER, // plan content, not just the field name
   ];
 
@@ -273,7 +273,7 @@ describe("stripAnswers(listening) leak scan", () => {
     "taskType", "audio", "setting", "discipline",
     // Speaker; voice and provider are stripped, see below
     "speaker", "speakers", "role", "gender", "accent",
-    // MCQ; correctOptionId, skill and explanationZh are stripped, see below
+    // MCQ; correctOptionId, skill and explanation are stripped, see below
     "options", "questions", "stem",
     // McqOption
     "text",
@@ -288,7 +288,7 @@ describe("stripAnswers(listening) leak scan", () => {
     "clipId",
   ]);
   const STRIPPED_KEYS = new Set([
-    "utterance", "transcript", "correctOptionId", "skill", "explanationZh",
+    "utterance", "transcript", "correctOptionId", "skill", "explanation",
     "voice", "provider", "audioProfile", "generationPlan",
     // These occur only inside a container stripAnswers drops whole: a transcript turn's speakerId
     // (inside `transcript`), the audio profile's version and model, and a plan entry's own fields

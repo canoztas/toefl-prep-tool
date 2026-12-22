@@ -119,70 +119,70 @@
             "prefix": "bro",
             "completion": "wse",
             "blankLength": 3,
-            "explanationZh": "前文提到訪客到圖書館借種子,此句描述他們的行為:先「瀏覽」(browse)依類型排列的種子選項,才能決定要拿哪一包,語意上與後面「sorted by type」及「then sign a form」的動作順序相符,故填 browse。"
+            "explanation": "The sentence describes what visitors do at the seed library: they first \"browse\" the seed options sorted by type before choosing a packet. This fits the order of actions with \"sorted by type\" and \"then sign a form\" later, so the answer is browse."
           },
           {
             "id": "ctw-r1-g2",
             "prefix": "sele",
             "completion": "ction",
             "blankLength": 5,
-            "explanationZh": "browse 的受詞須為可供瀏覽的「品項總稱」,selection 指圖書館提供、依類型排列的種子「選項/品項組合」,與前句 borrow packets of vegetable and flower seeds 呼應,故填 selection。"
+            "explanation": "The object of \"browse\" must be a general word for the items available. \"Selection\" means the range of seeds the library offers, sorted by type, and echoes the earlier \"borrow packets of vegetable and flower seeds.\" So the answer is selection."
           },
           {
             "id": "ctw-r1-g3",
             "prefix": "b",
             "completion": "y",
             "blankLength": 1,
-            "explanationZh": "sorted by type 是固定搭配,表示「依照…分類」,by 在此引導分類依據(type),為介系詞用法,故填 by。"
+            "explanation": "\"Sorted by type\" is a fixed phrase meaning arranged according to type. Here \"by\" is a preposition introducing the basis for sorting (type), so the answer is by."
           },
           {
             "id": "ctw-r1-g4",
             "prefix": "th",
             "completion": "en",
             "blankLength": 2,
-            "explanationZh": "句中描述訪客的動作順序:先瀏覽選項,「接著」(then)簽表格,再拿走種子包,then 表示時間上的先後承接,故填 then。"
+            "explanation": "The sentence gives the order of the visitors' actions: browse, then sign a form, then take the packet. \"Then\" marks the next step in time, so the answer is then."
           },
           {
             "id": "ctw-r1-g5",
             "prefix": "bef",
             "completion": "ore",
             "blankLength": 3,
-            "explanationZh": "此處描述「簽表格」發生在「拿種子包回家」之前,before 表示時間先後,與前面 then sign a form 的動作順序一致,故填 before。"
+            "explanation": "Signing the form happens before taking a packet home. \"Before\" shows this time order and matches the sequence set by \"then sign a form,\" so the answer is before."
           },
           {
             "id": "ctw-r1-g6",
             "prefix": "ho",
             "completion": "me",
             "blankLength": 2,
-            "explanationZh": "taking a packet home 呼應首句 borrow ... seeds for their own yards,訪客把種子帶「回家」種在自己院子,故填 home。"
+            "explanation": "\"Taking a packet home\" echoes the first sentence, \"borrow ... seeds for their own yards.\" Visitors take the seeds home to plant in their yards, so the answer is home."
           },
           {
             "id": "ctw-r1-g7",
             "prefix": "rec",
             "completion": "ord",
             "blankLength": 3,
-            "explanationZh": "工作人員的職責是把每次借閱「記錄」下來(record each checkout in a log),與後面 in a log(記錄本)搭配,故填 record。"
+            "explanation": "The staff's job is to \"record\" each checkout in a log. The verb fits with \"in a log\" later in the sentence, so the answer is record."
           },
           {
             "id": "ctw-r1-g8",
             "prefix": "chec",
             "completion": "kout",
             "blankLength": 4,
-            "explanationZh": "checkout 指「借出/領取」這項交易本身,呼應前文的 borrow 動作,是 record 的受詞,說明工作人員記錄的是每一次的借閱紀錄,故填 checkout。"
+            "explanation": "\"Checkout\" means the borrowing transaction itself and echoes the earlier \"borrow.\" It is the object of \"record,\" showing that staff log each time seeds are borrowed, so the answer is checkout."
           },
           {
             "id": "ctw-r1-g9",
             "prefix": "trac",
             "completion": "king",
             "blankLength": 4,
-            "explanationZh": "工作人員記錄借閱資料的目的是「追蹤」(tracking)哪些品種發芽成功,tracking 與後面 which varieties sprout successfully 語意連貫,說明持續觀察的行為,故填 tracking。"
+            "explanation": "Staff record the borrowing in order to be \"tracking\" which varieties sprout successfully. \"Tracking\" connects naturally with \"which varieties sprout successfully\" and describes ongoing observation, so the answer is tracking."
           },
           {
             "id": "ctw-r1-g10",
             "prefix": "vari",
             "completion": "eties",
             "blankLength": 5,
-            "explanationZh": "varieties 指不同「品種」的種子,呼應開頭 vegetable and flower seeds 的多樣性,說明工作人員追蹤的是哪些「品種」發芽良好,故填 varieties。"
+            "explanation": "\"Varieties\" means different kinds of seeds, echoing the range of vegetable and flower seeds in the opening. It says staff track which varieties sprout well, so the answer is varieties."
           }
         ],
         "sourceParagraph": "The city library now runs a program that lets residents borrow packets of vegetable and flower seeds for their own yards. Visitors browse the selection sorted by type, then sign a form before taking a packet home. Staff record each checkout in a log, tracking which varieties sprout successfully across gardens. At the end of the season, borrowers are encouraged to save extra stock from healthy plants and return it to the shelves. The habit has grown popular among neighbors who share a plot nearby, since it lowers the cost of starting new beds each spring."
@@ -283,70 +283,70 @@
             "prefix": "dep",
             "completion": "art",
             "blankLength": 3,
-            "explanationZh": "主詞是複數的 Vehicles,後面接原形動詞表示習慣性動作,故用 depart(而非 departs);depart from the curb 表示「從路邊出發」,與後文 every fifteen minutes 的班次描述相符。"
+            "explanation": "The subject \"Vehicles\" is plural, so the verb takes its base form for a habitual action: depart, not departs. \"Depart from the curb\" means leave from the curb, which fits the schedule \"every fifteen minutes\" that follows."
           },
           {
             "id": "ctw-r2-g2",
             "prefix": "t",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "the curb 使用定冠詞是因為情境上的唯一性——指的是這座機場唯一的一個接送區路邊,而非前一句提過的特定地點(前一句只提到接駁車連接航廈與附近飯店,並未提及路邊)。讀者能從機場接駁車情境推知這是「那個」固定的上下車地點,因此用 the 而非 a。"
+            "explanation": "\"The curb\" takes \"the\" because it is unique in this situation: the single pickup curb at this airport. The previous sentence only mentions shuttles linking terminals and nearby hotels, not a curb. Readers can infer \"the\" fixed boarding spot from the airport context, so \"the\" is used, not \"a.\""
           },
           {
             "id": "ctw-r2-g3",
             "prefix": "ev",
             "completion": "ery",
             "blankLength": 3,
-            "explanationZh": "every fifteen minutes 是表示頻率的固定搭配,every + 時間長度表示「每隔多久」一次,用來說明車輛發車的間隔頻率。"
+            "explanation": "\"Every fifteen minutes\" is a fixed pattern for frequency: every + a length of time means once in each such interval. It describes how often the vehicles depart, so the answer is every."
           },
           {
             "id": "ctw-r2-g4",
             "prefix": "min",
             "completion": "utes",
             "blankLength": 4,
-            "explanationZh": "fifteen 是數詞,後面須接複數名詞 minutes 作為單位,fifteen minutes 表示「十五分鐘」這段時間長度,對應 every 所需的時間單位。"
+            "explanation": "\"Fifteen\" is a number, so it must be followed by the plural noun \"minutes\" as the unit. \"Fifteen minutes\" gives the length of time that \"every\" needs, so the answer is minutes."
           },
           {
             "id": "ctw-r2-g5",
             "prefix": "mo",
             "completion": "st",
             "blankLength": 2,
-            "explanationZh": "most of the day 是固定用法,表示「一天中的大部分時間」,用來說明車輛在多數時間都維持固定的十五分鐘班距。"
+            "explanation": "\"Most of the day\" is a fixed expression meaning the greater part of the day. It explains that vehicles keep the fifteen-minute spacing for most of the day, so the answer is most."
           },
           {
             "id": "ctw-r2-g6",
             "prefix": "t",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "the day 在此指說話者與讀者共同理解、當下討論脈絡中的那一天(即接駁車運行的一整天),屬於語境上可辨識的特定指涉,故用定冠詞 the。"
+            "explanation": "\"The day\" refers to the day that writer and reader both understand from the context, the whole day the shuttles run. It is a specific, identifiable reference, so the definite article \"the\" is used."
           },
           {
             "id": "ctw-r2-g7",
             "prefix": "tho",
             "completion": "ugh",
             "blankLength": 3,
-            "explanationZh": "though 引導讓步子句,用來連接前面「多數時間維持固定班距」與後面「班距會依情況調整」這兩個略帶對比的訊息,表示雖然如此、但仍有例外。"
+            "explanation": "\"Though\" introduces a concession clause. It links the two slightly contrasting ideas, a steady interval most of the day and intervals that change as needed, meaning that despite the pattern there are exceptions. The answer is though."
           },
           {
             "id": "ctw-r2-g8",
             "prefix": "adj",
             "completion": "ust",
             "blankLength": 3,
-            "explanationZh": "主詞是複數的 drivers,同樣需要原形動詞,故用 adjust(而非 adjusts);adjust pace 表示「調整發車節奏」,呼應後面 when several flights land close together 所描述的情況。"
+            "explanation": "The subject \"drivers\" is plural, so the base form is needed again: adjust, not adjusts. \"Adjust pace\" means change the departure rhythm, which matches the situation of \"when several flights land close together.\""
           },
           {
             "id": "ctw-r2-g9",
             "prefix": "wh",
             "completion": "en",
             "blankLength": 2,
-            "explanationZh": "when 引導時間子句,說明司機調整節奏的觸發時機,即「當數個航班幾乎同時抵達時」,精確對應後文 several flights land close together 的描述。"
+            "explanation": "\"When\" introduces a time clause giving the trigger for drivers adjusting their pace: when several flights arrive at nearly the same time. It matches the later description \"several flights land close together,\" so the answer is when."
           },
           {
             "id": "ctw-r2-g10",
             "prefix": "fli",
             "completion": "ghts",
             "blankLength": 4,
-            "explanationZh": "flights 是 land 的主詞,several flights land close together 表示「數個航班相繼、幾乎同時降落」,說明造成接駁車需要調整班距的原因,與前文 several flights land 的情境一致。"
+            "explanation": "\"Flights\" is the subject of \"land.\" \"Several flights land close together\" means several flights come down almost at once, which is why the shuttles must change their spacing. It matches the situation in the earlier text, so the answer is flights."
           }
         ],
         "sourceParagraph": "The airport now runs a shuttle bus service that connects the main terminal to nearby hotels around the clock. Vehicles depart from the curb every fifteen minutes for most of the day, though drivers adjust pace when several flights land close together. Staff study the arrival board each morning and add extra runs during those busy waves so travelers do not stand outside for long. The schedule change has shortened waiting periods near the pickup zone, and new signs at the stop display upcoming departure times. Officials say the updated system feels smoother than the old fixed timetable, which ignored actual traffic patterns."
@@ -382,7 +382,7 @@
             ],
             "correctOptionId": "d",
             "skill": "purpose",
-            "explanationZh": "對話從頭到尾都在安排誰去AV服務台領取投影機、何時歸還，此為訊息往來的核心目的；其餘選項提及的抱怨、教授延期或另約會議時間皆未出現在對話中。"
+            "explanation": "The whole exchange is about who will collect the projector from the AV desk and when to return it, which is its main purpose. The other options, complaining, a professor's extension, or scheduling another meeting, never appear in the conversation."
           },
           {
             "id": "dl-r1-q2",
@@ -407,7 +407,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "Jordan明確提到需在隔天上午九點、Professor Lin的課前歸還，故答案為隔天上午九點；提到4:30與5:00的選項只是取件相關時間，非歸還期限。"
+            "explanation": "Jordan clearly says the projector must be returned at nine the next morning, before Professor Lin's class, so the answer is 9:00 the next morning. The options with 4:30 and 5:00 are only pickup-related times, not the return deadline."
           },
           {
             "id": "dl-r1-q3",
@@ -432,7 +432,7 @@
             ],
             "correctOptionId": "d",
             "skill": "inference",
-            "explanationZh": "Mia明確表示會在當晚把投影機帶到group room，以避免隔天早上匆忙，可推知她計畫當晚就送到討論室，而非留在服務台、轉交Jordan或挪作他用。"
+            "explanation": "Mia says she will bring the projector to the group room that evening to avoid a rush the next morning. So she plans to deliver it to the meeting room that night, not leave it at the desk, hand it to Jordan, or use it elsewhere."
           }
         ]
       },
@@ -465,7 +465,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "收據底部明確列出含稅後的實際支付總額，即為此金額；另兩個數字分別是稅前小計與稅金，最後一個只是單項商品價格。"
+            "explanation": "The bottom of the receipt lists the actual amount paid after tax, which is the correct amount. Two of the other numbers are the pre-tax subtotal and the tax, and the last is just the price of a single item."
           },
           {
             "id": "dl-r2-q2",
@@ -490,7 +490,7 @@
             ],
             "correctOptionId": "a",
             "skill": "purpose",
-            "explanationZh": "收據品項含歡迎筆記本、識別證帶、置物架等新人到職相關用品，並以公司卡付款，顯示這是為新進員工準備的到職禮包；共用文具選項無法解釋識別證帶用途；歡送禮品通常不含識別證帶；個人購買則與公司卡付款矛盾。"
+            "explanation": "The items, such as a welcome notebook, a lanyard, and a desk organizer, are things for a newcomer, and the payment was by company card. This points to a welcome kit for a new hire. Shared stationery does not explain a lanyard, a farewell gift would not usually include one, and a personal purchase contradicts the company card."
           },
           {
             "id": "dl-r2-q3",
@@ -515,7 +515,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "收據明確標示付款方式為公司卡，並非現金、個人信用卡或支票。"
+            "explanation": "The receipt clearly shows the payment method as company card, not cash, a personal credit card, or a check."
           }
         ]
       },
@@ -548,7 +548,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "行程表寫明Wetland Habitat Walk的集合地點為Trailhead sign，並非遊客中心櫃檯、蝴蝶草地或線上頁面。"
+            "explanation": "The schedule states that the meeting place for the Wetland Habitat Walk is the Trailhead sign, not the visitor center desk, the butterfly meadow, or the online page."
           },
           {
             "id": "dl-r3-q2",
@@ -573,7 +573,7 @@
             ],
             "correctOptionId": "a",
             "skill": "purpose",
-            "explanationZh": "此文件列出各場導覽的時間、地點與集合處，屬於活動時間表，主要目的是提供資訊給遊客參考，並非促銷會員、警告步道封閉或宣傳新建築。"
+            "explanation": "The document lists the times, locations, and meeting points of each walk, so it is an activity schedule whose main purpose is to inform visitors. It does not promote membership, warn of trail closures, or advertise a new building."
           },
           {
             "id": "dl-r3-q3",
@@ -598,7 +598,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "文中提到團體人數上限為15人，並建議提前報名，可推知名額有限，建議提前預約，而非需先付費入場、僅限會員或未達人數就取消。"
+            "explanation": "The text gives a group limit of 15 people and advises signing up early. From this we can infer that spaces may be limited and booking ahead is wise. It does not say an entrance fee must be paid first, that only members may join, or that walks are canceled for low numbers."
           }
         ]
       }
@@ -634,7 +634,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "文中指出離峰優惠是為了讓乘客改到人少的時段搭乘，藉此平衡尖峰與離峰人數，而非為了降低維修成本、符合票價法規或吸引觀光客。"
+            "explanation": "The passage says off-peak discounts are meant to get riders to move to less crowded times, balancing peak and off-peak numbers. It is not about lowering maintenance costs, meeting fare regulations, or attracting tourists."
           },
           {
             "id": "ap-r1-q2",
@@ -659,7 +659,7 @@
             ],
             "correctOptionId": "c",
             "skill": "vocabulary",
-            "explanationZh": "「price-sensitive」意指乘客的行為會隨價格變動而改變，對應下文彈性行程的乘客因折扣改變搭乘時間，而非受廣告影響、無力負擔車資，或對票價毫不在意。"
+            "explanation": "\"Price-sensitive\" means riders' behavior changes when prices change. This matches the later description of flexible riders who change travel times because of discounts. It does not mean influenced by advertising, unable to afford fares, or indifferent to price."
           },
           {
             "id": "ap-r1-q3",
@@ -684,7 +684,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "文中提到固定上班時間的乘客不論票價高低仍須在尖峰時段搭乘，可推知這類乘客通常仍在尖峰時段搭乘，而非付費較少、很少搭火車或獲得折扣補償。"
+            "explanation": "The passage says riders with fixed work hours must travel at peak times whatever the fare. We can infer they usually still ride at peak hours, not that they pay less, rarely take trains, or get discounts to compensate."
           },
           {
             "id": "ap-r1-q4",
@@ -709,7 +709,7 @@
             ],
             "correctOptionId": "d",
             "skill": "organization",
-            "explanationZh": "第三段提出對離峰定價的質疑，屬於對第二段所述效益的反駁，而非重述理論、提供支持證據或轉向無關的售票科技話題。"
+            "explanation": "The third paragraph raises doubts about off-peak pricing, which is an objection to the benefits described in the second paragraph. It does not restate the theory, give supporting evidence, or turn to an unrelated ticketing topic."
           },
           {
             "id": "ap-r1-q5",
@@ -734,7 +734,7 @@
             ],
             "correctOptionId": "a",
             "skill": "purpose",
-            "explanationZh": "全文先說明尖峰離峰定價如何運作及其經濟原理，接著提出對此策略的批評，主旨在於解釋此定價方式的運作與其爭議，而非單純批評營運商、比較交通方式或主張票價齊一。"
+            "explanation": "The passage first explains how peak and off-peak pricing works and its economic logic, then presents criticism of the strategy. Its main purpose is to explain how this pricing works and the debate about it, not merely to criticize operators, compare transport modes, or argue for equal fares."
           }
         ]
       }
@@ -839,70 +839,70 @@
             "prefix": "sp",
             "completion": "ent",
             "blankLength": 3,
-            "explanationZh": "此處主詞是 Workers，後面接的是表示花費時間的片語「months + Ving」，故需要 spend 的過去式 spent，與前一句「finally works again」的過去時態一致，表示工人們「花費」數月時間進行維修。"
+            "explanation": "The subject is \"Workers,\" followed by the pattern \"months + Ving\" for time spent, so the past tense of \"spend\" is needed: spent. It matches the past tense of the previous sentence \"finally works again\" and says the workers spent months on repairs."
           },
           {
             "id": "ctw-lo1-g2",
             "prefix": "fix",
             "completion": "ing",
             "blankLength": 3,
-            "explanationZh": "spent months 後面須接動名詞表示「花時間做某事」，fixing 與後面的 cleaning 為對等的動名詞結構（fixing the gears and cleaning the bell），描述工人具體做的兩件事之一：修理齒輪。"
+            "explanation": "\"Spent months\" must be followed by a gerund for doing something. \"Fixing\" is parallel to \"cleaning\" in \"fixing the gears and cleaning the bell\" and names the first of the two jobs: repairing the gears."
           },
           {
             "id": "ctw-lo1-g3",
             "prefix": "ge",
             "completion": "ars",
             "blankLength": 3,
-            "explanationZh": "fixing 的受詞須是鐘塔內會損壞、需要修理的機械零件，gears（齒輪）正是驅動時鐘運作的核心機械部件，與主題「鐘塔維修」高度相關。"
+            "explanation": "The object of \"fixing\" must be a mechanical part of the clock tower that can break and need repair. \"Gears\" are the core parts that make a clock run, and they fit the topic of clock tower repair, so the answer is gears."
           },
           {
             "id": "ctw-lo1-g4",
             "prefix": "clea",
             "completion": "ning",
             "blankLength": 4,
-            "explanationZh": "與 fixing 並列的第二個動名詞，由 and 連接（fixing the gears and cleaning the bell），描述工人所做的另一項工作：清潔鐘（bell）。"
+            "explanation": "This is the second gerund, joined to \"fixing\" by \"and\" in \"fixing the gears and cleaning the bell.\" It names the other job the workers did: cleaning the bell, so the answer is cleaning."
           },
           {
             "id": "ctw-lo1-g5",
             "prefix": "be",
             "completion": "ll",
             "blankLength": 2,
-            "explanationZh": "cleaning 的受詞需是鐘塔內部會需要清潔的物件，bell（鐘）呼應下文「hope to hear it ring once more」，指出他們清理的正是會發出鳴響聲的鐘。"
+            "explanation": "The object of \"cleaning\" must be something inside the tower that needs cleaning. \"Bell\" matches the later \"hope to hear it ring once more,\" showing that what they cleaned is the bell that sounds, so the answer is bell."
           },
           {
             "id": "ctw-lo1-g6",
             "prefix": "T",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "此處為新句的開頭，主詞是「repair」這件事，需搭配定冠詞 The 指稱前文已提到、特定的那次「修復工程」（the repair）。"
+            "explanation": "This begins a new sentence whose subject is the repair work. It needs the definite article \"The\" to refer to the specific repair already mentioned, so the answer is The."
           },
           {
             "id": "ctw-lo1-g7",
             "prefix": "fini",
             "completion": "shed",
             "blankLength": 4,
-            "explanationZh": "主詞 The repair 需要一個過去式動詞來說明其完成狀態，finished 表示「（修復工程）完成」，並與後方 in time for 呼應，指工程準時完工。"
+            "explanation": "The subject \"The repair\" needs a past tense verb stating its completion. \"Finished\" means the repair was completed, and it fits \"in time for\" later, meaning the work was done on schedule, so the answer is finished."
           },
           {
             "id": "ctw-lo1-g8",
             "prefix": "i",
             "completion": "n",
             "blankLength": 1,
-            "explanationZh": "finished 之後接固定片語 in time for，表示「及時趕上」，此處指修復工程正好趕在特別的週年慶典之前完成。"
+            "explanation": "After \"finished\" comes the fixed phrase \"in time for,\" meaning early enough for something. Here the repair was completed just before the special anniversary celebration, so the answer is in."
           },
           {
             "id": "ctw-lo1-g9",
             "prefix": "f",
             "completion": "or",
             "blankLength": 2,
-            "explanationZh": "承接 in time 的固定搭配 in time for + N，for 引出所趕上的對象，即後方的 special anniversary celebration（特別的週年慶典）。"
+            "explanation": "This continues the fixed phrase \"in time for + noun.\" \"For\" introduces the event being made in time, the special anniversary celebration that follows, so the answer is for."
           },
           {
             "id": "ctw-lo1-g10",
             "prefix": "spe",
             "completion": "cial",
             "blankLength": 4,
-            "explanationZh": "special 修飾 anniversary celebration，呼應下一句說明社區屆滿一百五十週年，強調這是別具意義、特殊的紀念慶典，而非普通活動。"
+            "explanation": "\"Special\" modifies \"anniversary celebration\" and matches the next sentence, which says the community turns 150. It stresses that this is a meaningful, special occasion, not an ordinary event, so the answer is special."
           }
         ],
         "sourceParagraph": "The old clock tower in the town square finally works again after many years of silence. Workers spent months fixing the gears and cleaning the bell inside. The repair finished just in time for a special anniversary celebration. Leaders chose this date because the community turned one hundred fifty years old. On the day of the event, people will gather at the site. They hope to hear it ring once more. A local carpenter who grew up nearby led most of the careful work. She said the project felt personal because her grandfather once cared for the same landmark long ago."
@@ -938,7 +938,7 @@
             ],
             "correctOptionId": "b",
             "skill": "purpose",
-            "explanationZh": "表格請顧客填寫姓名、手機型號、序號與送修原因等資訊，用途是在顧客送修手機時蒐集必要資料，而非宣傳優惠、說明備份方式或公告營業時間與假期。"
+            "explanation": "The form asks customers for their name, phone model, serial number, and reason for repair. Its use is to gather needed details when a phone is dropped off, not to advertise offers, explain backups, or announce hours and holidays."
           },
           {
             "id": "dl-lo1-q2",
@@ -963,7 +963,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "表格中寫明預估完成時間為二至三個工作天，並非一至二天、五至七天，也並非未說明，該資訊已清楚列於表格上。"
+            "explanation": "The form states the estimated completion time as two to three business days. It is not one to two days or five to seven days, and it is not unspecified, since the information is clearly on the form."
           }
         ]
       },
@@ -996,7 +996,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "公告中寫明關閉原因為引擎保養，並非天候不佳、乘客量低或興建新碼頭。"
+            "explanation": "The notice gives engine maintenance as the reason for the closure. It is not bad weather, low passenger numbers, or construction of a new dock."
           },
           {
             "id": "dl-lo2-q2",
@@ -1021,7 +1021,7 @@
             ],
             "correctOptionId": "d",
             "skill": "inference",
-            "explanationZh": "公告提到公車票對渡輪票卡持有者免費，可推知持卡乘客在停駛期間可免費搭乘替代公車，而非需另購票、票卡失效或自動退費。"
+            "explanation": "The notice says bus tickets are free for ferry pass holders. We can infer that pass holders can ride the replacement bus free during the closure, not that they must buy tickets, that passes are invalid, or that refunds are automatic."
           }
         ]
       }
@@ -1057,7 +1057,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "文中提到夥伴關係通常始於兩名學生連續數週坐在同一堂課附近，並非老師指派、考試週才認識，或迎新活動促成的。"
+            "explanation": "The passage says a partnership often begins when two students sit near each other in the same class for several weeks. It is not started by a teacher's assignment, meeting during exam week, or an orientation event."
           },
           {
             "id": "ap-lo1-q2",
@@ -1082,7 +1082,7 @@
             ],
             "correctOptionId": "c",
             "skill": "vocabulary",
-            "explanationZh": "「informal」在此指非正式、非由他人安排組成的夥伴關係，對應與教師安排的讀書小組做對比，並非指規劃不佳、不友善或學術性的。"
+            "explanation": "\"Informal\" here means not officially organized, a partnership nobody arranged, in contrast with study groups set up by instructors. It does not mean poorly planned, unfriendly, or academic."
           },
           {
             "id": "ap-lo1-q3",
@@ -1107,7 +1107,7 @@
             ],
             "correctOptionId": "b",
             "skill": "inference",
-            "explanationZh": "文中指出因為是自己選擇的夥伴，學生較願意問基本問題，可推知這份自在感來自彼此本來就熟識、自願組隊，而非因規定繳交報告、圖書館協調或教授評分。"
+            "explanation": "The passage says students are more willing to ask basic questions because they chose the partner themselves. We can infer this comfort comes from choosing someone they already know and trust, not from a required report, library mediation, or a professor's grading."
           },
           {
             "id": "ap-lo1-q4",
@@ -1132,7 +1132,7 @@
             ],
             "correctOptionId": "a",
             "skill": "organization",
-            "explanationZh": "第二段接續第一段提到的巧遇組隊情況，進一步說明這類夥伴通常在圖書館持續固定見面，是延伸說明而非反駁、離題或做總結。"
+            "explanation": "The second paragraph continues from the first paragraph's chance meetings and explains that such partners often keep meeting regularly in the library. It extends the first paragraph rather than contradicting it, going off topic, or summarizing."
           },
           {
             "id": "ap-lo1-q5",
@@ -1157,7 +1157,7 @@
             ],
             "correctOptionId": "b",
             "skill": "purpose",
-            "explanationZh": "全文說明非正式讀書夥伴關係如何自然形成、以及它們為學生帶來的信心與情緒益處，主旨在描述此現象與其效益，而非批評正式小組、主張圖書館政策或比較成績。"
+            "explanation": "The passage explains how informal study partnerships form naturally and the confidence and emotional benefits they bring students. Its main purpose is to describe this phenomenon and its benefits, not to criticize formal groups, argue about library policy, or compare grades."
           }
         ]
       }
@@ -1262,70 +1262,70 @@
             "prefix": "th",
             "completion": "an",
             "blankLength": 2,
-            "explanationZh": "此處為「Rather than + Ving」的固定搭配，表示「與其⋯不如」，用來對比她並非走最短路徑，而是採取更講究的方式規劃路線，因此須填入 than。"
+            "explanation": "\"Rather than + Ving\" is a fixed pattern meaning instead of doing something. It contrasts her not taking the shortest path with planning her route more carefully, so the answer is than."
           },
           {
             "id": "ctw-up1-g2",
             "prefix": "t",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "following 之後接的是特定、唯一的「最短路徑」（the shortest path），指涉明確、聽者可辨識的對象，故需定冠詞 the。"
+            "explanation": "After \"following\" comes one specific, unique thing, \"the shortest path.\" It is a clearly identifiable reference for the listener, so the definite article \"the\" is needed."
           },
           {
             "id": "ctw-up1-g3",
             "prefix": "pa",
             "completion": "th",
             "blankLength": 2,
-            "explanationZh": "the shortest 之後須接名詞才能構成完整的受詞片語，並與後文「計時每一段路程」呼應，指她原本要走的那條路線，故為 path。"
+            "explanation": "\"The shortest\" must be followed by a noun to complete the object phrase. It refers to the route she would originally have taken and fits the later \"timed each segment,\" so the answer is path."
           },
           {
             "id": "ctw-up1-g4",
             "prefix": "ti",
             "completion": "med",
             "blankLength": 3,
-            "explanationZh": "主詞 she 之後需要一個過去式動詞，對應前一句「refined」、「methodically」等背景所鋪陳的行為模式：她針對路程的每一段進行「計時」，故填入 timed。"
+            "explanation": "After the subject \"she\" a past tense verb is needed, matching the careful pattern set up by earlier context such as \"refined\" and \"methodically.\" She timed each part of the trip, so the answer is timed."
           },
           {
             "id": "ctw-up1-g5",
             "prefix": "seg",
             "completion": "ment",
             "blankLength": 4,
-            "explanationZh": "timed each 之後須接單數可數名詞作受詞，指她把「旅程」拆成一段段來計時，故填入 segment，並與後方 of her journey 語意相符。"
+            "explanation": "\"Timed each\" must be followed by a singular countable noun as its object. She divided the journey into parts and timed each one, which fits \"of her journey\" afterward, so the answer is segment."
           },
           {
             "id": "ctw-up1-g6",
             "prefix": "h",
             "completion": "er",
             "blankLength": 2,
-            "explanationZh": "segment of 之後須接所有格來說明「誰的」旅程，主詞為 she，故對應所有格代名詞 her，指她自己的通勤旅程。"
+            "explanation": "After \"segment of\" a possessive is needed to say whose journey it is. The subject is \"she,\" so the possessive pronoun is \"her,\" meaning her own commute."
           },
           {
             "id": "ctw-up1-g7",
             "prefix": "not",
             "completion": "ing",
             "blankLength": 3,
-            "explanationZh": "此處以分詞構句補充說明她計時的同時做了什麼，動作與主句同時發生且主詞一致（she），故用現在分詞 noting，表示「同時注意到」。"
+            "explanation": "A participial phrase adds what she did while timing. The action happens at the same time as the main verb and has the same subject (she), so the present participle \"noting\" is used, meaning noticing at the same time."
           },
           {
             "id": "ctw-up1-g8",
             "prefix": "conge",
             "completion": "stion",
             "blankLength": 5,
-            "explanationZh": "noting where 之後需接一個名詞作為她「注意到」的內容，此處指「交通壅塞」造成時間耗損，故填入 congestion，並與 or mistimed signals 並列，同為導致延誤的原因。"
+            "explanation": "After \"noting where\" a noun is needed for what she noticed. Here it is \"congestion,\" traffic buildup that wastes time, and it is paired with \"mistimed signals\" as a cause of delay."
           },
           {
             "id": "ctw-up1-g9",
             "prefix": "mist",
             "completion": "imed",
             "blankLength": 4,
-            "explanationZh": "此處與 congestion 並列，指另一種造成延誤的原因——「不同步／時機不對的號誌」，signals 前需要形容詞修飾，故填入 mistimed，呼應主題「計時」與「時機」的核心概念。"
+            "explanation": "This is paired with \"congestion\" as another cause of delay: signals that are out of sync or badly timed. \"Signals\" needs an adjective, so the answer is mistimed, which also echoes the theme of timing."
           },
           {
             "id": "ctw-up1-g10",
             "prefix": "co",
             "completion": "st",
             "blankLength": 2,
-            "explanationZh": "主詞為 congestion or mistimed signals，其後需要動詞說明這些因素「造成」了最多的時間損失，故填入 cost，與 the most minutes 搭配表示「耗費最多分鐘」。"
+            "explanation": "The subject \"congestion or mistimed signals\" needs a verb saying these factors caused the most lost time. \"Cost\" fits with \"the most minutes,\" meaning they took away the most minutes, so the answer is cost."
           }
         ],
         "sourceParagraph": "Over several months, a commuter methodically refined the walking route she took to work each morning. Rather than following the shortest path, she timed each segment of her journey, noting where congestion or mistimed signals cost the most minutes. She discovered that a slightly longer detour avoided a notoriously slow crossing, saving a noticeable amount of time on average. She also learned that leaving slightly earlier let her reach a crucial intersection before a wave of office workers converged there. Combining these adjustments, she reduced her total commute by nearly twenty minutes each week, a gain that felt disproportionate to the modest effort involved."
@@ -1361,7 +1361,7 @@
             ],
             "correctOptionId": "a",
             "skill": "purpose",
-            "explanationZh": "傳單以春季調校優惠為主軸，原價降至特價，目的是推廣此保養服務，並非宣布開幕、徵才，也不是召回瑕疵零件。"
+            "explanation": "The flyer centers on a spring tune-up offer, with a regular price reduced to a special price. Its purpose is to promote this maintenance service, not to announce an opening, recruit staff, or recall a faulty part."
           },
           {
             "id": "dl-up1-q2",
@@ -1386,7 +1386,7 @@
             ],
             "correctOptionId": "d",
             "skill": "vocabulary",
-            "explanationZh": "「Walk-ins welcome」指顧客不必預約即可上門消費，與後文「no appointment needed」呼應；並非限定步行者進入、限定牽車進店，也非限定付款方式。"
+            "explanation": "\"Walk-ins welcome\" means customers can come in without an appointment, matching \"no appointment needed\" later. It does not mean only pedestrians may enter, bikes must be pushed in, or a payment method is required."
           }
         ]
       }
@@ -1422,7 +1422,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "文中指出穩定補水組肌肉切片顯示肝醣補充速度較快於一次大量補水組，而兩組總攝取量相同，並非攝取量更多、更疲憊或恢復期更長。"
+            "explanation": "The passage says muscle biopsies of the steady-intake group showed faster glycogen replenishment than the group that drank everything at once, with the same total intake. It does not say they drank more, felt more tired, or needed longer recovery."
           },
           {
             "id": "ap-up1-q2",
@@ -1447,7 +1447,7 @@
             ],
             "correctOptionId": "c",
             "skill": "vocabulary",
-            "explanationZh": "「bolus」在此指一次性大量攝取的量，對應文中「immediate-bolus group」一次攝取相同容量，並非肌肉結締組織、肝醣測量單位，也不是訓練排程時段。"
+            "explanation": "\"Bolus\" here means a large amount taken all at once, matching the passage's \"immediate-bolus group\" that took the same volume in one go. It is not muscle connective tissue, a unit for measuring glycogen, or a block of training time."
           },
           {
             "id": "ap-up1-q3",
@@ -1472,7 +1472,7 @@
             ],
             "correctOptionId": "b",
             "skill": "inference",
-            "explanationZh": "文中說明快速大量攝取時，部分液體會在養分完全吸收前通過消化系統，可推知這可能導致部分養分無法完全吸收，而非必然造成腸胃不適、效果更好或對恢復毫無影響。"
+            "explanation": "The passage says that with fast, large intake some fluid passes through the digestive system before nutrients are fully absorbed. We can infer that this may keep some nutrients from being fully absorbed, not that it always causes stomach upset, works better, or has no effect on recovery."
           },
           {
             "id": "ap-up1-q4",
@@ -1497,7 +1497,7 @@
             ],
             "correctOptionId": "a",
             "skill": "organization",
-            "explanationZh": "第三段說明部分運動員主觀感覺已恢復，但肝醣值尚未回到基準，點出主觀感受與生理狀態可能不一致，是對全文的補充延伸，並非反駁主要發現、方法摘要或歷史背景介紹。"
+            "explanation": "The third paragraph says some athletes felt recovered while their glycogen had not returned to baseline, showing that feeling and physical state may not match. It adds to the passage rather than rebutting the main finding, summarizing methods, or giving historical background."
           },
           {
             "id": "ap-up1-q5",
@@ -1522,7 +1522,7 @@
             ],
             "correctOptionId": "a",
             "skill": "purpose",
-            "explanationZh": "全文說明研究如何比較不同補水時機對肌肉恢復的影響，並提出主觀感受與生理狀態可能脫節的發現，主旨在呈現此研究結果，而非主張避免補水、比較運動項目或批評教練。"
+            "explanation": "The passage explains how a study compared the effects of rehydration timing on muscle recovery and reports that how athletes feel may not match their physical state. Its main purpose is to present these findings, not to argue against rehydrating, compare sports, or criticize coaches."
           }
         ]
       }

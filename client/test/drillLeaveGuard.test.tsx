@@ -18,7 +18,7 @@ vi.mock("../src/lib/api", () => ({
   completeAttempt: vi.fn(async () => ({})),
   scoreDeterministicTask: vi.fn(async (_attemptId: string, req: { taskType: string; items: { itemId: string }[] }) => ({
     taskType: req.taskType,
-    items: req.items.map((i) => ({ itemId: i.itemId, correct: true, key: "o1", explanationZh: "因為 A 是對的。" })),
+    items: req.items.map((i) => ({ itemId: i.itemId, correct: true, key: "o1", explanation: "Because A is correct." })),
   })),
   scoreTask: vi.fn(async (_attemptId: string, body: { items: { itemId: string; tileOrder: string[] }[] }) => ({
     items: body.items.map((i) => ({ itemId: i.itemId, correct: true, matchedAnswer: i.tileOrder, correctAnswers: [i.tileOrder] })),

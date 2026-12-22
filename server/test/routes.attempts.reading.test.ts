@@ -217,7 +217,7 @@ async function scoreWholeSecondModuleCorrectly(app: ReturnType<typeof buildAttem
 }
 
 describe("reading deterministic scoring route", () => {
-  it("scores a drill MCQ batch synchronously with keys and 錯題解析", async () => {
+  it("scores a drill MCQ batch synchronously with keys and Explanation", async () => {
     const { app } = buildTestApp();
     const { attemptId } = await createAttempt(app, { kind: "reading", mode: "drill", setId: SET_ID });
     const res = await postScore(app, attemptId, {
@@ -231,11 +231,11 @@ describe("reading deterministic scoring route", () => {
     const body = (await res.json()) as { items: unknown[] };
     expect(body.items).toEqual([
       expect.objectContaining({ itemId: "dl-1-q1", correct: true, key: "a" }),
-      expect.objectContaining({ itemId: "dl-1-q2", correct: false, key: "b", explanationZh: expect.stringContaining("題目") }),
+      expect.objectContaining({ itemId: "dl-1-q2", correct: false, key: "b", explanation: expect.stringContaining("Item dl-1-q2:") }),
     ]);
   });
 
-  it("returns bare correctness in simulation mode — no key, no explanationZh", async () => {
+  it("returns bare correctness in simulation mode — no key, no explanation", async () => {
     const { app } = buildTestApp();
     const { attemptId } = await createAttempt(app, { kind: "reading", mode: "simulation", setId: SET_ID });
     const res = await postScore(app, attemptId, {
@@ -454,7 +454,7 @@ describe("reading deterministic scoring route", () => {
     expect(JSON.parse(rows.get("dl-1-q2")!)).toEqual({ correct: false, skill: "detail", module: "router", answer: MCQ_UNANSWERED_SENTINEL });
     expect(JSON.parse(rows.get("ctw-1-g2")!)).toEqual({ correct: false, module: "router", answer: "vivl", prefix: "sur" });
     for (const raw of rows.values()) {
-      expect(raw).not.toMatch(/Option A|Option C|correctOptionId|explanation|題目|語意/);
+      expect(raw).not.toMatch(/Option A|Option C|correctOptionId|explanation|the key is|fits the meaning/);
     }
     // Nor is the gap's completion ("vival").
     expect(rows.get("ctw-1-g2")).not.toContain("vival");
@@ -808,7 +808,7 @@ describe("a routed Simulation finished before its second Module", () => {
   });
 });
 
-// GET /:id attaches deterministicReview (each Item's key and 錯題解析, re-derived from the Set) for
+// GET /:id attaches deterministicReview (each Item's key and Explanation, re-derived from the Set) for
 // every Item once the Attempt is completed. Before that, a Drill gets it for the Items it has
 // scored (its own score responses showed them already), and a Simulation gets none: its keys and
 // Explanations reach the client only after the Attempt completes.
@@ -909,8 +909,8 @@ describe("GET /:id — deterministicReview", () => {
     expect(beforeBody.deterministicReview!.map((i) => i.itemId).sort()).toEqual(["ctw-1-g1", "dl-1-q1"]);
     const reviewBefore = new Map(beforeBody.deterministicReview!.map((i) => [i.itemId, i]));
     expect(reviewBefore.get("dl-1-q1")).toMatchObject({ taskType: "daily_life", correct: false, key: "a" });
-    expect(reviewBefore.get("dl-1-q1")!.explanationZh).toMatch(/題目/);
-    expect(JSON.stringify(beforeBody)).not.toContain(READING_FIXTURE.router.academic[0].questions[0].explanationZh);
+    expect(reviewBefore.get("dl-1-q1")!.explanation).toMatch(/^Item dl-1-q1:/);
+    expect(JSON.stringify(beforeBody)).not.toContain(READING_FIXTURE.router.academic[0].questions[0].explanation);
 
     // The same holds once the Drill is discarded: what it scored stays reviewable.
     const { attemptId: discardedId } = await createAttempt(app, { kind: "reading", mode: "drill", setId: SET_ID });
@@ -925,19 +925,19 @@ describe("GET /:id — deterministicReview", () => {
 
     const after = await app.request(`/${attemptId}`);
     const afterBody = (await after.json()) as {
-      deterministicReview?: Array<{ itemId: string; taskType: string; correct: boolean; key?: string; explanationZh?: string }>;
+      deterministicReview?: Array<{ itemId: string; taskType: string; correct: boolean; key?: string; explanation?: string }>;
     };
     expect(afterBody.deterministicReview).toBeDefined();
     const byId = new Map(afterBody.deterministicReview!.map((i) => [i.itemId, i]));
     expect(byId.get("dl-1-q1")).toMatchObject({ taskType: "daily_life", correct: false, key: "a" });
-    expect(byId.get("dl-1-q1")!.explanationZh).toMatch(/題目/);
+    expect(byId.get("dl-1-q1")!.explanation).toMatch(/^Item dl-1-q1:/);
     expect(byId.get("ctw-1-g1")).toMatchObject({ taskType: "complete_words", correct: true, key: "ght" });
   });
 
   // A retired Set leaves the picker, and past Attempts on it keep their review. The handler omits
   // deterministicReview when readSet comes back empty, so that a display detail never 500s an
   // Attempt; if supersession ever hid a Set from readSet as it does from listSets, every retired
-  // Set's 錯題解析 would vanish from review with nothing failing. Both halves are asserted together,
+  // Set's Explanation would vanish from review with nothing failing. Both halves are asserted together,
   // since a broken implementation can satisfy either alone.
   it("survives its Set being superseded: hidden from the picker, still fully reviewable", async () => {
     const { app } = buildTestApp();
@@ -956,14 +956,14 @@ describe("GET /:id — deterministicReview", () => {
       // Gone from the practice picker...
       expect(listSets(config.dataDir, supersededSetIds()).map((s) => s.id)).not.toContain(SET_ID);
 
-      // ...and the past Attempt reviews exactly as it did before, key and 錯題解析 included.
+      // ...and the past Attempt reviews exactly as it did before, key and Explanation included.
       const body = (await (await app.request(`/${attemptId}`)).json()) as {
-        deterministicReview?: Array<{ itemId: string; correct: boolean; key?: string; explanationZh?: string }>;
+        deterministicReview?: Array<{ itemId: string; correct: boolean; key?: string; explanation?: string }>;
       };
       expect(body.deterministicReview).toBeDefined();
       const item = body.deterministicReview!.find((i) => i.itemId === "dl-1-q1");
       expect(item).toMatchObject({ correct: false, key: "a" });
-      expect(item!.explanationZh).toMatch(/題目/);
+      expect(item!.explanation).toMatch(/^Item /);
     } finally {
       setSupersededSetIdsReader(null);
     }

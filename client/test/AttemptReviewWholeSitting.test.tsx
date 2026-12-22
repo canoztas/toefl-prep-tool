@@ -47,7 +47,7 @@ const report = (itemId: string, over: Record<string, unknown> = {}) => ({
   dimensions: [{ name: "delivery", note: "Clear." }],
   deductions: [],
   reconciliationNote: "Both Judges gave 3.",
-  feedbackZh: "表現穩定。",
+  feedback: "Steady performance.",
   ...over,
 });
 

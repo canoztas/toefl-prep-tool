@@ -120,19 +120,20 @@ describe("runVerifyLoop — carrying passes forward", () => {
   });
 });
 
-const OVERLONG_ZH = "解析".repeat(110);
+// 132 words, past the gate's runaway limit for an Explanation.
+const OVERLONG = "The recording supports the key and rules out every other option. ".repeat(12).trim();
 
 describe("verify:listening — an Item a round passed is not judged again", () => {
   it("publishes when the Verifier would flag a passed, unchanged Item on a later round", async () => {
     const set = listeningSetForVerify();
     // A gate finding that takes one repair round, so the loop runs a second verify round.
-    set.router.listenChoose[0]!.explanationZh = OVERLONG_ZH;
+    set.router.listenChoose[0]!.explanation = OVERLONG;
     const sentLcr: string[][] = [];
     const run = (async (request: SkillTaskRequest<unknown>) => {
       if (request.task.task === "generate") {
         const payload = fence(request.prompt, "explanation-rewrite") as { flagged: { id: string }[] };
         return routed(request, {
-          explanations: payload.flagged.map(({ id }) => ({ id, explanationZh: `題目 ${id}:正解說明錄音提到請求關門。` })),
+          explanations: payload.flagged.map(({ id }) => ({ id, explanation: `Item ${id}: the key answers the request to close the door that the recording makes.` })),
         });
       }
       const payload = listeningVerifyPayload(request.prompt);
@@ -148,7 +149,7 @@ describe("verify:listening — an Item a round passed is not judged again", () =
     }) as SkillTaskRunner;
 
     const published = await verifyListeningSet(set, run, undefined, set.id);
-    expect(published.router.listenChoose[0]!.explanationZh).not.toBe(OVERLONG_ZH);
+    expect(published.router.listenChoose[0]!.explanation).not.toBe(OVERLONG);
     expect(sentLcr[0]!.length).toBe(20);
     expect(sentLcr.slice(1)).toEqual([["lcr-r1"]]);
   });
@@ -243,7 +244,7 @@ describe("verify:listening — a weak but correctly keyed Listen-and-Choose item
               { id: "a", text: "Sure, right away." }, { id: "b", text: "It opens at nine." },
               { id: "c", text: "I had lunch already." }, { id: "d", text: "That was a great film." },
             ],
-            correctOptionId: "a", skill: "function", explanationZh: `題目 ${id}:正解回應關窗請求。`,
+            correctOptionId: "a", skill: "function", explanation: `Item ${id}: the key answers the request to shut the window.`,
           })),
         });
       }

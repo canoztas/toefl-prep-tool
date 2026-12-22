@@ -134,7 +134,7 @@
         ],
         "correctOptionId": "d",
         "skill": "detail",
-        "explanationZh": "正確答案直接說出置物櫃密碼「六二四一」，回應對方詢問密碼的需求；提到六點見面的選項答非所問；提到已經打開或健身房今天休館的選項與詢問密碼無關。"
+        "explanation": "The speaker asks for the locker code, and the correct reply gives it directly: \"six-two-four-one.\" The reply about meeting at six does not answer. The replies saying it is already open or the gym is closed have nothing to do with asking for the code."
       },
       {
         "id": "lcr-r2",
@@ -169,7 +169,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "正確答案說明錄影正在上傳中，直接回應為什麼還沒公佈的疑問；借筆記、下午才上課、已看過兩次等選項均答非所問，沒有回應錄影何時公佈的問題。"
+        "explanation": "The speaker asks why the recording is not posted, and the correct reply says it is uploading now. Borrowing notes, the afternoon class, and having watched it twice do not say when the recording will be posted."
       },
       {
         "id": "lcr-r3",
@@ -204,7 +204,7 @@
         ],
         "correctOptionId": "a",
         "skill": "detail",
-        "explanationZh": "正確答案指出用門邊的板夾登記，直接回應詢問報到地點；提到辦公室放假、需先與櫃檯人員報到、或走廊盡頭的選項，都答非所問或給錯誤方向。"
+        "explanation": "The speaker asks where to sign in, and the correct reply says to use the clipboard by the door. The replies about the office being closed, checking in with the receptionist, or going down the hall give wrong or unrelated directions."
       },
       {
         "id": "lcr-r4",
@@ -239,7 +239,7 @@
         ],
         "correctOptionId": "c",
         "skill": "inference",
-        "explanationZh": "正確答案建議先檢查垃圾郵件匣，是收不到重設信最合理的建議；重開機、密碼已改、伺服器故障等選項均與收信延遲的情境不符。"
+        "explanation": "The reset email has not arrived, so the most sensible advice is to check the spam folder first. Restarting the computer, a changed password, and a server outage do not fit the delayed email."
       },
       {
         "id": "lcr-r5",
@@ -274,7 +274,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "正確答案答應立刻新增編輯權限，直接回應請求；資料夾已滿、需要新筆電、今天唯讀等選項都答非所問。"
+        "explanation": "The speaker asks for edit access, and the correct reply agrees to add it right now. A full folder, a new laptop, and read-only access for everyone do not answer the request."
       },
       {
         "id": "lcr-r6",
@@ -309,7 +309,7 @@
         ],
         "correctOptionId": "b",
         "skill": "inference",
-        "explanationZh": "正確答案建議改用較小檔案匯出，回應算圖再度當機的抱怨；說匯出提早完成、片段完美、應重錄等選項均與問題不符。"
+        "explanation": "The speaker complains that the render crashed again, and the correct reply suggests exporting a smaller file. Saying the export finished early, that the footage was perfect, or that a new take is needed does not fit the problem."
       },
       {
         "id": "lcr-r7",
@@ -344,7 +344,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "正確答案答應拿加高墊，直接回應請求提高基座；說已是最高的、雕塑明天才到、油漆未乾等選項答非所問。"
+        "explanation": "The speaker asks to raise the pedestal, and the correct reply agrees to fetch another riser. Saying it is already the tallest, the sculpture arrives tomorrow, or the paint is wet does not answer the request."
       },
       {
         "id": "lcr-r8",
@@ -379,7 +379,7 @@
         ],
         "correctOptionId": "d",
         "skill": "detail",
-        "explanationZh": "正確答案答應印出正確版本，回應講義與節目不符的抱怨；說大家已有講義、音樂會取消、那首歌不在曲目中等選項均與問題無關。"
+        "explanation": "The speaker says the handout does not match the program, and the correct reply offers to print the right version. Saying everyone has copies, the concert is canceled, or the song is not in the set does not address the problem."
       },
       {
         "id": "lcr-r9",
@@ -414,7 +414,7 @@
         ],
         "correctOptionId": "c",
         "skill": "inference",
-        "explanationZh": "正確答案答應開幕前換燈泡，直接回應聚光燈閃爍的抱怨；說作品已售出、牆面下週重漆、訪客未反映等選項均答非所問，沒有處理燈光故障的問題。"
+        "explanation": "The speaker complains that the spotlight keeps flickering, and the correct reply promises to change the bulb before opening. The wall repainting, the print being sold, and visitors not complaining do not deal with the faulty light."
       },
       {
         "id": "lcr-r10",
@@ -449,7 +449,7 @@
         ],
         "correctOptionId": "b",
         "skill": "function",
-        "explanationZh": "正確答案親切地答應帶路拿冰袋，直接回應請求；說課程未預約、彈力帶用完、熱敷墊在清洗等選項均與冰袋請求無關。"
+        "explanation": "The speaker asks for an ice pack, and the correct reply kindly agrees and offers to show the way. The heating pads being cleaned, the session not being booked, and no resistance bands do not relate to the request."
       }
     ],
     "conversations": [
@@ -534,7 +534,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "對話中實習生想起早上寄出的是舊版檔案logo-final.png，而非標示approved的最新版logo-v3-approved.png，因此答案為誤寄舊版標誌檔；忘記附件、寄錯客戶、用錯信箱等選項原文皆未提及。"
+            "explanation": "The intern realizes he sent the old file, logo-final.png, instead of the newest logo-v3-approved.png, so the answer is the old logo file. Forgetting the attachment, the wrong client, and a wrong email address are not mentioned."
           },
           {
             "id": "conv-r1-q2",
@@ -559,7 +559,7 @@
             ],
             "correctOptionId": "c",
             "skill": "function",
-            "explanationZh": "協調員建議把過時檔案移入封存資料夾，並在現行版本檔名標註approved，以避免日後再混淆版本；刪除所有舊檔、要求客戶自行核對、停用共用硬碟等選項原文皆未提及。"
+            "explanation": "The coordinator suggests moving old files to an archive and tagging current ones as approved to avoid future mix-ups. Deleting every old file, asking the client to verify files, and abandoning the shared drive are not mentioned."
           }
         ]
       },
@@ -648,7 +648,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "協調員說明堆肥翻動工作是依表輪值，每位承租人負責一週，回應了新承租人的疑問；每天翻動、僅協調員可翻動、堆肥箱被移除等選項原文均未提及。"
+            "explanation": "The coordinator explains that turning the compost is rotated weekly among plot holders, answering the new renter's question. Daily turning, only the coordinator turning it, and the bins being removed are not mentioned."
           },
           {
             "id": "conv-r2-q2",
@@ -673,7 +673,7 @@
             ],
             "correctOptionId": "b",
             "skill": "function",
-            "explanationZh": "協調員說明借工具前需先在借用登記表上簽名，此為借叉子前的步驟；每次都要協調員同意、需付租借費、需等到輪值週等選項原文未提及。"
+            "explanation": "The coordinator says tools must be signed out in the checkout log before borrowing, which applies to the pitchfork. Paying a fee, waiting for his scheduled turn, and asking permission every time are not mentioned."
           }
         ]
       },
@@ -762,7 +762,7 @@
             ],
             "correctOptionId": "b",
             "skill": "gist",
-            "explanationZh": "助理表示可攜式地震儀電池無法充電，過夜充電後仍是沒電狀態，這是對話中報告的主要問題；地震儀遺失、行程延後、校準工具未歸還等選項原文均未提及。"
+            "explanation": "The assistant reports that the portable seismograph's battery will not hold a charge, even after charging overnight, which is the main problem. A missing seismograph, a postponed trip, and an unreturned calibration kit are not mentioned."
           },
           {
             "id": "conv-r3-q2",
@@ -787,7 +787,7 @@
             ],
             "correctOptionId": "b",
             "skill": "inference",
-            "explanationZh": "主管建議到現場後先重新校準備用校準工具再開始紀錄，回應了如何使用備用工具；放棄不用、送修、只當備用電池用等選項原文均未提及。"
+            "explanation": "The manager suggests recalibrating the backup kit on site before recording, which answers what to do with it. Sending it for repair, using it as a spare battery, and leaving it behind are not mentioned."
           }
         ]
       }
@@ -831,7 +831,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "公告提到想要樹苗的居民需在星期四前到櫃檯登記，是取得樹苗的方式；付費、參加訓練、自備樹苗等選項原文均未提及。"
+            "explanation": "The announcement says residents who want a tree must sign up at the front desk by Thursday. Paying a fee, attending training, and bringing their own sapling are not mentioned."
           },
           {
             "id": "ann-r1-q2",
@@ -856,7 +856,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "公告提到今年只有三十株樹苗，因此名額有限；活動改室內、僅限會員、社區中心整修等選項原文均未提及。"
+            "explanation": "The announcement says there are only thirty saplings this year, so spots are limited. A members-only rule, an indoor move, and renovation of the community center are not mentioned."
           }
         ]
       },
@@ -898,7 +898,7 @@
             ],
             "correctOptionId": "d",
             "skill": "gist",
-            "explanationZh": "公告主旨是IT部門宣布凌晨1點到4點無線網路將暫停維護，期間圖書館與學生中心提供有線網路作為臨時替代方案，因此描述「凌晨暫停維護、附臨時有線網路」的選項正確；提到「永久以有線網路取代所有無線網路」的選項、提到「需重新註冊裝置才能使用wifi」的選項，以及提到「全校性停電影響所有宿舍與教學大樓」的選項，皆與公告原文不符，均為干擾選項。"
+            "explanation": "The announcement is mainly about the IT department scheduling a wifi outage from 1 to 4 a.m., with wired internet at the library and student center as a temporary option, so the matching option is correct. A permanent switch to wired networks, a device re-registration requirement, and a campus-wide power outage do not match the announcement."
           },
           {
             "id": "ann-r2-q2",
@@ -923,7 +923,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "公告提到停電維護期間，需要網路的人可到圖書館或學生中心使用有線網路，但要自備網路線，因此提到自備網路線、在圖書館或學生中心使用有線網路的選項正確。提到等隔天圖書館開門的選項與公告的即時替代方案不符；提到找IT服務台借用路由器的選項、以及提到學校提供行動熱點的選項，內文皆未提及，均無根據。"
+            "explanation": "The announcement says people who need internet during the maintenance can use wired connections at the library or student center, but must bring their own cable, so this is the answer. Waiting until the library opens the next morning does not match the immediate alternative. A loaner router and a university hotspot are not mentioned."
           }
         ]
       },
@@ -965,7 +965,7 @@
             ],
             "correctOptionId": "a",
             "skill": "gist",
-            "explanationZh": "播報一開始即說明本地區串流服務因區域性故障而中斷，並提及預估午夜前恢復正常，因此提到串流中斷及預估修復時間的選項最符合這則新聞的主旨。提到新串流服務上線的選項與內文相反；提到當地新聞播報時間異動的選項、提到某電台技術故障的選項，皆與播報內容無關，缺乏根據。"
+            "explanation": "The update opens by saying streaming services in the area are down because of a regional fault, with service expected back before midnight, so the option about the outage and estimated restoration fits best. A new streaming launch is the opposite. A change in news schedule and a radio station fault are unrelated."
           },
           {
             "id": "ann-r3-q2",
@@ -990,7 +990,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "播報中提到業者表示中斷原因是區域資料中心發生技術故障，因此提到資料中心技術故障的選項正確。提到軟體更新導致問題的選項、提到住宅停電的選項、提到業者遭受網路攻擊的選項，播報內容皆未提及，均屬無根據的推測。"
+            "explanation": "The announcer says the provider blamed a technical fault at a regional data center, so this is the answer. A software update, a power outage in homes, and a cyberattack are not mentioned and are unsupported guesses."
           }
         ]
       }
@@ -1034,7 +1034,7 @@
             ],
             "correctOptionId": "b",
             "skill": "gist",
-            "explanationZh": "講者主要說明分散學習（間隔重複）如何提升長期記憶，而非設計單字測驗、主張臨時抱佛腳更有效，或討論記憶隨年齡變化。"
+            "explanation": "The lecturer mainly explains how spacing out study sessions improves long-term memory. The talk does not cover designing a vocabulary quiz, claim cramming is better, or discuss memory changes with age."
           },
           {
             "id": "talk-r1-q2",
@@ -1059,7 +1059,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "講者指出延遲後回想需要更多努力，這種有益的困難能加強記憶痕跡；原文並未說時間更短、完全不費力，或僅適用於數學公式。"
+            "explanation": "The professor says recalling after a delay takes more effort, and this helpful difficulty strengthens memory traces. The talk does not say it takes less time, requires no effort, or applies only to math formulas."
           },
           {
             "id": "talk-r1-q3",
@@ -1084,7 +1084,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "研究發現在總學習時間相同下，間隔複習組在延遲測驗中表現明顯較好；原文並未說集中學習組表現更好、兩組表現相同，或間隔組需要更多總時間。"
+            "explanation": "The researchers found that, with equal total study time, the spaced groups did clearly better on delayed tests. The talk does not say massed groups did better, that both groups did the same, or that spaced groups needed more time."
           },
           {
             "id": "talk-r1-q4",
@@ -1109,7 +1109,7 @@
             ],
             "correctOptionId": "b",
             "skill": "inference",
-            "explanationZh": "講者建議把複習拆成數個間隔數天的短時段，而非主張臨時抱佛腳同樣有效、只複習一次，或只在考試前才讀書。"
+            "explanation": "The professor advises splitting review into several short sessions spaced days apart. The talk does not say cramming works equally well, that one review is enough, or that studying should happen only before the exam."
           }
         ]
       }
@@ -1151,7 +1151,7 @@
         ],
         "correctOptionId": "c",
         "skill": "inference",
-        "explanationZh": "正確答案答應休息時間補印講義，回應講義用完的抱怨；說大家喜歡食譜、下個月再辦、乾脆取消課程等選項均答非所問。"
+        "explanation": "The speaker complains the handouts have run out, and the correct reply promises to print more during the break. Saying everyone loved the recipes, the workshop restarts next month, or canceling the session does not answer."
       },
       {
         "id": "lcr-lo2",
@@ -1186,7 +1186,7 @@
         ],
         "correctOptionId": "d",
         "skill": "detail",
-        "explanationZh": "正確答案提到「櫃檯後方的箱子」，直接說明多餘瑜伽墊的存放地點，回應了「放在哪裡」的提問；提到週一才補貨的選項只談進貨時間，表示今天缺貨的選項只說明庫存狀況，建議自備瑜伽墊的選項則是替代做法，三者皆未指出存放位置，與提問內容無關。"
+        "explanation": "The correct reply, \"In the bin behind the desk,\" states where the extra mats are kept, which answers the question. The replies about restocking on Mondays, being out today, and bringing your own mat do not give a storage place."
       },
       {
         "id": "lcr-lo3",
@@ -1221,7 +1221,7 @@
         ],
         "correctOptionId": "c",
         "skill": "attitude",
-        "explanationZh": "正確答案答應在對方開走前記下油量問題，直接回應油表顯示不足的抱怨；說這款沒有電子紀錄、油箱其實是滿的、提前還車有折扣等選項均答非所問。"
+        "explanation": "The speaker says the fuel gauge shows less than promised, and the correct reply agrees to note it before the driver leaves. Saying the model has no electronic record, the tank is full, or an early return gets a discount does not answer the complaint."
       },
       {
         "id": "lcr-lo4",
@@ -1256,7 +1256,7 @@
         ],
         "correctOptionId": "c",
         "skill": "gist",
-        "explanationZh": "正確答案確認登機門已改並說明新登機時間，直接回應詢問登機門是否更改；說尚未開始登機、班機已滿、座位升等等選項均未正面回應問題。"
+        "explanation": "The speaker asks whether the gate changed, and the correct reply confirms it and gives the new boarding time. Saying boarding has not started, the flight is full, or seats were upgraded does not answer directly."
       },
       {
         "id": "lcr-lo5",
@@ -1291,7 +1291,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "正確答案建議改用附近的售票櫃檯，回應售票機無法刷卡的抱怨；說今日船票已售完、本路線不收現金、票已刷過等選項均答非所問。"
+        "explanation": "The speaker says the kiosk will not take the card, and the correct reply suggests trying the nearby counter. Saying the ferry is sold out, cash is not accepted, or the ticket was already scanned does not address the problem."
       }
     ],
     "conversations": [
@@ -1380,7 +1380,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "主管指出油墨暈染來自版畫用太多油墨且滾筒老舊，是造成暈染的原因；刻版錯誤、紙張錯誤、按壓過重等選項原文均未提及。"
+            "explanation": "The supervisor says the ink smudging is caused by too much ink and a worn brayer roller. A wrong paper type, a badly carved block, and pressing too hard are not mentioned."
           },
           {
             "id": "conv-lo1-q2",
@@ -1405,7 +1405,7 @@
             ],
             "correctOptionId": "b",
             "skill": "function",
-            "explanationZh": "主管建議學徒改用抽屜裡備用的滾筒來解決油墨過多、印痕暈開的問題；延後開放日、購買全新版畫木塊、印製時完全不用油墨等選項原文均未提及。"
+            "explanation": "The supervisor tells the apprentice to use the spare brayer from the drawer to fix the excess ink and smudged prints. Rescheduling the open house, buying a new block, and skipping ink are not mentioned."
           }
         ]
       },
@@ -1494,7 +1494,7 @@
             ],
             "correctOptionId": "b",
             "skill": "gist",
-            "explanationZh": "病患表示部分食材比預期昂貴，是她提出的疑慮；不喜歡口味、沒時間烹煮、餐數太多等選項原文均未提及。"
+            "explanation": "The patient says some ingredients cost more than she expected, which is her concern. Disliking the taste, too many meals, and lacking time to cook are not mentioned."
           },
           {
             "id": "conv-lo2-q2",
@@ -1519,7 +1519,7 @@
             ],
             "correctOptionId": "c",
             "skill": "function",
-            "explanationZh": "營養師提出提供便宜替代食材清單來協助，例如以罐頭或冷凍食材取代新鮮魚類；退費、轉介他人、免費配送等選項原文均未提及。"
+            "explanation": "The dietitian offers a list of cheaper substitute ingredients, such as canned or frozen items in place of fresh fish. A refund, a referral to another dietitian, and free delivery are not mentioned."
           }
         ]
       }
@@ -1563,7 +1563,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "公告指出鎮議會將於下週二對是否保留老校舍進行表決；星期四晚上是公聽會，而非表決日；月底、尚未訂日期等選項原文均未提及。"
+            "explanation": "The announcement says the town council will vote on keeping the old schoolhouse next Tuesday. Thursday evening is a public session, not the vote. The end of the month and an unset date are not mentioned."
           },
           {
             "id": "ann-lo1-q2",
@@ -1588,7 +1588,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "公告說明本週四晚上在社區會堂舉辦公聽會，讓居民表達意見；並非拆除、導覽或議會表決本身。"
+            "explanation": "The announcement says a public comment session will be held Thursday evening at the community hall so residents can speak. It is not the demolition, a tour, or the council's vote."
           }
         ]
       },
@@ -1630,7 +1630,7 @@
             ],
             "correctOptionId": "a",
             "skill": "gist",
-            "explanationZh": "公告說明電梯關閉是為了進行年度安全檢查；並非停電、整修工程、故障等原文未提及的原因。"
+            "explanation": "The announcement says the elevator will be closed for its annual safety inspection. A power outage, a breakdown, and a renovation are not mentioned."
           },
           {
             "id": "ann-lo2-q2",
@@ -1655,7 +1655,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "公告請住戶改走大樓東側樓梯；並未提及在大廳等候、致電管理員接送，也未提到西側樓梯。"
+            "explanation": "The announcement asks residents to use the east stairwell. Waiting in the lobby, calling the manager for a ride, and using the west stairwell are not mentioned."
           }
         ]
       }
@@ -1698,7 +1698,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "正確答案答應立刻列印收據，直接回應請求收據；說需經理核准、展覽即將閉展、館方已有存檔等選項均答非所問。"
+        "explanation": "The speaker asks for a receipt, and the correct reply agrees to print one right now. Saying a manager must approve it, the exhibit closes Friday, or a copy is on file does not answer the request."
       },
       {
         "id": "lcr-up2",
@@ -1733,7 +1733,7 @@
         ],
         "correctOptionId": "b",
         "skill": "inference",
-        "explanationZh": "正確答案提議穿過中庭抄近路，直接回應是否有捷徑的詢問；說一小時前已結束、大門在導覽時上鎖、今天要加站等選項均答非所問。"
+        "explanation": "The speaker asks about a shortcut, and the correct reply suggests cutting through the courtyard. Saying the tour ended an hour ago, the gate is locked, or an extra stop was added does not answer the question."
       },
       {
         "id": "lcr-up3",
@@ -1768,7 +1768,7 @@
         ],
         "correctOptionId": "c",
         "skill": "detail",
-        "explanationZh": "正確答案答應調出備份拷貝，回應膠捲刮傷的問題；說去年已數位化、館內沒有那麼舊的膠捲、需要不同借閱證等選項均答非所問。"
+        "explanation": "The speaker says the reel looks scratched, and the correct reply offers to pull up the backup copy. Saying film that old is not kept, it was digitized last year, or a different library card is needed does not answer."
       },
       {
         "id": "lcr-up4",
@@ -1803,7 +1803,7 @@
         ],
         "correctOptionId": "c",
         "skill": "attitude",
-        "explanationZh": "正確答案主動表示會傳新密碼，直接回應共用密碼被更改的抱怨；節目續訂、上週已取消訂閱、帳號仍登入等選項均答非所問，沒有解決密碼問題。"
+        "explanation": "The speaker says the shared password was changed, and the correct reply offers to send it. Saying the show was renewed, the subscription was canceled, or the account is still logged in does not solve the password problem."
       },
       {
         "id": "lcr-up5",
@@ -1838,7 +1838,7 @@
         ],
         "correctOptionId": "d",
         "skill": "attitude",
-        "explanationZh": "正確答案語氣體貼地答應今晚補胎，回應對方腳踏車爆胎的告知；說騎起來更順、沒跟你借過任何東西、煞車本來就要修等選項均答非所問或態度不符。"
+        "explanation": "The speaker says the bike has a flat tire, and the correct reply kindly promises to patch it tonight. Saying it rides smoother, the speaker never borrowed anything, or the brakes needed fixing does not fit or has the wrong attitude."
       }
     ],
     "conversations": [
@@ -1927,7 +1927,7 @@
             ],
             "correctOptionId": "d",
             "skill": "gist",
-            "explanationZh": "乘客的行李超過尺寸限制，因此需支付超額費用；誤點、無有效車票、要求優先登車等選項原文均未提及。"
+            "explanation": "The passenger's bag exceeds the size limit, so he must pay extra. A missed train, an invalid ticket, and priority boarding are not mentioned."
           },
           {
             "id": "conv-up1-q2",
@@ -1952,7 +1952,7 @@
             ],
             "correctOptionId": "b",
             "skill": "function",
-            "explanationZh": "櫃員提到「storage lockers」，建議旅客把部分行李留在置物櫃，回程再取回，藉此避免超size附加費；把行李寄回家、購買更大行李箱、免費再次托運等選項原文均未提及。"
+            "explanation": "The clerk mentions storage lockers and suggests leaving some luggage in a locker to avoid the oversize fee. Shipping the bag home, buying a bigger suitcase, and rechecking for free are not mentioned."
           }
         ]
       },
@@ -2037,7 +2037,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "兩位鄰居發現回收桶標示錯誤，藍色蓋子寫著「紙類」卻裝滿玻璃瓶，這正是他們發現的問題。原文只提到蓋子可能被裝反，並未提到桶子被整個換掉、本週回收被取消，或大樓不再回收玻璃，這些都與對話內容不符。"
+            "explanation": "The neighbors notice the recycling bins are mislabeled: the blue lid says \"paper\" but the bin holds glass bottles. The talk only suggests the lids may have been swapped. It does not say the bins were replaced, pickup was canceled, or glass is banned."
           },
           {
             "id": "conv-up2-q2",
@@ -2062,7 +2062,7 @@
             ],
             "correctOptionId": "d",
             "skill": "function",
-            "explanationZh": "第二位說話者指出藍色桶子貼錯標籤（裝的是玻璃卻寫「紙類」），她接著說「I'll send her a message with a photo of the lids」，也就是打算傳訊息並附上照片給大樓管理員；自行重貼標籤、訂購新桶子、拖到下個月才回報等選項原文均未提及。"
+            "explanation": "The second speaker says the blue bin is mislabeled and that she will send a message with a photo of the lids, meaning she will message the manager with a photo. Relabeling it herself, ordering new bins, and reporting next month are not mentioned."
           }
         ]
       }
@@ -2107,7 +2107,7 @@
             ],
             "correctOptionId": "b",
             "skill": "gist",
-            "explanationZh": "講座主要說明修復師如何清除畫作上泛黃的凡尼斯層，並非談畫家原本如何調製凡尼斯、博物館的展示方式，或如何塗上新的凡尼斯層。"
+            "explanation": "The talk is mainly about how conservators remove yellowed varnish from paintings. It is not about how painters mixed their own varnish, why museums use glass, or how to apply fresh varnish."
           },
           {
             "id": "talk-up1-q2",
@@ -2132,7 +2132,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "講者說明凡尼斯中的天然樹脂會因光線與空氣而劣化，因而泛黃變深；原文並未提到顏料本身褪色、博物館刻意染色，或灰塵滲入顏料層。"
+            "explanation": "The lecturer explains that the natural resins in varnish break down with light and air over the years, turning it yellow and dark. Fading pigments, deliberately tinted coatings, and dust in the paint layer are not mentioned."
           },
           {
             "id": "talk-up1-q3",
@@ -2157,7 +2157,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "修復師先在不顯眼角落做溶劑測試，找出能去除凡尼斯又不傷顏料的濃度；並非用來判斷是否值得修復、畫作年代，或辨別真偽。"
+            "explanation": "The conservator first tests solvent on an inconspicuous corner to find a strength that removes the varnish without harming the paint. The test is not used to judge restoration priority, the painting's age, or its authenticity."
           },
           {
             "id": "talk-up1-q4",
@@ -2182,7 +2182,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "測試成功後，修復程序仍會緩慢分區進行並在強光下持續檢查；並非瞬間完成、交給別的專家，或不再需要監控。"
+            "explanation": "After a successful test, the cleaning still proceeds slowly in sections, with frequent checks under bright light. It is not instant, handed to another specialist, or free of monitoring."
           }
         ]
       },
@@ -2224,7 +2224,7 @@
             ],
             "correctOptionId": "a",
             "skill": "gist",
-            "explanationZh": "講者指出路緣壅塞的主因是車輛集中在少數尖峰時段抵達，而非路緣空間整體不足、人力不足指揮，或大多旅客到得太早。"
+            "explanation": "The lecturer says curbside congestion is mainly caused by vehicles arriving at the same few peak times. It is not due to too little curb space overall, too few staff, or travelers arriving too early."
           },
           {
             "id": "talk-up2-q2",
@@ -2249,7 +2249,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "分散抵達排程模式建議依旅客班機時間給予建議下車時段；並非要求所有旅客同時抵達、收取壅塞費，或增設專用車道。"
+            "explanation": "The staggered arrival model proposes giving passengers a suggested drop-off window based on their flight time. It does not require everyone to arrive together, charge a congestion fee, or add rideshare lanes."
           },
           {
             "id": "talk-up2-q3",
@@ -2274,7 +2274,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "初步試驗顯示，只要將抵達時間分散開來，路緣等待時間就會下降；並非毫無效果、只在小機場適用，或反而增加附近停車場壅塞。"
+            "explanation": "Early trials found that curbside waits fell once arrivals were spread out. They did not find no improvement, success only at small airports, or more congestion in nearby parking."
           },
           {
             "id": "talk-up2-q4",
@@ -2299,7 +2299,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "講者將路緣空間比作停車位或車道，都是需要分散需求才能有效運作的有限資源；並非說它與停車、車流管理無關，或應視為無限資源。"
+            "explanation": "The speaker compares curb space to parking spaces or lanes, which are limited resources that work best when demand is spread out. The speaker does not say it is unrelated to parking and traffic or that it is unlimited."
           }
         ]
       },
@@ -2341,7 +2341,7 @@
             ],
             "correctOptionId": "c",
             "skill": "gist",
-            "explanationZh": "全文核心在說明結帳時的預設選項設計如何影響顧客行為，其餘選項皆非主旨。"
+            "explanation": "The whole talk centers on how default options at checkout influence customer behavior. The other options are not the main topic."
           },
           {
             "id": "talk-up3-q2",
@@ -2366,7 +2366,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "講者明確說明opt-out制度是自動加收費用，除非顧客在結帳時主動拒絕。"
+            "explanation": "The speaker clearly explains that in the opt-out system a bag fee is added automatically unless the customer declines at checkout."
           },
           {
             "id": "talk-up3-q3",
@@ -2391,7 +2391,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "講者指出顧客傾向接受預設值，拒絕需額外動作，此即現狀偏誤，故opt-out效果更好。"
+            "explanation": "The speaker says customers tend to accept the default because declining takes extra effort, which is status quo bias, so opt-out works better."
           },
           {
             "id": "talk-up3-q4",
@@ -2416,7 +2416,7 @@
             ],
             "correctOptionId": "d",
             "skill": "attitude",
-            "explanationZh": "講者提及批評後仍表示多數研究者認同預設值是有效工具，顯示承認限制但仍支持其價值。"
+            "explanation": "The speaker mentions critics but says most researchers still consider defaults an effective tool, which acknowledges a limitation while still supporting their value."
           }
         ]
       }

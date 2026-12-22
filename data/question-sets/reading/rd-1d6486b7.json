@@ -102,70 +102,70 @@
             "prefix": "coord",
             "completion": "inator",
             "blankLength": 6,
-            "explanationZh": "此處為句子主詞，緊接著的動作是「posts a printed grid」（張貼一份表格），指負責安排家教中心時段的人員，因此應填「coordinator」（協調員），呼應段落主旨——有人在管理媒合與排程作業。"
+            "explanation": "This is the subject of the sentence, and the action that follows is \"posts a printed grid,\" so it names the person who arranges tutoring center time slots. The answer is \"coordinator,\" which fits the paragraph's theme of someone managing matching and scheduling."
           },
           {
             "id": "ctw-r1-g2",
             "prefix": "gr",
             "completion": "id",
             "blankLength": 2,
-            "explanationZh": "動詞 posts 後面的受詞，並由「listing weekly time slots」修飾，說明這是一份列出時段的表格，故填「grid」（表格／方格圖），與前面的形容詞 printed（印製的）搭配合理。"
+            "explanation": "This is the object of \"posts,\" modified by \"listing weekly time slots,\" so it is a chart listing time slots. The answer is \"grid,\" which goes naturally with the adjective \"printed.\""
           },
           {
             "id": "ctw-r1-g3",
             "prefix": "wee",
             "completion": "kly",
             "blankLength": 3,
-            "explanationZh": "此字修飾後面的「time slots」，說明表格上列出的是「每週」固定重複的時段，符合家教中心每學期開始就安排常態時段的情境，故填「weekly」。"
+            "explanation": "This word modifies \"time slots\" and says the slots listed repeat every week. That fits a tutoring center setting up regular sessions at the start of each term, so the answer is \"weekly.\""
           },
           {
             "id": "ctw-r1-g4",
             "prefix": "sl",
             "completion": "ots",
             "blankLength": 3,
-            "explanationZh": "「weekly time ___」加上後面「near the front desk」，指的是表格中列出的多個時間區段，且與後文單數的 slot 相呼應（學生各自選一個），故此處為複數「slots」。"
+            "explanation": "\"Weekly time ___\" refers to the several time periods listed on the grid, and it echoes the later singular \"slot,\" where each student picks one. So the plural \"slots\" is needed here."
           },
           {
             "id": "ctw-r1-g5",
             "prefix": "t",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "此處為定冠詞，修飾後面的「front desk」，指的是文中已特定情境中那個櫃台（家教中心的服務台），為特指用法，故填「the」。"
+            "explanation": "This is the definite article before \"front desk,\" which points to the specific desk in this setting, the tutoring center's service desk. It is a specific reference, so the answer is \"the.\""
           },
           {
             "id": "ctw-r1-g6",
             "prefix": "de",
             "completion": "sk",
             "blankLength": 2,
-            "explanationZh": "「near the front ___」為固定搭配，指公告張貼的位置在服務台附近，符合家教中心讓學生方便看到並報名的情境，故填「desk」。"
+            "explanation": "\"Near the front ___\" is a fixed phrase: the notice is posted near the service desk, where students can easily see and sign up. The answer is \"desk.\""
           },
           {
             "id": "ctw-r1-g7",
             "prefix": "stud",
             "completion": "ents",
             "blankLength": 4,
-            "explanationZh": "此處為新分句的主詞，動作是「write their names beside…」，指的是查看表格並報名的人，也就是段落開頭提到的「student tutors」所服務的對象，故填「students」。"
+            "explanation": "This is the subject of a new clause whose action is \"write their names beside...\" It refers to the people who look at the grid and sign up, the ones the student tutors serve, so the answer is \"students.\""
           },
           {
             "id": "ctw-r1-g8",
             "prefix": "th",
             "completion": "eir",
             "blankLength": 3,
-            "explanationZh": "「students write ___ names」需要所有格代名詞，指學生自己的名字，故填「their」，與主詞 students（複數）一致。"
+            "explanation": "\"Students write ___ names\" needs a possessive pronoun for the students' own names. It agrees with the plural subject \"students,\" so the answer is \"their.\""
           },
           {
             "id": "ctw-r1-g9",
             "prefix": "bes",
             "completion": "ide",
             "blankLength": 3,
-            "explanationZh": "「write their names ___ whichever slot」表示學生把名字寫在對應時段的「旁邊」以完成報名，符合表格簽名報名的情境，故填介系詞「beside」。"
+            "explanation": "\"Write their names ___ whichever slot\" means the students put their names next to the slot to sign up, which fits signing a grid. The preposition is \"beside.\""
           },
           {
             "id": "ctw-r1-g10",
             "prefix": "sl",
             "completion": "ot",
             "blankLength": 2,
-            "explanationZh": "「whichever ___ fits their schedule」指學生從表格中選出一個符合自己課表的時段，與前面複數的 slots 呼應但此處為單數個別時段，故填「slot」。"
+            "explanation": "\"Whichever ___ fits their schedule\" means each student picks one time slot that fits their timetable. It echoes the earlier plural \"slots\" but here refers to a single slot, so the answer is \"slot.\""
           }
         ],
         "sourceParagraph": "The campus tutoring center matches student tutors to the courses they know best at the start of each term. A coordinator posts a printed grid listing weekly time slots near the front desk, and students write their names beside whichever slot fits their schedule. Courses that attract unusually heavy enrollment, such as introductory chemistry, receive additional tutoring hours so fewer learners face long waits. Tutors who cover more than one subject split their assigned hours between them equally. Midway through the term, staff examine these sign-up patterns and move unused hours toward whichever course shows the strongest demand."
@@ -266,70 +266,70 @@
             "prefix": "i",
             "completion": "t",
             "blankLength": 1,
-            "explanationZh": "it 是代名詞,回指前一句提到的 automatic transcription software(自動轉錄軟體),作為 Although 子句「it recognizes ordinary speech reasonably well」的主詞,指軟體本身辨識語音的能力。"
+            "explanation": "\"It\" is a pronoun referring back to the \"automatic transcription software\" in the previous sentence. It is the subject of the \"Although\" clause \"it recognizes ordinary speech reasonably well,\" meaning the software's ability to recognize speech."
           },
           {
             "id": "ctw-r2-g2",
             "prefix": "ordi",
             "completion": "nary",
             "blankLength": 4,
-            "explanationZh": "ordinary 修飾 speech,指軟體能應付的「一般、普通」語音,與後半句列出的 unfamiliar names、technical terms、specific vocabulary(軟體常誤判的特殊內容)形成對比,凸顯讓步句 Although 的轉折。"
+            "explanation": "\"Ordinary\" modifies \"speech,\" meaning the everyday speech the software can handle. It contrasts with the unfamiliar names, technical terms, and specific vocabulary listed later, which the software often gets wrong, and so highlights the contrast set up by \"Although.\""
           },
           {
             "id": "ctw-r2-g3",
             "prefix": "reaso",
             "completion": "nably",
             "blankLength": 5,
-            "explanationZh": "reasonably 是副詞,修飾 well,表示軟體辨識一般語音的程度是「還算、相當」不錯,但非完美,呼應後文仍需人工編輯逐句檢查的必要性。"
+            "explanation": "\"Reasonably\" is an adverb modifying \"well,\" meaning the software recognizes ordinary speech fairly well but not perfectly. It echoes the later need for a human to check line by line."
           },
           {
             "id": "ctw-r2-g4",
             "prefix": "edi",
             "completion": "tor",
             "blankLength": 3,
-            "explanationZh": "editor 是主詞,指「人類編輯」,與前句的自動軟體(automatic transcription software)形成對比,說明即使軟體辨識尚可,仍需要人工角色來把關逐字稿品質。"
+            "explanation": "\"Editor\" is the subject and means a human editor. It contrasts with the automatic software in the previous sentence and shows that even if the software does fairly well, a person is still needed to ensure the transcript's quality."
           },
           {
             "id": "ctw-r2-g5",
             "prefix": "exam",
             "completion": "ines",
             "blankLength": 4,
-            "explanationZh": "examines 是及物動詞,主詞為 a human editor,採現在式第三人稱單數形態(examines),與 still 搭配表示編輯「仍會」仔細檢查逐字稿初稿。"
+            "explanation": "\"Examines\" is a transitive verb whose subject is \"a human editor,\" so it takes the third person singular present form. With \"still,\" it says the editor still carefully checks the first draft of the transcript."
           },
           {
             "id": "ctw-r2-g6",
             "prefix": "dr",
             "completion": "aft",
             "blankLength": 3,
-            "explanationZh": "draft 指軟體產出、尚待校正的逐字稿初稿,呼應前句 a rough written record,說明編輯所檢查的對象正是這份未經修正的草稿。"
+            "explanation": "\"Draft\" means the rough transcript produced by the software that still needs correcting. It echoes \"a rough written record\" in the previous sentence and shows that what the editor checks is this uncorrected draft."
           },
           {
             "id": "ctw-r2-g7",
             "prefix": "chec",
             "completion": "king",
             "blankLength": 4,
-            "explanationZh": "checking 是現在分詞,引導說明編輯「examines」時具體在做什麼動作,後接受詞 unfamiliar names, technical terms, and specific vocabulary,構成分詞片語補充描述檢查內容。"
+            "explanation": "\"Checking\" is a present participle introducing what the editor does while examining. It is followed by the objects \"unfamiliar names, technical terms, and specific vocabulary,\" forming a participial phrase that describes what is checked."
           },
           {
             "id": "ctw-r2-g8",
             "prefix": "na",
             "completion": "mes",
             "blankLength": 3,
-            "explanationZh": "names 與後方的 technical terms、specific vocabulary 並列,指軟體常誤判的「人名等專有名詞」,屬於編輯需要特別檢查、軟體容易辨識錯誤的內容之一。"
+            "explanation": "\"Names\" is listed together with \"technical terms\" and \"specific vocabulary.\" It refers to proper nouns such as people's names, which the software often gets wrong and the editor must check closely."
           },
           {
             "id": "ctw-r2-g9",
             "prefix": "te",
             "completion": "rms",
             "blankLength": 3,
-            "explanationZh": "terms 與 technical 搭配構成 technical terms(專業術語),是編輯需檢查、軟體常誤讀的另一類內容,與 names、specific vocabulary 並列成三項清單。"
+            "explanation": "\"Terms\" goes with \"technical\" to make \"technical terms,\" another kind of content the editor must check and the software often misreads. It forms a three-item list with \"names\" and \"specific vocabulary.\""
           },
           {
             "id": "ctw-r2-g10",
             "prefix": "spec",
             "completion": "ific",
             "blankLength": 4,
-            "explanationZh": "specific 修飾 vocabulary,指「特定、專門」的詞彙,涵蓋前面 names、terms 之外其他容易被軟體誤讀的用字,呼應句末 the program frequently misreads 的說明。"
+            "explanation": "\"Specific\" modifies \"vocabulary,\" meaning particular, specialized words. It covers other words besides names and terms that the software misreads, and it echoes \"the program frequently misreads\" at the end of the sentence."
           }
         ],
         "sourceParagraph": "Podcast production teams increasingly rely on automatic transcription software to generate a rough written record of every recorded episode. Although it recognizes ordinary speech reasonably well, a human editor still examines each draft closely, checking unfamiliar names, technical terms, and specific vocabulary that the program frequently misreads. Once corrections are complete, the finished transcript is posted publicly alongside the audio file before the show officially releases, giving listeners who prefer reading a dependable alternative to hearing it aloud."
@@ -365,7 +365,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "表格明確寫出「Participants must bring their own camera」,故正確答案為自備相機。腳架是中心提供出借,並非要求自備;報名表本身就是要填寫的文件,不需另外印出;記憶卡從未在表格中被提及。"
+            "explanation": "The form clearly says \"Participants must bring their own camera,\" so the answer is their own camera. The center lends out tripods rather than requiring them, the registration form is the document to fill in, and memory cards are never mentioned."
           },
           {
             "id": "dl-r1-q2",
@@ -390,7 +390,7 @@
             ],
             "correctOptionId": "c",
             "skill": "purpose",
-            "explanationZh": "三個場次分別對應不同時段與主題,方便學員依自己的時間與興趣選擇合適場次,這才是設置多場次的目的。腳架借用優先順序、依經驗程度自動配對難度、依主題收取不同材料費,表格皆未提及或僅為次要事實,並非開設多場次的原因。"
+            "explanation": "The three sessions have different times and topics so participants can choose what suits their schedule and interests, which is the purpose of offering several. Tripod loan priority, automatic difficulty matching, and different material fees are not mentioned or are only minor facts."
           },
           {
             "id": "dl-r1-q3",
@@ -415,7 +415,7 @@
             ],
             "correctOptionId": "b",
             "skill": "vocabulary",
-            "explanationZh": "「due at check-in」指參加者於報到當天現場繳費,而非提前郵寄。表格未提及取消可退費,也未提及自備腳架可免除材料費,腳架借用僅為租借服務,與繳費方式無關。"
+            "explanation": "\"Due at check-in\" means participants pay on site on the day they arrive, not by mail in advance. The form does not mention refunds on cancellation or a fee waiver for bringing one's own tripod, and tripod loans have nothing to do with how fees are paid."
           }
         ]
       },
@@ -448,7 +448,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "表格中鉸鏈更換費用單獨列為45美元,與人工費分開計算。110美元是人工費、20美元是加急檢查費、185.50美元是含稅總金額,皆與鉸鏈本身費用不同。"
+            "explanation": "The form lists the hinge replacement separately at 45 dollars, apart from labor. The 110 dollars is labor, 20 dollars is the rush inspection fee, and 185.50 dollars is the total with tax, all different from the cost of the hinge itself."
           },
           {
             "id": "dl-r2-q2",
@@ -473,7 +473,7 @@
             ],
             "correctOptionId": "d",
             "skill": "inference",
-            "explanationZh": "註記說明因延誤四天,公司已將下月發票金額打九折作為補償。加急檢查費仍照常收取,並未取消;文中沒有提到退還已付款項;付款期限維持15天,並未延長。"
+            "explanation": "The note says that because of the four-day delay, the company applied a 10 percent discount to next month's invoice as compensation. The rush inspection fee is still charged, no refund is mentioned, and the 15-day payment term is unchanged."
           },
           {
             "id": "dl-r2-q3",
@@ -498,7 +498,7 @@
             ],
             "correctOptionId": "c",
             "skill": "purpose",
-            "explanationZh": "這段註記說明維修延誤的原因(零件延遲到貨),並說明公司已提供的九折補償。文中沒有要求延長付款期限、沒有宣傳加急檢查折扣,也沒有對客戶原始需求提出爭議。"
+            "explanation": "The note explains why the repair was delayed (parts arrived late) and states the 10 percent credit the company has given. It does not ask for an extension of the payment deadline, advertise a rush inspection discount, or dispute the customer's original request."
           }
         ]
       },
@@ -531,7 +531,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "信件開頭提到team在住戶後院採集空氣樣本,故樣本採自後院。信中並未提到樣本來自社區公園、住家廚房內部或街角。"
+            "explanation": "The email begins by saying the team collected the air sample in the resident's backyard. It does not say samples came from the neighborhood park, inside the kitchen, or a street corner."
           },
           {
             "id": "dl-r3-q2",
@@ -556,7 +556,7 @@
             ],
             "correctOptionId": "d",
             "skill": "inference",
-            "explanationZh": "信中提到一氧化碳讀數略高於鄰近地區平均值,因此建議烹飪時開窗以降低這項數值,而非降低鄰里整體懸浮微粒平均值、為下次檢測做準備,或符合監測計畫的規定。"
+            "explanation": "The email says the carbon monoxide reading was slightly above the neighborhood average, so it suggests opening windows while cooking to lower that figure. It is not about reducing neighborhood particulate averages, preparing for the next test, or a project requirement."
           },
           {
             "id": "dl-r3-q3",
@@ -581,7 +581,7 @@
             ],
             "correctOptionId": "c",
             "skill": "purpose",
-            "explanationZh": "這封信主要在說明近期空氣品質檢測結果,並提議約三個月後進行追蹤檢測。信中指出各項數值都在正常範圍或低於疑慮標準,並非嚴重健康危害警告;信中也沒有要求付款或宣布計畫結束。"
+            "explanation": "The email mainly reports recent air quality test results and proposes a follow-up test in about three months. It says the readings are normal or below concern levels, so it is not a serious health warning, and it does not request payment or announce the project's end."
           }
         ]
       }
@@ -617,7 +617,7 @@
             ],
             "correctOptionId": "a",
             "skill": "main_idea",
-            "explanationZh": "文章主旨:社區協會透過請願與公開會議,對地方決策產生非正式但實際的影響力。文章明確指出協會沒有法定否決權,故b錯;文中未提及強制註冊規定,故c錯;協會目的並非辦理社交活動,故d錯。"
+            "explanation": "The main idea is that neighborhood associations gain informal but real influence over local decisions through petitions and public meetings. The passage clearly says associations hold no legal veto, mentions no mandatory registration rule, and does not say the associations exist mainly for social events."
           },
           {
             "id": "ap-r1-q2",
@@ -642,7 +642,7 @@
             ],
             "correctOptionId": "d",
             "skill": "vocabulary",
-            "explanationZh": "此處leverage意指「影響局勢的力量」,呼應協會能促使官員正視其意見。文章明確說協會沒有法定否決權,故「受法律保障的權利」錯;文中未提及金錢給付,故「私下付錢影響官員」錯;也未提正式投票,故「選舉中的正式投票」錯。"
+            "explanation": "\"Leverage\" here means the power to influence an outcome, matching the associations' ability to make officials take their views seriously. The passage says they have no legal veto, so a legally guaranteed right is wrong; it mentions no payments to officials or formal election votes."
           },
           {
             "id": "ap-r1-q3",
@@ -667,7 +667,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "文章指出個人打電話「rarely achieves」與有組織會議相同的效果,可推論個人意見較難單獨產生影響力,故「個人單獨提出的意見,影響力不如透過協會提出」為合理推論。文章未提法定回覆期限、電話自動併入請願或市府不留紀錄,均缺乏文本依據。"
+            "explanation": "The passage says an individual's phone call \"rarely achieves\" the same effect as an organized meeting, so we can infer that a lone resident's concern carries less influence than one raised through an association. The passage mentions no legal response deadline, automatic addition to petitions, or lack of records."
           },
           {
             "id": "ap-r1-q4",
@@ -692,7 +692,7 @@
             ],
             "correctOptionId": "b",
             "skill": "organization",
-            "explanationZh": "第二段介紹協會另一種發揮影響力的方式——公開會議,是第一段請願方式之外的補充,而非否定第一段內容、轉向社交活動,或只是換句話重述第一段。"
+            "explanation": "The second paragraph introduces another way associations gain influence, public meetings, which adds to the petitions in the first paragraph. It does not contradict the first paragraph, turn to social events, or merely restate it."
           },
           {
             "id": "ap-r1-q5",
@@ -717,7 +717,7 @@
             ],
             "correctOptionId": "d",
             "skill": "purpose",
-            "explanationZh": "作者提到協會「沒有法定否決權」,是為了釐清協會的影響力屬於非正式性質,而非具有強制力的法律權力。文章並非主張應給予協會更多法定權力,也沒有解釋居民為何不加入協會,更沒有全盤批評政府忽視居民意見。"
+            "explanation": "The author says associations have no legal veto to make clear that their influence is informal rather than enforceable legal power. The passage does not argue for giving them more legal power, explain why residents do not join, or broadly criticize governments for ignoring residents."
           }
         ]
       }
@@ -822,70 +822,70 @@
             "prefix": "parti",
             "completion": "cipant",
             "blankLength": 6,
-            "explanationZh": "此句主詞指借用工具的居民個人,「Each participant」意為「每位參與者」,呼應前句 residents borrow tools 的身分,且與後面 may keep 的單數動詞一致,故填 participant。"
+            "explanation": "The subject is an individual resident borrowing tools, and \"Each participant\" means every participant, echoing the previous sentence about residents borrowing tools. It also agrees with the singular verb that follows, so the answer is participant."
           },
           {
             "id": "ctw-lo1-g2",
             "prefix": "ke",
             "completion": "ep",
             "blankLength": 2,
-            "explanationZh": "情態動詞 may 之後須接原形動詞,語意為「可以保留」一項工具兩週,故填 keep。"
+            "explanation": "After the modal verb \"may\" the base form of a verb is needed. The meaning is that a participant may keep a tool for two weeks, so the answer is keep."
           },
           {
             "id": "ctw-lo1-g3",
             "prefix": "le",
             "completion": "vel",
             "blankLength": 3,
-            "explanationZh": "與後方並列的 saw、ladder(鋸子、梯子)同屬可借用的工具項目,此處指「水平儀」,故填 level。"
+            "explanation": "This is a tool in the list with \"saw\" and \"ladder,\" the items that can be borrowed. It refers to a spirit level, so the answer is level."
           },
           {
             "id": "ctw-lo1-g4",
             "prefix": "o",
             "completion": "r",
             "blankLength": 1,
-            "explanationZh": "用於連接列舉清單中的最後一個選項(saw, or ladder),表示三者擇一借用,故填 or。"
+            "explanation": "This joins the final item in the list of tools (saw, or ladder), meaning one of the three can be borrowed. The answer is or."
           },
           {
             "id": "ctw-lo1-g5",
             "prefix": "f",
             "completion": "or",
             "blankLength": 2,
-            "explanationZh": "介系詞 for 後接時間長度 two weeks,表示保留工具的期限,故填 for。"
+            "explanation": "The preposition \"for\" is followed by a length of time, two weeks, giving how long the tool can be kept. The answer is for."
           },
           {
             "id": "ctw-lo1-g6",
             "prefix": "we",
             "completion": "eks",
             "blankLength": 3,
-            "explanationZh": "two 為數量詞,後面須接複數名詞表示「兩週」,對應歸還前可保留工具的期限,故填 weeks。"
+            "explanation": "\"Two\" is a number and must be followed by a plural noun to mean two weeks, the period a tool may be kept before it is returned. The answer is weeks."
           },
           {
             "id": "ctw-lo1-g7",
             "prefix": "brin",
             "completion": "ging",
             "blankLength": 4,
-            "explanationZh": "介系詞 before 之後須接動名詞形式,表示歸還前所做的動作「攜帶」,故填 bringing。"
+            "explanation": "After the preposition \"before\" a gerund is needed for the action done prior to returning, which is bringing the tool back. The answer is bringing."
           },
           {
             "id": "ctw-lo1-g8",
             "prefix": "t",
             "completion": "o",
             "blankLength": 1,
-            "explanationZh": "介系詞 to 表示動作的對象或方向,指把工具交還給志工,故填 to。"
+            "explanation": "The preposition \"to\" shows the recipient or direction, here handing the tool back to a volunteer. The answer is to."
           },
           {
             "id": "ctw-lo1-g9",
             "prefix": "volu",
             "completion": "nteer",
             "blankLength": 5,
-            "explanationZh": "承接下句 Every returned item receives a careful inspection 可知,負責檢查歸還工具的人即是志工,故此處填 volunteer。"
+            "explanation": "From the next sentence, \"Every returned item receives a careful inspection,\" we can tell that the person who checks the returned tools is a volunteer. The answer is volunteer."
           },
           {
             "id": "ctw-lo1-g10",
             "prefix": "retu",
             "completion": "rned",
             "blankLength": 4,
-            "explanationZh": "此處為過去分詞作形容詞,修飾 item,表示「已歸還的」物品才會接受仔細檢查,故填 returned。"
+            "explanation": "This is a past participle used as an adjective modifying \"item,\" meaning that only an item that has been returned gets a careful inspection. The answer is returned."
           }
         ],
         "sourceParagraph": "A community center in one neighborhood now lets residents borrow tools instead of buying their own equipment. Each participant may keep a level, saw, or ladder for two weeks before bringing it to a volunteer. Every returned item receives a careful inspection so it stays safe for whoever needs it next. Anyone joining for the first time skips the standard enrollment fee completely. That small incentive persuades more households to give the program a try."
@@ -921,7 +921,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "文章明確指出修復工程由40萬美元的文化資產補助金支應,並非地方稅增加、私人企業捐款,或活動門票收入。"
+            "explanation": "The article clearly says the restoration was paid for by a 400,000 dollar heritage grant, not a local tax increase, a private company's donation, or event ticket sales."
           },
           {
             "id": "dl-lo1-q2",
@@ -946,7 +946,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "文章提到修復團隊盡量讓新材料貼近1920年代原始設計,並保留原有磚牆與石階,可推論其目標是維持建築原有的歷史外觀,而非改用低成本現代材料、放著屋頂樑柱不修,或把建築改造成完全不同的樣貌。"
+            "explanation": "The article says the crew kept new materials close to the original 1920s design and kept the brick walls and stone steps, so we can infer they aimed to keep the building's historic appearance. It does not say they used cheap modern materials, left the roof unrepaired, or redesigned the building."
           }
         ]
       },
@@ -979,7 +979,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "價目表清楚列出成人陶藝課程每月70美元。55美元是兒童陶藝、40美元是成人自由游泳、65美元則是7至12歲游泳課程,皆與成人陶藝費用不同。"
+            "explanation": "The price list clearly shows Adult Pottery at 70 dollars a month. The 55 dollars is children's pottery, 40 dollars is adult open swim, and 65 dollars is the swim class for ages 7 to 12, all different from adult pottery."
           },
           {
             "id": "dl-lo2-q2",
@@ -1004,7 +1004,7 @@
             ],
             "correctOptionId": "c",
             "skill": "purpose",
-            "explanationZh": "手足折扣鼓勵家庭讓不只一位孩子或多項課程一起報名,並非只適用於游泳課程、免除報名費,或用來獎勵擔任小老師的學生,這些內容價目表都沒有提到。"
+            "explanation": "The sibling discount encourages families to enroll more than one child or program. It is not limited to swimming lessons, does not waive registration fees, and does not reward student tutors; the price list mentions none of these."
           }
         ]
       }
@@ -1040,7 +1040,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "文章提到藝術節邀請僅存的陶藝師公開示範後,吸引年輕人詢問學習機會,於是主辦單位設立學徒制度加以培訓。文章明確指出這項工藝如今仍在藝術節定期教授、作品也在市集販售,並非停辦活動或陶藝師拒絕傳授技藝。"
+            "explanation": "The passage says that after the festival invited the last remaining potters to demonstrate publicly, young people asked to learn, so the organizers created an apprenticeship program to train them. The craft is still taught and sold regularly, so it was not dropped and the potters did not refuse to teach."
           },
           {
             "id": "ap-lo1-q2",
@@ -1065,7 +1065,7 @@
             ],
             "correctOptionId": "c",
             "skill": "vocabulary",
-            "explanationZh": "vanish在此指「完全消失」,呼應年長陶藝師曾擔心這項技藝失傳。文中沒有提到變得珍貴、轉變成新形式,也沒有提到技藝擴散到其他地區,方向恰好相反。"
+            "explanation": "\"Vanish\" here means disappear completely, matching the older potters' fear that the craft would be lost. The passage says nothing about it becoming valuable, changing form, or spreading to other regions, which is the opposite direction."
           },
           {
             "id": "ap-lo1-q3",
@@ -1090,7 +1090,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "文章提到學徒要先花數月練習基本塑形,才被允許嘗試傳統上釉,可推論上釉需要先具備穩固的基本功。文章沒有說釉法能一個下午學會、不需實作練習,也沒有說釉法比塑形容易。"
+            "explanation": "The passage says apprentices spend months practicing basic shaping before being allowed to try traditional glazing, so we can infer glazing requires a solid foundation first. It does not say glazing can be learned in an afternoon, needs no practice, or is easier than shaping."
           },
           {
             "id": "ap-lo1-q4",
@@ -1115,7 +1115,7 @@
             ],
             "correctOptionId": "b",
             "skill": "organization",
-            "explanationZh": "第二段說明第一段所述技藝衰落後,是什麼具體事件(藝術節示範與學徒制度)扭轉了這個趨勢,而非描述另一項不相關工藝的衰落、單純重述第一段,或主張衰落根本沒發生過。"
+            "explanation": "The second paragraph explains the specific events, the festival demonstrations and the apprenticeship program, that reversed the decline described in the first paragraph. It does not describe another unrelated craft's decline, merely repeat the first paragraph, or claim the decline never happened."
           },
           {
             "id": "ap-lo1-q5",
@@ -1140,7 +1140,7 @@
             ],
             "correctOptionId": "b",
             "skill": "purpose",
-            "explanationZh": "作者提到「上釉階段出錯會毀掉先前數週的成果」,是為了解釋學徒為何要先大量練習基本塑形才能碰觸上釉。這句話並非主張應簡化傳統上釉技法、批評藝術節訓練太倉促,也沒有暗示這項工藝現在風險變低了。"
+            "explanation": "The author says a mistake at the glazing stage could ruin weeks of earlier work to explain why apprentices practice basic shaping extensively before touching the glaze. It does not argue for simplifying the technique, criticize the festival's training, or suggest the craft is now less risky."
           }
         ]
       }
@@ -1245,70 +1245,70 @@
             "prefix": "pe",
             "completion": "ak",
             "blankLength": 2,
-            "explanationZh": "此處與後面的 travel periods 搭配成 peak travel periods（旺季/尖峰旅遊期間），呼應下文 major holidays 導致票源稀少、票價上漲的情境，故填 peak。"
+            "explanation": "This goes with \"travel periods\" to make \"peak travel periods,\" the busiest times to travel. It matches the situation described next, where major holidays make tickets scarce and prices rise, so the answer is peak."
           },
           {
             "id": "ctw-up1-g2",
             "prefix": "per",
             "completion": "iods",
             "blankLength": 4,
-            "explanationZh": "peak travel periods 為固定搭配，periods 指「一段期間」，指涉旅遊需求特別高的時段，與後文 such as major holidays 舉例呼應，故填 periods。"
+            "explanation": "\"Peak travel periods\" is a fixed phrase. \"Periods\" means stretches of time when travel demand is especially high, and it fits the example \"such as major holidays\" that follows, so the answer is periods."
           },
           {
             "id": "ctw-up1-g3",
             "prefix": "a",
             "completion": "s",
             "blankLength": 1,
-            "explanationZh": "such as 為固定片語，用來引出前述 peak travel periods 的具體例子，即後面的 major holidays，故填 as。"
+            "explanation": "\"Such as\" is a fixed phrase that introduces specific examples of the peak travel periods just mentioned, here major holidays. The answer is as."
           },
           {
             "id": "ctw-up1-g4",
             "prefix": "holi",
             "completion": "days",
             "blankLength": 4,
-            "explanationZh": "此處緊接 such as major，需要一個名詞說明是哪種尖峰期間，holidays（假期）正是造成旅遊需求暴增、票價上漲的典型例子，故填 holidays。"
+            "explanation": "Right after \"such as major\" a noun is needed to say which kind of peak period. \"Holidays\" is a typical example of times when travel demand jumps and prices rise, so the answer is holidays."
           },
           {
             "id": "ctw-up1-g5",
             "prefix": "cl",
             "completion": "imb",
             "blankLength": 3,
-            "explanationZh": "主詞 rates 之後需要動詞說明票價的變化，climb sharply（急遽攀升）符合旺季票源稀少、需求大於供給時價格上漲的邏輯，故填 climb。"
+            "explanation": "After the subject \"rates\" a verb is needed to describe the change in price. \"Climb sharply\" fits the logic that when berths are scarce and demand exceeds supply in peak seasons, prices go up, so the answer is climb."
           },
           {
             "id": "ctw-up1-g6",
             "prefix": "bec",
             "completion": "ause",
             "blankLength": 4,
-            "explanationZh": "此處連接「rates climb sharply」與其原因子句「available berths become scarce...」，because 表示因果關係，說明票價上漲是因為臥鋪稀少，故填 because。"
+            "explanation": "This links \"rates climb sharply\" to its cause clause \"available berths become scarce...\" \"Because\" shows cause and effect: rates rise because berths are scarce. The answer is because."
           },
           {
             "id": "ctw-up1-g7",
             "prefix": "ber",
             "completion": "ths",
             "blankLength": 3,
-            "explanationZh": "此處主詞需為可預訂的臥鋪空間，全句主題是 sleeper cabin（臥鋪車廂），berths 指火車上的臥鋪／床位，與 become scarce（變得稀少）及後文 a place to sleep on board 呼應，故填 berths。"
+            "explanation": "The subject must be the sleeping spaces that can be booked. The topic is the sleeper cabin, and \"berths\" means beds on a train. It fits \"become scarce\" and the later \"a place to sleep on board,\" so the answer is berths."
           },
           {
             "id": "ctw-up1-g8",
             "prefix": "sca",
             "completion": "rce",
             "blankLength": 3,
-            "explanationZh": "berths become 之後需要形容詞說明臥鋪的供給狀況，scarce（稀少的）符合旺季時床位供不應求、進而推高票價的邏輯，故填 scarce。"
+            "explanation": "After \"berths become\" an adjective is needed to describe their supply. \"Scarce\" fits the logic that in peak seasons beds are in short supply, which pushes fares up, so the answer is scarce."
           },
           {
             "id": "ctw-up1-g9",
             "prefix": "t",
             "completion": "o",
             "blankLength": 1,
-            "explanationZh": "relative to 為固定片語，意為「相對於」，用來比較臥鋪數量與尋求床位的旅客人數，故填 to。"
+            "explanation": "\"Relative to\" is a fixed phrase meaning in comparison with. It compares the number of berths with the number of travelers seeking one, so the answer is to."
           },
           {
             "id": "ctw-up1-g10",
             "prefix": "num",
             "completion": "ber",
             "blankLength": 3,
-            "explanationZh": "此處指「旅客的人數」，number of travelers 說明相對於稀少臥鋪的是大量尋求床位的旅客人數，符合供需失衡導致漲價的語意，故填 number。"
+            "explanation": "This refers to how many travelers there are. \"Number of travelers\" shows that a large number of travelers seeking beds is set against scarce berths, which fits the supply-demand imbalance behind higher prices. The answer is number."
           }
         ],
         "sourceParagraph": "Overnight train operators calculate sleeper cabin prices using a formula that accounts for how far the train travels, seasonal demand, and how far in advance a passenger books. During peak travel periods, such as major holidays, rates climb sharply because available berths become scarce relative to the number of travelers seeking a place to sleep on board. Routes spanning greater distances typically cost more than short regional connections. Passengers who reserve several weeks early often receive a meaningful discount."
@@ -1344,7 +1344,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "貼文明確寫出訂閱用戶最多可同時儲存20集離線內容,並非10集、無上限,或5集。"
+            "explanation": "The post clearly says a Premium subscriber can store up to 20 episodes offline at once, not 10, an unlimited number, or 5."
           },
           {
             "id": "dl-up1-q2",
@@ -1369,7 +1369,7 @@
             ],
             "correctOptionId": "d",
             "skill": "inference",
-            "explanationZh": "貼文提到「Free accounts still stream only」,可推論免費帳號無法使用新的離線下載功能,而非比訂閱用戶更早取得此功能、需另外支付一次性費用解鎖下載,或不升級也能無限下載。"
+            "explanation": "The post says \"Free accounts still stream only,\" so we can infer that free account holders cannot use the new offline download feature. It does not say they get it earlier than subscribers, must pay a one-time fee, or can download unlimited episodes without upgrading."
           },
           {
             "id": "dl-up1-q3",
@@ -1394,7 +1394,7 @@
             ],
             "correctOptionId": "c",
             "skill": "purpose",
-            "explanationZh": "這則貼文主要目的是說明新的離線下載功能如何運作,並非為技術故障道歉、宣傳訂閱折扣,或宣布免費方案即將取消(文中免費帳號仍可使用串流)。"
+            "explanation": "The post's main purpose is to describe how the new offline download feature works. It does not apologize for an outage, promote a subscription discount, or announce that the free plan will end, since free accounts can still stream."
           }
         ]
       }
@@ -1430,7 +1430,7 @@
             ],
             "correctOptionId": "a",
             "skill": "main_idea",
-            "explanationZh": "文章主旨在說明主動降噪耳機透過產生與環境噪音相位相反的聲波,利用波的干涉原理抵銷穩定的環境噪音。文章明確指出此技術對突發、不規則聲音效果較差,並非對所有聲音都同樣有效;耳機也不是靠實體屏障封住耳道阻隔聲音,更不是把音樂音量調高蓋過噪音。"
+            "explanation": "The main idea is that active noise-cancelling headphones produce sound waves opposite in phase to ambient noise and use wave interference to cancel steady background noise. The passage says the technique works poorly on sudden, irregular sounds, so it is not equally effective on all sound. It does not say the headphones seal the ear canal or turn up the music."
           },
           {
             "id": "ap-up1-q2",
@@ -1455,7 +1455,7 @@
             ],
             "correctOptionId": "d",
             "skill": "vocabulary",
-            "explanationZh": "此處coincides指兩個聲波的波峰與波谷「在同一時間點對齊」,也就是lines up with,而非日常語意中「碰巧相似」的意思;文中也未提到音量大小的比較,也沒有說噪音被永久消除。"
+            "explanation": "\"Coincides\" here means the peaks and troughs of the two waves line up at the same moment, not the everyday sense of happening to look alike. The passage does not compare loudness or say the noise is removed permanently."
           },
           {
             "id": "ap-up1-q3",
@@ -1480,7 +1480,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "文章最後提到系統處理突發、不規則聲音時來不及即時產生準確的反向聲波,故關門聲這類快速聲音較難被抵銷。文章沒有提到麥克風有音量偵測上限、關門聲不會產生可偵測的聲波,也沒有說喇叭功率不足以播放大聲聲音。"
+            "explanation": "The passage ends by saying that with sudden, irregular sounds the system cannot produce an accurate opposite wave in time, so fast sounds like a door slam are harder to cancel. It does not say the microphone has a volume limit, that a slam makes no detectable wave, or that the speaker is too weak."
           },
           {
             "id": "ap-up1-q4",
@@ -1505,7 +1505,7 @@
             ],
             "correctOptionId": "c",
             "skill": "organization",
-            "explanationZh": "第二段承接第一段所建立的反向聲波概念,進一步說明這個聲波實際抵銷噪音時發生的物理過程,以及此方法的限制,而非介紹另一種無關的降噪方式、否定第一段內容,或重複第一段對麥克風收音的描述。"
+            "explanation": "The second paragraph builds on the inverted wave idea from the first and explains what physically happens when that wave cancels noise, and the limits of the method. It does not introduce an unrelated method, contradict the first paragraph, or repeat its description of microphone pickup."
           },
           {
             "id": "ap-up1-q5",
@@ -1530,7 +1530,7 @@
             ],
             "correctOptionId": "c",
             "skill": "purpose",
-            "explanationZh": "作者舉飛機引擎聲與風扇運轉聲為例,是為了具體說明這項技術最擅長抵銷的是持續、低頻的噪音,並非警告這類聲音會損壞麥克風、比較不同降噪耳機的價格,也沒有主張飛機引擎是最大聲的環境噪音來源。"
+            "explanation": "The author gives airplane engine hum and a running fan as concrete examples of the steady, low-frequency noise this technology cancels best. It is not meant to warn that they damage the microphone, compare prices, or claim airplane engines are the loudest ambient noise."
           }
         ]
       }

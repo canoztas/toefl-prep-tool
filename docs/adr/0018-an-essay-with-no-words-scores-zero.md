@@ -36,7 +36,7 @@ deterministic 0 that never reaches a Judge or the Arbiter.**
   before any Judge call. The Response is stored first, as always (the route writes the essay before
   its job exists), and the job still runs, so the client follows it like any scoring job. The Item
   ends `scored` with score 0 and a Score Report item (`noWordsReportItem` in `judgeEnsemble.ts`) with
-  no dimensions and no Deductions, a note and a 繁體中文 summary saying no Response was written, and
+  no dimensions and no Deductions, a note and a summary saying no Response was written, and
   `noWordsWritten: true`, which tells it apart from a judged 0 as `noSpeechDetected` does for a
   recording. Any Judge Report from an earlier scoring of the Item is deleted with the write. No
   Judge, no Arbiter, no model call and so no diagnostics row; the stored state names no provider.

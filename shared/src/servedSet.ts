@@ -75,12 +75,12 @@ export type ServedWritingSet = Omit<WritingSet, "generationPlan" | "buildASenten
 
 /**
  * Any question built from the `mcqQuestionSchema` factory (schemas/multipleChoice.ts), as served: no `correctOptionId`,
- * no `skill` (a weakness-tracking tag that would narrow the option set for free), no `explanationZh`
- * (the 錯題解析, withheld until the Item is scored). One alias for both skill vocabularies, mirroring
+ * no `skill` (a weakness-tracking tag that would narrow the option set for free), no `explanation`
+ * (withheld until the Item is scored). One alias for both skill vocabularies, mirroring
  * the single `stripMcqQuestion` that produces them.
  */
-export type ServedMcqQuestion<Q extends { correctOptionId: string; skill: string; explanationZh: string }> =
-  Omit<Q, "correctOptionId" | "skill" | "explanationZh">;
+export type ServedMcqQuestion<Q extends { correctOptionId: string; skill: string; explanation: string }> =
+  Omit<Q, "correctOptionId" | "skill" | "explanation">;
 
 export type ServedMcqOption = ReadingModule["dailyLife"][number]["questions"][number]["options"][number];
 
@@ -91,7 +91,7 @@ type StoredDailyLifeText = ReadingModule["dailyLife"][number];
 type StoredAcademicPassage = ReadingModule["academic"][number];
 
 /** A Complete the Words gap: the visible `prefix` and the box count, never the deleted letters. */
-export type ServedCtwGap = Omit<StoredCtwPassage["gaps"][number], "completion" | "explanationZh">;
+export type ServedCtwGap = Omit<StoredCtwPassage["gaps"][number], "completion" | "explanation">;
 
 export type ServedCtwPassage = Omit<StoredCtwPassage, "sourceParagraph" | "gaps"> & {
   gaps: ServedCtwGap[];
@@ -141,7 +141,7 @@ export type ServedListeningMcqQuestion = ServedMcqQuestion<StoredConversation["q
  */
 export type ServedListenChooseItem = Omit<
   StoredListenChooseItem,
-  "utterance" | "correctOptionId" | "skill" | "explanationZh" | "speaker"
+  "utterance" | "correctOptionId" | "skill" | "explanation" | "speaker"
 > & { speaker: ServedSpeaker };
 
 export type ServedConversation = Omit<StoredConversation, "transcript" | "speakers" | "questions"> & {
@@ -270,8 +270,8 @@ export function asUntrustedServedSet(value: unknown): UntrustedServedSet {
 
 // One strip for every MCQ built from the mcqQuestionSchema factory, Reading's and Listening's alike,
 // so the two cannot strip differently.
-function stripMcqQuestion<Q extends { correctOptionId: string; skill: string; explanationZh: string }>(
-  { correctOptionId: _correctOptionId, skill: _skill, explanationZh: _explanationZh, ...question }: Q
+function stripMcqQuestion<Q extends { correctOptionId: string; skill: string; explanation: string }>(
+  { correctOptionId: _correctOptionId, skill: _skill, explanation: _explanation, ...question }: Q
 ) {
   return question;
 }
@@ -280,7 +280,7 @@ function stripReadingModule(module: ReadingModule) {
     ...module,
     ctwPassages: module.ctwPassages.map(({ sourceParagraph: _sourceParagraph, ...passage }) => ({
       ...passage,
-      gaps: passage.gaps.map(({ completion: _completion, explanationZh: _explanationZh, ...gap }) => gap),
+      gaps: passage.gaps.map(({ completion: _completion, explanation: _explanation, ...gap }) => gap),
     })),
     dailyLife: module.dailyLife.map((text) => ({ ...text, questions: text.questions.map(stripMcqQuestion) })),
     academic: module.academic.map((passage) => ({ ...passage, questions: passage.questions.map(stripMcqQuestion) })),
@@ -293,7 +293,7 @@ function stripListeningModule(module: ListeningModule) {
   return {
     ...module,
     listenChoose: module.listenChoose.map(
-      ({ utterance: _utterance, correctOptionId: _correctOptionId, skill: _skill, explanationZh: _explanationZh, speaker, ...item }) => ({
+      ({ utterance: _utterance, correctOptionId: _correctOptionId, skill: _skill, explanation: _explanation, speaker, ...item }) => ({
         ...item,
         speaker: stripSpeaker(speaker),
       })
@@ -330,9 +330,9 @@ function stripListeningModule(module: ListeningModule) {
  *
  * Writing: Build a Sentence `answers` (the accepted tile orders) go.
  *
- * Reading: each Complete the Words gap loses `completion` and `explanationZh`, its passage the
+ * Reading: each Complete the Words gap loses `completion` and `explanation`, its passage the
  * `sourceParagraph` the letters were deleted from, and every MCQ its `correctOptionId`, `skill` and
- * `explanationZh`. `segments`, `prefix` and `blankLength` stay: they are the blank the drill draws
+ * `explanation`. `segments`, `prefix` and `blankLength` stay: they are the blank the drill draws
  * and name no deleted letter. `skill` goes because a tag such as "vocabulary" narrows the options.
  *
  * Listening: a Listen and Choose a Response Item loses its `utterance` (never shown as text) and the

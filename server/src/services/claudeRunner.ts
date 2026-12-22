@@ -32,7 +32,7 @@ const REPAIR_PREFIX =
  * Each `claude -p` spawn runs with cwd = projectRoot and is granted `--tools Read,Skill`. Read has
  * no path restriction of its own, so without these rules the model could read any project file:
  * `.env`'s API keys, the gate-only numeric tolerances in the generators and their shared remediation
- * module (EXPLANATION_HARD_LIMIT_CODE_POINTS in generationVerifyRemediation.ts, for one), and the docs
+ * module (EXPLANATION_HARD_LIMIT_WORDS in generationVerifyRemediation.ts, for one), and the docs
  * that restate those tolerances.
  *
  * `--settings` applies these permissions to that one process. Deny rules win over allow rules, and
@@ -55,6 +55,7 @@ export const CLI_PERMISSIONS_SETTINGS = JSON.stringify({
       "Read(shared/**)",
       "Read(client/**)",
       "Read(scripts/**)",
+      "Read(tools/**)",
       "Read(data/**)",
       "Read(docs/**)",
       "Read(.superpowers/**)",
@@ -71,7 +72,6 @@ export const CLI_PERMISSIONS_SETTINGS = JSON.stringify({
       "Read(package.json)",
       "Read(package-lock.json)",
       "Read(README.md)",
-      "Read(README.zh-TW.md)",
       "Read(AGENTS.md)",
       "Read(LICENSE)",
       "Read(CLAUDE.md)",

@@ -1,3 +1,4 @@
+import type { CliReasoningProvider } from "@toefl-prep/shared";
 import { useCallback, useRef } from "react";
 import type {
   CancellationReason,
@@ -36,8 +37,8 @@ export type GenerationJobState = {
   // wait never makes a finished step (e.g. "generating") look unstarted again. See GenerationStage
   // in server/src/services/generationReasoning.ts.
   waiting: boolean;
-  provider: "claude" | "codex" | null;
-  fallbackFrom: "claude" | "codex" | null;
+  provider: CliReasoningProvider | null;
+  fallbackFrom: CliReasoningProvider | null;
   queuePosition: number | null;
   planningAttempt: 1 | 2 | 3 | null;
   generationAttempt: 1 | 2 | 3 | null;

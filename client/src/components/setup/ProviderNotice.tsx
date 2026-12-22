@@ -1,5 +1,6 @@
 import type { ReasoningFailureKind, ReasoningProviderStatusVM } from "@toefl-prep/shared";
-import { formatWhen } from "../../ui/format";
+import { formatWhen, joinAnd } from "../../ui/format";
+import { CLI_PROVIDER_NAME } from "../../ui/labels";
 import { Notice } from "../../ui/Notice";
 
 // Why the server paused a CLI. A CLI that is not installed or not signed in is a setup matter, which
@@ -16,7 +17,7 @@ const FAILURE: Partial<Record<ReasoningFailureKind, string>> = {
 
 const SETUP_FAILURES: ReadonlySet<ReasoningFailureKind> = new Set(["missing-cli", "authentication"]);
 
-const NAME = { claude: "Claude", codex: "Codex" } as const;
+const NAME = CLI_PROVIDER_NAME;
 
 /** "1:18 AM" today, "Nov 13, 9:02 AM" on another day. */
 function when(iso: string): string {
@@ -31,14 +32,14 @@ export function ProviderNotice({ providers }: { providers: ReasoningProviderStat
   const paused = providers.filter((p) => p.availability === "circuit-open" && !(p.failureKind && SETUP_FAILURES.has(p.failureKind)));
   if (paused.length === 0) return null;
   return (
-    <Notice tone="caution" title={paused.length === 1 ? `${NAME[paused[0].provider]} is paused` : "Claude and Codex are paused"}>
+    <Notice tone="caution" title={paused.length === 1 ? `${NAME[paused[0].provider]} is paused` : `${joinAnd(paused.map((p) => NAME[p.provider]))} are paused`}>
       {paused.map((provider) => (
         <p key={provider.provider}>
           {NAME[provider.provider]}: {(provider.failureKind && FAILURE[provider.failureKind]) ?? "it is temporarily unavailable"}
           {provider.retryAt ? `. It is tried again after ${when(provider.retryAt)}.` : "."}
         </p>
       ))}
-      <p className="mt-1">New Sets and Score Reports wait for it, or use the other CLI if that one is signed in.</p>
+      <p className="mt-1">New Sets and Score Reports wait for it, or use another CLI if one is signed in.</p>
     </Notice>
   );
 }

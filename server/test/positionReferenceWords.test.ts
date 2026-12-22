@@ -4,34 +4,50 @@ import {
   referencesOptionByPosition,
 } from "../src/services/optionQuality.js";
 
-// 前 and 後 are relative-position words only when they stand for a slot. Inside an ordinary word —
-// 提前 (move earlier), 延後 (postpone), 目前 (currently), 之前/之後 (before/after) — they describe what an
-// option says, which is the form the explanation rules require. An explanation in that form cannot be
+// "first", "last", "top", "above" and "end" are position words only when they place an option in the
+// list. Inside a description of what an option says ("the option about arriving first"), inside a
+// longer word ("the laptop option"), or as an adverb about the Stimulus ("try the online option
+// first"), they are the form the Explanation rules require. An Explanation in that form cannot be
 // rewritten away from the detector, so a false positive here re-flags every round until the verify
 // budget is gone.
 
 const CONTENT_DESCRIPTIONS = [
-  "說要提前的選項才是正確答案。",
-  "提到延後的選項與原文不符。",
-  "目前的選項都沒有提到費用。",
-  "說要在午餐之前交件的選項才正確。",
-  "說交件要在開會之前的選項才正確。",
-  "說可以改到週五之後的選項與原文不符。",
-  "說之後再補交的選項是錯誤的。",
-  "主張以前的做法比較好的選項與錄音矛盾。",
-  "提前的答案與講者說的時間不符。",
+  "The option about arriving first is the correct answer.",
+  "The option that mentions the last bus contradicts the schedule.",
+  "The option about the top floor is wrong.",
+  "The one that says the final exam moved to Friday is correct.",
+  "The option saying the first meeting was cancelled is not supported.",
+  "The option that puts safety above speed is the correct answer.",
+  "The option about turning in the form before lunch is correct.",
+  "The option saying the old method was better contradicts the recording.",
+  "The answer about leaving earlier does not match the time the speaker gives.",
+  // The position word is only part of a longer word.
+  "The laptop option is wrong, because the notice only lists tablets.",
+  "The desktop choice is correct.",
+  "The breakfast option is the correct answer.",
+  // The position word is an adverb about the Stimulus, not a place in the list.
+  "The advisor suggests trying the online option first, which is the correct answer.",
+  "The student made that choice last semester, so the answer about switching majors is wrong.",
+  "He must make his choice at the end of the week, which is why the Friday answer is correct.",
+  "She states her choice at the start of the term, so the answer about waiting is wrong.",
 ];
 
 const SLOT_REFERENCES = [
-  "前兩個選項都與原文無關。",
-  "後一個選項才是正確答案。",
-  "最後的選項才對。",
-  "前面的選項是錯誤的。",
-  "後面那個答案才對。",
-  "前一個選項提到停車場，是錯誤的。",
+  "The first two options have nothing to do with the passage.",
+  "The latter option is the correct answer.",
+  "The last option is the right one.",
+  "The options above are wrong.",
+  "The choice listed above is the right one.",
+  "The preceding option mentions the parking lot and is wrong.",
+  "The top choice is wrong.",
+  "The option listed first is the correct answer.",
+  "The choice that comes last is wrong.",
+  "The option at the top is wrong.",
+  "The choice at the end is the correct answer.",
+  "The choice at the end of the list is the correct answer.",
 ];
 
-describe("position-reference detector — 前/後 inside an ordinary word", () => {
+describe("position-reference detector — a position word that describes content", () => {
   it.each(CONTENT_DESCRIPTIONS)("does not fire on %s", (phrase) => {
     expect(matchingPositionReferencePatterns(phrase)).toEqual([]);
   });

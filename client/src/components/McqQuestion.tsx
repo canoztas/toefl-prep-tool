@@ -6,7 +6,7 @@ import { IconCheck, IconCross, IconDash } from "../ui/icons";
 import { Prose } from "../ui/Prose";
 
 export type McqOption = { id: string; text: string };
-export type McqResult = { correct: boolean; key?: string; explanationZh?: string };
+export type McqResult = { correct: boolean; key?: string; explanation?: string };
 
 export type McqQuestionProps = {
   stem: string;
@@ -65,11 +65,11 @@ export default function McqQuestion({ stem, options, selected, result, onSelect,
       {result && (
         <div className="space-y-2 rounded-sheet bg-well px-4 py-3">
           <ResultVerdict correct={result.correct} answered={selected !== undefined} />
-          {result.explanationZh && (
+          {result.explanation && (
             <div>
               <Kicker as="p">Explanation</Kicker>
-              <Prose lang="zh-Hant" size="body" className="mt-0.5">
-                {result.explanationZh}
+              <Prose size="body" className="mt-0.5">
+                {result.explanation}
               </Prose>
             </div>
           )}

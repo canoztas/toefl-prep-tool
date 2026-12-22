@@ -6,6 +6,7 @@ import {
   superviseAttempt,
   type SupervisedAttemptResult,
 } from "./attemptSupervisor.js";
+import { resolveCliCommand } from "./cliCommand.js";
 import {
   createProviderDeadline,
   isProviderDeadlineExceeded,
@@ -43,6 +44,29 @@ const CLI_ENV_ALLOWLIST = [
   "HTTPS_PROXY",
   "NO_PROXY",
 ] as const;
+/**
+ * What a Windows program needs before it can run at all (`SystemRoot` for sockets and DLL lookup,
+ * `PATHEXT` and `ComSpec` to start anything) and where the CLIs keep their sign-in there
+ * (`USERPROFILE`, `APPDATA`, `LOCALAPPDATA`). Windows has no `HOME`, so without these a CLI
+ * that is signed in reports that it is not.
+ */
+const WINDOWS_CLI_ENV_ALLOWLIST = [
+  "SystemRoot",
+  "SystemDrive",
+  "windir",
+  "ComSpec",
+  "PATHEXT",
+  "USERPROFILE",
+  "USERNAME",
+  "HOMEDRIVE",
+  "HOMEPATH",
+  "APPDATA",
+  "LOCALAPPDATA",
+  "ProgramData",
+  "ProgramFiles",
+  "ProgramFiles(x86)",
+  "CommonProgramFiles",
+] as const;
 
 export interface SpawnBoundedOptions {
   readonly bin: string;
@@ -78,12 +102,24 @@ export interface SpawnBoundedResult {
 }
 
 export function sanitizedCliEnv(
-  source: Readonly<Record<string, string | undefined>> = process.env
+  source: Readonly<Record<string, string | undefined>> = process.env,
+  platform: NodeJS.Platform = process.platform,
 ): NodeJS.ProcessEnv {
   const sanitized: NodeJS.ProcessEnv = {};
   for (const name of CLI_ENV_ALLOWLIST) {
     const value = source[name];
     if (value !== undefined) sanitized[name] = value;
+  }
+  if (platform === "win32") {
+    // Windows variable names are case-insensitive, and only `process.env` itself looks them up
+    // that way: a plain copy of it keeps whatever casing each was set with (`Path`).
+    const byLowerName = new Map(
+      Object.entries(source).map(([name, value]) => [name.toLowerCase(), value] as const),
+    );
+    for (const name of [...CLI_ENV_ALLOWLIST, ...WINDOWS_CLI_ENV_ALLOWLIST]) {
+      const value = source[name] ?? byLowerName.get(name.toLowerCase());
+      if (value !== undefined && sanitized[name] === undefined) sanitized[name] = value;
+    }
   }
   return sanitized;
 }
@@ -141,13 +177,15 @@ export async function spawnBounded(
   options.signal?.addEventListener("abort", abortAttempt, { once: true });
   if (options.signal?.aborted) abortAttempt();
   let supervised: SupervisedAttemptResult;
+  const env = options.env ?? sanitizedCliEnv();
+  const command = resolveCliCommand(options.bin, env);
   try {
     supervised = await superviseAttempt({
-      bin: options.bin,
-      args: options.args,
+      bin: command.bin,
+      args: [...command.prefixArgs, ...options.args],
       prompt: options.prompt,
       cwd: options.cwd,
-      env: options.env ?? sanitizedCliEnv(),
+      env,
       timeoutMs: options.timeoutMs,
       signal: attemptController.signal,
       ...(options.killGraceMs === undefined

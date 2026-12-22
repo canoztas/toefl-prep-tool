@@ -65,8 +65,8 @@ makes paid generation calls and runs last.
 - [ ] **Build a Sentence, touch.** On a phone or tablet (or DevTools touch emulation), a dragged tile
       follows your finger and the page does not scroll. A drag that starts off a tile still scrolls.
 - [ ] **Essay.** The word count updates as you type, and submitting early submits at once. Once
-      scored, the Score Card quotes your text in its Deductions, shows a Model Rewrite, and renders
-      the summary in Traditional Chinese glyphs, not a Simplified or Japanese fallback.
+      scored, the Score Card quotes your text in its Deductions, shows a Model Rewrite and a
+      summary.
 
 ## E. Reading and Listening (5 min)
 

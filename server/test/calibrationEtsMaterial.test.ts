@@ -95,7 +95,7 @@ describe("parseEssayScoreResult", () => {
       items: [{
         itemId: "email-1", ownScore: 4, finalScore: 4, maxScore: 5,
         dimensions: [{ name: "mechanics", note: "clean" }], deductions: [],
-        reconciliationNote: "agreed", feedbackZh: "清楚。",
+        reconciliationNote: "agreed", feedback: "Clear.",
       }],
     },
     judges: [{ judge: "gemini", score: 4, dimensions: [], deductions: [] }],

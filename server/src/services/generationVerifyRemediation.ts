@@ -1,6 +1,7 @@
 import type { SetAdvisoryNote } from "@toefl-prep/shared";
 import type { CheckPolicy } from "./generationCheckPolicy.js";
 import { recordAdvisoryNotes } from "./setAdvisoryLedger.js";
+import { wordCount } from "./optionQuality.js";
 
 // The remediation pieces Reading's and Listening's verify policies share. What differs in substance
 // stays in each generator: the content gate's own checks (Reading's details quote the offending text
@@ -19,28 +20,27 @@ import { recordAdvisoryNotes } from "./setAdvisoryLedger.js";
 /**
  * Two different numbers, on purpose.
  *
- * The TARGET (120 字) is what the generation guides, both SKILL.md files and every remediation
- * prompt ask for. A model cannot count its own CJK characters and lands a little above whatever it
- * is told, so the target is never enforced.
+ * The TARGET (70 words) is what the generation guides, both SKILL.md files and every remediation
+ * prompt ask for. A model does not count its own words and lands a little above whatever it is
+ * told, so the target is never enforced.
  *
- * The HARD LIMIT (200 字) is the only number the gate enforces: a guard against a runaway
+ * The HARD LIMIT (120 words) is the only number the gate enforces: a guard against a runaway
  * explanation, not a style rule. It is GATE-ONLY and must never appear in a prompt, a SKILL.md or a
  * guide, because a threshold the model can read is one it aims at.
  */
-export const EXPLANATION_TARGET_CODE_POINTS = 120;
-export const EXPLANATION_HARD_LIMIT_CODE_POINTS = 200;
+export const EXPLANATION_TARGET_WORDS = 70;
+export const EXPLANATION_HARD_LIMIT_WORDS = 120;
 
 /**
  * Kana (U+3040–U+30FF) plus CJK ideographs from extension A through the compatibility block
- * (U+3400–U+FAFF). An explanation must match it and an English stem, option or transcript must not.
- * CJK punctuation (U+3000–U+303F) is excluded, so an explanation of nothing but 「」、。 still counts
- * as having no 繁體中文.
+ * (U+3400–U+FAFF). Everything a Set carries is English, so no stem, option, transcript or
+ * Explanation may match it. Written as escapes so this file holds no such character itself.
  */
-export const CJK_RE = /[぀-ヿ㐀-﫿]/u;
+export const CJK_RE = /[\u3040-\u30ff\u3400-\ufaff]/u;
 
-/** Code points, not UTF-16 units: one astral character (emoji, rare han) is one 字, not two. */
+/** An Explanation's length in words, by the same definition the option-length measure uses. */
 export function explanationLength(text: string): number {
-  return [...text].length;
+  return wordCount(text);
 }
 
 // ---------------------------------------------------------------------------

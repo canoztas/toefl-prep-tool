@@ -9,6 +9,11 @@ const CODEX_REASONING_EFFORTS = ["low", "medium", "high", "xhigh", "max", "ultra
 // "ultra" pin passing boot validation only to fail every Claude spawn.
 const CLAUDE_CLI_EFFORTS = ["low", "medium", "high", "xhigh", "max"] as const;
 const OPENAI_TEXT_PRIMARIES = ["codex", "http"] as const;
+// The Antigravity CLI's --effort values.
+const AGY_EFFORTS = ["none", "low", "medium", "high", "xhigh", "max"] as const;
+/** The local CLIs a skill-backed generation call can run on. */
+export const GENERATION_CLI_PROVIDERS = ["claude", "codex", "agy"] as const;
+export type GenerationCliProvider = (typeof GENERATION_CLI_PROVIDERS)[number];
 
 function readNonBlank(
   env: Readonly<Record<string, string | undefined>>,
@@ -108,6 +113,48 @@ function readPositiveIntegerList(
   return values;
 }
 
+// An ordered provider list: the first is tried, each later one only when the one before it fails in
+// a way a different provider could survive. Unset or blank falls back; an unknown or repeated name
+// throws at boot, so a typo cannot quietly leave a Set generated and verified by the same model.
+function readProviderList(
+  env: Readonly<Record<string, string | undefined>>,
+  variable: string,
+  fallback: readonly GenerationCliProvider[]
+): readonly GenerationCliProvider[] {
+  const raw = env[variable];
+  if (raw === undefined || raw.trim().length === 0) return [...fallback];
+  const names = raw.split(",").map((part) => part.trim().toLowerCase());
+  const valid = names.every((name) => (GENERATION_CLI_PROVIDERS as readonly string[]).includes(name));
+  if (!valid || new Set(names).size !== names.length) {
+    throw new Error(
+      `${variable} must be a comma-separated list, without repeats, of: ${GENERATION_CLI_PROVIDERS.join(", ")}`
+    );
+  }
+  return names as GenerationCliProvider[];
+}
+
+// Which CLIs write a Set and which check it. GENERATION_PROVIDERS serves plan, generate and import;
+// VERIFY_PROVIDERS serves the Verifier call, and follows GENERATION_PROVIDERS when unset. Naming a
+// different first provider in each is how one model's Set gets checked by another. Scoring (the
+// Arbiter) is not configured here: it stays Claude, then Codex.
+export function readGenerationProviderConfig(env: Readonly<Record<string, string | undefined>>) {
+  const generationProviders = readProviderList(env, "GENERATION_PROVIDERS", ["claude", "codex"]);
+  return {
+    generationProviders,
+    verifyProviders: readProviderList(env, "VERIFY_PROVIDERS", generationProviders),
+  };
+}
+
+// AGY_MODEL and AGY_EFFORT pin the Antigravity spawn's --model and --effort; unset, the spawn uses
+// the CLI's own default, as with CLAUDE_CLI_MODEL.
+export function readAgyCliConfig(env: Readonly<Record<string, string | undefined>>) {
+  return {
+    agyBin: readNonBlank(env, "AGY_BIN", "agy"),
+    agyModel: readOptionalNonBlank(env, "AGY_MODEL"),
+    agyEffort: readOptionalEnum(env, "AGY_EFFORT", AGY_EFFORTS),
+  };
+}
+
 export interface ProviderAdmissionConfig {
   readonly initial: number;
   readonly floor: number;
@@ -118,7 +165,7 @@ export interface ProviderAdmissionConfig {
 
 function readProviderAdmissionConfig(
   env: Readonly<Record<string, string | undefined>>,
-  provider: "CLAUDE" | "CODEX"
+  provider: "CLAUDE" | "CODEX" | "AGY"
 ): ProviderAdmissionConfig {
   const ceilingVariable = `${provider}_REASONING_CAPACITY_CEILING`;
   const ceiling = readInteger(env, ceilingVariable, 8);
@@ -152,6 +199,7 @@ export function readAdmissionConfig(env: Readonly<Record<string, string | undefi
   return {
     claude: readProviderAdmissionConfig(env, "CLAUDE"),
     codex: readProviderAdmissionConfig(env, "CODEX"),
+    agy: readProviderAdmissionConfig(env, "AGY"),
   };
 }
 
@@ -257,6 +305,34 @@ export function readRouteTimeoutConfig(env: Readonly<Record<string, string | und
     codexRouteTimeoutMs: readPositiveIntMs(env, "CODEX_ROUTE_TIMEOUT_MS", 300_000),
     claudeGenerationRouteTimeoutMs,
     codexGenerationRouteTimeoutMs,
+    agyRouteTimeoutMs: readPositiveIntMs(env, "AGY_ROUTE_TIMEOUT_MS", 300_000),
+    agyGenerationRouteTimeoutMs: readPositiveIntMs(env, "AGY_GENERATION_ROUTE_TIMEOUT_MS", 900_000),
+  };
+}
+
+/**
+ * The two pronunciation engines. The local one is a Python program under tools/pronunciation,
+ * started with the interpreter of its own virtual environment unless PRONUNCIATION_PYTHON names
+ * another. Azure needs a Speech resource's key and region.
+ */
+export function readPronunciationConfig(
+  env: Readonly<Record<string, string | undefined>>,
+  root: string = projectRoot,
+  platform: NodeJS.Platform = process.platform,
+) {
+  const toolDir = path.join(root, "tools", "pronunciation");
+  const venvPython = platform === "win32"
+    ? path.join(toolDir, ".venv", "Scripts", "python.exe")
+    : path.join(toolDir, ".venv", "bin", "python");
+  const python = env.PRONUNCIATION_PYTHON?.trim();
+  const azureKey = env.AZURE_SPEECH_KEY?.trim();
+  const azureRegion = env.AZURE_SPEECH_REGION?.trim();
+  return {
+    pronunciationToolDir: toolDir,
+    pronunciationPython: python ? python : venvPython,
+    pronunciationTimeoutMs: readPositiveIntMs(env, "PRONUNCIATION_TIMEOUT_MS", 240_000),
+    azureSpeechKey: azureKey ? azureKey : undefined,
+    azureSpeechRegion: azureRegion ? azureRegion : undefined,
   };
 }
 
@@ -323,7 +399,10 @@ export const config = {
   ttsConcurrency: readTtsConcurrency(process.env),
   ...readReasoningConfig(process.env),
   ...readClaudeCliConfig(process.env),
+  ...readAgyCliConfig(process.env),
+  ...readGenerationProviderConfig(process.env),
   ...readRouteTimeoutConfig(process.env),
+  ...readPronunciationConfig(process.env),
   admission: readAdmissionConfig(process.env),
   ...readShutdownConfig(process.env),
   ...readAttemptSupervisorConfig(process.env),

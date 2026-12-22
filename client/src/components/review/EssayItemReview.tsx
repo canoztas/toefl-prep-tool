@@ -84,10 +84,10 @@ export default function EssayItemReview({
 
       {showReport && noWords ? (
         <>
-          {report.feedbackZh && (
+          {report.feedback && (
             <section className="space-y-2">
               <h3 className="text-body font-semibold text-ink">Summary</h3>
-              <Prose lang="zh-Hant">{report.feedbackZh}</Prose>
+              <Prose>{report.feedback}</Prose>
             </section>
           )}
           <EssayResponse userText={userText} />

@@ -16,7 +16,7 @@ import { PageShell } from "../ui/PageShell";
 import { Skeleton } from "../ui/Skeleton";
 
 /**
- * The Drill Lab: backward buildup (倒序堆疊) over Listen and Repeat sentences.
+ * The Drill Lab: backward buildup over Listen and Repeat sentences.
  *
  * A practice surface, not an Attempt: nothing here creates an Attempt, and nothing it records
  * reaches a Band Estimate (server/src/routes/drillLab.ts says why that separation matters). So it
@@ -91,14 +91,7 @@ function Intro() {
     <div className="space-y-4">
       <PageHeader
         kicker="Drill Lab"
-        title={
-          <>
-            Backward buildup{" "}
-            <span lang="zh-Hant" className="font-sans text-heading font-medium text-graphite">
-              倒序堆疊
-            </span>
-          </>
-        }
+        title="Backward buildup"
         lede="Build a long Listen and Repeat sentence from its tail forward, so the end that falls apart becomes the part you know best. Each sentence runs three steps: a blind baseline, the buildup with the text in view, then a blind re-test. What it measures is not a score but where you first slip, and whether that point moves later."
       />
       <Notice tone="caution" title="This page shows sentences in full">

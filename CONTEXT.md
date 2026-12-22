@@ -117,15 +117,15 @@ The availability-first degraded mode where Codex may arbitrate a Response even w
 _Avoid_: describing the result as fully independent, hiding the state after scoring, excluding it from progress calculations
 
 **Score Report**:
-The Arbiter's authoritative output for an Item: final 0–5, dimension notes, merged Deductions, reconciliation note, 繁體中文 summary, Model Rewrite.
+The Arbiter's authoritative output for an Item: final 0–5, dimension notes, merged Deductions, reconciliation note, summary, Model Rewrite.
 _Avoid_: final result, verdict object
 
 **Deduction**:
-One specific point loss in a Score Report: a quote from the Response, the issue, the fix, and a category (扣分點).
+One specific point loss in a Score Report: a quote from the Response, the issue, the fix, and a category.
 _Avoid_: mistake, error item
 
 **Model Rewrite**:
-A rewrite of the User's Response showing a 5-level response on the Item's 0–5 scale, reusing the User's own ideas (改寫示範).
+A rewrite of the User's Response showing a 5-level response on the Item's 0–5 scale, reusing the User's own ideas.
 _Avoid_: sample answer, model answer (reserved for interview model answers)
 
 **Disagreement Flag**:
@@ -140,8 +140,8 @@ _Avoid_: score, band (unqualified), a band from part of a section
 The Common European Framework level a band maps to on ETS's published concordance (6 = C2, 5–5.5 = C1, 4–4.5 = B2, 3–3.5 = B1, 2–2.5 = A2, 1–1.5 = A1 — one mapping for every section and for the Overall band). Derived from the band it is shown beside (`cefrForBand`), so it inherits that band's status: an estimated band yields an estimated level, a Target yields a level for a number the User chose.
 _Avoid_: presenting it as a certification, a placement, or an official level
 
-**Explanation (錯題解析)**:
-The pre-authored 繁體中文 rationale carried by every Reading/Listening Item — why the key is right and each distractor wrong, with transcript reference for Listening. Written at generation time, verified with the Set, hidden until the Item is scored.
+**Explanation**:
+The pre-authored English rationale carried by every Reading/Listening Item — why the key is right and each distractor wrong, with transcript reference for Listening. Written at generation time, verified with the Set, hidden until the Item is scored.
 _Avoid_: hint, feedback (reserved for Score Report prose)
 
 **Calibration Sample**:

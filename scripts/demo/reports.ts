@@ -4,7 +4,7 @@
  * and a Delivery Report for a spoken Item.
  *
  * What a person wrote lives in content/*.ts: the Response itself, the final score, the Deductions,
- * the 繁體中文 summary and the Model Rewrite. What follows mechanically from those is built here:
+ * the summary and the Model Rewrite. What follows mechanically from those is built here:
  * the Judges' dimension scores and evidence, the reconciliation note, the Disagreement Flag and
  * single-Judge markers, and, for Listen and Repeat, everything, derived from the word diff between
  * the sentence and what the User said.
@@ -49,7 +49,7 @@ export type JudgedResponse = {
   /** Score Report dimension notes, in DIMENSIONS order. Built from `dims` when absent. */
   notes?: readonly string[];
   deductions: readonly AuthoredDeduction[];
-  zh: string;
+  summary: string;
   rewrite: string;
   /** Each Judge's score; `null` means that Judge returned no report. Both default to `final`. */
   judges?: { gemini?: number | null; openai?: number | null };
@@ -238,7 +238,7 @@ export function buildJudgedScoring(taskType: JudgedTaskType, itemId: string, r: 
     dimensions: names.map((name, i) => ({ name, note: notes[i] })),
     deductions,
     reconciliationNote: r.reconciliation ?? defaultReconciliation(scores, own, r.final),
-    feedbackZh: r.zh,
+    feedback: r.summary,
     modelRewrite: r.rewrite,
     ...(singleJudge ? { singleJudge: true } : {}),
     ...(lowConfidence ? { lowConfidence: true } : {}),
@@ -311,7 +311,7 @@ function edits(diff: readonly DiffOp[]): Edit[] {
   return out;
 }
 
-type EditSummary = { deduction: Deduction; english: string; zh: string };
+type EditSummary = { deduction: Deduction; english: string };
 
 function describeEdit(edit: Edit, saidWords: readonly string[], targetWords: readonly string[]): EditSummary {
   // The quote is the edit plus one word of context on each side, taken from what the User said, so
@@ -334,7 +334,6 @@ function describeEdit(edit: Edit, saidWords: readonly string[], targetWords: rea
     return {
       deduction: { quote, issue: `The end of the sentence ("${words(omitted)}") was not repeated.`, fix, category: "completeness" },
       english: `left off the ending ("${words(omitted)}")`,
-      zh: `句尾的「${words(omitted)}」沒有說出來`,
     };
   }
   if (substituted.length > 0 && omitted.length === 0 && inserted.length === 0) {
@@ -353,7 +352,6 @@ function describeEdit(edit: Edit, saidWords: readonly string[], targetWords: rea
         category: ending || small ? "grammar" : "content",
       },
       english: `said ${pairs}`,
-      zh: substituted.map((s) => `把「${bare(s.targetWord)}」說成「${bare(s.saidWord)}」`).join("、"),
     };
   }
   if (omitted.length > 0 && inserted.length === 0 && substituted.length === 0) {
@@ -366,7 +364,6 @@ function describeEdit(edit: Edit, saidWords: readonly string[], targetWords: rea
         category: small ? "grammar" : "content",
       },
       english: `dropped "${words(omitted)}"`,
-      zh: small ? `少了「${words(omitted)}」` : `漏掉「${words(omitted)}」`,
     };
   }
   if (inserted.length > 0 && omitted.length === 0 && substituted.length === 0) {
@@ -379,7 +376,6 @@ function describeEdit(edit: Edit, saidWords: readonly string[], targetWords: rea
         category: filler ? "pronunciation-proxy" : "grammar",
       },
       english: filler ? `paused on "${words(inserted)}"` : `added "${words(inserted)}"`,
-      zh: filler ? `中間停下來說了「${words(inserted)}」` : `多加了「${words(inserted)}」`,
     };
   }
   // A mixed run: name both sides in the order they were said and heard.
@@ -394,7 +390,6 @@ function describeEdit(edit: Edit, saidWords: readonly string[], targetWords: rea
       category: contentLost ? "content" : "grammar",
     },
     english: `said "${spoken}" for "${heard}"`,
-    zh: `把「${heard}」說成「${spoken}」`,
   };
 }
 
@@ -403,7 +398,7 @@ const PHRASE_STARTS = new Set([
   "should", "who", "which", "and", "then", "get", "gets", "go", "forms", "tracks", "make",
 ]);
 
-/** The sentence cut into two halves at the phrase boundary nearest its middle, for the 繁中 tip. */
+/** The sentence cut into two halves at the phrase boundary nearest its middle, for the tip. */
 function splitSentence(target: string): [string, string] {
   const comma = target.indexOf(",");
   if (comma > 0 && comma < target.length - 2) return [target.slice(0, comma + 1), target.slice(comma + 1).trim()];
@@ -433,13 +428,13 @@ function listEnglish(parts: readonly string[]): string {
   return parts.length <= 1 ? (parts[0] ?? "") : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
 }
 
-function zhFeedback(score: number, issues: readonly string[], target: string): string {
-  if (score >= 5) return "整句完整、正確地重複出來，字尾和小字都沒有漏掉，維持這個節奏。";
-  const list = issues.join("、");
-  if (score >= 4) return `意思完整保留，只是${list}，所以差一點拿到 5 分。重複時連小字和字尾都要照原句說。`;
-  if (score >= 3) return `大部分內容都有說到，但${list}，句子的意思已經和原句有落差。長句可以先抓住主詞和動詞，再補上細節。`;
+function repeatFeedback(score: number, issues: readonly string[], target: string): string {
+  if (score >= 5) return "You repeated the whole sentence completely and accurately, word endings and small words included. Keep this rhythm.";
+  const list = listEnglish(issues);
+  if (score >= 4) return `The meaning is intact, but you ${list}, which is what kept this from a 5. Repeat the small words and word endings exactly as you hear them.`;
+  if (score >= 3) return `Most of the content is there, but you ${list}, so the sentence no longer means quite what the original did. With a long sentence, hold on to the subject and verb first, then add the details.`;
   const [first, second] = splitSentence(target);
-  return `${list}，只重複出句子的一部分。聽到長句時，先在心裡把句子切成兩段來記：「${first} / ${second}」`;
+  return `You ${list}, so only part of the sentence came back. When you hear a long sentence, split it in two in your head to remember it: "${first} / ${second}"`;
 }
 
 /** The Score Report item, the meta's diff, and both Judge Reports for one Listen and Repeat Item. */
@@ -506,7 +501,7 @@ export function buildRepeatScoring(itemId: string, target: string, r: RepeatResp
     ],
     deductions,
     reconciliationNote,
-    feedbackZh: zhFeedback(r.score, summaries.map((s) => s.zh), target),
+    feedback: repeatFeedback(r.score, summaries.map((s) => s.english), target),
   };
   ScoreReportItemSchema.parse(scoreItem);
   return { scoreItem, judgeReports };

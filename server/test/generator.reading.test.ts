@@ -215,7 +215,7 @@ function mcq(id: string, correctId: string, skill: ReadingSkill = "detail") {
     skill,
     // The key is named by content, never by its option-id letter: the rebalance relabels ids by
     // position, so a letter reference would go stale, and `referencesOptionByPosition` flags one.
-    explanationZh: `題目 ${id}:正解說明文中明確提到的內容;其他選項與原文不符。`,
+    explanation: `Item ${id}: the key restates what the passage says outright; the other options do not match the text.`,
   };
 }
 
@@ -385,12 +385,12 @@ function extractRawFence(prompt: string, marker: string): string {
   return match[1]!;
 }
 
-function okExplanationsResponse(prompt: string): { explanations: { gapId: string; explanationZh: string }[] } {
+function okExplanationsResponse(prompt: string): { explanations: { gapId: string; explanation: string }[] } {
   const payload = extractFence(prompt, "ctw-derived-gaps") as { gaps: { id: string }[] };
   return {
     explanations: payload.gaps.map((gap) => ({
       gapId: gap.id,
-      explanationZh: `語意上只有這個答案符合上下文 (${gap.id})。`,
+      explanation: `Only this word fits the meaning of the surrounding context (${gap.id}).`,
     })),
   };
 }
@@ -496,7 +496,7 @@ describe("generateSet (reading)", () => {
       expect(firstPassage.gaps.map((g) => [g.prefix, g.completion])).toEqual(
         goldenGaps.map((g) => [g.prefix, g.completion]),
       );
-      expect(firstPassage.gaps.every((g) => g.explanationZh.length > 0)).toBe(true);
+      expect(firstPassage.gaps.every((g) => g.explanation.length > 0)).toBe(true);
 
       // Module composition landed exactly as planned — read off READING_MODULE_COMPOSITION rather
       // than restated, so a retune moves this assertion with the table. The one count spelled out is
@@ -654,7 +654,7 @@ describe("generateSet (reading)", () => {
     }
   });
 
-  // The Verifier also checks each gap's explanationZh, separately from CtW ambiguity: a passage can
+  // The Verifier also checks each gap's explanation, separately from CtW ambiguity: a passage can
   // derive an unambiguous, perfectly fine paragraph and still carry an explanation that misattributes
   // or misexplains a gap. That verdict regenerates ONLY the explanations (re-running the same second,
   // distinct generate:reading call assembleReadingContent made), never the paragraph.
@@ -698,9 +698,9 @@ describe("generateSet (reading)", () => {
           return skillSuccess(request.parse({
             explanations: payload.gaps.map((gap) => ({
               gapId: gap.id,
-              explanationZh: hasFeedback
-                ? `REGENERATED 語意解析 (${gap.id})`
-                : `語意上只有這個答案符合上下文 (${gap.id})。`,
+              explanation: hasFeedback
+                ? `REGENERATED explanation of the meaning (${gap.id})`
+                : `Only this word fits the meaning of the surrounding context (${gap.id}).`,
             })),
           }));
         }
@@ -756,8 +756,8 @@ describe("generateSet (reading)", () => {
       const passage = parsed.router.ctwPassages[0]!;
       expect(passage.sourceParagraph).toBe(SAMPLE_CTW_PARAGRAPH);
       expect(passage.gaps).toHaveLength(10);
-      // Every explanationZh for that passage was replaced by the regeneration call.
-      for (const gap of passage.gaps) expect(gap.explanationZh).toContain("REGENERATED");
+      // Every explanation for that passage was replaced by the regeneration call.
+      for (const gap of passage.gaps) expect(gap.explanation).toContain("REGENERATED");
       fs.rmSync(publishedSetPath(setId));
     } catch (err) {
       fs.rmSync(publishedSetPath(setId!), { force: true });
@@ -809,9 +809,9 @@ describe("generateSet (reading)", () => {
           return skillSuccess(request.parse({
             explanations: payload.gaps.map((gap, i) => ({
               gapId: gap.id,
-              explanationZh: isInitialCtwR1Call && i === 0
-                ? zhExplanation(210)
-                : `語意上只有這個答案符合上下文 (${gap.id})。`,
+              explanation: isInitialCtwR1Call && i === 0
+                ? wordsExplanation(130)
+                : `Only this word fits the meaning of the surrounding context (${gap.id}).`,
             })),
           }));
         }
@@ -901,9 +901,9 @@ describe("generateSet (reading)", () => {
           return skillSuccess(request.parse({
             explanations: payload.gaps.map((gap, i) => ({
               gapId: gap.id,
-              explanationZh: isInitialCtwR1Call && i === 0
-                ? zhExplanation(210)
-                : `語意上只有這個答案符合上下文 (${gap.id})。`,
+              explanation: isInitialCtwR1Call && i === 0
+                ? wordsExplanation(130)
+                : `Only this word fits the meaning of the surrounding context (${gap.id}).`,
             })),
           }));
         }
@@ -994,7 +994,7 @@ describe("generateSet (reading)", () => {
               options: q.options,
               correctOptionId: q.correctOptionId,
               skill: q.skill,
-              explanationZh: `REGENERATED 解析 (${q.id})`,
+              explanation: `REGENERATED explanation (${q.id})`,
             })),
           }));
         }
@@ -1133,7 +1133,7 @@ describe("generateSet (reading)", () => {
                 options: q.options,
                 correctOptionId: q.correctOptionId,
                 skill: q.skill,
-                explanationZh: `REGENERATED 解析 (${q.id})`,
+                explanation: `REGENERATED explanation (${q.id})`,
               })),
               // NEVER requested: "dl-r1-q2" was not flagged. A well-behaved model would omit it; this
               // one over-includes it, with a changed stem AND a dangling correctOptionId ("z" is not
@@ -1150,7 +1150,7 @@ describe("generateSet (reading)", () => {
                 ],
                 correctOptionId: "z",
                 skill: "detail" as const,
-                explanationZh: "sneaky unrequested explanation",
+                explanation: "sneaky unrequested explanation",
               },
             ],
           }));
@@ -1204,17 +1204,17 @@ describe("generateSet (reading)", () => {
   });
 
   // The MCQ-side counterpart of the CtW "skips the over-long-explanation remediation..." tests above.
-  // When an MCQ item's explanationZh is BOTH over the 200-字 gate limit AND flagged "issue" by the
+  // When an MCQ item's explanation is BOTH over the gate's runaway word limit AND flagged "issue" by the
   // Verifier in the SAME round, rewriteOverlongExplanations's explanation-only rewrite would be
   // wasted: regenerateRejectedMcqs replaces the WHOLE question (stem, options, correctOptionId, AND
-  // explanationZh) in the same round. The wholesale regeneration claims the question, so it gets one
+  // explanation) in the same round. The wholesale regeneration claims the question, so it gets one
   // mcq-regeneration call and no mcq-explanation-rewrite call.
   it("skips the over-long-MCQ-explanation remediation for a question the SAME round also regenerates as an issue", async () => {
     const dataDir = readingDataDir();
     const plan = buildPlan();
     const candidate = buildCandidate();
-    // dl-r1-q1's explanationZh starts over the 200-字 gate limit.
-    candidate.router.dailyLife[0]!.questions[0]!.explanationZh = zhExplanation(210);
+    // dl-r1-q1's explanation starts over the gate's runaway word limit.
+    candidate.router.dailyLife[0]!.questions[0]!.explanation = wordsExplanation(130);
     let verifyCalls = 0;
     let explanationRewriteCalls = 0;
     let mcqRegenCalls = 0;
@@ -1230,7 +1230,7 @@ describe("generateSet (reading)", () => {
           explanationRewriteCalls += 1;
           const payload = extractFence(request.prompt, "mcq-explanation-rewrite") as { overlongExplanations: { id: string }[] };
           return skillSuccess(request.parse({
-            explanations: payload.overlongExplanations.map((q) => ({ id: q.id, explanationZh: "精簡後的解析" })),
+            explanations: payload.overlongExplanations.map((q) => ({ id: q.id, explanation: "A trimmed explanation." })),
           }));
         }
         if (request.prompt.includes("```mcq-regeneration")) {
@@ -1243,7 +1243,7 @@ describe("generateSet (reading)", () => {
           return skillSuccess(request.parse({
             questions: payload.flaggedQuestions.map((q) => ({
               id: q.id, stem: `REGENERATED stem for ${q.id}`, options: q.options,
-              correctOptionId: q.correctOptionId, skill: q.skill, explanationZh: `REGENERATED 解析 (${q.id})`,
+              correctOptionId: q.correctOptionId, skill: q.skill, explanation: `REGENERATED explanation (${q.id})`,
             })),
           }));
         }
@@ -1283,7 +1283,7 @@ describe("generateSet (reading)", () => {
       const parsed = readPublishedReadingSet(setId);
       const dlR1 = parsed.router.dailyLife.find((t) => t.id === "dl-r1")!;
       expect(dlR1.questions[0]!.stem).toBe("REGENERATED stem for dl-r1-q1");
-      expect(dlR1.questions[0]!.explanationZh).toBe("REGENERATED 解析 (dl-r1-q1)");
+      expect(dlR1.questions[0]!.explanation).toBe("REGENERATED explanation (dl-r1-q1)");
       fs.rmSync(publishedSetPath(setId));
     } catch (err) {
       fs.rmSync(publishedSetPath(setId!), { force: true });
@@ -1333,7 +1333,7 @@ describe("generateSet (reading)", () => {
               options: q.options,
               correctOptionId: q.correctOptionId,
               skill: q.skill,
-              explanationZh: `REGENERATED 解析 (${q.id})`,
+              explanation: `REGENERATED explanation (${q.id})`,
             })),
           }));
         }
@@ -1487,7 +1487,7 @@ describe("generateSet (reading)", () => {
               // Dangling: "z" is not one of this replacement's own option ids.
               correctOptionId: "z",
               skill: q.skill,
-              explanationZh: `REGENERATED 解析 (${q.id})`,
+              explanation: `REGENERATED explanation (${q.id})`,
             })),
           }));
         }
@@ -1582,7 +1582,7 @@ describe("generateSet (reading)", () => {
               options: q.options,
               correctOptionId: q.correctOptionId,
               skill: q.skill,
-              explanationZh: `仍然不夠好的解析 (${q.id})`,
+              explanation: `An explanation that is still not good enough (${q.id})`,
             })),
           }));
         }
@@ -1650,10 +1650,10 @@ describe("generateSet (reading)", () => {
 // The deterministic pre-publish content gate.
 //
 // generation-guide.md states rules a model does not always follow: an academic passage covers every
-// skill slot, MCQ stems are English, and an explanationZh stays near its 120-字 target. Each is
+// skill slot, MCQ stems are English, and an explanation stays near its 70-word target. Each is
 // checkable without an LLM, so readingContentViolations runs on every verify round — including AFTER
-// a remediation, so a replacement is measured again before it publishes. The gate enforces 200 字,
-// a runaway guard; 120 is only the target the prompts state.
+// a remediation, so a replacement is measured again before it publishes. The gate enforces 120 words,
+// a runaway guard; 70 is only the target the prompts state.
 //
 // The tests below all drive the same pipeline shape and differ only in what one sub-call returns, so
 // they share one fake builder rather than restating the whole runSkillTask switch each time.
@@ -1661,15 +1661,15 @@ describe("generateSet (reading)", () => {
 
 type McqRewritePayload = {
   stimulusId: string;
-  overlongExplanations: { id: string; explanationZh: string; actualLength: number }[];
+  overlongExplanations: { id: string; explanation: string; actualLength: number }[];
 };
 
 function contentGateRunner(options: {
   plan: ReturnType<typeof buildPlan>;
   candidate: ReturnType<typeof buildCandidate>;
   explanations?: (payload: { passageId: string; gaps: { id: string }[] }, prompt: string) =>
-    { gapId: string; explanationZh: string }[];
-  mcqExplanationRewrite?: (payload: McqRewritePayload) => { id: string; explanationZh: string }[];
+    { gapId: string; explanation: string }[];
+  mcqExplanationRewrite?: (payload: McqRewritePayload) => { id: string; explanation: string }[];
   /**
    * A CtW passage repair (ctwRepairPrompt). Defaults to handing BACK the paragraph it was given — a
    * repair that never lands, so a gap leak survives every round and the Set publishes with it
@@ -1702,7 +1702,7 @@ function contentGateRunner(options: {
         const explanations = options.explanations?.(payload, request.prompt)
           ?? payload.gaps.map((gap) => ({
             gapId: gap.id,
-            explanationZh: `語意上只有這個答案符合上下文 (${gap.id})。`,
+            explanation: `Only this word fits the meaning of the surrounding context (${gap.id}).`,
           }));
         return skillSuccess(request.parse({ explanations }));
       }
@@ -1761,22 +1761,30 @@ function readPublishedReadingSet(setId: string) {
   return parsed;
 }
 
-/** A 繁體中文 explanation of exactly `codePoints` code points (and the same UTF-16 length). */
-function zhExplanation(codePoints: number): string {
-  return "解".repeat(codePoints);
+const EXPLANATION_FILLER = "the passage states this detail outright and no other reading fits".split(" ");
+
+/** An English explanation of exactly `words` words. */
+function wordsExplanation(words: number): string {
+  return `${Array.from({ length: words }, (_, i) => EXPLANATION_FILLER[i % EXPLANATION_FILLER.length]).join(" ")}.`;
+}
+
+/** Words as the gate counts them: whitespace-separated tokens holding a letter or a digit. */
+function countWords(text: string): number {
+  return text.trim().split(/\s+/u).filter((token) => /\p{L}|\p{N}/u.test(token)).length;
 }
 
 describe("reading deterministic content gate", () => {
-  // The gate's explanation limit is a RUNAWAY guard at 200 字, not the 120-字 authoring target. A
-  // 128-字 rationale harms nobody, so it must not cost a rewrite; rambling far past 200 字 is what the
-  // gate exists to stop. The two numbers are deliberately different — see the constants' comment in
+  // The gate's explanation limit is a RUNAWAY guard at 120 words, not the 70-word authoring target. A
+  // 90-word rationale harms nobody, so it must not cost a rewrite; rambling far past 120 words is what
+  // the gate exists to stop. The two numbers are deliberately different — see the constants' comment in
   // generationVerifyRemediation.ts.
-  it("publishes an explanationZh between the 120-字 target and the 200-字 limit without any rewrite", async () => {
+  it("publishes an explanation between the 70-word target and the 120-word limit without any rewrite", async () => {
     const plan = buildPlan();
     const candidate = buildCandidate();
-    // 128 字: over the target, under the limit.
-    const overTarget = zhExplanation(128);
-    candidate.router.dailyLife[0]!.questions[0]!.explanationZh = overTarget;
+    // 90 words: over the target, under the limit.
+    const overTarget = wordsExplanation(90);
+    expect(countWords(overTarget)).toBe(90);
+    candidate.router.dailyLife[0]!.questions[0]!.explanation = overTarget;
 
     // No mcqExplanationRewrite hook: the fake throws if the gate wrongly triggers a rewrite.
     const { runSkillTask, calls } = contentGateRunner({ plan, candidate });
@@ -1785,18 +1793,18 @@ describe("reading deterministic content gate", () => {
       expect(calls.mcqRewritePayloads).toHaveLength(0);
       expect(calls.verify).toBe(1);
       const parsed = readPublishedReadingSet(setId);
-      expect(parsed.router.dailyLife[0]!.questions[0]!.explanationZh).toBe(overTarget);
+      expect(parsed.router.dailyLife[0]!.questions[0]!.explanation).toBe(overTarget);
     } finally {
       fs.rmSync(publishedSetPath(setId), { force: true });
     }
   });
 
-  it("regenerates a CtW passage's explanations when one gap's explanationZh runs past 200 字, then publishes", async () => {
+  it("regenerates a CtW passage's explanations when one gap's explanation runs past 120 words, then publishes", async () => {
     const plan = buildPlan();
     const candidate = buildCandidate();
-    // 231 字: past the 200-字 limit.
-    const overlong = zhExplanation(231);
-    expect([...overlong].length).toBe(231);
+    // 150 words: past the 120-word limit.
+    const overlong = wordsExplanation(150);
+    expect(countWords(overlong)).toBe(150);
 
     const { runSkillTask, calls } = contentGateRunner({
       plan,
@@ -1805,9 +1813,9 @@ describe("reading deterministic content gate", () => {
         const remediation = prompt.includes("```explanation-feedback");
         return payload.gaps.map((gap, i) => ({
           gapId: gap.id,
-          explanationZh: !remediation && payload.passageId === "ctw-r1" && i === 0
+          explanation: !remediation && payload.passageId === "ctw-r1" && i === 0
             ? overlong
-            : `語意上只有這個答案符合上下文 (${gap.id})。`,
+            : `Only this word fits the meaning of the surrounding context (${gap.id}).`,
         }));
       },
     });
@@ -1816,34 +1824,34 @@ describe("reading deterministic content gate", () => {
     try {
       // The gate flagged the over-long gap, the CtW explanation call re-ran for ONLY that passage,
       // and its feedback named the offending gapId with its ACTUAL count and the limit (a model
-      // cannot count 字 for itself, so the number has to come from the gate).
+      // does not count its own words, so the number has to come from the gate).
       const feedbackPrompts = calls.explanationPrompts.filter((p) => p.includes("```explanation-feedback"));
       expect(feedbackPrompts).toHaveLength(1);
       expect(feedbackPrompts[0]).toContain("ctw-r1-g1");
-      // The measured count, because a model cannot count its own 字...
-      expect(feedbackPrompts[0]).toContain("231");
-      // ...the 120-字 TARGET, which the model is meant to see and aim at...
-      expect(feedbackPrompts[0]).toContain("120");
-      // ...and never the 200-字 TOLERANCE. A model lands just above whatever number it is given, so
-      // showing it the gate's ceiling would park every explanation at 200 instead of near 120.
-      expect(feedbackPrompts[0]).not.toContain("200");
+      // The measured count, because a model does not count its own words...
+      expect(feedbackPrompts[0]).toContain("ctw-r1-g1 (150 words)");
+      // ...the 70-word TARGET, which the model is meant to see and aim at...
+      expect(feedbackPrompts[0]).toContain("to about 70 words each");
+      // ...and never the 120-word TOLERANCE. A model lands just above whatever number it is given, so
+      // showing it the gate's ceiling would park every explanation at 120 instead of near 70.
+      expect(feedbackPrompts[0]).not.toContain("120");
       expect(calls.verify).toBe(2);
 
       const parsed = readPublishedReadingSet(setId);
       const passage = parsed.router.ctwPassages[0]!;
       expect(passage.id).toBe("ctw-r1");
-      for (const gap of passage.gaps) expect([...gap.explanationZh].length).toBeLessThanOrEqual(120);
-      expect(passage.gaps[0]!.explanationZh).not.toBe(overlong);
+      for (const gap of passage.gaps) expect(countWords(gap.explanation)).toBeLessThanOrEqual(70);
+      expect(passage.gaps[0]!.explanation).not.toBe(overlong);
     } finally {
       fs.rmSync(publishedSetPath(setId), { force: true });
     }
   });
 
-  it("rewrites ONLY a runaway MCQ explanationZh, leaving every other field byte-identical, then publishes", async () => {
+  it("rewrites ONLY a runaway MCQ explanation, leaving every other field byte-identical, then publishes", async () => {
     const plan = buildPlan();
     const candidate = buildCandidate();
-    const overlong = zhExplanation(210);
-    candidate.router.dailyLife[0]!.questions[0]!.explanationZh = overlong;
+    const overlong = wordsExplanation(130);
+    candidate.router.dailyLife[0]!.questions[0]!.explanation = overlong;
     const original = structuredClone(candidate.router.dailyLife[0]!.questions[0]!);
 
     const { runSkillTask, calls } = contentGateRunner({
@@ -1852,7 +1860,7 @@ describe("reading deterministic content gate", () => {
       mcqExplanationRewrite: (payload) =>
         payload.overlongExplanations.map((item) => ({
           id: item.id,
-          explanationZh: `精簡後的解析 (${item.id})`,
+          explanation: `A trimmed explanation (${item.id}).`,
         })),
     });
 
@@ -1861,20 +1869,21 @@ describe("reading deterministic content gate", () => {
       expect(calls.mcqRewritePayloads).toHaveLength(1);
       expect(calls.mcqRewritePayloads[0]!.stimulusId).toBe("dl-r1");
       expect(calls.mcqRewritePayloads[0]!.overlongExplanations).toEqual([
-        expect.objectContaining({ id: "dl-r1-q1", actualLength: 210 }),
+        expect.objectContaining({ id: "dl-r1-q1", actualLength: 130 }),
       ]);
-      // Same target/tolerance split as the CtW path: show the 120 target, never the 200 ceiling.
-      expect(calls.mcqRewritePrompts[0]).toContain("120");
-      expect(calls.mcqRewritePrompts[0]).not.toContain("200");
+      // Same target/tolerance split as the CtW path: show the 70 target, never the 120 ceiling.
+      expect(calls.mcqRewritePrompts[0]).toContain("until it is about 70 words");
+      expect(calls.mcqRewritePrompts[0]).toContain("\"targetWords\":70");
+      expect(calls.mcqRewritePrompts[0]).not.toContain("120");
       expect(calls.verify).toBe(2);
 
       const parsed = readPublishedReadingSet(setId);
       const question = parsed.router.dailyLife.find((t) => t.id === "dl-r1")!.questions[0]!;
-      expect(question.explanationZh).toBe("精簡後的解析 (dl-r1-q1)");
+      expect(question.explanation).toBe("A trimmed explanation (dl-r1-q1).");
       // An explanation-only rewrite: swapping the original explanation back in reproduces the
       // question exactly — stem, options, correctOptionId and skill were never touched (apart from
       // the option rebalance — see withSortedOptions).
-      expect(withSortedOptions({ ...question, explanationZh: original.explanationZh })).toEqual(withSortedOptions(original));
+      expect(withSortedOptions({ ...question, explanation: original.explanation })).toEqual(withSortedOptions(original));
       // A sibling question on the same stimulus is untouched too.
       expect(withSortedOptions(parsed.router.dailyLife[0]!.questions[1]!)).toEqual(withSortedOptions(candidate.router.dailyLife[0]!.questions[1]!));
     } finally {
@@ -1882,17 +1891,17 @@ describe("reading deterministic content gate", () => {
     }
   });
 
-  it("publishes with a note when an MCQ explanation rewrite comes back STILL past 200 字 after every round", async () => {
+  it("publishes with a note when an MCQ explanation rewrite comes back STILL past 120 words after every round", async () => {
     const plan = buildPlan();
     const candidate = buildCandidate();
-    candidate.router.dailyLife[0]!.questions[0]!.explanationZh = zhExplanation(240);
+    candidate.router.dailyLife[0]!.questions[0]!.explanation = wordsExplanation(160);
 
     const { runSkillTask, calls } = contentGateRunner({
       plan,
       candidate,
       // Schema-valid, still runaway every time.
       mcqExplanationRewrite: (payload) =>
-        payload.overlongExplanations.map((item) => ({ id: item.id, explanationZh: zhExplanation(205) })),
+        payload.overlongExplanations.map((item) => ({ id: item.id, explanation: wordsExplanation(125) })),
     });
 
     const setId = await generateReadingSet(runSkillTask);
@@ -1937,7 +1946,7 @@ describe("reading deterministic content gate", () => {
   it("includes both the blocking violation it hard-failed on and any remediable violations found in the same candidate, clearly distinguished", async () => {
     const set = await assembledReadingSet();
     set.lowerModule.dailyLife = set.lowerModule.dailyLife.slice(0, 1);
-    set.router.dailyLife[0]!.questions[0]!.explanationZh = zhExplanation(210);
+    set.router.dailyLife[0]!.questions[0]!.explanation = wordsExplanation(130);
 
     let thrown: Error | undefined;
     try {
@@ -1951,20 +1960,20 @@ describe("reading deterministic content gate", () => {
     expect(message).toContain("lowerModule");
     expect(message).toContain("explanation-length-mcq");
     expect(message).toContain('"dl-r1-q1"');
-    expect(message).toContain("210");
+    expect(message).toContain("explanation is 130 words");
     expect(message).toMatch(/blocking/i);
     expect(message).toMatch(/remediable/i);
     expect(message.indexOf("composition")).toBeLessThan(message.indexOf("explanation-length-mcq"));
   });
 
-  it("counts explanationZh by CODE POINTS, not UTF-16 units: a 200-code-point explanation with a surrogate pair publishes", async () => {
+  it("counts explanation length in WORDS, not whitespace tokens: a 120-word explanation with a stray dash publishes", async () => {
     const plan = buildPlan();
     const candidate = buildCandidate();
-    // One astral emoji (1 code point, 2 UTF-16 units) + 199 BMP characters.
-    const borderline = `🧪${zhExplanation(199)}`;
-    expect([...borderline].length).toBe(200);   // exactly on the limit by 字 count
-    expect(borderline.length).toBe(201);        // a naive .length would have wrongly rejected it
-    candidate.router.dailyLife[0]!.questions[0]!.explanationZh = borderline;
+    // 120 words and one free-standing dash, which holds no letter or digit and is not a word.
+    const borderline = `${wordsExplanation(60)} - ${wordsExplanation(60)}`;
+    expect(countWords(borderline)).toBe(120);                 // exactly on the limit by word count
+    expect(borderline.trim().split(/\s+/u)).toHaveLength(121); // a whitespace split would have wrongly rejected it
+    candidate.router.dailyLife[0]!.questions[0]!.explanation = borderline;
 
     // No mcqExplanationRewrite hook: the fake throws if the gate wrongly triggers a rewrite.
     const { runSkillTask, calls } = contentGateRunner({ plan, candidate });
@@ -1973,7 +1982,7 @@ describe("reading deterministic content gate", () => {
       expect(calls.mcqRewritePayloads).toHaveLength(0);
       expect(calls.verify).toBe(1);
       const parsed = readPublishedReadingSet(setId);
-      expect(parsed.router.dailyLife[0]!.questions[0]!.explanationZh).toBe(borderline);
+      expect(parsed.router.dailyLife[0]!.questions[0]!.explanation).toBe(borderline);
     } finally {
       fs.rmSync(publishedSetPath(setId), { force: true });
     }
@@ -2233,7 +2242,7 @@ describe("readingContentViolations (direct)", () => {
       // Same-length texts so the set-wide option-length-bias check cannot co-fire and muddy this.
       options: texts.map((text, i) => ({ id: "abcd"[i]!, text })),
       correctOptionId: "b", skill: "detail" as const,
-      explanationZh: "正解說明文中提到的內容;其他選項與原文不符。",
+      explanation: "The key restates what the passage says; the other options do not match the text.",
     });
     const module = emptyModule();
     module.dailyLife = [{
@@ -2503,7 +2512,7 @@ describe("readingContentViolations: academic skill-slot coverage and rotation", 
           ],
           correctOptionId: "a",
           skill,
-          explanationZh: `題目 ${i + 1}:正解說明文中明確提到的內容;其他選項與原文不符。`,
+          explanation: `Item ${i + 1}: the key restates what the passage says outright; the other options do not match the text.`,
         })),
       }],
     } as never;
@@ -2780,7 +2789,7 @@ describe("rebalanceReadingOptionOrder spreads answer keys across positions", () 
       options: letters.map((letter) => ({ id: letter, text: `Option ${letter.toUpperCase()}` })),
       correctOptionId: letters[correctIndex]!,
       skill: "detail" as const,
-      explanationZh: `解析 ${id}`,
+      explanation: `Explanation for ${id}.`,
     };
   }
 
@@ -2945,7 +2954,7 @@ describe("readingContentViolations: option-length bias", () => {
       options: lengths.map((len, i) => ({ id: `o${i}`, text: "x".repeat(len) })),
       correctOptionId: `o${correctIndex}`,
       skill: "detail" as const,
-      explanationZh: `解析 ${id}`,
+      explanation: `Explanation for ${id}.`,
     };
   }
 
@@ -3173,7 +3182,7 @@ describe("readingContentViolations: option-length bias", () => {
       ],
       correctOptionId: "o0",
       skill: "detail" as const,
-      explanationZh: `解析 q${i}`,
+      explanation: `Explanation for q${i}.`,
     }));
     for (const q of questions) {
       expect(new Set(q.options.map((o) => o.text.length)).size).toBe(1); // sanity: chars tie
@@ -3227,7 +3236,7 @@ describe("generateSet (reading) repairs option-length bias", () => {
               options: q.options.map((o) => ({ id: o.id, text: "same-length-ish" })),
               correctOptionId: q.correctOptionId,
               skill: q.skill,
-              explanationZh: `解析 ${q.id}`,
+              explanation: `Explanation for ${q.id}.`,
             })),
           }));
         }
@@ -3330,7 +3339,7 @@ describe("generateSet (reading) repairs option-length bias", () => {
             questions: payload.flaggedQuestions.map((q) => ({
               id: q.id, stem: `FIXED stem for ${q.id}`,
               options: q.options.map((o) => ({ id: o.id, text: "same-length-ish" })),
-              correctOptionId: q.correctOptionId, skill: q.skill, explanationZh: `解析 ${q.id}`,
+              correctOptionId: q.correctOptionId, skill: q.skill, explanation: `Explanation for ${q.id}.`,
             })),
           }));
         }
@@ -3387,9 +3396,9 @@ describe("generateSet (reading) rewrites an explanation that names an option by 
     const dataDir = readingDataDir();
     const plan = buildPlan();
     const candidate = buildCandidate();
-    // Flag exactly one question's explanationZh with a positional reference.
+    // Flag exactly one question's explanation with a positional reference.
     const target = candidate.router.dailyLife[0]!.questions[0]!;
-    target.explanationZh = "答案為選項二,因為文中明確提到相關內容。";
+    target.explanation = "The answer is the second option, because the passage says so outright.";
     const targetId = target.id;
 
     let rewriteCalls = 0;
@@ -3404,7 +3413,7 @@ describe("generateSet (reading) rewrites an explanation that names an option by 
           rewriteCalls += 1;
           const payload = extractFence(request.prompt, "mcq-position-reference-rewrite") as {
             stimulusText: string;
-            flagged: { id: string; stem: string; correctOptionId: string; explanationZh: string; options: { id: string; text: string }[] }[];
+            flagged: { id: string; stem: string; correctOptionId: string; explanation: string; options: { id: string; text: string }[] }[];
           };
           expect(payload.flagged.map((q) => q.id)).toEqual([targetId]);
           // Asserting over ids alone would pass against a payload carrying nothing else. This asserts
@@ -3413,13 +3422,13 @@ describe("generateSet (reading) rewrites an explanation that names an option by 
           // fails here.
           const entry = payload.flagged[0]!;
           expect(entry.stem).toBe(target.stem);
-          expect(entry.explanationZh).toBe("答案為選項二,因為文中明確提到相關內容。");
+          expect(entry.explanation).toBe("The answer is the second option, because the passage says so outright.");
           expect(entry.options.map((o) => o.text)).toEqual(target.options.map((o) => o.text));
           expect(payload.stimulusText).toBe(candidate.router.dailyLife[0]!.text);
-          expect(request.prompt).toContain("唯一允許的寫法");
-          expect(request.prompt).toContain("最後一個選項");
-          derivedExplanation = `正解對應題幹「${entry.stem}」所問的內容,其餘選項與原文不符。`;
-          return skillSuccess(request.parse({ explanations: [{ id: entry.id, explanationZh: derivedExplanation }] }));
+          expect(request.prompt).toContain("This is the only permitted form.");
+          expect(request.prompt).toContain("\"the last option\"");
+          derivedExplanation = `The key answers what the stem "${entry.stem}" asks; the other options do not match the text.`;
+          return skillSuccess(request.parse({ explanations: [{ id: entry.id, explanation: derivedExplanation }] }));
         }
         throw new Error(`unexpected generate:reading call:\n${request.prompt.slice(0, 200)}`);
       }
@@ -3439,8 +3448,8 @@ describe("generateSet (reading) rewrites an explanation that names an option by 
       expect(rewriteCalls).toBe(1);
       const parsed = readPublishedReadingSet(setId!);
       const publishedQuestion = parsed.router.dailyLife[0]!.questions.find((q) => q.id === targetId)!;
-      expect(publishedQuestion.explanationZh).toBe(derivedExplanation);
-      expect(publishedQuestion.explanationZh).toContain(target.stem); // only possible if the prompt carried it
+      expect(publishedQuestion.explanation).toBe(derivedExplanation);
+      expect(publishedQuestion.explanation).toContain(target.stem); // only possible if the prompt carried it
       // Every other field of the SAME question survives untouched (stem, skill) — only the
       // explanation was rewritten, like the other explanation-only remediations.
       expect(publishedQuestion.stem).toBe(target.stem);
@@ -3554,13 +3563,13 @@ describe("generateSet (reading) repairs a CtW gap leak", () => {
 });
 
 // ---------------------------------------------------------------------------
-// explanationZh must never name an option by POSITION: the answer-key rebalance runs AFTER the last
+// explanation must never name an option by POSITION: the answer-key rebalance runs AFTER the last
 // verify round, and its shuffle would make such a reference false.
 // ---------------------------------------------------------------------------
 
 describe("explanation-position-reference `detail` carries no content", () => {
   it("names the defect and the fix, never the offending explanation — `detail` reaches job.error and the Dashboard", () => {
-    const secret = "答案為選項二,因為公告寫明週六上午九點在中央公園集合。";
+    const secret = "The answer is the second option, because the notice says to gather in Central Park at nine on Saturday morning.";
     const violations = readingContentViolations({
       router: {
         timeLimitSec: 540, ctwPassages: [], academic: [],
@@ -3572,7 +3581,7 @@ describe("explanation-position-reference `detail` carries no content", () => {
               { id: "a", text: "aaaa" }, { id: "b", text: "bbbb" },
               { id: "c", text: "cccc" }, { id: "d", text: "dddd" },
             ],
-            correctOptionId: "a", explanationZh: secret,
+            correctOptionId: "a", explanation: secret,
           }],
         }],
       },
@@ -3582,7 +3591,7 @@ describe("explanation-position-reference `detail` carries no content", () => {
     const flagged = violations.filter((v) => v.kind === "explanation-position-reference");
     expect(flagged).toHaveLength(1);
     expect(flagged[0]!.detail).not.toContain(secret);
-    expect(flagged[0]!.detail).not.toContain("中央公園");
+    expect(flagged[0]!.detail).not.toContain("Central Park");
     expect(flagged[0]!.detail).toContain("POSITION");
   });
 });
@@ -3614,11 +3623,11 @@ describe("verifyReadingSet's remediation routing is exhaustive", () => {
 });
 
 describe("readingContentViolations: an explanation that names an option by position", () => {
-  function mcqWithExplanation(id: string, explanationZh: string) {
+  function mcqWithExplanation(id: string, explanation: string) {
     return {
       id, stem: `Stem ${id}`,
       options: [{ id: "a", text: "Option A" }, { id: "b", text: "Option B" }, { id: "c", text: "Option C" }, { id: "d", text: "Option D" }],
-      correctOptionId: "b", skill: "detail" as const, explanationZh,
+      correctOptionId: "b", skill: "detail" as const, explanation,
     };
   }
   function moduleWith(question: ReturnType<typeof mcqWithExplanation>): ReadingModule {
@@ -3628,9 +3637,9 @@ describe("readingContentViolations: an explanation that names an option by posit
     return { timeLimitSec: 540, ctwPassages: [], dailyLife: [], academic: [] };
   }
 
-  it("flags an explanation that names the key by Chinese ordinal (選項二)", () => {
+  it("flags an explanation that names the key by ordinal (the second option)", () => {
     const violations = readingContentViolations({
-      router: moduleWith(mcqWithExplanation("q1", "答案為選項二,因為文中明確提到相關內容。")),
+      router: moduleWith(mcqWithExplanation("q1", "The answer is the second option, because the passage says so outright.")),
       lowerModule: emptyModule(), upperModule: emptyModule(),
     });
     const flagged = violations.filter((v) => v.kind === "explanation-position-reference");
@@ -3640,15 +3649,15 @@ describe("readingContentViolations: an explanation that names an option by posit
 
   it("flags an explanation that names a WRONG option by ordinal, not just the key", () => {
     const violations = readingContentViolations({
-      router: moduleWith(mcqWithExplanation("q1", "此為正確描述。選項三與文中所述矛盾,不成立。")),
+      router: moduleWith(mcqWithExplanation("q1", "The passage says exactly this. The third option contradicts the passage and does not hold.")),
       lowerModule: emptyModule(), upperModule: emptyModule(),
     });
     expect(violations.filter((v) => v.kind === "explanation-position-reference")).toHaveLength(1);
   });
 
-  it("does NOT flag content-relative phrasing (其餘選項/所有選項) that names no specific slot", () => {
+  it("does NOT flag content-relative phrasing (the other options, all the options) that names no specific slot", () => {
     const violations = readingContentViolations({
-      router: moduleWith(mcqWithExplanation("q1", "文中明確提到相關敘述,其餘選項均與原文不符,所有選項皆經過檢視。")),
+      router: moduleWith(mcqWithExplanation("q1", "The passage states this outright; the other options do not match the text, and all the options were checked against it.")),
       lowerModule: emptyModule(), upperModule: emptyModule(),
     });
     expect(violations.filter((v) => v.kind === "explanation-position-reference")).toHaveLength(0);
@@ -3659,7 +3668,7 @@ describe("readingContentViolations: an explanation that names an option by posit
   // against an unexported blocking-set helper.
 
   // Every real published passage and explanation on rd-6d02b750 avoids naming a position (they use
-  // 「其餘選項」), so this gate adds no finding on data that already publishes, while still catching
+  // "the other options"), so this gate adds no finding on data that already publishes, while still catching
   // the ordinal pattern a model reaches for unprompted.
   it("the real published rd-6d02b750.json has ZERO position-reference explanations (0 of 28)", () => {
     const parsed = bankedReadingSet();
@@ -3694,7 +3703,7 @@ describe("readingContentViolations: CtW gap leak", () => {
       ctwPassages: [{
         id: "ctw-leak", taskType: "complete_words", topic: "delivery robots",
         sourceParagraph: paragraph, segments,
-        gaps: gaps.map((g) => ({ ...g, explanationZh: "解析" })),
+        gaps: gaps.map((g) => ({ ...g, explanation: "An explanation." })),
       }],
     };
     // Direct check of the underlying detector: 3 content-word leaks, none of them stopwords.
@@ -3725,7 +3734,7 @@ describe("readingContentViolations: CtW gap leak", () => {
       ctwPassages: [{
         id: "ctw-one-leak", taskType: "complete_words", topic: "radio receivers",
         sourceParagraph: paragraph, segments,
-        gaps: gaps.map((g) => ({ ...g, explanationZh: "解析" })),
+        gaps: gaps.map((g) => ({ ...g, explanation: "An explanation." })),
       }],
     };
     // Direct check of the underlying detector: exactly 1 content-word leak — AT the tolerance, not
@@ -3749,7 +3758,7 @@ describe("readingContentViolations: CtW gap leak", () => {
       ctwPassages: [{
         id: "ctw-two-leak", taskType: "complete_words", topic: "radio receivers",
         sourceParagraph: paragraph, segments,
-        gaps: gaps.map((g) => ({ ...g, explanationZh: "解析" })),
+        gaps: gaps.map((g) => ({ ...g, explanation: "An explanation." })),
       }],
     };
     expect(contentWordLeakedGapIds(module.ctwPassages[0]!)).toHaveLength(2);
@@ -3766,7 +3775,7 @@ describe("readingContentViolations: CtW gap leak", () => {
       ctwPassages: [{
         id: "ctw-clean", taskType: "complete_words", topic: "numbers",
         sourceParagraph: NINE_GAP_ONLY_UNIQUE_WORDS_PARAGRAPH, segments,
-        gaps: gaps.map((g) => ({ ...g, explanationZh: "解析" })),
+        gaps: gaps.map((g) => ({ ...g, explanation: "An explanation." })),
       }],
     };
     const violations = readingContentViolations({ router: module, lowerModule: emptyModuleFor(), upperModule: emptyModuleFor() });
@@ -3810,7 +3819,7 @@ describe("readingContentViolations: CtW gap leak", () => {
     const passage = {
       id: "ctw-sample", taskType: "complete_words" as const, topic: "medieval river tolls",
       sourceParagraph: SAMPLE_CTW_PARAGRAPH, segments,
-      gaps: gaps.map((g) => ({ ...g, explanationZh: "解析" })),
+      gaps: gaps.map((g) => ({ ...g, explanation: "An explanation." })),
     };
     expect(leakedCtwGapIds(passage)).toEqual(["ctw-sample-g2", "ctw-sample-g7"]);
     expect(gaps[1]!.prefix + gaps[1]!.completion).toBe("that");

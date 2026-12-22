@@ -146,7 +146,7 @@ const ListenChooseItemSchema = z.object({
   options: z.array(McqOptionSchema).length(4),
   correctOptionId: SafeIdSchema,             // stripped
   skill: ListeningSkillCategory,             // stripped
-  explanationZh: z.string().min(1),          // stripped — may quote the utterance (post-answer only)
+  explanation: z.string().min(1),          // stripped — may quote the utterance (post-answer only)
 });
 
 const ConversationSchema = z.object({

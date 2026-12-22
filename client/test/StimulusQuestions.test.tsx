@@ -232,7 +232,7 @@ describe("a scored Listening Stimulus can be heard again", () => {
 
   const TRANSCRIPT = "student: Is the express counter open?\nclerk: Until noon.";
 
-  function renderScored(stimulus: ServedListeningStimulus, results: { itemId: string; correct: boolean; key?: string; explanationZh?: string; transcript?: string }[] | undefined) {
+  function renderScored(stimulus: ServedListeningStimulus, results: { itemId: string; correct: boolean; key?: string; explanation?: string; transcript?: string }[] | undefined) {
     return render(
       <ListeningStimulusQuestions
         stimulus={stimulus}
@@ -254,7 +254,7 @@ describe("a scored Listening Stimulus can be heard again", () => {
 
   for (const stimulus of LISTENING_STIMULI) {
     it(`${stimulus.taskType}: a replay control once scored${stimulus.taskType === "listen_choose" ? ", and no text of the utterance" : ", and its transcript"}`, () => {
-      const results = itemIdsOf(stimulus).map((itemId) => ({ itemId, correct: false, key: "o1", explanationZh: "解析", transcript: TRANSCRIPT }));
+      const results = itemIdsOf(stimulus).map((itemId) => ({ itemId, correct: false, key: "o1", explanation: "Explanation text", transcript: TRANSCRIPT }));
       const { container } = renderScored(stimulus, results);
 
       const audio = container.querySelectorAll("audio");
@@ -283,7 +283,7 @@ describe("a scored Listening Stimulus can be heard again", () => {
   });
 });
 
-// The Explanation (錯題解析) rule the module also owns: pre-authored 繁體中文, hidden until the Item is
+// The Explanation rule the module also owns: pre-authored English, hidden until the Item is
 // scored. A Drill hands over the result it just got back; a Simulation hands over nothing, which is
 // what defers its feedback to the report.
 describe("feedback is hidden until the Item is scored", () => {
@@ -316,19 +316,19 @@ describe("feedback is hidden until the Item is scored", () => {
     gaps: [{ id: "ctw-1-g1", prefix: "ca", blankLength: 1 }],
   };
 
-  it("a Drill shows the key and the 錯題解析 once the Item is scored, and locks the Item", () => {
+  it("a Drill shows the key and the Explanation once the Item is scored, and locks the Item", () => {
     render(
       <StimulusQuestions
         stimulus={dailyLife}
         reveal={{ policy: "all-at-once" }}
         answers={new Map([["dl-1-q1", "a"]])}
-        results={[{ itemId: "dl-1-q1", correct: false, key: "b", explanationZh: "正確答案是 B。" }]}
+        results={[{ itemId: "dl-1-q1", correct: false, key: "b", explanation: "The correct answer is B." }]}
         onAnswer={noop}
       />,
     );
     expect(screen.getByText("Correct answer")).toBeInTheDocument();
     expect(screen.getByText("Your Response")).toBeInTheDocument();
-    expect(screen.getByText("正確答案是 B。")).toBeInTheDocument();
+    expect(screen.getByText("The correct answer is B.")).toBeInTheDocument();
     expect((screen.getAllByRole("radio") as HTMLInputElement[]).every((r) => r.disabled)).toBe(true);
   });
 
@@ -342,15 +342,15 @@ describe("feedback is hidden until the Item is scored", () => {
       />,
     );
     expect(screen.queryByText("Correct answer")).toBeNull();
-    expect(container.textContent).not.toContain("正確答案是 B。");
+    expect(container.textContent).not.toContain("The correct answer is B.");
     expect((screen.getAllByRole("radio") as HTMLInputElement[]).some((r) => r.disabled)).toBe(false);
   });
 
-  it("a Complete the Words gap's 錯題解析 belongs to the passage, and appears only once scored", () => {
+  it("a Complete the Words gap's Explanation belongs to the passage, and appears only once scored", () => {
     const { container, rerender } = render(
       <StimulusQuestions stimulus={ctw} reveal={{ policy: "all-at-once" }} answers={new Map()} onAnswer={noop} />,
     );
-    expect(container.textContent).not.toContain("這裡缺的是 cat。");
+    expect(container.textContent).not.toContain("The missing word here is cat.");
     expect((screen.getByLabelText('Gap starting with "ca"') as HTMLInputElement).disabled).toBe(false);
 
     rerender(
@@ -358,11 +358,11 @@ describe("feedback is hidden until the Item is scored", () => {
         stimulus={ctw}
         reveal={{ policy: "all-at-once" }}
         answers={new Map()}
-        results={[{ itemId: "ctw-1-g1", correct: false, key: "t", explanationZh: "這裡缺的是 cat。" }]}
+        results={[{ itemId: "ctw-1-g1", correct: false, key: "t", explanation: "The missing word here is cat." }]}
         onAnswer={noop}
       />,
     );
-    expect(container.textContent).toContain("這裡缺的是 cat。");
+    expect(container.textContent).toContain("The missing word here is cat.");
     expect(screen.getByTestId("ctw-gap-result-ctw-1-g1").textContent).toBe("No Response. The word is cat");
     expect((screen.getByLabelText('Gap starting with "ca"') as HTMLInputElement).disabled).toBe(true);
   });

@@ -89,7 +89,7 @@ const CtwGapSchema = z.object({
   prefix: z.string().min(1),               // visible first half, e.g. "univ"
   completion: z.string().min(1),           // the deleted letters — stripped
   blankLength: z.number().int().min(1),    // = completion.length; client renders N letter boxes
-  explanationZh: z.string().min(1),        // stripped
+  explanation: z.string().min(1),        // stripped
 });
 
 // The passage as the client walks it: text runs with gap slots punched out. A gap segment carries

@@ -25,7 +25,7 @@ const SPEAKING_SET_ID = "spk-e5b2b735";
 
 type AggregateInput = Parameters<typeof realAggregate>[0];
 
-function judgeReport(judge: "gemini" | "openai", taskType: "email" | "discussion", itemId: string): JudgeReport {
+function judgeReport(judge: "gemini" | "openai" | "claude" | "agy", taskType: "email" | "discussion", itemId: string): JudgeReport {
   return { judge, taskType, items: [{ itemId, score: 4, dimensions: [{ name: "mechanics", score: 4, evidence: "clean" }], deductions: [] }] };
 }
 
@@ -34,7 +34,7 @@ function scoreReport(taskType: "email" | "discussion", itemId: string): ScoreRep
     taskType,
     items: [{
       itemId, ownScore: 4, finalScore: 4, maxScore: 5, dimensions: [{ name: "mechanics", note: "solid" }],
-      deductions: [], reconciliationNote: "judges agreed", feedbackZh: "寫得不錯。",
+      deductions: [], reconciliationNote: "judges agreed", feedback: "Well written.",
     }],
   };
 }
@@ -42,7 +42,7 @@ function scoreReport(taskType: "email" | "discussion", itemId: string): ScoreRep
 function harness() {
   const db = openDb(":memory:");
   const repo = sqliteStores(db);
-  const judgeEssay = vi.fn(async (judge: "gemini" | "openai", input: { taskType: string }) => {
+  const judgeEssay = vi.fn(async (judge: "gemini" | "openai" | "claude" | "agy", input: { taskType: string }) => {
     const taskType = input.taskType as "email" | "discussion";
     return { report: judgeReport(judge, taskType, taskType === "email" ? "email-1" : "disc-1"), provider: judge === "gemini" ? "gemini-http" as const : "codex" as const };
   });

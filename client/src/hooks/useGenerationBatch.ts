@@ -1,3 +1,4 @@
+import type { CliReasoningProvider } from "@toefl-prep/shared";
 import { useCallback, useMemo, useRef } from "react";
 import type { CancellationReason, GenerationBatchActiveChildVM, GenerationBatchChildVM, GenerationBatchDetailVM, GenerationBatchStatus, NoveltyResidualIssue, SceneGenerationOutcome } from "@toefl-prep/shared";
 import { cancelGenerateBatch, getGenerateBatchJob, startGenerateBatch, type BatchGenerateItem } from "../lib/api";
@@ -19,8 +20,8 @@ export type CurrentSetDisplay = {
   kind: "writing" | "speaking" | "reading" | "listening";
   stage: string | null;
   waiting: boolean;
-  provider: "claude" | "codex" | null;
-  fallbackFrom: "claude" | "codex" | null;
+  provider: CliReasoningProvider | null;
+  fallbackFrom: CliReasoningProvider | null;
   queuePosition: number | null;
   planningAttempt: 1 | 2 | 3 | null;
   generationAttempt: 1 | 2 | 3 | null;

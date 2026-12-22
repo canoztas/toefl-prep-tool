@@ -16,7 +16,7 @@ const SET_ID = "wri-77af733e";
 const fixture = readBankSet("writing", SET_ID);
 const emailId = fixture.email.id;
 
-function judgeReport(judge: "gemini" | "openai", score: number) {
+function judgeReport(judge: "gemini" | "openai" | "claude" | "agy", score: number) {
   return {
     judge,
     taskType: "email" as const,
@@ -39,14 +39,14 @@ const routedReport: ScoreReport = {
     dimensions: [{ name: "mechanics", note: "solid" }],
     deductions: [],
     reconciliationNote: "judges agreed closely",
-    feedbackZh: "寫得不錯。",
+    feedback: "Well written.",
   }],
 };
 
 describe("composed route -> scoreItems -> aggregate skill-facade path", () => {
   it("scores a writing email without changing the HTTP/result/persistence shape", async () => {
     const testRepo = sqliteStores(openDb(":memory:"));
-    const judgeEssay = vi.fn(async (judge: "gemini" | "openai") =>
+    const judgeEssay = vi.fn(async (judge: "gemini" | "openai" | "claude" | "agy") =>
       judge === "gemini"
         ? {
             report: judgeReport("gemini", 4),

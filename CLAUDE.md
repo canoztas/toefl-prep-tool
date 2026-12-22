@@ -58,8 +58,9 @@ when it records a decision.
   `WritingDrill.test.tsx`, `WritingSimulation.test.tsx`, `AttemptReviewStates.test.tsx`.
 - Score-bearing state (Item results, Score Reports, estimates, API responses, UI) names no provider.
   Two exceptions, and only these:
-  - item-level `selfArbitrated`, set when Codex wrote both the OpenAI Judge Report and the
-    arbitration: the UI discloses it and the score still counts;
+  - item-level `selfArbitrated`, set when the CLI that arbitrated also wrote one of the Judge
+    Reports (Codex as the OpenAI Judge, or the Claude or Antigravity CLI as a Judge): the UI
+    discloses it and the score still counts;
   - a scoring job's progress while the job is queued or running (`GET
     /api/attempts/:id/score-jobs/:jobId`): `arbiterProvider`, `openaiJudgeProvider` and
     `fallbackFrom` let the UI say "Claude is arbitrating" or "Waiting for a slot with Claude". The
@@ -183,11 +184,28 @@ when it records a decision.
 
 ### Reasoning route and spawned CLIs
 
-- Skill-backed work (plan, generate, verify, import, the Arbiter) runs Claude CLI, then Codex CLI,
-  and never OpenAI HTTP. The OpenAI text Judge runs Codex, then OpenAI HTTP
-  (`OPENAI_TEXT_PRIMARY=http`: HTTP only). The OpenAI speaking Judge is audio over HTTP and enters
-  Text Fallback only on a 400, 415 or 422 whose error names the audio input, never on 404, 408, 429,
-  5xx or auth. Gemini, TTS, images and vision are HTTP (ADR 0003). `reasoning.router.test.ts`, `judges.speaking.test.ts`.
+- Who writes, checks, judges, arbitrates, transcribes and measures pronunciation is a saved setting
+  (`services/appSettings.ts`, `data/settings.json`, the `/settings` page), read at each call: a
+  running job finishes with the choices it started with. `.env`'s `GENERATION_PROVIDERS` and
+  `VERIFY_PROVIDERS` are only a new machine's starting values. `settingsAndSpeech.test.ts`.
+- Skill-backed work runs on local CLIs and never OpenAI HTTP. The Arbiter, the Verifier and the
+  writers each have an ordered list of `claude`, `codex` and `agy` (the Antigravity CLI): the first
+  is used and each later one only stands in after a failure another provider could survive, so a
+  different first name for writing and checking is what has one model's Set checked by another
+  (`skillProviderChain` in `reasoning/router.ts`). `reasoning.providerChain.test.ts`.
+- Every Judge the settings name scores each Response on its own (`runJudges`). Gemini is HTTP. The
+  OpenAI text Judge runs Codex, then OpenAI HTTP (`OPENAI_TEXT_PRIMARY=http`: HTTP only); its
+  speaking Judge is audio over HTTP and enters Text Fallback only on a 400, 415 or 422 whose error
+  names the audio input, never on 404, 408, 429, 5xx or auth. The Claude and Antigravity Judges are
+  one call on their CLI with no stand-in (`runCliText`): Antigravity is handed each recording as a
+  file and listens, Claude scores Speaking from the transcript and says so (`text-fallback`). TTS,
+  images and vision are HTTP (ADR 0003). `reasoning.router.test.ts`, `judges.speaking.test.ts`,
+  `settingsAndSpeech.test.ts`.
+- A recording's transcript comes from Gemini (Ears), the Antigravity CLI or the local speech engine,
+  as set. No transcriber is given a Listen and Repeat target: only a pronunciation engine is.
+  A pronunciation measurement lives inside the Delivery Report, is evidence for the Judges and the
+  review and never a score by itself, and a failed measurement never fails the transcription
+  (`services/hearing.ts`). `settingsAndSpeech.test.ts`.
 - A queue position is reported only for a request that cannot start at once (queued in the
   scheduler, or held by an open circuit, which reports 0), and counts the requests of its family
   queued ahead of it, never those running. It is not an ETA. `running` is reported only when the
@@ -205,12 +223,21 @@ when it records a decision.
   `claudeRunner.test.ts` fails. The spawn's environment (`CLAUDE_SPAWN_ISOLATION_ENV`) keeps out
   every `CLAUDE.md` (the person's own and this one), the project's auto memory and the CLI's
   bundled skills, so the model that scores or generates sees its prompt and its skill and nothing
-  personal to the machine. A gate-only tolerance (such as `EXPLANATION_HARD_LIMIT_CODE_POINTS` in
+  personal to the machine. A gate-only tolerance (such as `EXPLANATION_HARD_LIMIT_WORDS` in
   `generationVerifyRemediation.ts`) stays out of every prompt and skill: a model that learns a
   tolerance drifts toward it.
 - Codex's read-only sandbox does not restrict reads. Its isolation is an empty temporary working
   directory and a prompt that names no absolute path (ADR 0003). `codexRunner.test.ts` pins the
-  invocation; that the prompt names no absolute path has no test.
+  invocation; that the prompt names no absolute path has no test. The Antigravity spawn
+  (`agyRunner.ts`) is isolated the same way, with `--sandbox` and never
+  `--dangerously-skip-permissions`; it takes its prompt as one stream-json turn on stdin and its
+  invocation has no test.
+- On Windows a CLI is started without a shell: an npm `.cmd` shim is read for the program it
+  launches (`resolveCliCommand` in `reasoning/cliCommand.ts`), the spawn's environment also carries
+  the Windows variables a CLI needs to run and to find its sign-in (`sanitizedCliEnv`), and a
+  call's process tree is ended with `taskkill`, there being no process groups to signal
+  (`attemptSupervisor.ts`). `reasoning.providerChain.test.ts` covers the first two; the tree kill
+  has no test.
 - `CLAUDE_CLI_MODEL` and `CLAUDE_CLI_EFFORT` pin the spawn's `--model` and `--effort`; unset, the
   spawn uses the interactive CLI's saved default. They are not named `CLAUDE_EFFORT` because Claude
   Code exports that into every shell, and `tsx --env-file` never overrides a variable the shell set.

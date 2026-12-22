@@ -140,7 +140,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "站務員提醒「doors close in two minutes」，情境緊急，正確回應應立刻道謝並跑去正確月台。提到搭飛機、座位偏好、不餓的選項均答非所問，未回應急迫的月台指示。"
+        "explanation": "The station worker warns that the \"doors close in two minutes,\" so the situation is urgent. The right reply thanks them and runs to the correct platform. The replies about a flight, seat preference, and not being hungry do not answer the urgent platform warning."
       },
       {
         "id": "lcr-r2",
@@ -175,7 +175,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "「still waiting」表示有人忘了帶狗外出，應道歉承認疏忽。餵食、害怕雷雨與陪人上學都沒有回應這項提醒。"
+        "explanation": "\"Still waiting\" means someone forgot to take the dog out, so the right reply apologizes for the oversight. The replies about feeding him, his fear of thunderstorms, and walking someone to school do not respond to the reminder."
       },
       {
         "id": "lcr-r3",
@@ -210,7 +210,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "學生請求加開考前輔導課，正確回應應提出具體時間如週四十點。提到教授整週不在、已改好成績、建議退選的選項均未直接回應加開課程的請求。"
+        "explanation": "The student asks for an extra review session before the exam, so the right reply offers a specific time such as Thursday at ten. The replies about the professor being away all week, grades already finished, and dropping the class do not respond directly to the request."
       },
       {
         "id": "lcr-r4",
@@ -245,7 +245,7 @@
         ],
         "correctOptionId": "b",
         "skill": "function",
-        "explanationZh": "「charged twice」指出重複扣款，應立即處理退款。包裹寄出、缺貨與下週重新購買都未解決多收費用。"
+        "explanation": "\"Charged twice\" points to a duplicate charge, so the right reply is to handle a refund right away. The replies about the package shipping, being out of stock, and ordering again next week do not fix the extra charge."
       },
       {
         "id": "lcr-r5",
@@ -280,7 +280,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "聽到「bring waders」是在確認是否能帶涉水裝備；「有多一雙」直接回應。回收、步道重開與打掃房間都沒有回答能否提供裝備。"
+        "explanation": "\"Bring waders\" asks whether you can bring wading gear, and \"I have an extra pair\" answers that directly. The replies about recycling, the trail reopening, and cleaning a room do not say whether gear is available."
       },
       {
         "id": "lcr-r6",
@@ -315,7 +315,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "技術員回報「thermostat's stuck below range」，同事應立即表示會聯絡維修人員。提到樣本準時送達、訂購顯微鏡、提醒關燈的選項均未處理溫控故障。"
+        "explanation": "The technician reports that the \"thermostat's stuck below range,\" so the colleague should say they will contact maintenance right away. The replies about samples arriving on time, ordering a microscope, and turning off the lights do not address the temperature-control fault."
       },
       {
         "id": "lcr-r7",
@@ -350,7 +350,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "學員建議調整上課時間至早上七點，教練應回應是否可行，例如確認場地時段。提到週末六點關門、偏好慢跑、會費調漲的選項均與調整時間無關。"
+        "explanation": "The member suggests moving class to seven a.m., so the instructor should say whether that is possible, for example by checking the room schedule. The replies about closing at six on weekends, preferring running, and higher fees have nothing to do with changing the time."
       },
       {
         "id": "lcr-r8",
@@ -385,7 +385,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "「staff the opening」是請人協助開幕活動；在門口接待來賓最合適。休館日、去年看展與請人餵貓皆未回應活動所需的工作。"
+        "explanation": "\"Staff the opening\" asks for help at the opening event, and welcoming guests at the door fits that job. The replies about the closing day, seeing the exhibit last year, and asking someone to feed a cat do not address the work needed."
       },
       {
         "id": "lcr-r9",
@@ -420,7 +420,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "檔案管理員指出標籤年代有誤，正確回應應提議查證捐贈者信件以核實。提到相框需換玻璃、應多掃描照片、檔案館提早關門的選項均與更正標籤無關。"
+        "explanation": "The archivist points out that the caption has the wrong decade, so the right reply offers to verify it by checking the donor's letter. The replies about the frame needing new glass, scanning more photos, and the archive closing early have nothing to do with correcting the caption."
       },
       {
         "id": "lcr-r10",
@@ -455,7 +455,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "「delayed tonight's」是在為延後發布道歉；表示體諒並詢問何時上線最恰當。電池、上週節目好評與取消訂閱均未回應延遲。"
+        "explanation": "\"Delayed tonight's\" is an apology for a late release, so the right reply is an understanding one that asks when it will go online. The replies about batteries, last week's good reviews, and canceling a subscription do not respond to the delay."
       }
     ],
     "conversations": [
@@ -532,7 +532,7 @@
             ],
             "correctOptionId": "b",
             "skill": "gist",
-            "explanationZh": "對話核心是研究生擔心四頁的同意書對年長受訪者太複雜，檔案館員提出適合的簡化版本。照片、安排更多訪談、翻譯錄音三個選項在原文中都沒有被提及，均與對話重點無關。"
+            "explanation": "The core of the conversation is that the graduate student worries a four-page consent form is too complicated for older interviewees, and the archivist offers a simpler version. Photographs, more interviews, and translating recordings are never mentioned, so they are unrelated to the main point."
           },
           {
             "id": "conv-r1-q2",
@@ -557,7 +557,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "「email it this afternoon, along with a short guide」表示會寄一頁式同意書範本與錄音保存指南。名單、設備和法律申報文件皆未提及。"
+            "explanation": "\"Email it this afternoon, along with a short guide\" means a one-page consent template and a recording-storage guide will be sent. A contact list, equipment, and legal filing documents are not mentioned."
           }
         ]
       },
@@ -634,7 +634,7 @@
             ],
             "correctOptionId": "c",
             "skill": "gist",
-            "explanationZh": "對話開頭學生指出交誼廳同時被兩個樓層預約,造成場地衝突。提到家具損壞、考試時間更改、餐廳缺糧的選項均未在原文出現,屬於干擾選項。"
+            "explanation": "At the start, the student says the lounge was booked by two floors at the same time, which caused a conflict. The options about damaged furniture, a changed exam time, and a dining hall running out of food never appear in the talk, so they are distractors."
           },
           {
             "id": "conv-r2-q2",
@@ -659,7 +659,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "宿舍輔導員最後提到要把登記表改成線上系統，以避免再次發生。關閉交誼廳、派人看守、取消所有預約的選項在原文都沒有提及。"
+            "explanation": "At the end, the dorm advisor says the sign-up sheet will move to an online system to prevent this from happening again. Closing the lounge, posting a guard, and canceling all reservations are never mentioned."
           }
         ]
       },
@@ -736,7 +736,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "關鍵是「around noon, not nine」：手冊紀錄的時間錯了。感測器檢查、風扇調整與關門皆非對話所述原因。"
+            "explanation": "The key phrase is \"around noon, not nine\": the time written in the log was wrong. Checking the sensor, adjusting the fan, and closing the door at the wrong time are not the problem described."
           },
           {
             "id": "conv-r3-q2",
@@ -761,7 +761,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "原文說「recalibrate the sensor together」並要求大家同時記錄。更換感測器、搬植物或停止紀錄都沒有被同意。"
+            "explanation": "The talk says to \"recalibrate the sensor together\" and asks everyone to record readings at the same time. Replacing the sensor, moving the plants, and stopping the log were never agreed to."
           }
         ]
       }
@@ -805,7 +805,7 @@
             ],
             "correctOptionId": "d",
             "skill": "gist",
-            "explanationZh": "公告主要說明加退選截止日期提前三天。提到新系統、考試日期更改、僅退選新規定的選項均與公告主旨不符。"
+            "explanation": "The announcement mainly says the add-drop deadline has moved up by three days. The options about new software, changed exam dates, and new rules only for withdrawals do not match its main point."
           },
           {
             "id": "ann-r1-q2",
@@ -830,7 +830,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "公告說週五後需「a signed form from the dean's office」，故須取得院長辦公室簽署表格。直接寄信、繳費或等下學期皆未提及。"
+            "explanation": "The announcement says that after Friday you need \"a signed form from the dean's office,\" so you must get that form. Emailing directly, paying a fee, and waiting until next semester are not mentioned."
           }
         ]
       },
@@ -872,7 +872,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告說明因人手不足，走診時段暫時縮短。提到疫苗短缺、診所整修、患者太少的選項原文都沒有提到。"
+            "explanation": "The announcement says the walk-in hours are temporarily shorter because of a staffing shortage. A vaccine shortage, renovations, and too few patients are never mentioned."
           },
           {
             "id": "ann-r2-q2",
@@ -897,7 +897,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告提到可以透過櫃檯電話預約。提到任何下午都可走診、寄電子郵件、去別的校園診所的選項均與原文不符。"
+            "explanation": "The announcement says you can book by phone at the front desk. Walking in any afternoon, emailing, and going to another campus clinic do not match the talk."
           }
         ]
       },
@@ -939,7 +939,7 @@
             ],
             "correctOptionId": "a",
             "skill": "gist",
-            "explanationZh": "公告開頭恭喜樂團在區域比賽中奪得第一名。提到發行專輯、出國演出、獲得補助的選項原文都沒有提到。"
+            "explanation": "The announcement opens by congratulating the band on winning first place at a regional competition. Releasing an album, performing abroad, and getting a grant are never mentioned."
           },
           {
             "id": "ann-r3-q2",
@@ -964,7 +964,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "公告提到票券明天起於音樂系辦公室開放索取。提到門口現場售票、線上系統、向樂團成員索取的選項均與原文不符。"
+            "explanation": "The announcement says tickets can be picked up at the music department office starting tomorrow. Buying at the door, using an online system, and asking band members do not match the talk."
           }
         ]
       }
@@ -1008,7 +1008,7 @@
             ],
             "correctOptionId": "a",
             "skill": "gist",
-            "explanationZh": "講者主要說明穩定的日常提示（如鬧鐘聲、咖啡香）如何塑造晨間習慣的養成過程。睡眠品質、咖啡消費上升、單靠意志力決定成功等選項均與講題內容不符，屬於干擾選項。"
+            "explanation": "The speaker mainly explains how steady daily cues, such as an alarm sound or the smell of coffee, shape how morning habits form. The options about sleep quality, rising coffee consumption, and willpower alone deciding success do not fit the talk, so they are distractors."
           },
           {
             "id": "talk-r1-q2",
@@ -1033,7 +1033,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "講者提到移除提示後習慣性行為序列在幾天內明顯減弱。提到立刻放棄、變得更自動、完全沒感覺的選項原文均未提到。"
+            "explanation": "The speaker says that once the cues were removed, the habitual sequence weakened noticeably within a few days. Abandoning it immediately, becoming more automatic, and noticing no difference were never mentioned."
           },
           {
             "id": "talk-r1-q3",
@@ -1058,7 +1058,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "講者說受試者幾乎不思考刷牙、穿衣，表示許多步驟自動完成。仔細規劃、質疑研究目的與不知被觀察，原文皆未提及。"
+            "explanation": "The speaker says participants barely thought about brushing their teeth or getting dressed, meaning many steps ran automatically. Careful planning, questioning the study's purpose, and not knowing they were observed are never mentioned."
           },
           {
             "id": "talk-r1-q4",
@@ -1083,7 +1083,7 @@
             ],
             "correctOptionId": "c",
             "skill": "gist",
-            "explanationZh": "講者總結固定提示的時機比意志力更重要。提到意志力才是唯一方法、經常改變提示效果最好、習慣無法刻意建立的選項均與結論相反。"
+            "explanation": "The speaker concludes that the timing of a fixed cue matters more than willpower. The options saying willpower is the only way, changing cues often works best, and habits cannot be built on purpose are the opposite of the conclusion."
           }
         ]
       }
@@ -1125,7 +1125,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "「before check-in」是在詢問能否先寄放行李；「store them at reception」直接答應代管。退房、房間景觀與早餐時間都未回應此請求。"
+        "explanation": "\"Before check-in\" asks whether bags can be left early, and \"store them at reception\" agrees to hold them directly. The replies about check-out, the room view, and breakfast time do not answer the request."
       },
       {
         "id": "lcr-lo2",
@@ -1160,7 +1160,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "乘客表示前座易暈車並提議換座位，正確回應應同意換到後座。提到車程約四小時、忘記帶太陽眼鏡、該加油的選項均與換座位無關。"
+        "explanation": "The passenger gets carsick in the front seat and suggests swapping, so the right reply agrees to take the back. The replies about a four-hour trip, forgotten sunglasses, and needing gas have nothing to do with swapping seats."
       },
       {
         "id": "lcr-lo3",
@@ -1195,7 +1195,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "經理建議把會議縮短為三十分鐘，正確回應應贊同並提議精簡議程。提到會議室週五被預訂、本季業績佳、大家喜歡較長會議的選項均與縮短時間的建議矛盾或無關。"
+        "explanation": "The manager suggests shortening the meeting to thirty minutes, so the right reply agrees and offers to trim the agenda. The replies about the room being booked Friday, strong sales, and everyone liking longer meetings contradict the suggestion or are unrelated."
       },
       {
         "id": "lcr-lo4",
@@ -1230,7 +1230,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "「ten more folding chairs」是在請求取得額外座椅；查看儲藏室可直接協助。議程時間、人數與處理壞椅子都沒有提供可用座椅。"
+        "explanation": "\"Ten more folding chairs\" is a request for extra seats, and checking the storage closet directly helps. The replies about the start time, crowd size, and sending away broken chairs do not offer usable seats."
       },
       {
         "id": "lcr-lo5",
@@ -1265,7 +1265,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "「write down my cobalt mix」是在徵求是否記錄配方的建議；「want it for another firing」表示應保存。窯溫、紅陶土與週日關門時間皆無關。"
+        "explanation": "\"Write down my cobalt mix\" asks whether to record the recipe, and \"want it for another firing\" says to keep it. The replies about kiln temperature, red clay, and Sunday closing time are unrelated."
       }
     ],
     "conversations": [
@@ -1346,7 +1346,7 @@
             ],
             "correctOptionId": "b",
             "skill": "gist",
-            "explanationZh": "學生說要借相機和腳架拍攝「documentary project」，故重點是借器材。改預約、詢問入社與回報器材故障皆未提及。"
+            "explanation": "The student says they want to borrow a camera and tripod for a \"documentary project,\" so the focus is borrowing equipment. Changing a reservation, asking about joining a club, and reporting broken equipment are never mentioned."
           },
           {
             "id": "conv-lo1-q2",
@@ -1371,7 +1371,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "原文說「both tripods are booked…until Sunday afternoon」，故兩支標準腳架都被預約。維修、未填表與僅限高階課程皆未提及。"
+            "explanation": "The talk says \"both tripods are booked...until Sunday afternoon,\" so both standard tripods are reserved. Repairs, an unfilled form, and a limit to advanced classes are never mentioned."
           }
         ]
       },
@@ -1448,7 +1448,7 @@
             ],
             "correctOptionId": "b",
             "skill": "gist",
-            "explanationZh": "對話一開始就提到烘衣機顯示紅燈、無法使用，且對方確認那台機器又壞了，可知主要問題是烘衣機故障。"
+            "explanation": "The conversation begins with the dryer showing a red light and not working, and the other person confirms that machine is broken again. So the main problem is a broken dryer."
           },
           {
             "id": "conv-lo2-q2",
@@ -1473,7 +1473,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "說話者請對方「watch my basket」並自行去換零錢。借五元、代為上樓換錢與一起改用烘衣機都未被要求。"
+            "explanation": "The speaker asks the other person to \"watch my basket\" while going to get change. Lending five dollars, getting change upstairs for her, and switching to another dryer together were not requested."
           }
         ]
       }
@@ -1517,7 +1517,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告開頭說明志工服務處已搬到學生會地下室。提到圖書館二樓、校園另一棟建築、行政大樓的選項原文均未提到。"
+            "explanation": "The announcement opens by saying the volunteer services office has moved to the student union basement. The library's second floor, another building across campus, and the administration building are never mentioned."
           },
           {
             "id": "ann-lo1-q2",
@@ -1542,7 +1542,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "公告提到舊牌子還沒更新，仍指向舊辦公室，暗示可能誤導學生。提到剛裝設新指標、列出新服務時間、已被拆除的選項原文均未提及。"
+            "explanation": "The announcement says the old signs have not been updated and still point to the old office, which may mislead students. New signs, new service hours, and removal of the signs are never mentioned."
           }
         ]
       },
@@ -1584,7 +1584,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告說明原教室容納不下這麼多人，因此更換到 Hall B。提到設備問題、講者要求更大舞台、教室被重複預約的選項原文均未提到。"
+            "explanation": "The announcement says the original room could not hold that many people, so the event moved to Hall B. Equipment problems, a speaker wanting a bigger stage, and double-booking are never mentioned."
           },
           {
             "id": "ann-lo2-q2",
@@ -1609,7 +1609,7 @@
             ],
             "correctOptionId": "d",
             "skill": "inference",
-            "explanationZh": "公告提醒學生現在就該前往，且座位先到先坐，暗示應盡快前往佔位。等候確認信、線上報名、攜帶紙本票券的選項原文均未提及。"
+            "explanation": "The announcement tells students to go now and says seating is first-come, first-served, implying they should hurry to get a seat. Waiting for a confirmation email, registering online, and bringing a printed ticket are never mentioned."
           }
         ]
       }
@@ -1652,7 +1652,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "住戶抱怨腳步聲讓她半夜睡不著，正確回應應道歉並承諾改善。提到電梯故障、上個月才搬入、租約十二月到期的選項均未回應噪音抱怨。"
+        "explanation": "The resident complains that footsteps kept her awake past midnight, so the right reply apologizes and promises to improve. The replies about a broken elevator, moving in last month, and a lease ending in December do not answer the noise complaint."
       },
       {
         "id": "lcr-up2",
@@ -1687,7 +1687,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "「lead ... study group」是請對方帶領讀書會；準備複習題正是帶領者會做的事。考試範圍、退課與整修都未回答是否承擔此角色。"
+        "explanation": "\"Lead ... study group\" asks the person to run the group, and preparing review questions is what a leader would do. The replies about the exam's coverage, a dropped course, and renovation do not say whether they will take the role."
       },
       {
         "id": "lcr-up3",
@@ -1722,7 +1722,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "「spilled some of the sample」表示材料意外灑出；「Stop the run and notify the supervisor」能立即處理。校正離心機、護目鏡不足與結束的實驗都不解決此事故。"
+        "explanation": "\"Spilled some of the sample\" means material was spilled by accident, and \"Stop the run and notify the supervisor\" deals with it immediately. Recalibrating the centrifuge, a goggle shortage, and an experiment that ended do not address the accident."
       },
       {
         "id": "lcr-up4",
@@ -1757,7 +1757,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "「booked the wrong Thursday」指出預約日期有誤；詢問改到下一週直接處理問題。開門時間、保險卡與已領處方都不能更正預約日期。"
+        "explanation": "\"Booked the wrong Thursday\" points out a wrong appointment date, and asking to move to the following week deals with it directly. Opening hours, an insurance card, and an already collected prescription cannot fix the date."
       },
       {
         "id": "lcr-up5",
@@ -1792,7 +1792,7 @@
         ],
         "correctOptionId": "b",
         "skill": "function",
-        "explanationZh": "「switch to a window」是在請求換位置；告知六B可用，正好同意並提供安排。發車時間、午餐停靠與明日售罄都無法回應此請求。"
+        "explanation": "\"Switch to a window\" is a request to change seats, and saying six B is free agrees and offers an arrangement. Departure time, a lunch stop, and tomorrow's sold-out tickets do not answer the request."
       }
     ],
     "conversations": [
@@ -1869,7 +1869,7 @@
             ],
             "correctOptionId": "d",
             "skill": "gist",
-            "explanationZh": "演員一開始就說「Thursday class overlaps with rehearsal starting next week」，點出他的課程與排練時間衝突，這是對話的核心問題。另一場表演、搬新公寓、遺失劇本等內容原文完全沒有提及，皆為干擾選項。"
+            "explanation": "The actor begins with \"Thursday class overlaps with rehearsal starting next week,\" naming the conflict between his class and rehearsal, which is the core problem. Another performance, a new apartment, and a lost script are never mentioned, so they are distractors."
           },
           {
             "id": "conv-up1-q2",
@@ -1894,7 +1894,7 @@
             ],
             "correctOptionId": "b",
             "skill": "inference",
-            "explanationZh": "導演在最後說「otherwise I'll brief your understudy on those scenes just in case」，表示若演員無法出席，會先讓候補演員熟悉那些場景作為備案。取消全部排練、延後開演、要求退選皆未在原文出現。"
+            "explanation": "The director ends with \"otherwise I'll brief your understudy on those scenes just in case,\" meaning that if the actor cannot attend, the understudy will be prepared as a backup. Canceling all rehearsals, delaying opening night, and asking him to drop the class are never mentioned."
           }
         ]
       },
@@ -1971,7 +1971,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "助理說原件「too fragile」，所以改用微縮膠捲。遺失檔案、掃描後替換原件、從未收藏該年代報紙，皆與原文不符。"
+            "explanation": "The assistant says the originals are \"too fragile,\" so microfilm is used instead. Lost files, replacing originals after scanning, and never collecting newspapers from that era do not match the talk."
           },
           {
             "id": "conv-up2-q2",
@@ -1996,7 +1996,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "助理提到因為只有兩台閱讀機，需要先預約時段。自備膠捲、支付費用、需館長批准的選項原文均未提及。"
+            "explanation": "The assistant says that because there are only two reading machines, a time slot must be reserved first. Bringing her own film, paying a fee, and getting the head archivist's approval are never mentioned."
           }
         ]
       }
@@ -2041,7 +2041,7 @@
             ],
             "correctOptionId": "d",
             "skill": "gist",
-            "explanationZh": "全文以「腸道菌產生的化學訊號」與「情緒調節」之間的關聯為主軸展開。提到運動與消化健康的選項只是背景鋪墊，並非講題重點；提到老化伴隨壓力變化、睡眠影響記憶的選項則完全未在原文中出現，與內容無關。"
+            "explanation": "The whole talk centers on the link between chemical signals from gut bacteria and mood regulation. The option about exercise and digestion is only background, and the options about aging and stress or sleep and memory never appear in the talk."
           },
           {
             "id": "talk-up1-q2",
@@ -2066,7 +2066,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "原文說兩組「following a high-fiber diet」或低纖飲食數週。運動與睡眠只是其他重要因素，未說用來分組；藥物也未提及。"
+            "explanation": "The talk says both groups followed a high-fiber or low-fiber diet for several weeks. Exercise and sleep are only other important factors and were not used to form groups, and medication is never mentioned."
           },
           {
             "id": "talk-up1-q3",
@@ -2091,7 +2091,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "原文指出訊號「travel to the brain」並沿連接消化系統與中樞神經的神經路徑。血液、抗體與體溫傳遞皆未被說明。"
+            "explanation": "The talk says the signals \"travel to the brain\" along nerve pathways linking the digestive system and the central nervous system. Blood, antibodies, and body temperature are not described as the route."
           },
           {
             "id": "talk-up1-q4",
@@ -2116,7 +2116,7 @@
             ],
             "correctOptionId": "c",
             "skill": "attitude",
-            "explanationZh": "結尾說「diet alone doesn't determine mood」，但飲食改變可在數週內改變分數。睡眠、運動與壓力仍重要；分數非固定，且改變的是高纖組。"
+            "explanation": "The ending says \"diet alone doesn't determine mood,\" but a diet change can shift scores within weeks. Sleep, exercise, and stress still matter; scores are not fixed, and it was the high-fiber group that changed."
           }
         ]
       },
@@ -2158,7 +2158,7 @@
             ],
             "correctOptionId": "d",
             "skill": "gist",
-            "explanationZh": "開頭提到市集常被認為只是「mostly symbolic」，且規模太小無經濟影響。其餘選項談商品、遊客或補助，原文未提。"
+            "explanation": "The talk begins by saying markets are often seen as \"mostly symbolic\" and too small to matter economically. The other options, about products, tourists, or subsidies, are not mentioned."
           },
           {
             "id": "talk-up2-q2",
@@ -2183,7 +2183,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "原文說攤商會「reinvest their profits locally」，包括向附近商家採購與雇用當地員工。其餘作法均未被提及。"
+            "explanation": "The talk says vendors \"reinvest their profits locally,\" including buying supplies from nearby businesses and hiring local workers. The other practices are never mentioned."
           },
           {
             "id": "talk-up2-q3",
@@ -2208,7 +2208,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "講者提到附近商店在市集日的顧客人數明顯較多。提到人流減少、人流不變、只有攤商本身人流增加的選項均與原文相反或不符。"
+            "explanation": "The speaker says nearby shops had clearly more customers on market days. The options saying foot traffic fell, stayed the same, or rose only for vendors are the opposite of or do not match the talk."
           },
           {
             "id": "talk-up2-q4",
@@ -2233,7 +2233,7 @@
             ],
             "correctOptionId": "a",
             "skill": "gist",
-            "explanationZh": "結尾指出市集能「boost economic activity」，透過攤商在地支出及帶來人潮，影響不只販售農產品。其餘說法與原文不符。"
+            "explanation": "The ending says markets \"boost economic activity,\" through vendors' local spending and the crowds they draw, so their effect goes beyond selling produce. The other statements do not match the talk."
           }
         ]
       },
@@ -2275,7 +2275,7 @@
             ],
             "correctOptionId": "d",
             "skill": "gist",
-            "explanationZh": "原文談「transformed travel and daily life」，涵蓋旅行、城鎮與統一時間。引擎性能、公司獲利及貨運更重要皆未被說明。"
+            "explanation": "The talk is about how railways \"transformed travel and daily life,\" covering travel, towns, and standardized time. Engine performance, company profits, and freight mattering more are never discussed."
           },
           {
             "id": "talk-up3-q2",
@@ -2300,7 +2300,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "講者提到鐵路公司依乘客負擔能力分成不同等級票價。提到票價一律相同、僅依距離計費、當地居民免費的選項原文均未提到。"
+            "explanation": "The speaker says railway companies sorted passengers into fare classes based on what they could afford. Identical fares, pricing by distance only, and free tickets for local residents are never mentioned."
           },
           {
             "id": "talk-up3-q3",
@@ -2325,7 +2325,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "講者提到未通鐵路的城鎮有時因貿易轉向鐵路沿線而停滯甚至衰退。提到成長更快、成為行政中心、被遷移到鐵軌旁的選項原文均未提到。"
+            "explanation": "The speaker says towns without rail sometimes stagnated or even declined as trade shifted to towns along the railway. Faster growth, becoming administrative centers, and being moved next to the tracks are never mentioned."
           },
           {
             "id": "talk-up3-q4",
@@ -2350,7 +2350,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "講者說明橫跨多個城鎮的火車時刻表需要統一標準時間，因此推動地區採用統一時鐘。提到旅客要求地圖、政府獨立立法、太陽時較精準的選項原文均未提及。"
+            "explanation": "The speaker explains that a train schedule spanning several towns needed a standard shared time, which pushed regions to adopt uniform clocks. Passengers demanding maps, independent government laws, and more accurate sun time are never mentioned."
           }
         ]
       }

@@ -211,7 +211,7 @@ export default function DeterministicModuleGroup({ items, setSnapshot, reviewByI
 
 /**
  * One Reading or Listening Item: the User's Response, the key when it differs, and the Explanation
- * (錯題解析). The question's stem and the key are shown only beside a review — i.e. once the
+ * The question's stem and the key are shown only beside a review — i.e. once the
  * Attempt is complete, or for an Item a Drill has scored. The Response is written out as the run showed it, letter and text, whether
  * or not the Attempt is complete: the User picked that option, so it is no key, and nothing else of
  * the question comes with it. A Complete the Words prefix is the same: the User saw it in the
@@ -287,7 +287,7 @@ function DeterministicRow({
   //
   // With an Explanation, the row is its own disclosure: one line until opened, and already open
   // for an Item the User got wrong. Without one (an unfinished Attempt) it is just the line.
-  if (!review?.explanationZh) {
+  if (!review?.explanation) {
     return (
       <li
         id={`item-${item.itemId}`}
@@ -328,8 +328,8 @@ function DeterministicRow({
             </div>
           )}
           <p className="text-meta font-medium text-graphite">Explanation</p>
-          <Prose lang="zh-Hant" size="body">
-            {review.explanationZh}
+          <Prose size="body">
+            {review.explanation}
           </Prose>
         </div>
       </details>

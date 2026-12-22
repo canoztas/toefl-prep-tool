@@ -19,11 +19,14 @@ import {
   runCodex as productionRunCodex,
   type RunCodexOptions,
 } from "./codexRunner.js";
+import { runAgy as productionRunAgy, type AgyAttachment, type RunAgyOptions } from "./agyRunner.js";
+import { getAppSettings } from "../appSettings.js";
 import {
   ReasoningRouteError,
   fallbackEligible,
   inferCancellationReason,
   type CancellationReason,
+  type CliProvider,
   type ProviderResult,
   type ReasoningAttempt,
   type ReasoningEvent,
@@ -111,6 +114,12 @@ export interface SkillRouteDeps {
   readonly providerState?: ProviderState;
   readonly runClaude?: typeof productionRunClaude;
   readonly runCodex?: typeof productionRunCodex;
+  readonly runAgy?: typeof productionRunAgy;
+  /**
+   * The providers to try, in order. Unset, the task decides (skillProviderChain): the Arbiter's
+   * Claude then Codex, or the configured generation or verification list.
+   */
+  readonly providers?: readonly CliProvider[];
   readonly onLog?: ReasoningRouteLogger;
   readonly now?: () => number;
 }
@@ -148,6 +157,17 @@ const GENERATION_SKILL_TASKS = new Set<SkillTaskDescriptor["task"]>([
 
 export function isGenerationFamily(task: SkillTaskDescriptor["task"]): boolean {
   return GENERATION_SKILL_TASKS.has(task);
+}
+
+/**
+ * The providers a skill task runs on, in order, as the Settings page has them: the Arbiter's list
+ * for a scoring task, the Verifier's for `verify`, the writers' for plan, generate and import.
+ * Putting a different provider first in the last two is what has one model's Set checked by another.
+ */
+export function skillProviderChain(task: SkillTaskDescriptor["task"]): readonly CliProvider[] {
+  const settings = getAppSettings();
+  if (!isGenerationFamily(task)) return settings.arbiterProviders;
+  return task === "verify" ? settings.verifyProviders : settings.generationProviders;
 }
 
 /**
@@ -425,7 +445,7 @@ function codexOptions<T>(
  */
 function recordCliTranscripts(input: {
   readonly transcripts: readonly CliTranscript[];
-  readonly provider: "claude" | "codex";
+  readonly provider: CliProvider;
   readonly model?: string;
   readonly route: string;
   readonly task?: string;
@@ -460,7 +480,7 @@ function recordCliTranscripts(input: {
   });
 }
 
-async function runCli<T, P extends "claude" | "codex">(
+async function runCli<T, P extends CliProvider>(
   providerState: RouteProviderState,
   provider: P,
   operation: (deadline: ProviderDeadline, executionId: string) =>
@@ -663,35 +683,132 @@ async function runHttp<T>(
 export async function runSkillTask<T>(
   request: SkillTaskRequest<T>,
   deps: SkillRouteDeps = {}
-): Promise<RouteResult<T, "claude" | "codex">> {
-  // The canonical descriptor names the skill sources the Codex leg packages; an unsupported
-  // task/context throws here, before any route row or provider is touched.
+): Promise<RouteResult<T, CliProvider>> {
+  // The canonical descriptor names the skill sources the Codex and Antigravity legs package; an
+  // unsupported task/context throws here, before any route row or provider is touched.
   const skill = captureSkillTaskDescriptor(request.task);
   const {
     providerState = productionProviderState,
     runClaude = productionRunClaude,
     runCodex = productionRunCodex,
+    runAgy = productionRunAgy,
     onLog: logger = productionLog,
     now = () => performance.now(),
   } = deps;
   const task = `${skill.task}:${skill.context}`;
   const family: ReasoningFamily = isGenerationFamily(skill.task) ? "generation" : "scoring";
+  const chain = deps.providers ?? skillProviderChain(skill.task);
+  if (chain.length === 0) throw new TypeError("A skill route needs at least one provider.");
   const claudeBin = config.claudeBin;
   const codexCli = codexSettings();
-  const claudeBudgetMs = family === "generation"
-    ? config.claudeGenerationRouteTimeoutMs
-    : config.claudeRouteTimeoutMs;
-  const codexBudgetMs = family === "generation"
-    ? config.codexGenerationRouteTimeoutMs
-    : config.codexRouteTimeoutMs;
-  const execution = (budgetMs: number) => ({
+  const agyCli = { bin: config.agyBin, model: config.agyModel, effort: config.agyEffort };
+  const budgetMs: Record<CliProvider, number> = {
+    claude: family === "generation" ? config.claudeGenerationRouteTimeoutMs : config.claudeRouteTimeoutMs,
+    codex: family === "generation" ? config.codexGenerationRouteTimeoutMs : config.codexRouteTimeoutMs,
+    agy: family === "generation" ? config.agyGenerationRouteTimeoutMs : config.agyRouteTimeoutMs,
+  };
+  const model: Record<CliProvider, string | undefined> = {
+    claude: undefined,
+    codex: codexCli.model,
+    agy: agyCli.model,
+  };
+  const execution = (provider: CliProvider) => ({
     family,
     operation: skill.task,
-    budgetMs,
+    budgetMs: budgetMs[provider],
     jobId: admissionJobId(request.jobId, task),
     context: request.context ?? skill.context,
     ...(request.signal ? { signal: request.signal } : {}),
   });
+  // Claude reads the skill itself through its Skill tool. The other two get the same sources
+  // packaged into the prompt, composed inside the call's own deadline.
+  const packagedPrompt = (deadline: ProviderDeadline) =>
+    runBeforeDeadline(deadline, () => composeCapturedCodexSkillPromptAsync(skill, request.prompt));
+
+  const legs: {
+    readonly [P in CliProvider]: (fallbackFrom: CliProvider | undefined) => Promise<ProviderResult<T, P>>;
+  } = {
+    claude: (fallbackFrom) => {
+      const transcripts = transcriptCollector();
+      return runCli<T, "claude">(
+        providerState,
+        "claude",
+        (deadline, executionId) => runClaude(claudeOptions(
+          request,
+          request.prompt,
+          claudeBin,
+          deadline,
+          transcripts.onTranscript,
+          (event) => {
+            if (event.kind === "telemetry") return;
+            // Named by its execution, so a refusal this call saw is weighed against when it was
+            // admitted, not against when it was reported.
+            providerState.recordPressure(
+              "claude",
+              event.kind,
+              event.kind === "quota" ? event.resetAtMs : undefined,
+              event.window,
+              executionId,
+            );
+          },
+        )),
+        request.onEvent,
+        logger,
+        now,
+        model.claude,
+        fallbackFrom,
+        { collected: transcripts.collected, route: "skill-task", task },
+        execution("claude"),
+      );
+    },
+    codex: (fallbackFrom) => {
+      const transcripts = transcriptCollector();
+      return runCli<T, "codex">(
+        providerState,
+        "codex",
+        async (deadline) => runCodex(codexOptions(
+          request,
+          await packagedPrompt(deadline),
+          codexCli,
+          deadline,
+          transcripts.onTranscript,
+        )),
+        request.onEvent,
+        logger,
+        now,
+        model.codex,
+        fallbackFrom,
+        { collected: transcripts.collected, route: "skill-task", task },
+        execution("codex"),
+      );
+    },
+    agy: (fallbackFrom) => {
+      const transcripts = transcriptCollector();
+      return runCli<T, "agy">(
+        providerState,
+        "agy",
+        async (deadline) => {
+          const options: RunAgyOptions<T> = {
+            ...structuredOptions(request, await packagedPrompt(deadline)),
+            bin: agyCli.bin,
+            ...(agyCli.model ? { model: agyCli.model } : {}),
+            ...(agyCli.effort ? { effort: agyCli.effort } : {}),
+            deadline,
+            ...(request.signal ? { signal: request.signal } : {}),
+            onTranscript: transcripts.onTranscript,
+          };
+          return runAgy(options);
+        },
+        request.onEvent,
+        logger,
+        now,
+        model.agy,
+        fallbackFrom,
+        { collected: transcripts.collected, route: "skill-task", task },
+        execution("agy"),
+      );
+    },
+  };
   const attempts: ReasoningAttempt[] = [];
 
   // The stored stamps are epoch milliseconds, like every HTTP call's; `now` stays the clock of the
@@ -701,86 +818,139 @@ export async function runSkillTask<T>(
       return routeCancelled(cancellationReasonOf(request), attempts);
     }
 
-    const claudeTranscripts = transcriptCollector();
-    const claude = await runCli<T, "claude">(
-      providerState,
-      "claude",
-      (deadline, executionId) => runClaude(claudeOptions(
-        request,
-        request.prompt,
-        claudeBin,
-        deadline,
-        claudeTranscripts.onTranscript,
-        (event) => {
-          if (event.kind === "telemetry") return;
-          // Named by its execution, so a refusal this call saw is weighed against when it was
-          // admitted, not against when it was reported.
-          providerState.recordPressure(
-            "claude",
-            event.kind,
-            event.kind === "quota" ? event.resetAtMs : undefined,
-            event.window,
-            executionId,
-          );
-        },
-      )),
-      request.onEvent,
-      logger,
-      now,
-      undefined,
-      undefined,
-      { collected: claudeTranscripts.collected, route: "skill-task", task },
-      execution(claudeBudgetMs),
-    );
-    if (claude.ok) {
-      return routeSuccess(claude.value, "claude", attempts);
-    }
-    if (request.signal?.aborted) {
-      return routeCancelled(cancellationReasonOf(request), attempts);
-    }
-    const claudeKind = recordFailure(attempts, claude);
-    if (!fallbackEligible(claudeKind)) {
-      return routeFailure(attempts);
-    }
-
-    reportFallback(
-      request.onEvent,
-      logger,
-      { state: "fallback", provider: "codex", fallbackFrom: "claude", failureKind: claudeKind },
-      codexCli.model,
-    );
-    const codexTranscripts = transcriptCollector();
-    const codex = await runCli<T, "codex">(
-      providerState,
-      "codex",
-      async (deadline) => {
-        const skillPrompt = await runBeforeDeadline(
-          deadline,
-          () => composeCapturedCodexSkillPromptAsync(skill, request.prompt),
+    let previous: { readonly provider: CliProvider; readonly kind: ReasoningFailureKind } | undefined;
+    for (const [index, provider] of chain.entries()) {
+      if (previous) {
+        reportFallback(
+          request.onEvent,
+          logger,
+          { state: "fallback", provider, fallbackFrom: previous.provider, failureKind: previous.kind },
+          model[provider],
         );
-        return runCodex(codexOptions(
-          request,
-          skillPrompt,
-          codexCli,
-          deadline,
-          codexTranscripts.onTranscript,
-        ));
-      },
-      request.onEvent,
-      logger,
-      now,
-      codexCli.model,
-      "claude",
-      { collected: codexTranscripts.collected, route: "skill-task", task },
-      execution(codexBudgetMs),
-    );
-    if (codex.ok) {
-      return routeSuccess(codex.value, "codex", attempts);
+      }
+      const result: ProviderResult<T, CliProvider> = await legs[provider](previous?.provider);
+      if (result.ok) {
+        return routeSuccess(result.value, provider, attempts);
+      }
+      if (request.signal?.aborted) {
+        return routeCancelled(cancellationReasonOf(request), attempts);
+      }
+      const kind = recordFailure(attempts, result);
+      if (!fallbackEligible(kind) || index === chain.length - 1) {
+        return routeFailure(attempts);
+      }
+      previous = { provider, kind };
     }
+    return routeFailure(attempts);
+  });
+}
+
+/**
+ * The Arbiter's route: `runSkillTask` for a scoring task, on the Arbiter's own provider list.
+ * A generation task is refused here, so a caller that scores can never be handed the writers' list.
+ */
+export async function runScoringSkillTask<T>(
+  request: SkillTaskRequest<T>,
+  deps: SkillRouteDeps = {}
+): Promise<RouteResult<T, CliProvider>> {
+  if (isGenerationFamily(request.task.task)) {
+    throw new TypeError("runScoringSkillTask serves scoring tasks only.");
+  }
+  return runSkillTask(request, deps);
+}
+
+/** What `runCliText` adds to a structured request. */
+export interface CliTextRequest<T> extends StructuredReasoningRequest<T> {
+  /**
+   * Files the call may read, copied into its private working directory under these names. Only the
+   * Antigravity leg takes any: it is the one CLI that can listen to a recording.
+   */
+  readonly attachments?: readonly AgyAttachment[];
+  /** The operation name the diagnostics rows carry. */
+  readonly operation?: string;
+}
+
+export interface CliTextRouteDeps {
+  providerState?: RouteProviderState;
+  runClaude?: typeof productionRunClaude;
+  runCodex?: typeof productionRunCodex;
+  runAgy?: typeof productionRunAgy;
+  onLog?: ReasoningRouteLogger;
+  now?: () => number;
+}
+
+/**
+ * One structured call on one named CLI, with the caller's own prompt (no skill) and no fallback:
+ * a CLI acting as a Judge or as Ears. It is scoring-family work, so it shares the provider's
+ * admission, circuit and budget with the Arbiter.
+ */
+export async function runCliText<T>(
+  provider: CliProvider,
+  request: CliTextRequest<T>,
+  deps: CliTextRouteDeps = {},
+): Promise<RouteResult<T, CliProvider>> {
+  const {
+    providerState = productionProviderState,
+    runClaude = productionRunClaude,
+    runCodex = productionRunCodex,
+    runAgy = productionRunAgy,
+    onLog: logger = productionLog,
+    now = () => performance.now(),
+  } = deps;
+  const operation = request.operation ?? "cli-text";
+  const codexCli = codexSettings();
+  const budgetMs = { claude: config.claudeRouteTimeoutMs, codex: config.codexRouteTimeoutMs, agy: config.agyRouteTimeoutMs }[provider];
+  const model = { claude: undefined, codex: codexCli.model, agy: config.agyModel }[provider];
+  const attempts: ReasoningAttempt[] = [];
+  const transcripts = transcriptCollector();
+  const call = (deadline: ProviderDeadline): Promise<ProviderResult<T, CliProvider>> => {
+    if (provider === "claude") {
+      return runClaude(claudeOptions(request, request.prompt, config.claudeBin, deadline, transcripts.onTranscript));
+    }
+    if (provider === "codex") {
+      return runCodex(codexOptions(request, request.prompt, codexCli, deadline, transcripts.onTranscript));
+    }
+    const options: RunAgyOptions<T> = {
+      ...structuredOptions(request, request.prompt),
+      bin: config.agyBin,
+      ...(config.agyModel ? { model: config.agyModel } : {}),
+      ...(config.agyEffort ? { effort: config.agyEffort } : {}),
+      ...(request.attachments ? { attachments: request.attachments } : {}),
+      deadline,
+      ...(request.signal ? { signal: request.signal } : {}),
+      onTranscript: transcripts.onTranscript,
+    };
+    return runAgy(options);
+  };
+
+  return withModelCallRoute({ operation, family: "scoring", queuedAtMs: Date.now(), now: () => Date.now() }, async () => {
     if (request.signal?.aborted) {
       return routeCancelled(cancellationReasonOf(request), attempts);
     }
-    recordFailure(attempts, codex);
+    const result = await runCli<T, CliProvider>(
+      providerState,
+      provider,
+      call,
+      request.onEvent,
+      logger,
+      now,
+      model,
+      undefined,
+      { collected: transcripts.collected, route: operation },
+      {
+        family: "scoring",
+        operation,
+        budgetMs,
+        jobId: admissionJobId(request.jobId, operation),
+        context: request.context ?? "judge",
+        ...(request.signal ? { signal: request.signal } : {}),
+      },
+    );
+    if (result.ok) return routeSuccess(result.value, provider, attempts);
+    if (request.signal?.aborted) {
+      return routeCancelled(cancellationReasonOf(request), attempts);
+    }
+    recordFailure(attempts, result);
     return routeFailure(attempts);
   });
 }

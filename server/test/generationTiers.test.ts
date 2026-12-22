@@ -78,7 +78,8 @@ describe("Reading checks that never fail the job", () => {
 
   it("regenerates an MCQ whose stem is not in English, and publishes the English one", async () => {
     const set = await assembledReadingSet();
-    set.router.dailyLife[0]!.questions[0]!.stem = "這份通知的主要目的是什麼？";
+    // A Chinese stem, written as escapes so this file holds no such character.
+    set.router.dailyLife[0]!.questions[0]!.stem = "\u9019\u4efd\u901a\u77e5\u7684\u4e3b\u8981\u76ee\u7684\u662f\u4ec0\u9ebc\uff1f";
     const regenerated: string[] = [];
     const run = verifyOnly((request) => {
       if (request.task.task === "verify") return routed(request, allOkReadingVerdict(request.prompt));
@@ -97,8 +98,9 @@ describe("Reading checks that never fail the job", () => {
   it("hands every gate reason for one question to its single regeneration", async () => {
     const set = await assembledReadingSet();
     const question = set.router.dailyLife[0]!.questions[0]!;
-    question.stem = "這份通知的主要目的是什麼？";
-    question.options = question.options.map((option, i) => (i === 2 ? { ...option, text: "以上皆非" } : option));
+    // A Chinese stem and a Chinese option, written as escapes so this file holds no such character.
+    question.stem = "\u9019\u4efd\u901a\u77e5\u7684\u4e3b\u8981\u76ee\u7684\u662f\u4ec0\u9ebc\uff1f";
+    question.options = question.options.map((option, i) => (i === 2 ? { ...option, text: "\u4ee5\u4e0a\u7686\u975e" } : option));
     const reasons: string[] = [];
     const run = verifyOnly((request) => {
       if (request.task.task === "verify") return routed(request, allOkReadingVerdict(request.prompt));
@@ -119,34 +121,37 @@ describe("Reading checks that never fail the job", () => {
     expect(reasons[0]).toContain(`option "${question.options[2]!.id}" is not English`);
   });
 
-  it("rewrites a CtW gap explanation written without 繁體中文", async () => {
+  it("rewrites a CtW gap explanation that is not written in English", async () => {
     const set = await assembledReadingSet();
-    set.router.ctwPassages[0]!.gaps[0]!.explanationZh = "Only this word fits the sentence.";
+    // A Chinese Explanation, written as escapes so this file holds no such character.
+    set.router.ctwPassages[0]!.gaps[0]!.explanation = "\u53ea\u6709\u9019\u500b\u5b57\u7b26\u5408\u4e0a\u4e0b\u6587";
     const feedback: string[] = [];
     const run = verifyOnly((request) => {
       if (request.task.task === "verify") return routed(request, allOkReadingVerdict(request.prompt));
       const payload = fence(request.prompt, "ctw-derived-gaps") as { gaps: { id: string }[] };
       feedback.push(/```explanation-feedback\n([\s\S]*?)\n```/.exec(request.prompt)?.[1] ?? "");
       return routed(request, {
-        explanations: payload.gaps.map((gap) => ({ gapId: gap.id, explanationZh: `只有這個字符合上下文 (${gap.id})。` })),
+        explanations: payload.gaps.map((gap) => ({ gapId: gap.id, explanation: `Only this word fits the sentence (${gap.id}).` })),
       });
     });
     const published = await verifyReadingSet(set, run, undefined, set.id);
     expect(feedback).toHaveLength(1);
-    expect(feedback[0]).toContain(set.router.ctwPassages[0]!.gaps[0]!.id);
-    expect(published.router.ctwPassages[0]!.gaps[0]!.explanationZh).toMatch(/[一-鿿]/u);
+    const gapId = set.router.ctwPassages[0]!.gaps[0]!.id;
+    expect(feedback[0]).toContain(`gap ${gapId}'s explanation was not written in English`);
+    expect(published.router.ctwPassages[0]!.gaps[0]!.explanation).toBe(`Only this word fits the sentence (${gapId}).`);
   });
 
   it("publishes, with a note, an MCQ explanation that is still too long after every rewrite", async () => {
     const set = await assembledReadingSet();
-    const overlong = "解析".repeat(110);
-    set.router.dailyLife[0]!.questions[0]!.explanationZh = overlong;
+    // 132 words, past the gate's runaway limit.
+    const overlong = "The passage supports the key and rules out every other option. ".repeat(12).trim();
+    set.router.dailyLife[0]!.questions[0]!.explanation = overlong;
     const rewritePrompts: string[] = [];
     const run = verifyOnly((request) => {
       if (request.task.task === "verify") return routed(request, allOkReadingVerdict(request.prompt));
       rewritePrompts.push(request.prompt);
       const payload = fence(request.prompt, "mcq-explanation-rewrite") as { overlongExplanations: { id: string }[] };
-      return routed(request, { explanations: payload.overlongExplanations.map(({ id }) => ({ id, explanationZh: overlong })) });
+      return routed(request, { explanations: payload.overlongExplanations.map(({ id }) => ({ id, explanation: overlong })) });
     });
     const published = await verifyReadingSet(set, run, undefined, set.id);
     // A rewrite writes an explanation, so it carries the position rule whatever it was asked for.
@@ -161,23 +166,84 @@ describe("Reading checks that never fail the job", () => {
 describe("Listening checks that never fail the job", () => {
   it("publishes, with a note, an explanation that is still too long after every rewrite", async () => {
     const set = listeningSetForVerify();
-    const overlong = "解析".repeat(110);
-    set.router.listenChoose[0]!.explanationZh = overlong;
+    // 132 words, past the gate's runaway limit.
+    const overlong = "The recording supports the key and rules out every other option. ".repeat(12).trim();
+    set.router.listenChoose[0]!.explanation = overlong;
     const rewritePrompts: string[] = [];
     const run = verifyOnly((request) => {
       if (request.task.task === "verify") return routed(request, allOkListeningVerdict(request.prompt));
       rewritePrompts.push(request.prompt);
       const payload = fence(request.prompt, "explanation-rewrite") as { flagged: { id: string }[] };
-      return routed(request, { explanations: payload.flagged.map(({ id }) => ({ id, explanationZh: overlong })) });
+      return routed(request, { explanations: payload.flagged.map(({ id }) => ({ id, explanation: overlong })) });
     });
     const published = await verifyListeningSet(set, run, undefined, set.id);
     expect(rewritePrompts.length).toBeGreaterThan(0);
     for (const prompt of rewritePrompts) {
-      expect(prompt).toContain(`In every explanationZh you write: ${positionReferenceInstruction()}`);
+      expect(prompt).toContain(`In every explanation you write: ${positionReferenceInstruction()}`);
     }
     expect(published.advisoryNotes).toContainEqual(
       expect.objectContaining({ check: "content-gate", detail: "explanation-length", taskType: "listen_choose" }),
     );
+  });
+
+  it("rewrites an explanation that is not written in English, asking for English", async () => {
+    const set = listeningSetForVerify();
+    // A Chinese Explanation, written as escapes so this file holds no such character.
+    const chinese = "\u53ea\u6709\u9019\u500b\u56de\u61c9\u5408\u7406";
+    set.router.listenChoose[0]!.explanation = chinese;
+    const rewrites: { instructions: string; reasons: string[] }[] = [];
+    const run = verifyOnly((request) => {
+      if (request.task.task === "verify") return routed(request, allOkListeningVerdict(request.prompt));
+      const payload = fence(request.prompt, "explanation-rewrite") as { flagged: { id: string; reason: string }[] };
+      rewrites.push({
+        instructions: request.prompt.slice(0, request.prompt.indexOf("```explanation-rewrite")),
+        reasons: payload.flagged.map((item) => item.reason),
+      });
+      return routed(request, {
+        explanations: payload.flagged.map(({ id }) => ({ id, explanation: `Only this reply answers the request (${id}).` })),
+      });
+    });
+    const published = await verifyListeningSet(set, run, undefined, set.id);
+    expect(rewrites).toHaveLength(1);
+    expect(rewrites[0]!.reasons).toEqual(["Your previous explanation was not written in English — rewrite it entirely in English."]);
+    expect(rewrites[0]!.instructions).toContain("For a language reason, rewrite it entirely in English.");
+    // The instructions themselves are English: the only non-English text in the prompt is the draft.
+    expect(rewrites[0]!.instructions).not.toMatch(/[\u3040-\u30ff\u3400-\ufaff]/u);
+    const id = set.router.listenChoose[0]!.id;
+    expect(published.router.listenChoose[0]!.explanation).toBe(`Only this reply answers the request (${id}).`);
+    expect(published.advisoryNotes ?? []).not.toContainEqual(expect.objectContaining({ detail: "explanation-language" }));
+  });
+});
+
+describe("An English Set is verified in English", () => {
+  // A well-formed Set carries English Explanations: the gate asks for no rewrite, and the Verifier's
+  // prompt names no other language.
+  it("sends a Reading Set straight to one verify call whose prompt holds no CJK character", async () => {
+    const set = await assembledReadingSet();
+    const prompts: string[] = [];
+    const run = verifyOnly((request) => {
+      prompts.push(request.prompt);
+      if (request.task.task !== "verify") throw new Error("a clean Set needs no repair call");
+      return routed(request, allOkReadingVerdict(request.prompt));
+    });
+    const published = await verifyReadingSet(set, run, undefined, set.id);
+    expect(prompts).toHaveLength(1);
+    expect(prompts[0]).not.toMatch(/[\u3040-\u30ff\u3400-\ufaff]/u);
+    expect(published.advisoryNotes ?? []).not.toContainEqual(expect.objectContaining({ detail: "explanation-language" }));
+  });
+
+  it("sends a Listening Set straight to one verify call whose prompt holds no CJK character", async () => {
+    const set = listeningSetForVerify();
+    const prompts: string[] = [];
+    const run = verifyOnly((request) => {
+      prompts.push(request.prompt);
+      if (request.task.task !== "verify") throw new Error("a clean Set needs no repair call");
+      return routed(request, allOkListeningVerdict(request.prompt));
+    });
+    const published = await verifyListeningSet(set, run, undefined, set.id);
+    expect(prompts).toHaveLength(1);
+    expect(prompts[0]).not.toMatch(/[\u3040-\u30ff\u3400-\ufaff]/u);
+    expect(published.advisoryNotes ?? []).not.toContainEqual(expect.objectContaining({ detail: "explanation-language" }));
   });
 });
 

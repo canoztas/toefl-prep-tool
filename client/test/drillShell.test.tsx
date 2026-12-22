@@ -29,7 +29,7 @@ vi.mock("../src/lib/api", () => ({
   completeAttempt: vi.fn(async () => ({})),
   scoreDeterministicTask: vi.fn(async (_attemptId: string, req: any) => ({
     taskType: req.taskType,
-    items: req.items.map((i: any) => ({ itemId: i.itemId, correct: true, key: "A", explanationZh: "因為 A 是對的。" })),
+    items: req.items.map((i: any) => ({ itemId: i.itemId, correct: true, key: "A", explanation: "Because A is correct." })),
   })),
   scoreTask: vi.fn(async (_attemptId: string, body: any) =>
     body.taskType === "build_sentence"
@@ -565,7 +565,7 @@ describe("the Reading and Listening Drill: a double activation of Check Response
     (api.createAttempt as any).mockResolvedValue({ attemptId: "att-1", isRepeat: false });
     (api.scoreDeterministicTask as any).mockImplementation(async (_attemptId: string, req: any) => ({
       taskType: req.taskType,
-      items: req.items.map((i: any) => ({ itemId: i.itemId, correct: true, key: "o1", explanationZh: "因為 A 是對的。" })),
+      items: req.items.map((i: any) => ({ itemId: i.itemId, correct: true, key: "o1", explanation: "Because A is correct." })),
     }));
     const user = userEvent.setup();
     renderCase(c);
@@ -578,7 +578,7 @@ describe("the Reading and Listening Drill: a double activation of Check Response
     await press(user, seeResults);
 
     expect((api.scoreDeterministicTask as any).mock.calls).toHaveLength(1);
-    expect(screen.getByText("因為 A 是對的。")).toBeInTheDocument();
+    expect(screen.getByText("Because A is correct.")).toBeInTheDocument();
     expect(screen.getByText("Stimulus 1 of 1")).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Results" })).toBeNull();
     // Nothing about the button changed: it keeps its name and the focus.
@@ -647,7 +647,7 @@ describe("the Listening Drill: a Stimulus whose audio fails", () => {
     (api.createAttempt as any).mockResolvedValue({ attemptId: "att-1", isRepeat: false });
     (api.scoreDeterministicTask as any).mockImplementation(async (_attemptId: string, req: any) => ({
       taskType: req.taskType,
-      items: req.items.map((i: any) => ({ itemId: i.itemId, correct: true, key: "o1", explanationZh: "因為 A 是對的。" })),
+      items: req.items.map((i: any) => ({ itemId: i.itemId, correct: true, key: "o1", explanation: "Because A is correct." })),
     }));
     return api;
   };
@@ -673,7 +673,7 @@ describe("the Listening Drill: a Stimulus whose audio fails", () => {
     await user.click(await screen.findByRole("radio", { name: "lc-1 option one" }));
     await user.click(screen.getByRole("button", { name: "Check Response" }));
 
-    expect(await screen.findByText("因為 A 是對的。")).toBeInTheDocument();
+    expect(await screen.findByText("Because A is correct.")).toBeInTheDocument();
     expect((api.scoreDeterministicTask as any).mock.calls).toEqual([
       ["att-1", { taskType: "listen_choose", items: [{ itemId: "lc-1", selectedOptionId: "o1" }] }],
     ]);

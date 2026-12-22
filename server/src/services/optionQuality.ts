@@ -14,14 +14,14 @@
 // ===========================================================================
 //
 // Both generators shuffle every MCQ's options as the last change to a Set
-// (`rebalanceReadingOptionOrder` / `rebalanceListeningOptionOrder`), so an `explanationZh` that names
+// (`rebalanceReadingOptionOrder` / `rebalanceListeningOptionOrder`), so an `explanation` that names
 // an option by its position or label describes a slot the shuffle may reassign. A flagged
 // Explanation is sent for a rewrite; one still flagged when the repair budget runs out keeps its
 // Item's option order (`finishVerifiedSet`), so it stays true.
 //
 // The detector and the prompt are designed together. An instruction that only says "never name an
-// option by its slot" pushes the model to paraphrase the ban — 「選項一」 becomes 「第一個」 or
-// 「最後一個選項」 — and each paraphrase lands outside a narrow regex. So:
+// option by its slot" pushes the model to paraphrase the ban — "option A" becomes "the first one"
+// or "the choice listed last" — and each paraphrase lands outside a narrow regex. So:
 //   * The prompt states the REQUIRED FORM positively (POSITION_REFERENCE_REQUIRED_FORM): point at an
 //     option only by what it says. Explanations usually already describe each option's content
 //     behind the label, so complying is a deletion, not a rewrite.
@@ -31,228 +31,149 @@
 //   * `optionQuality.test.ts` pins the join: every forbidden example is caught by the detector and
 //     every required-form example is not.
 
-/** Counting numerals, for "第X" / "前兩" style references. */
-const NUMERAL = "[一二兩三四五1234５１２３４]";
-/** The nouns a positional marker can be attached to. */
-const OPTION_NOUN = "(?:選項|選擇|答案|正解|解答)";
-/** Characters that make a numeral after 選項 the first character of an ordinary word rather than a
- * slot label: 其他選項一致…, 其餘選項一律…, 選項一旦…, 這些選項二者皆非, 其餘選項三番兩次…. */
-const NUMERAL_WORD_TAIL = "[致律旦起樣定併再直般同體連概來半些點切方如向者次番處周端]";
-/** Nouns that make a bare "第X個/第X項" clearly NOT an option ("第二個原因", "第三個步驟"). */
-const NON_OPTION_NOUN =
-  "(?:原因|步驟|段|部分|例子|問題|重點|字|詞|句|行|頁|空格|階段|特徵|理由|條件|因素|地方|人|禮拜|星期|月|小時|動作|主題|活動|實驗|樣本|假設|講者|學生|建議|提問|環節|地點|時間|研究|案例" +
-  // Physical objects and places: a relative position before one of these describes the scene the
-  // transcript describes, not an option slot.
-  "|路口|抽屜|櫃子|展櫃|櫃|架子|架|房間|桌子|桌|椅子|座位|門|窗|走廊|樓層|樓|箱子|箱|盒子|盒|資料夾|檔案|標示|招牌|建築|入口|出口|轉角|街|路)";
+/** Words that place an option in the list rather than describe it. */
+const ORDINAL =
+  "(?:first|second|third|fourth|fifth|last|final|top|topmost|bottom|bottommost|former|latter|preceding|1st|2nd|3rd|4th|5th)";
+/** "the first two options", "the last three choices". */
+const COUNT = "(?:\\s+(?:two|three|four|2|3|4))?";
+/** What may not stand right after a bare option letter if it is to count as one. */
+const NOT_IN_TOKEN = "(?![A-Za-z0-9_\\-'’])";
+/** What may not stand right before one: "q-A" and the "B" of "2B" are not labels. */
+const NOT_AFTER_TOKEN = "(?<![A-Za-z0-9_\\-'’])";
 /**
- * A bare 前 or 後 standing for a slot. On its own it is a relative position only when a count
- * follows it (前兩個選項, 後一項); anywhere else it is the tail of an ordinary word — 提前, 延後,
- * 目前, 之前, 之後 — and 「提前的選項」 is the option that SAYS "move it earlier", which is the
- * required content form rather than a slot. The lookbehind is the same guard for the counted form.
+ * Nouns a capital letter names something else after: "Plan B is cheaper", "vitamin C is added",
+ * "Hall A was closed". A Stimulus that labels its own things this way is common in campus and lab
+ * content, and an Explanation quotes it. Listed in lower case; LETTERED_NOUN accepts each with a
+ * capital too ("Plan B" opens a sentence as often as not) and in the plural ("groups A and B").
  */
-const BARE_FRONT_BACK = `(?<![提延目之以事先從往向然隨稍])[前後](?=\\s*${NUMERAL})`;
+const LETTERED_NOUNS =
+  "vitamin|plan|hall|room|group|section|part|type|grade|building|gate|platform|exhibit|figure|table|appendix|level|class|team|sample|zone|lot|wing|block|unit|phase|stage|terminal|route|line|track|tier|panel|studio|lab|speaker|student|person|company|point|site|field|version|model|method|process|condition|trial|species|hepatitis|floor|door|bus|shelf|aisle|row|column|step|form|schedule|item";
+const LETTERED_NOUN = `(?:${LETTERED_NOUNS
+  .split("|")
+  .map((noun) => `[${noun[0]!.toUpperCase()}${noun[0]!}]${noun.slice(1)}`)
+  .join("|")})s?`;
+const NOT_AFTER_LETTERED_NOUN = `(?<!\\b${LETTERED_NOUN}\\s)`;
+/** What joins two bare letters: "A, C" · "B and D" · "A or B" · "A, and C". */
+const LETTER_JOIN = "\\s*(?:,|,?\\s*(?:and|or|&))\\s*";
+/** A letter after an article is a grade or a thing, never a label: "an A is not required", "a B or
+ * higher". */
+const NOT_AFTER_ARTICLE = "(?<!\\b[Aa]n?\\s)";
+/** The later letters of a list are the noun's or the article's too: in "Groups A and B were
+ * compared", "Rooms A, B and C" and "an A or B is not required", "B were", "B and C" and "B is" say
+ * nothing about an option. */
+const NOT_AFTER_LETTERED_LIST = `(?<!\\b(?:${LETTERED_NOUN}|[Aa]n?)\\s(?:[A-D]${LETTER_JOIN})+)`;
 /**
- * Relative-position words that can stand in for an ordinal, in two vocabularies. POSITION_WORD is
- * used where an option noun follows ("中間的選項", "最右邊的選項"). POSITION_WORD_ANCHORLESS serves
- * the counter arm, which has no option noun to anchor on, and so leaves out 中間/右邊/左邊: there they
- * would match spatial description inside a clause that really is about the answer
- * ("正確答案是女生說要在中間那個路口轉彎"), which the answer-context guard cannot exclude. Campus
- * directions and lab walkthroughs make such clauses common in this app's own content.
+ * A capital "A" after an answer word is a label unless it opens English the Explanation quotes:
+ * "the answer is A new station stop was added" is the article, "the answer is A because" is the
+ * label. So a lower-case word may follow it only when it is one no article stands before.
  */
-const POSITION_WORD =
-  `(?:最前面|最後面|最上面|最下面|最右邊|最左邊|最前|最後|最上|最下|最末|最初|最先|開頭|結尾|前面|後面|上面|下面|上方|下方|右邊|左邊|中間|${BARE_FRONT_BACK})`;
-const POSITION_WORD_ANCHORLESS =
-  `(?:最前面|最後面|最上面|最下面|最前|最後|最上|最下|最末|最初|最先|開頭|結尾|前面|後面|上面|下面|上方|下方|${BARE_FRONT_BACK})`;
-const BRACKET_OPEN = "[（(【\\[［「『]";
-const COPULA = "(?:是|為|係|即|＝|=|:|：)?";
+const NOT_AN_ARTICLE =
+  "(?!\\s+(?!(?:is|are|was|and|or|because|since|as|not|but|instead|which|if|when|though|for|here|than)\\b)[a-z])";
 /**
- * Left guards for `marker-then-noun`, one per marker type: a marker is a label only when nothing
- * immediately before it makes it part of another word. A Latin marker must not end a Latin word
- * (「提到 pizza 選項的敘述不符」, 「與 data 答案無關」). A numeral marker must not end a quantifier or
- * determiner (「任一選項皆可」, 「其中一選項提到停車場」, 「每一選項」, 「唯一答案」), which describes
- * the option set, the required form. Only a numeral can end a Chinese quantifier, so the Han guard
- * does not apply to Latin markers: 「其中B選項正確」 and 「第B選項正確」 are label references, and no
- * other arm would catch them.
+ * A label letter up to `last`. Only "A" is ever an article, so only "A" carries the guard: "Option B
+ * fits the notice" and "pick C instead" are labels whatever word follows.
  */
-const NOT_AFTER_LATIN = "(?<![A-Za-z])";
-const NOT_AFTER_QUANTIFIER = "(?<![任每唯哪另這那其中某各同單全第兩幾])";
-const LATIN_MARKER = "[ABCDEabcdeＡＢＣＤＥａｂｃｄｅ]";
-const NON_LATIN_MARKER = "[一二三四五1234５１２３４甲乙丙丁戊壹貳參肆]";
+const labelLetter = (last: "D" | "E"): string =>
+  `(?:A${NOT_IN_TOKEN}${NOT_AN_ARTICLE}|[B-${last}]${NOT_IN_TOKEN})`;
 
 /**
- * Two arms name an option by ordinal alone, with no option noun: `bare-ordinal` (第一個/第一項) and
- * `position-word-counter` (最後一個/最後一項). Those phrases are about an option only when their
- * clause is about the answer; otherwise they are ordinary description, and a Listening Explanation
- * cites the transcript, which enumerates things (第三個學生沒有發言, 第一個講者提到費用). So those two
- * arms match only in a clause that also holds an answer-context word. Clauses split on commas as
- * well as sentence terminators, so 「教授先講第一個主題,再回到第二個」 cannot borrow context from a
- * neighbouring clause.
+ * Several arms name an option by ordinal or bare letter alone, with no option noun: `ordinal-loose`
+ * ("the first one"), `letter-verdict` ("A is wrong"), `letter-colon` ("A: not mentioned") and
+ * `letter-pair` ("B and D"). Those phrases are about an option only when their sentence is about the
+ * answer; otherwise they are ordinary description, and a Listening Explanation cites the
+ * transcript, which enumerates things ("the first one leaves at nine", "groups A and B"). So those
+ * arms match only in a sentence that also holds an answer-context word. "key" counts only as the
+ * noun closing its phrase ("A is the key"): before another word it is the adjective of "the key
+ * detail" and "the key phrase", which an Explanation uses about the Stimulus all the time.
  *
- * The trade is deliberate. A false positive cannot be removed by a rewrite, so its Item re-flags
- * every round, pays for a rewrite each time and publishes with a note it did not earn; a missed
- * ordinal costs one Explanation that may name the wrong slot. The prompt and both generation guides
- * forbid the whole class regardless of what this regex catches.
+ * The trade is deliberate. A false positive cannot always be removed by a rewrite, so its Item may
+ * re-flag every round, pay for a rewrite each time and publish with a note it did not earn; a
+ * missed ordinal costs one Explanation that may name the wrong slot. The prompt and both generation
+ * guides forbid the whole class regardless of what this regex catches.
  */
 const ANSWER_CONTEXT_RE =
-  /正確|正解|正答|答案|解答|才是|才對|為對|對的|錯誤|不對|不符|干擾|無關|矛盾|未提及|沒提到|應選|應為|選錯|是解/u;
-const CLAUSE_BOUNDARY_RE = /[。！？!?；;，,、\n]/u;
-
-/**
- * A bare option letter, the way the client labels options (A–D by position): half- or full-width,
- * either case. Lower case is included because the banked option ids are lower case and a model may
- * mirror them ("b 錯誤").
- */
-const OPTION_LETTER = "[A-DＡ-Ｄa-dａ-ｄ]";
-const LETTER_BRACKET_OPEN = "[（(【\\[［「『]";
-const LETTER_BRACKET_CLOSE = "[）)】\\]］」』]";
-/** The brackets only an option label sits in. Quote marks are left out: 「B」 can be a sign or a
- * gate the Stimulus names, and is a label only with a verdict after it. */
-const LETTER_PAREN_OPEN = "[（(【\\[［]";
-const LETTER_PAREN_CLOSE = "[）)】\\]］]";
-/**
- * One option letter standing alone: bracketed, or bare with no Latin letter, digit, hyphen or
- * underscore after it, so "B2", "C1", "A student" and an id such as "q-A1" are not labels.
- */
-const LETTER_LABEL =
-  `(?:${LETTER_BRACKET_OPEN}\\s*${OPTION_LETTER}\\s*${LETTER_BRACKET_CLOSE}|${OPTION_LETTER}(?![A-Za-z0-9_\\-]))`;
-/** Where a clause starts: the start of the Explanation, or right after clause punctuation. */
-const CLAUSE_START = "(?:^|[。！？!?；;，,、：:\\n])\\s*";
-/**
- * The verdicts an Explanation pronounces on an option, which make the letter in front of them its
- * subject: 「B 錯誤」, 「C 才是正確答案」, 「A 為正解」, 「（D）與原文矛盾」, 「B 未提及」, 「b、c、d 皆與原文矛盾」.
- */
-const LETTER_JUDGEMENT =
-  "(?:(?:也|則|就|並|皆|均|都|即|亦|故)\\s*)?(?:(?:是|為|屬|乃)\\s*)?" +
-  "(?:正確|正解|正答|答案|錯誤|錯的|對的|干擾|誤|不正確|不對|有誤|錯(?![過開落])|才是|才對" +
-  "|未(?![來必婚滿])|沒提到|沒有提到|並非|非(?!常)|不符|無關|無根據|缺乏|矛盾|相反|答非所問|離題|原文未|文中未" +
-  "|與[^。！？!?；;，,\\n]*?(?:矛盾|不符|無關|相反|不同|不一致))";
-/**
- * A colon or comma closing a letter label, 「A：文中未提及」, 「B，因為…」. Never followed by Latin text,
- * so an English line the Explanation quotes ("A: The library opens at nine", "A, B and C") is not
- * a label.
- */
-const LETTER_SEPARATOR = "\\s*[：:，,](?!\\s*[A-Za-zＡ-Ｚａ-ｚ])";
+  /\b(?:correct|incorrect|wrong|answers?|key(?!\s+[A-Za-z])|keyed|distractors?|contradict\w*|unsupported|irrelevant|not\s+(?:mentioned|stated|supported|said)|never\s+(?:mentioned|stated|said)|(?:is|are)\s+(?:right|true|false))\b/iu;
+/** Sentences, not comma clauses: "the first one, about parking, is wrong" is one statement. */
+const CLAUSE_BOUNDARY_RE = /[.!?;\n]/u;
 
 export type PositionReferencePattern = {
   readonly name: string;
   readonly re: RegExp;
-  /** When true the match only counts if its own clause is about the answer — see ANSWER_CONTEXT_RE. */
+  /** When true the match only counts if its own sentence is about the answer — see ANSWER_CONTEXT_RE. */
   readonly needsAnswerContext?: boolean;
 };
 
 /** Each pattern is named so a test failure says WHICH family fired, and so the battery in
  * optionQuality.test.ts can report coverage family by family rather than as one boolean. */
 export const POSITION_REFERENCE_PATTERNS: readonly PositionReferencePattern[] = [
-  // 選項一 · 選項 B · 選項（一） · 選項【二】 · 選項１ · 選項Ｂ · 選項甲 · 選項壹 · 答案為(B) · 正解為 A ·
-  // 正確答案是 a.
-  // A Latin marker counts only when no Latin letter follows it, so English right after the noun is
-  // not read as a label: 「選項 describes a different event」, or an Explanation quoting an option —
-  // 「答案是「A new station stop was added」」. A Han marker counts only when NUMERAL_WORD_TAIL does
-  // not follow it.
+  // option A · Option (B) · choice C · options A and C · the answer is B · Answer: C.
+  // Upper-case letters only: "the answer a new station stop…" would otherwise read "answer a" as a
+  // label, and an article is far more likely than a lower-case option label here. The noun is
+  // case-insensitive by hand rather than with the `i` flag, because `i` would also make the marker
+  // class match a-e.
+  // The first arm is "option" or "choice" with the letter right behind it, where a capital "A"
+  // cannot be an article ("Option A says the meeting moved"). The second is every noun, "is", "are"
+  // or a colon allowed in between, which is where a quoted sentence can open with one.
   {
-    name: "noun-then-marker",
+    name: "noun-then-letter",
     re: new RegExp(
-      `${OPTION_NOUN}\\s*${COPULA}\\s*${BRACKET_OPEN}?\\s*(?:[一二三四五甲乙丙丁戊壹貳參肆](?!${NUMERAL_WORD_TAIL})|[ABCDEabcdeＡＢＣＤＥａｂｃｄｅ](?!\\s*[A-Za-z])|[1234５１２３４])`,
+      `\\b(?:[Oo]ptions?|[Cc]hoices?)\\s*[(\\[]?\\s*[A-E]${NOT_IN_TOKEN}` +
+        `|\\b(?:[Oo]ptions?|[Cc]hoices?|[Aa]nswers?)\\s*(?:(?:is|are)\\s*|:\\s*)?[(\\[]?\\s*${labelLetter("E")}`,
       "u",
     ),
   },
-  // B選項 · A選項 · Ａ選項 · 甲選項 · １選項 — the marker before the noun, the most common
-  // alternative in 繁中 test-prep prose. "四個選項" / "兩個選項" do not match: a counter (個) sits
-  // between the numeral and the noun.
+  // option 2 · choice 3 · options 1 and 4. "answer" is left out: "the email answers 3 questions".
+  { name: "noun-then-number", re: /\b(?:[Oo]ptions?|[Cc]hoices?)\s*(?:(?:is|are)\s*|:\s*)?[(\[]?\s*[1-5](?![A-Za-z0-9])/u },
+  // the first option · the last option · the first two options · the above option
   {
-    name: "marker-then-noun",
-    re: new RegExp(
-      `(?:${NOT_AFTER_LATIN}${LATIN_MARKER}|${NOT_AFTER_QUANTIFIER}${NON_LATIN_MARKER})\\s*${OPTION_NOUN}`,
-      "u",
-    ),
+    name: "ordinal-then-option",
+    re: new RegExp(`\\b(?:${ORDINAL}|above|below)${COUNT}\\s+options?\\b`, "iu"),
   },
-  // B項 · A項與C項均為干擾 — 項 alone is not an OPTION_NOUN (第一項 is bare-ordinal's job), so this arm
-  // takes Latin labels only, which are never anything but labels here. The right guard keeps out
-  // 項目 / 項鍊 / 項研究 ("教授提到 A 項目的預算", "他買了 a 項鍊當禮物").
-  { name: "marker-then-item", re: /(?<![A-Za-z])[A-Ea-eＡＢＣＤＥａｂｃｄｅ]\s*項(?![目鍊鏈練圈研工任作])/u },
-  // 第一個選項 · 第二選項 · 第一句選項 · 排在第一的選項 · 第二個答案
-  { name: "ordinal-then-noun", re: new RegExp(`第\\s*${NUMERAL}\\s*[個項題條句欄則]?\\s*[的那]?\\s*${OPTION_NOUN}`, "u") },
-  // 第一個 · 第一項 · 第一則 — an ordinal standing alone FOR an option, with no 選項 noun anywhere.
+  // the first one · the second choice · the last answer — the same ordinal with a noun that is not
+  // only an option's ("her first choice was the library", "the last item on the agenda").
   {
-    name: "bare-ordinal",
-    re: new RegExp(`第\\s*${NUMERAL}\\s*[個項則條](?!\\s*${NON_OPTION_NOUN})`, "u"),
+    name: "ordinal-loose",
+    re: new RegExp(`\\b${ORDINAL}${COUNT}\\s+(?:ones?|choices?|answers?)\\b`, "iu"),
     needsAnswerContext: true,
   },
-  // 一號選項 · 二號答案
-  { name: "numbered-noun", re: new RegExp(`${NUMERAL}\\s*號\\s*${OPTION_NOUN}`, "u") },
-  // 最後一個選項 · 最前面的選項 · 前兩個選項 · 上面那個選項 · 中間的選項
+  // the option listed last · the choice at the top · the option above.
+  // A bare ordinal after the noun needs its participle, because without one it is an adverb about
+  // the Stimulus: "try the online option first", "she made that choice last semester". For the
+  // same reason "at the end" and "at the start" do not count before "of" anything but the list:
+  // "he makes his choice at the end of the week".
   {
-    name: "position-word-noun",
-    re: new RegExp(`${POSITION_WORD}\\s*${NUMERAL}?\\s*[個項面]?\\s*[的那]?\\s*(?:個\\s*)?${OPTION_NOUN}`, "u"),
+    name: "option-then-position",
+    re: /\b(?:option|choice)s?\s+(?:(?:that\s+)?(?:(?:is|are|was)\s+)?(?:listed|shown|given|presented|placed|appearing|appears|comes)\s+(?:first|second|third|fourth|last|at\s+the\s+(?:top|bottom|end|start)|above|below)|at\s+the\s+(?:top|bottom)|at\s+the\s+(?:end|start)(?!\s+of\s+(?!the\s+list\b))|above|below)\b/iu,
   },
-  // 最後一項 · 最後一個 · 最上面那個 — the same relative position with no 選項 noun.
+  // (B) · [c] · (a) — a letter in parentheses or square brackets is a label wherever it stands.
+  { name: "parenthesized-letter", re: /[(\[]\s*[A-Da-d]\s*[)\]]/u },
+  // A is wrong · B contradicts the notice · C was never mentioned — the bare letter as the subject
+  // of a verdict.
   {
-    name: "position-word-counter",
-    re: new RegExp(`${POSITION_WORD_ANCHORLESS}\\s*${NUMERAL}?\\s*[的那]?\\s*[個項](?!\\s*${NON_OPTION_NOUN})`, "u"),
+    name: "letter-verdict",
+    re: new RegExp(
+      `${NOT_AFTER_LETTERED_NOUN}${NOT_AFTER_ARTICLE}${NOT_AFTER_LETTERED_LIST}${NOT_AFTER_TOKEN}[A-D]\\s+(?:is|are|was|were|isn't|aren't|wasn't|cannot|can't|contradicts?|misstates?|misreads?|reverses?|confuses?|distorts?|overstates?|ignores?|refers|mentions?|describes?|states?|says|fails?)\\b`,
+      "u",
+    ),
     needsAnswerContext: true,
   },
-  // 首選 · 末項 · 首項
-  { name: "head-tail", re: /(?:首|末)\s*(?:選項|選|項|個|答案)/u },
-  // An Explanation may quote an option's own English words (the required form allows it), so the
-  // English ordinal and label forms are covered too.
-  {
-    name: "english-ordinal",
-    re: /\b(?:the\s+)?(?:first|second|third|fourth|fifth|last|final|top|topmost|bottom|bottommost|former|latter|preceding|above|below|1st|2nd|3rd|4th|5th)\s+(?:one|option|choice|answer|item)\b/iu,
-  },
-  // Upper-case letters and digits only: 「the answer a new station stop…」 would otherwise read
-  // "answer a" as a label, and an article is far more likely than a lower-case option label here.
-  // The noun is case-insensitive by hand rather than with the `i` flag, because `i` would also make
-  // the marker class match a-e. `Answer: B` needs the colon arm.
-  { name: "english-label", re: /\b[OoCcAaIi](?:ption|hoice|nswer|tem)\s*(?:is\s*|[:：]\s*)?[（([]?\s*[A-E1-5](?![A-Za-z0-9])/u },
-  // The bare letter, with no option noun anywhere: 「(B) 正確」 · 「C 才是正確答案」 · 「A：文中未提及」 ·
-  // 「B 錯誤」 · 「A 為正解」 · 「（D）與原文矛盾」, at the start of the Explanation or of any clause.
-  // A letter is a label here only where nothing but clause punctuation stands before it and a
-  // colon, a comma or a verdict follows it.
-  //
-  // The guards keep English the Explanation quotes out: a letter after a Latin word ("Plan B，",
-  // "vitamin C 才是重點", "Hall B"), inside a token ("B2", "C1", "q-A"), or opening an English line
-  // ("A student asked…", "「A new stop…」") is never a label. The trade runs the other way from the
-  // two answer-context arms above. A false positive here costs one Explanation rewrite, or leaves one
-  // Item's options unshuffled when the rewrite does not take; a false negative publishes an
-  // Explanation that names a different option than the key, because the finishing shuffle moves the
-  // option the letter named. So these arms take a letter followed by a verdict wherever a Chinese
-  // clause puts it, and accept the rare non-option letter they catch.
-  {
-    name: "letter-at-clause-start",
-    re: new RegExp(`${CLAUSE_START}${LETTER_LABEL}(?:${LETTER_SEPARATOR}|\\s*${LETTER_JUDGEMENT})`, "u"),
-  },
-  // The same letter-led verdict mid-clause, after a Chinese word: 「因此 B 正確」 · 「其中（C）未提及」.
-  {
-    name: "letter-after-han",
-    re: new RegExp(`(?<=\\p{Script=Han})\\s*${LETTER_LABEL}\\s*${LETTER_JUDGEMENT}`, "u"),
-  },
-  // A letter in brackets or quote marks before a verdict is a label wherever it stands, unless a
-  // Latin word precedes it: 「所以 (b)：」 · 「「D」與原文矛盾」.
-  {
-    name: "bracketed-letter",
-    re: new RegExp(
-      `(?<![A-Za-z0-9]\\s*)${LETTER_BRACKET_OPEN}\\s*${OPTION_LETTER}\\s*${LETTER_BRACKET_CLOSE}(?:${LETTER_SEPARATOR}|\\s*${LETTER_JUDGEMENT})`,
-      "u",
-    ),
-  },
-  // A letter in parentheses or square brackets needs no verdict: 「(b)僅為支持性解釋」 · 「(b)(c)(d)皆無
-  // 根據」 · 「電話自動併入請願(c)」. Only English text after it, or a Latin word before it, makes it
-  // something else ("Exhibit (A)", "(A) is the first step").
-  {
-    name: "parenthesized-letter",
-    re: new RegExp(
-      `(?<![A-Za-z0-9]\\s*)${LETTER_PAREN_OPEN}\\s*${OPTION_LETTER}\\s*${LETTER_PAREN_CLOSE}(?!\\s*[A-Za-z0-9])`,
-      "u",
-    ),
-  },
-  // A letter as what to choose: 「故選(a)」 · 「應選 B」.
-  { name: "choose-letter", re: new RegExp(`選\\s*${LETTER_LABEL}`, "u") },
-  // Two letters joined in one verdict: 「A 與 C 均為干擾」 · 「A、C 皆錯」 · 「B 和 D 都不對」. The verdict is
-  // required in the same clause, so 「A、B 兩組受試者」 describing an experiment's groups is not a label.
+  // A: not mentioned in the talk — a letter and a colon opening a sentence.
+  { name: "letter-colon", re: /(?:^|[.!?;\n])\s*[A-D]\s*:\s/u, needsAnswerContext: true },
+  // B and D are incorrect · A, C · A or B — two letters joined. The answer-context requirement
+  // keeps out "groups A and B" describing an experiment.
   {
     name: "letter-pair",
     re: new RegExp(
-      `(?<![A-Za-z0-9_\\-]\\s*)${OPTION_LETTER}\\s*(?:和|與|及|跟|或|、|，|,)\\s*${OPTION_LETTER}(?![A-Za-z0-9_\\-])[^。！？!?；;，,\\n]*?${LETTER_JUDGEMENT}`,
+      `${NOT_AFTER_LETTERED_NOUN}${NOT_AFTER_ARTICLE}${NOT_AFTER_LETTERED_LIST}${NOT_AFTER_TOKEN}[A-D]${LETTER_JOIN}[A-D]${NOT_IN_TOKEN}`,
+      "u",
+    ),
+    needsAnswerContext: true,
+  },
+  // choose C · pick (b) · selecting A
+  {
+    name: "choose-letter",
+    re: new RegExp(
+      `\\b(?:[Cc]hoos(?:e|es|ing)|[Cc]hose|[Pp]ick(?:s|ed|ing)?|[Ss]elect(?:s|ed|ing)?)\\s+${labelLetter("D")}`,
       "u",
     ),
   },
@@ -271,9 +192,9 @@ export function matchingPositionReferencePatterns(text: string): string[] {
 
 /**
  * True when `text` points at an option by where it sits or what it is labelled rather than by what
- * it says. A bare 選項 with no marker ("其餘選項", "四個選項都", "提到約在畫廊的選項") does not match:
- * it describes the option set or an option's content, stays true under any order, and is the form
- * the prompt asks for.
+ * it says. A bare "option" with no marker ("the other options", "all four options", "the option
+ * about meeting at the gallery") does not match: it describes the option set or an option's
+ * content, stays true under any order, and is the form the prompt asks for.
  *
  * A phrasing outside the families above is not caught, which is why the prompt specifies the
  * required form positively instead of relying on this detector alone.
@@ -290,53 +211,48 @@ export function referencesOptionByPosition(text: string): boolean {
 /** The positive specification: the ONE permitted way to point at an option. Stated first, and as a
  * minimal edit of what the model already writes, so "comply" is a deletion rather than a redesign. */
 export const POSITION_REFERENCE_REQUIRED_FORM =
-  "點到某個選項時，只能用「它說了什麼」來指認它 — 例如「提到停車場的選項」「說要改約週五的那個」，或直接引用該選項自己的英文原文。這是唯一允許的寫法。你原本的解析通常已經寫出了每個選項的內容，只是在前面多掛了一個位置標籤；把標籤刪掉、保留內容描述就對了。";
+  "Point at an option only by what it says — for example \"the option about the parking lot\" or \"the one that says to move the meeting to Friday\" — or quote the option's own words. This is the only permitted form. Your draft usually already says what each option contains and merely hangs a position label in front of it; delete the label and keep the description.";
 
 /** The forbidden class, named by example so there is no unnamed neighbour to drift into. Every
  * string here is asserted to be caught by `referencesOptionByPosition` (optionQuality.test.ts). */
 export const POSITION_REFERENCE_FORBIDDEN_EXAMPLES: readonly string[] = [
-  "選項一",
-  "選項A",
-  "選項１",
-  "選項（二）",
-  "選項甲",
-  "B選項",
-  "第一個選項",
-  "第二選項",
-  "第一個",
-  "第一項",
-  "最後一個選項",
-  "最前面的選項",
-  "前兩個選項",
-  "上面那個選項",
-  "一號選項",
-  "首選",
-  "末項",
-  "答案為(B)",
-  "正解為 A",
+  "option A",
+  "Option (B)",
+  "choice C",
+  "option 2",
+  "options A and C",
   "the first option",
-  "option B",
-  "(B) 正確",
-  "C 才是正解",
-  "A：未提及",
+  "the last option",
+  "the first two options",
+  "the second choice is wrong",
+  "the first one is correct",
+  "the option listed last",
+  "the choice at the top",
+  "the answer is B",
+  "Answer: C",
+  "(B) is correct",
+  "A is wrong",
+  "B and D are incorrect",
+  "A: not mentioned",
+  "choose C",
 ];
 
 /** Strings in the REQUIRED form — permutation-invariant, and asserted NOT to be caught. Shipped in
  * the prompts as the "write it like this instead" half. */
 export const POSITION_REFERENCE_REQUIRED_EXAMPLES: readonly string[] = [
-  "提到停車場的選項",
-  "說要改約週五的那個選項",
-  "其餘選項均無根據",
-  "四個選項都與原文無關",
+  "the option about the parking lot",
+  "the one that says to move the meeting to Friday",
+  "the other options have no support in the text",
+  "none of the four options is mentioned in the notice",
 ];
 
 /** The whole instruction block, assembled once so both generators send the identical wording. */
 export function positionReferenceInstruction(): string {
   return [
-    "選項的排列順序會在發佈前被伺服器重新洗牌，所以任何指涉「位置」或「標籤」的說法都會變成錯的。",
+    "The server reshuffles each question's options before the Set is published, so anything that names an option's position or label will be wrong by the time a learner reads it.",
     POSITION_REFERENCE_REQUIRED_FORM,
-    `禁止使用下列任何一種寫法（含同類變體）：${POSITION_REFERENCE_FORBIDDEN_EXAMPLES.join("、")}。`,
-    `應該寫成這樣：${POSITION_REFERENCE_REQUIRED_EXAMPLES.join("、")}。`,
+    `Never write any of these, or a variant of one: ${POSITION_REFERENCE_FORBIDDEN_EXAMPLES.map((example) => `"${example}"`).join(", ")}.`,
+    `Write it like this instead: ${POSITION_REFERENCE_REQUIRED_EXAMPLES.map((example) => `"${example}"`).join(", ")}.`,
   ].join(" ");
 }
 

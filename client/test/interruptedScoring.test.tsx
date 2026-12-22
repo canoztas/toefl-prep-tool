@@ -139,7 +139,7 @@ describe("Attempt review — a scoring job interrupted by a server shutdown", ()
         dimensions: [{ name: "Accuracy", note: "Mostly accurate." }],
         deductions: [],
         reconciliationNote: "Judges agreed.",
-        feedbackZh: "整體重複得很好。",
+        feedback: "Repeated well overall.",
         selfArbitrated: true,
       },
     });
@@ -160,7 +160,7 @@ describe("Attempt review — a scoring job interrupted by a server shutdown", ()
     await waitFor(() => expect(vi.mocked(getAttempt)).toHaveBeenCalledTimes(2));
     const card = screen.getByTestId("item-lr-3");
     expect(await within(card).findByRole("alert")).toHaveTextContent("Scoring was interrupted");
-    expect(within(card).getByText("整體重複得很好。")).toBeInTheDocument();
+    expect(within(card).getByText("Repeated well overall.")).toBeInTheDocument();
     expect(within(card).getByText("Scored")).toBeInTheDocument();
   });
 });

@@ -22,7 +22,7 @@ const result: SpeakingScoreResult = {
       dimensions: [{ name: "Accuracy", note: "Every word is there." }],
       deductions: [],
       reconciliationNote: "Both Judges gave 4.",
-      feedbackZh: "整體重複得很好。",
+      feedback: "Repeated well overall.",
     })),
   },
 } as unknown as SpeakingScoreResult;

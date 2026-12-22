@@ -19,12 +19,12 @@ function emailReport(finalScore: number): ScoreReport {
     taskType: "email",
     items: [{
       itemId: emailId, ownScore: finalScore, finalScore, maxScore: 5, dimensions: [{ name: "mechanics", note: "as scored" }],
-      deductions: [], reconciliationNote: "judges agreed", feedbackZh: "已評分。",
+      deductions: [], reconciliationNote: "judges agreed", feedback: "Scored.",
     }],
   };
 }
 
-function judgeReport(judge: "gemini" | "openai", score: number): JudgeReport {
+function judgeReport(judge: "gemini" | "openai" | "claude" | "agy", score: number): JudgeReport {
   return { judge, taskType: "email", items: [{ itemId: emailId, score, dimensions: [{ name: "mechanics", score, evidence: "as scored" }], deductions: [] }] };
 }
 
@@ -43,7 +43,7 @@ function completedSimulation() {
 }
 
 function scoringDeps(repo: ReturnType<typeof openSqliteStores>, aggregate: () => Promise<{ report: ScoreReport; provider: "claude" | "codex" }>, judgeScore: number) {
-  const judgeEssay = vi.fn(async (judge: "gemini" | "openai") => ({
+  const judgeEssay = vi.fn(async (judge: "gemini" | "openai" | "claude" | "agy") => ({
     report: judgeReport(judge, judgeScore),
     provider: judge === "gemini" ? ("gemini-http" as const) : ("codex" as const),
   }));

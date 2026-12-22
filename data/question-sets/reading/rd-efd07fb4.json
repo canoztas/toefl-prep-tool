@@ -102,70 +102,70 @@
             "prefix": "we",
             "completion": "ek",
             "blankLength": 2,
-            "explanationZh": "此處需與「Each ___」搭配表示重複發生的時間單位，Each week（每週）符合後文「a helper visited an elder」所描述的例行性、定期拜訪動作，故答案為 week。"
+            "explanation": "\"week\" goes with \"Each\" to name a repeating unit of time, \"Each week\". It fits the routine visits described by \"a helper visited an elder\"."
           },
           {
             "id": "ctw-r1-g2",
             "prefix": "hel",
             "completion": "per",
             "blankLength": 3,
-            "explanationZh": "此字為句子主詞，指前一句提到「preserved local memory by hand」的志工，helper（協助者）呼應下文其造訪長者、抄錄故事的角色，故答案為 helper。"
+            "explanation": "\"helper\" is the subject, referring to the volunteer in the previous sentence who \"preserved local memory by hand\". It fits the role of visiting elders and writing down stories."
           },
           {
             "id": "ctw-r1-g3",
             "prefix": "a",
             "completion": "n",
             "blankLength": 1,
-            "explanationZh": "此處為不定冠詞，修飾其後以母音音起始的名詞 elder，依英文文法規則母音開頭名詞前須用 an 而非 a，故答案為 an。"
+            "explanation": "\"an\" is the indefinite article needed before \"elder\", which starts with a vowel sound. \"a\" would be incorrect there."
           },
           {
             "id": "ctw-r1-g4",
             "prefix": "a",
             "completion": "nd",
             "blankLength": 2,
-            "explanationZh": "此處連接 helper 的兩個並列動作「visited an elder」與「copied down spoken stories」，需要對等連接詞 and 表示動作先後接續，故答案為 and。"
+            "explanation": "\"and\" is the coordinating conjunction linking the helper's two actions, \"visited an elder\" and \"copied down spoken stories\"."
           },
           {
             "id": "ctw-r1-g5",
             "prefix": "do",
             "completion": "wn",
             "blankLength": 2,
-            "explanationZh": "copied 後接 down 構成片語動詞 copy down，意為「逐字記下」，恰好描述 helper 將長者口述內容原原本本寫下的動作，故答案為 down。"
+            "explanation": "\"down\" completes the phrasal verb \"copy down\", meaning write out word for word, which describes the helper writing what the elder said exactly."
           },
           {
             "id": "ctw-r1-g6",
             "prefix": "sto",
             "completion": "ries",
             "blankLength": 4,
-            "explanationZh": "此字為 copied down 的受詞，指長者所講述、被抄寫下來的內容，spoken stories（口述的故事）與後文「exactly as they were told」的 they 相呼應，故答案為 stories。"
+            "explanation": "\"stories\" is the object of \"copied down\". \"Spoken stories\" are what the elder told, and \"they\" in \"exactly as they were told\" refers back to them."
           },
           {
             "id": "ctw-r1-g7",
             "prefix": "a",
             "completion": "s",
             "blankLength": 1,
-            "explanationZh": "此處引導方式子句，as they were told 表示「依照被講述的樣子」，as 在此作連接詞表示比較／方式，與 exactly 搭配強調完全依原樣抄錄，故答案為 as。"
+            "explanation": "\"as\" introduces the manner clause \"as they were told\", meaning in the way they were told. With \"exactly\" it stresses copying them unchanged."
           },
           {
             "id": "ctw-r1-g8",
             "prefix": "we",
             "completion": "re",
             "blankLength": 2,
-            "explanationZh": "此處為被動語態動詞，主詞 they 指前述複數的 stories，需 be 動詞過去式 were 搭配過去分詞 told，構成「被講述」的被動結構，故答案為 were。"
+            "explanation": "\"were\" is the past form of \"be\" needed with \"told\" to make the passive \"were told\". The subject \"they\" is the plural \"stories\"."
           },
           {
             "id": "ctw-r1-g9",
             "prefix": "fil",
             "completion": "ling",
             "blankLength": 4,
-            "explanationZh": "此字為現在分詞，引導分詞片語補充說明抄錄故事的結果——filling many pages（填滿許多頁），與主要子句動作同時發生，故答案為 filling。"
+            "explanation": "\"filling\" is a present participle starting a phrase that adds the result of the copying, \"filling many pages\", happening along with the main action."
           },
           {
             "id": "ctw-r1-g10",
             "prefix": "pa",
             "completion": "ges",
             "blankLength": 3,
-            "explanationZh": "此字為 filling 的受詞，指筆記本中被寫滿的頁面，pages（頁）與後文「in a plain notebook」的筆記本語意一致，故答案為 pages。"
+            "explanation": "\"pages\" is the object of \"filling\", the pages of the notebook. It fits \"in a plain notebook\" later."
           }
         ],
         "sourceParagraph": "Long before tape recorders reached small towns, community volunteers preserved local memory by hand. Each week a helper visited an elder and copied down spoken stories exactly as they were told, filling many pages in a plain notebook. They became the core of a growing heritage archive meant to outlast anyone who remembered the events firsthand. To keep entries reliable, organizers compared disputed dates and names against old family notes kept in attics and drawers. Errors were rare, but when a detail conflicted, the older document usually settled the question, and the record was corrected before binding."
@@ -266,70 +266,70 @@
             "prefix": "ye",
             "completion": "ars",
             "blankLength": 3,
-            "explanationZh": "此處與後方過去完成式「had followed」搭配，「For years」表示「多年以來」，說明作者長期沿同一路線行走，故答案為 years。"
+            "explanation": "\"years\" goes with \"For\" to mean many years, and fits the past perfect \"had followed\": the writer walked the same route for a long time."
           },
           {
             "id": "ctw-r2-g2",
             "prefix": "h",
             "completion": "ad",
             "blankLength": 2,
-            "explanationZh": "主詞 I 後接過去完成式，需要助動詞 had 與過去分詞 followed 連用，表示在河水淹沒步道之前「早已」走同一條路，故答案為 had。"
+            "explanation": "\"had\" combines with \"followed\" to form the past perfect, showing the writer had already used the same route before the river flooded the path."
           },
           {
             "id": "ctw-r2-g3",
             "prefix": "t",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "followed 後接名詞片語「same course」，course 為特定、已知的那條路線，需用定冠詞 the 修飾 same course，故答案為 the。"
+            "explanation": "\"the\" is needed because \"same course\" refers to a specific, known route, so \"the same course\"."
           },
           {
             "id": "ctw-r2-g4",
             "prefix": "cou",
             "completion": "rse",
             "blankLength": 3,
-            "explanationZh": "「the same ___ along the river」描述作者沿河長年行走的路徑，course 意指「路線」，與後句提到改走鄰近街道的對比呼應，故答案為 course。"
+            "explanation": "\"course\" means route. \"The same course along the river\" is the path the writer walked for years, contrasted with the later switch to nearby streets."
           },
           {
             "id": "ctw-r2-g5",
             "prefix": "t",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "along 之後接特定、上下文中唯一的那條河，須用定冠詞 the 修飾 river，故答案為 the。"
+            "explanation": "\"the\" is needed before \"river\" because it is the one specific river in the context."
           },
           {
             "id": "ctw-r2-g6",
             "prefix": "b",
             "completion": "ut",
             "blankLength": 2,
-            "explanationZh": "前句敘述作者長年沿河邊路線行走，後句轉折說明橋邊低地會淹水數日，語意上下句形成對比，需用轉折連接詞 but，故答案為 but。"
+            "explanation": "\"but\" is the contrast conjunction: the writer walked the river route for years, but the low ground near the bridge floods for days."
           },
           {
             "id": "ctw-r2-g7",
             "prefix": "l",
             "completion": "ow",
             "blankLength": 2,
-            "explanationZh": "「the ___ ground near the bridge」描述橋邊地勢較低、容易積水的地區，形容詞 low 用來修飾 ground，說明其地勢低窪，故答案為 low。"
+            "explanation": "\"low\" is the adjective modifying \"ground\", describing the low-lying, flood-prone area near the bridge."
           },
           {
             "id": "ctw-r2-g8",
             "prefix": "ne",
             "completion": "ar",
             "blankLength": 2,
-            "explanationZh": "「ground ___ the bridge」表示低地的位置在橋樑「附近」，需用介係詞 near 表示地點鄰近關係，故答案為 near。"
+            "explanation": "\"near\" is the preposition showing that the low ground is close to the bridge."
           },
           {
             "id": "ctw-r2-g9",
             "prefix": "bri",
             "completion": "dge",
             "blankLength": 3,
-            "explanationZh": "near the ___ 指出低地緊鄰的地標，文中前後皆提及橋為淹水路段的位置參照，故答案為 bridge。"
+            "explanation": "\"bridge\" is the landmark after \"near the\". The text uses the bridge as the reference point for the flooded stretch."
           },
           {
             "id": "ctw-r2-g10",
             "prefix": "flo",
             "completion": "oded",
             "blankLength": 4,
-            "explanationZh": "「stayed ___ for days」描述該低地持續多日處於淹水狀態，需用過去分詞 flooded 作為主詞補語，呼應首句 underwater 的語意，故答案為 flooded。"
+            "explanation": "\"flooded\" is a past participle used as a complement (\"stayed flooded\"), describing the low ground remaining under water for days, echoing \"underwater\" in the first sentence."
           }
         ],
         "sourceParagraph": "Heavy rain last week left my usual morning walking path completely underwater. For years I had followed the same course along the river, but the low ground near the bridge stayed flooded for days. So I started testing nearby streets that climbed slightly higher toward the old market. The first mornings felt awkward, since the turns did not match what my feet expected. Gradually the new route became familiar, and I noticed quiet corners and a small garden I had never seen before. By the end of the week, the difference no longer seemed strange."
@@ -361,7 +361,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告明確指出改到Baxter Hall 220室，Hall B 104室是原本的舊教室，服務台只是詢問處，並非新教室位置。"
+            "explanation": "The notice clearly says the lecture moved to Baxter Hall, Room 220. Hall B, Room 104 is the old room, and the front desk is only for questions."
           },
           {
             "id": "dl-r1-q2",
@@ -382,7 +382,7 @@
             ],
             "correctOptionId": "a",
             "skill": "purpose",
-            "explanationZh": "公告寫明新教室提供『larger seating』，顯示搬遷是為了容納更多聽眾；時間並未改變，服務台也僅是詢問處。"
+            "explanation": "The notice says the new room has \"larger seating\", showing the move is to hold more people. The time did not change, and the front desk is only an information point."
           }
         ]
       },
@@ -411,7 +411,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "廣告寫『share a ride with two or more coworkers』，代表至少需兩位同事同乘，並非一位或五位。"
+            "explanation": "The ad says \"share a ride with two or more coworkers\", so at least two other coworkers are needed, not one or five."
           },
           {
             "id": "dl-r2-q2",
@@ -432,7 +432,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "廣告指出報名地點為『office manager, front lobby』，並非維修主管的工作室或人資信箱。"
+            "explanation": "The ad says to sign up with the \"office manager, front lobby\", not at the maintenance supervisor's workshop or by emailing human resources."
           },
           {
             "id": "dl-r2-q3",
@@ -453,7 +453,7 @@
             ],
             "correctOptionId": "c",
             "skill": "main_idea",
-            "explanationZh": "全文主旨在鼓勵員工共乘以換取停車費折扣，並未提及興建新車庫或調漲費用。"
+            "explanation": "The whole ad encourages employees to carpool for a parking discount. It does not mention building a new garage or raising fees."
           }
         ]
       },
@@ -482,7 +482,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "頁面寫明『Electronics are not accepted』，紙張、玻璃、紙板則列為本月可回收項目。"
+            "explanation": "The page says \"Electronics are not accepted\". Paper, glass and cardboard are listed as recyclable this month."
           },
           {
             "id": "dl-r3-q2",
@@ -503,7 +503,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "頁面寫『Closed Sunday and Monday』，週二至週六為開放時間，故此為正確答案。"
+            "explanation": "The page says \"Closed Sunday and Monday\", and Tuesday to Saturday are open hours, so this is the correct answer."
           },
           {
             "id": "dl-r3-q3",
@@ -524,7 +524,7 @@
             ],
             "correctOptionId": "c",
             "skill": "purpose",
-            "explanationZh": "頁面說明專線用於『special pickup for large items』，並非詢問開放時間或可回收的材料種類。"
+            "explanation": "The page says the hotline is for \"special pickup for large items\", not for asking about opening hours or accepted materials."
           }
         ]
       }
@@ -556,7 +556,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "文中說明反覆練習會強化『neural pathways』傳遞訊號到肌肉的效率，而非使肌肉先變大或大腦減少送出訊號。"
+            "explanation": "The passage says repeated practice makes the neural pathways carrying signals to the muscles more efficient. It does not say muscles grow first or the brain sends fewer signals."
           },
           {
             "id": "ap-r1-q2",
@@ -577,7 +577,7 @@
             ],
             "correctOptionId": "a",
             "skill": "vocabulary",
-            "explanationZh": "『ingrained』指錯誤已深植難改，意近firmly established，與公開認可、花費昂貴無關。"
+            "explanation": "\"Ingrained\" refers to mistakes that are deeply fixed and hard to change, so it is closest to \"firmly established\", not \"publicly recognized\" or \"financially costly\"."
           },
           {
             "id": "ap-r1-q3",
@@ -598,7 +598,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "文中提到錯誤練習會使錯誤模式更深植且更難修正，故長期錯誤練習後技巧會自動化並難以改正，而非自行修正或喪失演奏能力。"
+            "explanation": "The passage says incorrect practice makes mistakes more ingrained and harder to fix, so months of wrong practice would produce an automatic, hard-to-correct flawed technique, not self-correction or loss of ability."
           },
           {
             "id": "ap-r1-q4",
@@ -619,7 +619,7 @@
             ],
             "correctOptionId": "c",
             "skill": "organization",
-            "explanationZh": "文章先說明正確重複如何強化神經路徑，再補充相同機制也可能強化錯誤動作，屬先後遞進的結構。"
+            "explanation": "The passage first explains how correct repetition strengthens neural pathways, then adds that the same mechanism can reinforce mistakes. This is a progression of ideas, not unrelated theories or a claim limited to athletes."
           },
           {
             "id": "ap-r1-q5",
@@ -640,7 +640,7 @@
             ],
             "correctOptionId": "c",
             "skill": "purpose",
-            "explanationZh": "作者提及教練與老師是為了說明反饋與糾正在練習中的重要性，而非批評教練或比較訓練方法。"
+            "explanation": "The author mentions coaches and teachers to show why feedback and correction matter during practice, not to criticize coaches or compare training methods."
           }
         ]
       }
@@ -745,70 +745,70 @@
             "prefix": "en",
             "completion": "try",
             "blankLength": 3,
-            "explanationZh": "此處需要一個名詞當作句子主詞，且必須與後面的動詞 lists 搭配。「entry」（紀錄項目）呼應前一句提到的 log（紀錄），指紀錄中的每一筆項目，語意與文法皆通順。"
+            "explanation": "A noun is needed as the subject, matching the verb \"lists\". \"entry\" echoes \"log\" in the previous sentence and means one item in the record."
           },
           {
             "id": "ctw-lo1-g2",
             "prefix": "t",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "「the name of the donor」中，name 是特定、雙方都能理解所指為何的名詞（即該筆紀錄裡的捐贈者姓名），因此須用定冠詞「the」，而非不定冠詞。"
+            "explanation": "\"the\" is needed because \"name\" refers to a specific name that both writer and reader understand, the donor's name in that entry, not an indefinite one."
           },
           {
             "id": "ctw-lo1-g3",
             "prefix": "o",
             "completion": "f",
             "blankLength": 1,
-            "explanationZh": "「the name of the donor」使用介系詞「of」表示所屬關係，即「捐贈者的姓名」，是英文中表達所有格關係的常見結構。"
+            "explanation": "\"of\" shows possession or belonging in \"the name of the donor\", a common English structure."
           },
           {
             "id": "ctw-lo1-g4",
             "prefix": "do",
             "completion": "nor",
             "blankLength": 3,
-            "explanationZh": "根據上下文，紀錄中列出的是「the name of the donor」，即捐贈者的姓名；「donor」（捐贈者）呼應前句的 donated bench（受捐贈的長椅），語意完全吻合。"
+            "explanation": "The log lists \"the name of the donor\". \"donor\" fits the earlier \"donated bench\" exactly."
           },
           {
             "id": "ctw-lo1-g5",
             "prefix": "mate",
             "completion": "rial",
             "blankLength": 4,
-            "explanationZh": "句中以逗號並列列出紀錄的三項內容：姓名、material（材質）、日期，對應長椅本身的材質資訊，符合語境所需的名詞。"
+            "explanation": "The sentence lists three items in the record by commas: the name, the material and the date. \"material\" is the noun for what the bench is made of."
           },
           {
             "id": "ctw-lo1-g6",
             "prefix": "t",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "「the date it arrived」中，date 是紀錄裡特定、已知所指的日期（長椅送達的日期），因此需要定冠詞「the」。"
+            "explanation": "\"the\" is needed in \"the date it arrived\" because the date is a specific, known item in the record, the day the bench arrived."
           },
           {
             "id": "ctw-lo1-g7",
             "prefix": "i",
             "completion": "t",
             "blankLength": 1,
-            "explanationZh": "此處需要代名詞代替前面提到的 bench，作為關係子句「it arrived」的主詞，指「長椅抵達」，故填入「it」。"
+            "explanation": "A pronoun is needed to stand for the bench as the subject of the clause \"it arrived\", meaning the bench arrived, so \"it\"."
           },
           {
             "id": "ctw-lo1-g8",
             "prefix": "che",
             "completion": "cks",
             "blankLength": 3,
-            "explanationZh": "主詞為單數第三人稱「A worker」，且描述的是該工作人員例行性的動作（現在式敘述整體流程），動詞須加 -s，故為「checks」。"
+            "explanation": "The subject \"A worker\" is third-person singular and the sentence describes a routine step in the process, so the verb takes -s: \"checks\"."
           },
           {
             "id": "ctw-lo1-g9",
             "prefix": "l",
             "completion": "og",
             "blankLength": 2,
-            "explanationZh": "工作人員核對的對象是前文提到的紀錄本身，即「the log」（那份紀錄），呼應第一句的 keeps a simple log，故填入「log」。"
+            "explanation": "The worker checks the record mentioned earlier, \"the log\", which echoes \"keeps a simple log\" in the first sentence."
           },
           {
             "id": "ctw-lo1-g10",
             "prefix": "o",
             "completion": "f",
             "blankLength": 1,
-            "explanationZh": "「a list of public spots」以介系詞「of」連接 list 與其內容，表示「一份……的清單」，是英文中表達清單內容的常見用法。"
+            "explanation": "\"of\" links \"list\" to its contents in \"a list of public spots\", the common way to say what a list contains."
           }
         ],
         "sourceParagraph": "Our city parks department keeps a simple log of every donated bench. Each entry lists the name of the donor, the material, and the date it arrived. A worker checks the log against a list of public spots that still need seating. Before placing it, they visit the location to confirm it is still empty. Sometimes a place already has enough chairs, so the bench waits instead. Once a good match appears, they write it down right away. This system keeps every gift from sitting unused for long."
@@ -840,7 +840,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "時間表寫明週五為『Equipment cleaning』，週一、週三則安排水質採樣。"
+            "explanation": "The schedule lists \"Equipment cleaning\" on Friday, while Monday and Wednesday are for water sampling."
           },
           {
             "id": "dl-lo1-q2",
@@ -861,7 +861,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告最後一句明白寫著：暴風雨期間暫停採樣是為了保護岸邊築巢的鳥類，這是文中直接說明的原因，不需推論。其餘選項（樣本被稀釋、員工安全規定）雖然聽起來合理，但公告全文都未提及，屬於憑常識臆測、與原文不符的干擾選項。"
+            "explanation": "The notice's last sentence states directly that sampling is paused in storms to protect birds nesting on the shore, so no inference is needed. The other options (diluted samples, staff safety rules) sound reasonable but appear nowhere in the notice."
           }
         ]
       },
@@ -890,7 +890,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "文章寫『borrow up to five audiobooks at one time』，並非三本或十本。"
+            "explanation": "The article says patrons can \"borrow up to five audiobooks at one time\", not three or ten."
           },
           {
             "id": "dl-lo2-q2",
@@ -911,7 +911,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "文章指出印刷目錄預計『by next spring』上線，並非夏天或三週內。"
+            "explanation": "The article says the printed catalog is expected online \"by next spring\", not in summer or within three weeks."
           },
           {
             "id": "dl-lo2-q3",
@@ -932,7 +932,7 @@
             ],
             "correctOptionId": "b",
             "skill": "main_idea",
-            "explanationZh": "全文主旨在介紹圖書館新推出的電子有聲書借閱App，並未涉及還書政策或分館關閉。"
+            "explanation": "The article is mainly about the library's new app for borrowing digital audiobooks. It does not discuss a return policy or closing a branch."
           }
         ]
       }
@@ -964,7 +964,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "研究發現大班學生到訪教師諮詢時間的次數明顯低於小班學生，並非更高或完全不去。"
+            "explanation": "The study found that students in large classes visited office hours much less often than those in small classes, not more often and not never."
           },
           {
             "id": "ap-lo1-q2",
@@ -985,7 +985,7 @@
             ],
             "correctOptionId": "c",
             "skill": "vocabulary",
-            "explanationZh": "『barrier』在文中指阻礙學生前往諮詢的心理因素，意近obstacle，而非獎勵或規定。"
+            "explanation": "\"Barrier\" here means a mental factor that keeps students from going to office hours, so it is closest to \"obstacle\", not \"reward\" or \"requirement\"."
           },
           {
             "id": "ap-lo1-q3",
@@ -1006,7 +1006,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "文中說明大堂課後安排短時段，是為了讓已在附近的學生更容易且較不害怕地前往諮詢。"
+            "explanation": "The passage explains that short sessions after large lectures make it easier and less frightening for students already nearby to visit."
           },
           {
             "id": "ap-lo1-q4",
@@ -1027,7 +1027,7 @@
             ],
             "correctOptionId": "a",
             "skill": "organization",
-            "explanationZh": "文章先陳述研究發現的班級規模差異，再描述教授因應此發現所做的排課調整，屬先果後策略的結構。"
+            "explanation": "The passage first states the research finding about class size, then describes the scheduling changes professors made in response: problem first, then strategy."
           },
           {
             "id": "ap-lo1-q5",
@@ -1048,7 +1048,7 @@
             ],
             "correctOptionId": "a",
             "skill": "purpose",
-            "explanationZh": "全文目的在說明班級規模如何影響諮詢時間到訪率，並介紹教授可採取的改善措施。"
+            "explanation": "The passage's purpose is to explain how class size affects visits to office hours and to present steps professors can take to improve this."
           }
         ]
       }
@@ -1153,70 +1153,70 @@
             "prefix": "regul",
             "completion": "ations",
             "blankLength": 6,
-            "explanationZh": "此處主詞需與後方「set a maximum number of hours」（訂出最高時數）搭配，且呼應段落主題「safety」，故應填 regulations（法規），表示是安全法規訂出駕駛時數上限，而非其他名詞。"
+            "explanation": "The subject must go with \"set a maximum number of hours\" and fit the safety topic, so \"regulations\" works: safety rules set the cap on driving hours."
           },
           {
             "id": "ctw-up1-g2",
             "prefix": "num",
             "completion": "ber",
             "blankLength": 3,
-            "explanationZh": "空格後接「of hours」，且前方有形容詞 maximum（最高的），構成固定搭配 a maximum number of hours（最高時數），故應填 number，指法規限制的是「時數的數量」上限。"
+            "explanation": "The phrase is \"a maximum number of hours\", with \"maximum\" before it and \"of hours\" after it, so \"number\" is the word that fits and names the limit's quantity."
           },
           {
             "id": "ctw-up1-g3",
             "prefix": "ho",
             "completion": "urs",
             "blankLength": 3,
-            "explanationZh": "承接「a maximum number of」，此處須填可數名詞複數 hours，表示規定所限制的是駕駛可連續「操作車輛的時數」，與下文「a driver can operate」在語意上相連貫。"
+            "explanation": "After \"a maximum number of\" a plural countable noun is needed: \"hours\", the amount of time a driver may operate the vehicle, linking to \"a driver can operate\"."
           },
           {
             "id": "ctw-up1-g4",
             "prefix": "dri",
             "completion": "ver",
             "blankLength": 3,
-            "explanationZh": "此處為關係子句的主詞，需與「can operate the vehicle」搭配，指的是「駕駛」本人，故應填 driver，呼應前一句提到的 drivers on lengthy routes。"
+            "explanation": "The subject of the relative clause must go with \"can operate the vehicle\" and means the person doing it, so \"driver\", echoing \"drivers on lengthy routes\" in the previous sentence."
           },
           {
             "id": "ctw-up1-g5",
             "prefix": "ope",
             "completion": "rate",
             "blankLength": 4,
-            "explanationZh": "主詞 driver 後接助動詞 can，須填原形動詞，且受詞為 the vehicle，故應填 operate（操作、駕駛），表示駕駛可連續駕駛車輛的時數上限。"
+            "explanation": "After the modal \"can\" a base-form verb is needed, and its object is \"the vehicle\", so \"operate\" (drive) is correct, giving the limit on driving time."
           },
           {
             "id": "ctw-up1-g6",
             "prefix": "veh",
             "completion": "icle",
             "blankLength": 4,
-            "explanationZh": "動詞 operate 後需接受詞，指駕駛所操作的對象，故應填 vehicle（車輛），與句首提到的 bus companies 及駕駛主題一致。"
+            "explanation": "\"operate\" needs an object, the thing the driver operates, so \"vehicle\", consistent with the bus companies and drivers in the topic."
           },
           {
             "id": "ctw-up1-g7",
             "prefix": "stop",
             "completion": "ping",
             "blankLength": 4,
-            "explanationZh": "介系詞 without 後須接動名詞，且語意上要與「to recover」（休息恢復）相對比，指駕駛不能「不停下」就持續操作車輛，故應填 stopping。"
+            "explanation": "After the preposition \"without\" a gerund is needed, and the meaning contrasts with \"to recover\" (rest): drivers cannot keep operating \"without stopping\"."
           },
           {
             "id": "ctw-up1-g8",
             "prefix": "rec",
             "completion": "over",
             "blankLength": 4,
-            "explanationZh": "不定詞 to 後須接原形動詞，表示停下來的目的是為了「恢復精神／休息」，故應填 recover，呼應段落主旨「rest breaks」（休息時間）。"
+            "explanation": "After the infinitive \"to\" a base verb is needed, expressing the purpose of stopping: \"to recover\", which matches the topic of rest breaks."
           },
           {
             "id": "ctw-up1-g9",
             "prefix": "me",
             "completion": "et",
             "blankLength": 2,
-            "explanationZh": "此處為不定詞片語開頭，句意為「為了達到此時數上限」，dispatchers 才會安排休息站，故應填 meet（達到、符合），與後方 this limit 搭配為固定用法 meet a limit。"
+            "explanation": "The phrase means \"in order to reach this limit\", which is why dispatchers schedule rest stops. \"meet\" goes with \"limit\" in the fixed phrase \"meet a limit\"."
           },
           {
             "id": "ctw-up1-g10",
             "prefix": "li",
             "completion": "mit",
             "blankLength": 3,
-            "explanationZh": "承接 meet this ___，須填名詞作受詞，指前句提到的「maximum number of hours」，即駕駛操作時數的上限，故應填 limit，與全段討論法規時數限制的主題呼應。"
+            "explanation": "After \"meet this\" a noun object is needed, referring to the \"maximum number of hours\" just mentioned: \"limit\", fitting the topic of regulated driving hours."
           }
         ],
         "sourceParagraph": "Long-distance bus companies must plan carefully when scheduling rest breaks for drivers on lengthy routes. Safety regulations set a maximum number of hours a driver can operate the vehicle without stopping to recover. To meet this limit, dispatchers assign each route a rotating set of designated stations where drivers may pause. No single station handles every break; instead, the halting duty shifts from one station to the next as buses travel the route. Printed route maps mark each designated stop, so crews always know exactly where the next respite point occurs."
@@ -1248,7 +1248,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "信件說明因Route 9路線臨時繞道，巴士必須提早出發，並非因司機不足或天氣驟變。"
+            "explanation": "The letter says the pickup time changed because a road detour affected the Route 9 bus route, so the bus has to leave earlier. It does not mention driver shortages or weather."
           },
           {
             "id": "dl-up1-q2",
@@ -1269,7 +1269,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "信件寫明時間『moved from 7:30 AM to 6:45 AM』，故新集合時間為6:45。"
+            "explanation": "The letter says the time was \"moved from 7:30 AM to 6:45 AM\", so the new pickup time is 6:45."
           },
           {
             "id": "dl-up1-q3",
@@ -1290,7 +1290,7 @@
             ],
             "correctOptionId": "c",
             "skill": "purpose",
-            "explanationZh": "信件要求收件人於週三前向學生確認新集合時間，並未提及延後行程或另尋交通方式。"
+            "explanation": "The letter asks the recipient to confirm the new time with students by Wednesday. It does not mention rescheduling the trip or arranging other transportation."
           }
         ]
       }
@@ -1322,7 +1322,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "文中說明業者於離峰時段座位尚有空位時降價，並非滿載或油價下跌時。"
+            "explanation": "The passage says operators lower fares when many seats are still unsold close to departure, such as off-peak times, not when the bus is full or fuel gets cheaper."
           },
           {
             "id": "ap-up1-q2",
@@ -1343,7 +1343,7 @@
             ],
             "correctOptionId": "b",
             "skill": "vocabulary",
-            "explanationZh": "『smoothing』在此指讓需求分布更平均，意近evening out，而非加快速度或做廣告。"
+            "explanation": "\"Smoothing\" here means making demand more even, so it is closest to \"evening out\", not \"advertising\" or \"speeding up\"."
           },
           {
             "id": "ap-up1-q3",
@@ -1364,7 +1364,7 @@
             ],
             "correctOptionId": "b",
             "skill": "inference",
-            "explanationZh": "文中指出彈性旅客會因離峰折扣改變行程，暗示行程固定的旅客較不會因折扣而改變搭乘時間。"
+            "explanation": "The passage says flexible travelers change their trips for off-peak discounts, which implies travelers with a fixed schedule are unlikely to shift travel times for a discount."
           },
           {
             "id": "ap-up1-q4",
@@ -1385,7 +1385,7 @@
             ],
             "correctOptionId": "a",
             "skill": "organization",
-            "explanationZh": "文章先說明動態定價如何改變需求分布，再轉向討論此策略帶來的營收不確定性，屬先效果後代價的結構。"
+            "explanation": "The passage first explains how dynamic pricing shifts demand, then turns to the revenue uncertainty it causes: effect first, cost second."
           },
           {
             "id": "ap-up1-q5",
@@ -1406,7 +1406,7 @@
             ],
             "correctOptionId": "a",
             "skill": "purpose",
-            "explanationZh": "作者提及票價下限是為了說明業者如何限制動態定價帶來的營收不確定性，而非主張取消定價或說明政府法規。"
+            "explanation": "The author mentions fare floors to show one way operators limit the revenue unpredictability that dynamic pricing creates. It is not an argument to end pricing or an explanation of government rules."
           }
         ]
       }

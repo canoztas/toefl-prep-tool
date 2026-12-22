@@ -16,6 +16,8 @@ const SETTINGS = {
   geminiJudgeModel: "gemini-judge",
   openaiJudgeModel: "openai-judge",
   openaiTextPrimary: "codex",
+  generationProviders: ["claude", "codex"],
+  verifyProviders: ["claude", "codex"],
 } as const;
 
 /** A setup screen wired to a real provider state, with probes the test answers. */

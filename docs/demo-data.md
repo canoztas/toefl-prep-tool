@@ -73,7 +73,7 @@ There are two Full-Test Runs: one completed, with all four bands and an Overall,
 evening before `today` and left at its Listening section.
 
 Every judged Response has a Score Report with dimension notes, Deductions whose quotes occur in the
-Response, a 繁體中文 summary and a Model Rewrite, and two Judge Reports that mostly agree. These
+Response, a summary and a Model Rewrite, and two Judge Reports that mostly agree. These
 states each appear at least once:
 
 | State | Where |

@@ -486,7 +486,7 @@ describe("GET /summary", () => {
 
   it("judgeAgreement averages |gemini-openai| across matched (attempt,item) pairs only; unmatched single-judge rows are excluded, corrupt rows are skipped", async () => {
     ctx.repo.createAttempt({ id: "att-j", kind: "writing", mode: "drill", setId: "wri-1", isRepeat: false });
-    const rpt = (judge: "gemini" | "openai", itemId: string, score: number) =>
+    const rpt = (judge: "gemini" | "openai" | "claude" | "agy", itemId: string, score: number) =>
       JSON.stringify({ judge, taskType: "email", items: [{ itemId, score, dimensions: [], deductions: [] }] });
     ctx.repo.insertJudgeReport({ attemptId: "att-j", itemId: "item-a", judge: "gemini", reportJson: rpt("gemini", "item-a", 4) });
     ctx.repo.insertJudgeReport({ attemptId: "att-j", itemId: "item-a", judge: "openai", reportJson: rpt("openai", "item-a", 3) });

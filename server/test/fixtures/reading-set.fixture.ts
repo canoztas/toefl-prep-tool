@@ -24,7 +24,7 @@ const mcq = (id: string, correct: string) => ({
   ],
   correctOptionId: correct,
   skill: "detail" as const,
-  explanationZh: `題目 ${id}:正確答案是 ${correct},因為文中明確提到;其他選項與原文不符。`,
+  explanation: `Item ${id}: the key is "${correct}" because the passage states it outright; the other options do not match the text.`,
 });
 
 // prefix + completion is the whole word; segments carry the text BETWEEN gaps only (the prefix is
@@ -38,7 +38,7 @@ const gaps = gapWords.map(([prefix, completion], i) => ({
   prefix,
   completion,
   blankLength: completion.length,
-  explanationZh: `語意上只有 ${prefix}${completion} 符合上下文。`,
+  explanation: `Only ${prefix}${completion} fits the meaning of the surrounding context.`,
 }));
 const gapTexts = [
   "Early people painted caves. We ",

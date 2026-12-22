@@ -45,7 +45,7 @@ CREATE TABLE item_results (
 CREATE TABLE judge_reports (
   attempt_id TEXT NOT NULL,
   item_id TEXT NOT NULL,
-  judge TEXT NOT NULL CHECK (judge IN ('gemini','openai')),
+  judge TEXT NOT NULL CHECK (judge IN ('gemini','openai','claude','agy')),
   report_json TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );

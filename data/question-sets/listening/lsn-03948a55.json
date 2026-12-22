@@ -39,7 +39,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "教授只答應延兩天(“two extra days”)，學生應表達感謝並接受，故答案為表示時間夠用的選項。「已經交了」與情境矛盾；「換改作業的人」答非所問；「要一整週」忽視教授已明確限定天數，語氣不合宜。"
+        "explanation": "The professor offers only two extra days, so the student should accept gratefully; the option saying that is plenty fits. \"I already submitted it\" contradicts the situation, asking for a different grader is off-topic, and asking for a full week ignores the stated limit and is inappropriate."
       },
       {
         "id": "lcr-r2",
@@ -74,7 +74,7 @@
         ],
         "correctOptionId": "b",
         "skill": "function",
-        "explanationZh": "館員告知書尚未到(“hasn't arrived”)，學生應請對方到貨後通知，故答案為請館員告知的選項。「已經星期五還了」誤把情境當作已借到書；「停車證」離題；「我沒預約」與情境矛盾。"
+        "explanation": "The librarian says the book has not arrived, so the student should ask to be told when it comes in. The option about having returned it last Friday wrongly assumes the book was borrowed, the parking permit is off-topic, and never placing a hold contradicts the situation."
       },
       {
         "id": "lcr-r3",
@@ -109,7 +109,7 @@
         ],
         "correctOptionId": "b",
         "skill": "attitude",
-        "explanationZh": "主管安撫「一次遲到不影響考核」，員工應表達放心並致謝，故答案為表示鬆一口氣的選項。「以後還會遲到」語氣不合宜；「重新安排考核會議」誤解主管其實已表態考核不受影響；「延長午休」離題。"
+        "explanation": "The manager reassures the employee that one late day will not hurt the review, so the employee should sound relieved and thank them. Arriving even later is inappropriate, rescheduling the review misreads the reassurance, and extending lunch is off-topic."
       },
       {
         "id": "lcr-r4",
@@ -144,7 +144,7 @@
         ],
         "correctOptionId": "d",
         "skill": "detail",
-        "explanationZh": "客服說明退款因系統更新(“system update”)延遲，顧客合理反應是詢問還要多久，故為正解。「我馬上花掉」誤以為已收到退款；「取消訂閱」答非所問；「我沒申請退款」與情境矛盾。"
+        "explanation": "Customer service says the refund is delayed by a system update, so a reasonable reply asks how much longer it will take. Spending it right away assumes the refund arrived, canceling the subscription is off-topic, and never requesting a refund contradicts the situation."
       },
       {
         "id": "lcr-r5",
@@ -179,7 +179,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "職員說明需提前兩週申請(“two weeks early”)，居民應表示會盡快提交申請，故為正解。「派對就在今晚」與提前兩週規定矛盾；「退稅」離題；「上週已辦過派對」與情境不符。"
+        "explanation": "The staff member says applications are needed two weeks early, so the resident should say they will submit the form soon. A party tonight conflicts with the two-week rule, a tax refund is off-topic, and having held the party last week does not fit."
       },
       {
         "id": "lcr-r6",
@@ -214,7 +214,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "協調員指示到那邊的桌子簽到(“sign in at the table”)，志工應表示會前往，故為正解。「已完成班次」與剛開始的情境矛盾；「賣票」誤解桌子用途；「不想參加」態度不合作，答非所問。"
+        "explanation": "The coordinator tells the volunteer to sign in at the table over there, so the volunteer should say they will go. Having finished the shift contradicts the start of the event, asking about tickets misreads the table, and skipping the cleanup is uncooperative and off-topic."
       },
       {
         "id": "lcr-r7",
@@ -249,7 +249,7 @@
         ],
         "correctOptionId": "c",
         "skill": "detail",
-        "explanationZh": "技術員強調樣本需冷藏(“stay refrigerated”)，助理應表示會放回冰箱，故為正解。「整晚放外面」與冷藏要求矛盾；「先加熱」違反原意；「標記給工作坊用」答非所問。"
+        "explanation": "The technician stresses the sample must stay refrigerated, so the assistant should say they will put it back. Leaving it out overnight contradicts this, heating it goes against the instruction, and labeling it for the workshop does not answer."
       },
       {
         "id": "lcr-r8",
@@ -284,7 +284,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "巡護員說明步道因保護築巢鳥類而封閉(“protect nesting birds”)，遊客應表示改走別條路，故為正解。「就在這裡紮營」與封閉規定矛盾；「餵鳥」不當且離題；「昨天已走過」答非所問。"
+        "explanation": "The ranger says the trail is closed to protect nesting birds, so the visitor should say they will take another path. Camping there contradicts the closure, feeding birds is inappropriate and off-topic, and having hiked it yesterday does not answer."
       },
       {
         "id": "lcr-r9",
@@ -319,7 +319,7 @@
         ],
         "correctOptionId": "a",
         "skill": "attitude",
-        "explanationZh": "主持人解釋軟體問題(“software issue”)延誤集數上架，聽眾合理回應是表示可以等待，故為正解。「現在就下載」誤以為已上架；「順便修我的電腦」離題；「我從不聽這節目」與情境矛盾。"
+        "explanation": "The host explains a software issue delayed the episode, so a reasonable listener says they can wait. Downloading it now assumes it is available, fixing a computer is off-topic, and never listening contradicts the situation."
       },
       {
         "id": "lcr-r10",
@@ -354,7 +354,7 @@
         ],
         "correctOptionId": "a",
         "skill": "detail",
-        "explanationZh": "技術人員指出應用程式版本過舊(“out of date”)導致付款失敗，使用者應表示會立即更新，故為正解。「付款順利完成」與情境矛盾；「重設信箱密碼」離題；「今天才剛安裝」與版本過舊的說法不符。"
+        "explanation": "The technician says the app version is out of date, so the user should say they will update it now. The payment going through fine contradicts the problem, resetting an email password is off-topic, and just installing the app does not fit an outdated version."
       }
     ],
     "conversations": [
@@ -439,7 +439,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "教授建議選一個地區並比較二十年的資料(“compare two decades of data”)，故為正解。其餘選項均未於對話中提及，與原文無關。"
+            "explanation": "The professor suggests focusing on one region and comparing data across two decades, which is the correct option. The other options are never mentioned in the conversation."
           },
           {
             "id": "conv-r1-q2",
@@ -464,7 +464,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "學生說「nervous about the deadline next Friday」，故為正解。其餘選項均未出現在對話中，屬無根據的推測。"
+            "explanation": "The student says they are \"nervous about the deadline next Friday\", so the option about the paper deadline is correct. The other options are not in the conversation and are unsupported guesses."
           }
         ]
       },
@@ -549,7 +549,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "員工表示「a family thing came up」，故為正解。其餘選項對話中皆未提及，屬無根據的推測。"
+            "explanation": "The employee says \"a family thing came up\", so the option about a family matter is correct. The other options are not mentioned and are unsupported guesses."
           },
           {
             "id": "conv-r2-q2",
@@ -574,7 +574,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "主管說「nothing changes there」指週日班次不變，故為正解。其餘選項均與對話內容矛盾或無根據。"
+            "explanation": "The manager says \"nothing changes there\" about the Sunday shift, so leaving it unchanged is correct. The other options contradict the conversation or are unsupported."
           }
         ]
       },
@@ -659,7 +659,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "助理說「forgot to log the ten a.m. measurement」，故為正解。其餘選項均未於對話中提及，屬無根據推測。"
+            "explanation": "The assistant says they \"forgot to log the ten a.m. measurement\", so that option is correct. The others are not mentioned and are unsupported guesses."
           },
           {
             "id": "conv-r3-q2",
@@ -684,7 +684,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "主管提議「color-coded labels by hour」，故為正解。其餘選項對話中皆未提及，屬無根據推測。"
+            "explanation": "The supervisor proposes \"color-coded labels by hour\", so the option about color-coded labels showing collection hour is correct. The other options are not mentioned."
           }
         ]
       }
@@ -728,7 +728,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "公告提到「third floor will be reserved as a silent study space」，故為正解。其餘選項均未提及，屬無根據推測。"
+            "explanation": "The announcement says the \"third floor will be reserved as a silent study space\", so the third floor is correct. The other places are not mentioned."
           },
           {
             "id": "ann-r1-q2",
@@ -753,7 +753,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "公告說明十點後需出示「valid student ID」，故為正解。其餘選項對話中皆未提及。"
+            "explanation": "The announcement says a \"valid student ID\" is required after ten, so that option is correct. The others are not mentioned in the announcement."
           }
         ]
       },
@@ -795,7 +795,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "公告要求每週寄「short weekly report summarizing your progress」，故為正解。其餘選項未於原文中提及。"
+            "explanation": "The announcement requires a \"short weekly report summarizing your progress\", so the option about a short progress report is correct. The others are not mentioned."
           },
           {
             "id": "ann-r2-q2",
@@ -820,7 +820,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "公告說明政策將於「two-month trial period」後檢討，故為正解。其餘選項均與原文矛盾或無根據。"
+            "explanation": "The announcement says the policy will be reviewed after a \"two-month trial period\", so that is correct. The other options contradict the text or are unsupported."
           }
         ]
       },
@@ -862,7 +862,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "公告說明調查將測量「changes in local biodiversity」，故為正解。其餘選項均未提及，屬無根據推測。"
+            "explanation": "The announcement says the survey will measure \"changes in local biodiversity\", so that is correct. The other options are not mentioned and are unsupported guesses."
           },
           {
             "id": "ann-r3-q2",
@@ -887,7 +887,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告邀請民眾「volunteer for data collection on weekends」，故為正解。其餘選項均與原文無關。"
+            "explanation": "The announcement invites people to \"volunteer for data collection on weekends\", so that is correct. The other options are unrelated to the text."
           }
         ]
       }
@@ -931,7 +931,7 @@
             ],
             "correctOptionId": "c",
             "skill": "gist",
-            "explanationZh": "演講主軸為部分珊瑚展現「early signs of heat tolerance」，故為正解。其餘選項皆非本篇主旨。"
+            "explanation": "The talk's main subject is that some corals show \"early signs of heat tolerance\", so the option about corals tolerating warmer water is correct. The others are not the talk's main point."
           },
           {
             "id": "talk-r1-q2",
@@ -956,7 +956,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "原文說「algae leave the coral…turns white」，故為正解。其餘選項與原文矛盾或無根據。"
+            "explanation": "The talk says \"algae leave the coral\" and it \"turns white\", so the option about the algae leaving and the coral turning white is correct. The others contradict the talk or are unsupported."
           },
           {
             "id": "talk-r1-q3",
@@ -981,7 +981,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "原文提到耐熱可能來自「algae partners」或「genetic differences」，故為正解。其餘選項未於原文中提及。"
+            "explanation": "The talk says heat tolerance may come from \"algae partners\" or \"genetic differences\", so that option is correct. The others are not mentioned in the talk."
           },
           {
             "id": "talk-r1-q4",
@@ -1006,7 +1006,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "原文指出比較的目的是找出使部分珊瑚群落更具韌性的原因，以利未來保育工作，故為正解。其餘選項於原文均無根據。"
+            "explanation": "The talk says the comparison is meant to find what makes some colonies more resilient, to help future conservation work, so that option is correct. The others have no support in the talk."
           }
         ]
       }
@@ -1048,7 +1048,7 @@
         ],
         "correctOptionId": "b",
         "skill": "function",
-        "explanationZh": "導覽員說明展廳因新裝置藝術(“new installation”)暫時關閉，訪客應表示改看其他展廳，故為正解。「裝置今天開幕」與「暫時關閉」矛盾；「買劇院票」離題；「上個月已看過」答非所問。"
+        "explanation": "The guide says the wing is closed for a new installation, so the visitor should say they will look at the other wings. Saying the installation opens today contradicts the closure, buying theater tickets is off-topic, and having seen it last month does not answer."
       },
       {
         "id": "lcr-lo2",
@@ -1083,7 +1083,7 @@
         ],
         "correctOptionId": "b",
         "skill": "detail",
-        "explanationZh": "工作人員說明排練改到主劇場(“moved to the main theater”)，演員應表示會過去，故為正解。「留在這房間」與地點改變矛盾；「買今晚票」離題；「上週已在那排練過」答非所問。"
+        "explanation": "The staff member says the rehearsal moved to the main theater, so the actor should say they will head there. Staying in this room contradicts the change, buying tickets is off-topic, and having rehearsed there last week does not answer."
       },
       {
         "id": "lcr-lo3",
@@ -1118,7 +1118,7 @@
         ],
         "correctOptionId": "b",
         "skill": "detail",
-        "explanationZh": "護理師說明專科醫師不在(“specialist's away”)故改期，病患合理反應是詢問新時間，故為正解。「今天就能看診」與改期矛盾；「開藥」離題；「從未預約」與情境矛盾。"
+        "explanation": "The nurse says the appointment moved because the specialist is away, so a reasonable reaction is to ask for the new time. Seeing the specialist today contradicts the rescheduling, a prescription is off-topic, and never booking contradicts the situation."
       },
       {
         "id": "lcr-lo4",
@@ -1153,7 +1153,7 @@
         ],
         "correctOptionId": "c",
         "skill": "attitude",
-        "explanationZh": "教練說明輕微痠痛屬正常(“totally normal”)，會員應表示放心並致謝，故為正解。「完全不痠」與提問前提矛盾；「報名其他課程」離題；「劇烈且持續」暗示異常疼痛，與教練的安撫語意不符。"
+        "explanation": "The coach says mild soreness is \"totally normal\", so the member should sound reassured and thank them. Saying they are not sore at all contradicts the question's premise, signing up for another class is off-topic, and sharp constant pain suggests something abnormal, which does not fit the reassurance."
       },
       {
         "id": "lcr-lo5",
@@ -1188,7 +1188,7 @@
         ],
         "correctOptionId": "d",
         "skill": "detail",
-        "explanationZh": "站務員說明因號誌問題(“signal problem”)延誤，乘客合理反應是詢問延誤多久，故為正解。「準時出發」與延誤矛盾；「退旅館費用」離題；「二十分鐘前已上車」與尚未出發的情境矛盾。"
+        "explanation": "The station attendant says there is a signal problem causing delays, so a passenger would reasonably ask how long the delay is. Leaving on schedule contradicts the delay, a hotel refund is off-topic, and having boarded twenty minutes ago contradicts the train not yet leaving."
       }
     ],
     "conversations": [
@@ -1273,7 +1273,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "製作人提到「a software glitch delayed the studio setup」，故為正解。其餘選項均未提及，屬無根據推測。"
+            "explanation": "The producer says \"a software glitch delayed the studio setup\", so that option is correct. The others are not mentioned and are unsupported guesses."
           },
           {
             "id": "conv-lo1-q2",
@@ -1298,7 +1298,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "對話中提議「test the microphone first」，故為正解。其餘選項均與原文矛盾或無根據。"
+            "explanation": "The conversation proposes to \"test the microphone first\", so that option is correct. The others contradict the conversation or are unsupported."
           }
         ]
       },
@@ -1383,7 +1383,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "參與者提到「gallery display deadline is in ten days」而擔心，故為正解。其餘選項均與對話矛盾或無根據。"
+            "explanation": "The participant mentions the \"gallery display deadline is in ten days\" and worries the piece may not be ready, so that option is correct. The others contradict the conversation or are unsupported."
           },
           {
             "id": "conv-lo2-q2",
@@ -1408,7 +1408,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "指導老師說「Monday morning is perfect」，故為正解。其餘選項均未於對話中提及。"
+            "explanation": "The instructor says \"Monday morning is perfect\", so Monday morning is correct. The other times are not mentioned in the conversation."
           }
         ]
       }
@@ -1452,7 +1452,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告提到更新修復了「login bug」，故為正解。其餘選項均未提及，屬無根據推測。"
+            "explanation": "The announcement says the update fixes the \"login bug\", so that is correct. The others are not mentioned and are unsupported guesses."
           },
           {
             "id": "ann-lo1-q2",
@@ -1477,7 +1477,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "公告說明功能將隨「next scheduled update, arriving early next week」推出，故為正解。其餘選項均與原文矛盾或無根據。"
+            "explanation": "The announcement says the feature will arrive with the \"next scheduled update, arriving early next week\", so that is correct. The others contradict the text or are unsupported."
           }
         ]
       },
@@ -1519,7 +1519,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "公告提到「lobby display for ticket holders is now open early」，故為正解。其餘選項均未提及。"
+            "explanation": "The announcement says the \"lobby display for ticket holders is now open early\", so the lobby display is correct. The others are not mentioned."
           },
           {
             "id": "ann-lo2-q2",
@@ -1544,7 +1544,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告要求遲到者「wait in the lobby until the first scene break」，故為正解。其餘選項均與原文矛盾或無根據。"
+            "explanation": "The announcement tells latecomers to \"wait in the lobby until the first scene break\", so that is correct. The others contradict the text or are unsupported."
           }
         ]
       }
@@ -1587,7 +1587,7 @@
         ],
         "correctOptionId": "a",
         "skill": "detail",
-        "explanationZh": "櫃檯人員說明訂房被歸到錯誤日期(“wrong date”)，房客應請對方更正到今天，故為正解。「房間已準備好」與問題矛盾；「加租車」離題；「從未訂房」與情境矛盾。"
+        "explanation": "The desk clerk says the booking was filed under the wrong date, so the guest should ask to have it corrected to today. The room being ready contradicts the problem, adding a rental car is off-topic, and never booking contradicts the situation."
       },
       {
         "id": "lcr-up2",
@@ -1622,7 +1622,7 @@
         ],
         "correctOptionId": "a",
         "skill": "detail",
-        "explanationZh": "導覽員說明修復經費來自區域補助(“regional grant”)，訪客合理反應是追問補助時間，故為正解。「從未受損」與需要修復的前提矛盾；「捐款給禮品店」離題；「城市政府全額出資」與原文的補助來源不符。"
+        "explanation": "The guide says a regional grant funded the restoration, so the visitor would reasonably ask when that was. Saying the building was never damaged contradicts the need for restoration, donating to the gift shop is off-topic, and saying the city paid for everything conflicts with the grant source stated."
       },
       {
         "id": "lcr-up3",
@@ -1657,7 +1657,7 @@
         ],
         "correctOptionId": "b",
         "skill": "detail",
-        "explanationZh": "導覽員說明廣場因改革運動而更名(“renamed after a reform movement”)，訪客合理反應是追問原名，故為正解。「名稱從未改變」與更名前提矛盾；「火車時刻表」離題；「去年才建成」與歷史事件的年代不符。"
+        "explanation": "The guide says the square was renamed after a reform movement, so the visitor would reasonably ask what it was called before. Saying the name never changed contradicts the renaming, the train schedule is off-topic, and saying it was built last year does not match the historical event."
       },
       {
         "id": "lcr-up4",
@@ -1692,7 +1692,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "室友解釋為了修架子而拔掉冰箱插頭(“unplugged it so someone could fix a shelf”)，對方應表示理解並致謝，故為正解。「裡面東西應該還是冰的」與斷電矛盾；「順便修筆電」離題；「從沒注意到插著電」答非所問。"
+        "explanation": "The roommate explains unplugging the fridge so someone could fix a shelf, so the other person should show understanding and thank them. Saying the contents should still be cold contradicts the power being off, fixing a laptop is off-topic, and never noticing it was plugged in does not answer."
       },
       {
         "id": "lcr-up5",
@@ -1727,7 +1727,7 @@
         ],
         "correctOptionId": "a",
         "skill": "inference",
-        "explanationZh": "朋友解釋貨車整個早上擋住車道(“blocked the driveway all morning”)，對方合理反應是聯想到自己停不了車，故為正解。「順利開出去」與擋住車道矛盾；「幫忙訂家具」離題；「這週沒訂東西」誤解情境是自己收貨。"
+        "explanation": "The friend says a delivery truck blocked the driveway all morning, so a reasonable reaction is realizing that explains why they could not park. Getting out early contradicts the blockage, ordering furniture is off-topic, and not ordering anything misreads who received the delivery."
       }
     ],
     "conversations": [
@@ -1812,7 +1812,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "站務員表示「since the delay wasn't your fault, your original ticket price still applies」，故為正解。其餘選項皆與對話內容矛盾或未提及。"
+            "explanation": "The attendant says \"since the delay wasn't your fault, your original ticket price still applies\", so the option that the delay was not the traveler's fault is correct. The others contradict the conversation or are not mentioned."
           },
           {
             "id": "conv-up1-q2",
@@ -1837,7 +1837,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "站務員說「In about forty minutes, from platform six」，故為正解。其餘選項皆與原文矛盾。"
+            "explanation": "The attendant says \"In about forty minutes, from platform six\", so that option is correct. The others contradict the text."
           }
         ]
       },
@@ -1922,7 +1922,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "居民表示會準備「location sketch」，故為正解。其餘選項均未於對話中提及。"
+            "explanation": "The resident offers to prepare a \"location sketch\", so that option is correct. The others are not mentioned in the conversation."
           },
           {
             "id": "conv-up2-q2",
@@ -1947,7 +1947,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "協調員說「once it's approved, we can organize a volunteer day」，故為正解。其餘選項均與原文矛盾或無根據。"
+            "explanation": "The coordinator says \"once it's approved, we can organize a volunteer day\", so volunteers help after the proposal is approved. The other options contradict the text or are unsupported."
           }
         ]
       }
@@ -1992,7 +1992,7 @@
             ],
             "correctOptionId": "c",
             "skill": "gist",
-            "explanationZh": "全篇講述音樂節如何從傳統音樂人聚會發展而來，並提及博物館保存早期錄音，故「地區音樂節如何開始並被記錄下來」為正解。原文未提及對立的音樂節，未討論票價，也不是單一音樂人的傳記，其餘選項均無根據。"
+            "explanation": "The talk covers how the festival grew from a gathering of traditional musicians and how a museum kept early recordings, so how a regional festival started and was recorded is correct. The talk mentions no rival festivals, discusses no ticket prices, and is not one musician's biography."
           },
           {
             "id": "talk-up1-q2",
@@ -2017,7 +2017,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "原文說音樂節起源於「informal gathering of traveling musicians」，故為正解。其餘選項均未於原文中提及。"
+            "explanation": "The talk says the festival began as an \"informal gathering of traveling musicians\", so that option is correct. The others are not mentioned in the talk."
           },
           {
             "id": "talk-up1-q3",
@@ -2042,7 +2042,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "原文提到博物館「collecting recordings of these early performances」並建立archive保存至今，故「保存早期演出的錄音」為正解。其餘選項在原文中皆無根據，屬於干擾選項。"
+            "explanation": "The talk says the museum was \"collecting recordings of these early performances\" and built an archive that still exists, so preserving early recordings is correct. The others have no support and are distractors."
           },
           {
             "id": "talk-up1-q4",
@@ -2067,7 +2067,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "原文提到表演者「study the archived recordings directly, blending」舊風格與現代舞台結合，故選「研究這些錄音，並把舊技法與現代舞台結合」。其餘選項皆與原文矛盾或無根據。"
+            "explanation": "The talk says performers \"study the archived recordings directly, blending\" old styles with modern staging, so that option is correct. The others contradict the talk or are unsupported."
           }
         ]
       },
@@ -2109,7 +2109,7 @@
             ],
             "correctOptionId": "a",
             "skill": "gist",
-            "explanationZh": "全篇描述工人組織、抗爭、立法限制工時，並指出此為「early labor reform movement」且影響後世勞工政策，故（a）為正解；其餘選項皆未在原文提及。"
+            "explanation": "The talk describes workers organizing, protesting and winning laws limiting hours, and calls it an \"early labor reform movement\" that shaped later labor policy, so that option is correct. The others are not mentioned in the talk."
           },
           {
             "id": "talk-up2-q2",
@@ -2134,7 +2134,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "原文指出工人因「extremely long shifts」與「unsafe」的工作環境而開始組織委員會，故「輪班時間過長且工作環境不安全」正確；其餘選項於原文中並無根據。"
+            "explanation": "The talk says workers began organizing because of \"extremely long shifts\" and \"unsafe\" conditions, so the option about long shifts and unsafe conditions is correct. The others have no support in the talk."
           },
           {
             "id": "talk-up2-q3",
@@ -2159,7 +2159,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "原文明確指出新法「limited the number of hours…each day」，故為正解。其餘選項均無根據。"
+            "explanation": "The talk says the new law \"limited the number of hours\" an employee could work each day, so that option is correct. The others have no support."
           },
           {
             "id": "talk-up2-q4",
@@ -2184,7 +2184,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "原文說此運動「later influenced national labor policy far beyond the cities」，故為正解。其餘選項均與原文矛盾。"
+            "explanation": "The talk says the movement \"later influenced national labor policy far beyond the cities\", so that option is correct. The others contradict the talk."
           }
         ]
       },
@@ -2226,7 +2226,7 @@
             ],
             "correctOptionId": "b",
             "skill": "gist",
-            "explanationZh": "演講主軸為公司如何運用顧客回饋系統來引導決策，故為正解。其餘選項皆非本篇主旨。"
+            "explanation": "The talk is mainly about how a company uses its customer feedback system to guide decisions, so that option is correct. The others are not the talk's main point."
           },
           {
             "id": "talk-up3-q2",
@@ -2251,7 +2251,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "原文說「after every purchase」公司會加入問卷，故為正解。其餘選項均無根據。"
+            "explanation": "The talk says the company adds a survey \"after every purchase\", so that option is correct. The others have no support."
           },
           {
             "id": "talk-up3-q3",
@@ -2276,7 +2276,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "原文提到經理們每月「review trends…looking for patterns」，故為正解。其餘選項均無根據。"
+            "explanation": "The talk says managers each month \"review trends ... looking for patterns\", so that option is correct. The others have no support."
           },
           {
             "id": "talk-up3-q4",
@@ -2301,7 +2301,7 @@
             ],
             "correctOptionId": "d",
             "skill": "inference",
-            "explanationZh": "原文舉例回饋提到想要「smaller version」，產品團隊便納入早期規劃，故為正解。其餘選項均與原文矛盾。"
+            "explanation": "The talk gives an example where feedback asked for a \"smaller version\" and the product team included it in early planning, so that option is correct. The others contradict the talk."
           }
         ]
       }

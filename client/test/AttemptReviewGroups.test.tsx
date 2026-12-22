@@ -203,7 +203,7 @@ describe("a spoken Item's prompt audio in Attempt review", () => {
       responseAudioPath: `responses/att-1/${itemId}.webm`,
       scoringStatus: "scored",
       score: 4,
-      scoreJson: { itemId, taskType, finalScore: 4, maxScore: 5, dimensions: [], deductions: [], feedbackZh: "好", meta },
+      scoreJson: { itemId, taskType, finalScore: 4, maxScore: 5, dimensions: [], deductions: [], feedback: "Good.", meta },
     });
   const untranscribed = item({
     itemId: "int-2",
@@ -307,7 +307,7 @@ describe("a spoken Item's prompt text in Attempt review", () => {
       responseAudioPath: "responses/att-1/lr-2.webm",
       scoringStatus: "scored",
       score: 4,
-      scoreJson: { itemId: "lr-2", taskType: "listen_repeat", finalScore: 4, maxScore: 5, dimensions: [], deductions: [], feedbackZh: "好", meta: { target: sentence } },
+      scoreJson: { itemId: "lr-2", taskType: "listen_repeat", finalScore: 4, maxScore: 5, dimensions: [], deductions: [], feedback: "Good.", meta: { target: sentence } },
     });
     await renderReview({ ...speaking([scored]), spokenPrompts: prompts });
     const card = screen.getByTestId("item-lr-2");

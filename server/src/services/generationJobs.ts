@@ -108,14 +108,14 @@ function mergeGenerationProgress(
   // Reasoning route fields form one current snapshot. A provider event without queue metadata is
   // dequeued/running; one without fallback metadata is direct. Clear the previous route before
   // applying the new one while retaining durable counts, set id, and scene outcome above.
-  if (provider === "claude" || provider === "codex") {
+  if (provider === "claude" || provider === "codex" || provider === "agy") {
     delete cumulative.provider;
     delete cumulative.fallbackFrom;
     delete cumulative.queuePosition;
     delete cumulative.position;
     cumulative.provider = provider;
     if (
-      (fallbackFrom === "claude" || fallbackFrom === "codex") &&
+      (fallbackFrom === "claude" || fallbackFrom === "codex" || fallbackFrom === "agy") &&
       fallbackFrom !== provider
     ) {
       cumulative.fallbackFrom = fallbackFrom;

@@ -1,3 +1,4 @@
+import type { CliReasoningProvider } from "@toefl-prep/shared";
 // Pure helpers for the durable-job progress UI (ScoringProgress, GenerationProgress,
 // BatchGenerationProgress and the generation hooks). Kept out of the component files so each .tsx
 // exports only components (oxlint's react/only-export-components rule), and React-free so the
@@ -50,8 +51,8 @@ export function formatElapsed(ms: number): string {
 
 export type DerivedJobDisplay = {
   waiting: boolean;
-  provider: "claude" | "codex" | null;
-  fallbackFrom: "claude" | "codex" | null;
+  provider: CliReasoningProvider | null;
+  fallbackFrom: CliReasoningProvider | null;
   queuePosition: number | null;
   // The concrete stage to show, or null when this poll carries nothing new to show (the caller keeps
   // whatever it already had, the same "sticky" convention as audioProgress below).
@@ -82,6 +83,10 @@ export type DerivedJobDisplay = {
  * requests of the same family queued ahead, which is never an ETA. Any other stage is the concrete
  * stage, with the 13-clip `audioProgress` tally whenever present. Shared by useGenerationJob and
  * useGenerationBatch, which derives the same display for each running child. */
+function isCliProvider(value: unknown): value is CliReasoningProvider {
+  return value === "claude" || value === "codex" || value === "agy";
+}
+
 export function deriveJobDisplay(stage: string | null, progress: GenerationProgressDetail | null | undefined): DerivedJobDisplay {
   const sceneOutcome = parseSceneOutcome(progress?.scene);
   const noveltyResidual = parseNoveltyResidual(progress?.noveltyResidual);
@@ -90,14 +95,9 @@ export function deriveJobDisplay(stage: string | null, progress: GenerationProgr
   const maxDiversityAttempts =
     progress?.maxDiversityAttempts === 3 ? 3 as const : null;
   const provider =
-    progress?.provider === "claude" || progress?.provider === "codex"
-      ? progress.provider
-      : null;
+    isCliProvider(progress?.provider) ? progress.provider : null;
   const rawFallbackFrom =
-    progress?.fallbackFrom === "claude" ||
-    progress?.fallbackFrom === "codex"
-      ? progress.fallbackFrom
-      : null;
+    isCliProvider(progress?.fallbackFrom) ? progress.fallbackFrom : null;
   const fallbackFrom =
     provider !== null && rawFallbackFrom !== provider
       ? rawFallbackFrom

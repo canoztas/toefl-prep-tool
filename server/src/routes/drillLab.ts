@@ -18,11 +18,12 @@ import {
 import { config } from "../lib/config.js";
 import { setStore, type SetStore } from "../services/setStore.js";
 import { wordDiff } from "../services/wordDiff.js";
-import { hearRecording, EarsError } from "../services/ears.js";
+import { EarsError } from "../services/ears.js";
+import { hearRecording, type HearInput } from "../services/hearing.js";
 import { sqliteTimestamp, sqliteTimestampToIso } from "../db/timestamps.js";
 
 // =================================================================================================
-// Drill Lab — backward buildup (倒序堆疊)
+// Drill Lab — backward buildup
 // =================================================================================================
 //
 // THIS ROUTE DELIBERATELY REVEALS LISTEN AND REPEAT TARGET SENTENCES IN CLEARTEXT.
@@ -91,7 +92,7 @@ export type DrillLabDeps = {
   repo: DrillLabStore;
   sets?: DrillLabSetSource;
   /** Injected for tests; production uses the real Ears call. */
-  transcribe?: typeof hearRecording;
+  transcribe?: (input: HearInput) => ReturnType<typeof hearRecording>;
 };
 
 /**
@@ -346,6 +347,7 @@ export function buildDrillLabRoutes(deps: DrillLabDeps) {
         const heard = await transcribe({
           audioPath: absolute,
           mimeType: "audio/webm",
+          measurePronunciation: false,
           context: `Listen and Repeat practice. Scenario: ${located.scenarioTitle}. The speaker heard a sentence once and is repeating it from memory.`,
         });
         transcript = heard.transcript;

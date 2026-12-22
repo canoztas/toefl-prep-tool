@@ -1,4 +1,4 @@
-// Backward buildup (倒序堆疊): the Drill Lab's chunker, steps and view models.
+// Backward buildup: the Drill Lab's chunker, steps and view models.
 //
 // In `shared` because both sides must agree on the chunking: the server persists a rep against the
 // target sentence's word indices, and the client renders the same sentence split into the same

@@ -15,7 +15,7 @@ import { deterministicScoreRequest, isListeningStimulus, stimulusCountLabel } fr
 // This file covers everything between the leak gate and the Drill shell: that the queue advances in
 // order, that each Stimulus is submitted with its own Items and nobody else's, that an untouched
 // Item still goes to the scorer as a "no Response" rather than being silently dropped, and that the
-// key and the 錯題解析 are absent from the DOM until the Item is scored.
+// key and the Explanation are absent from the DOM until the Item is scored.
 //
 // The gate itself is not re-asserted here in miniature: StimulusQuestions.test.tsx owns it for all
 // four Listening Task Types in both Attempt modes. What this file checks is that the queue goes
@@ -107,7 +107,7 @@ function scoredEcho(correct = true) {
       itemId: i.itemId,
       correct,
       key: "o2",
-      explanationZh: `${i.itemId} 的解析`,
+      explanation: `Explanation for ${i.itemId}`,
     })),
   });
 }
@@ -239,7 +239,7 @@ describe("the Reading queue: one Stimulus at a time, submitted whole", () => {
     await user.click(await screen.findByRole("button", { name: "Next Stimulus" }));
 
     expect(screen.getByText("Stimulus 1 of 2")).toBeInTheDocument();
-    expect(screen.getByText("dl-1-q1 的解析")).toBeInTheDocument();
+    expect(screen.getByText("Explanation for dl-1-q1")).toBeInTheDocument();
     expect((api.scoreDeterministicTask as any).mock.calls).toHaveLength(1);
 
     await afterFeedbackHold();
@@ -248,7 +248,7 @@ describe("the Reading queue: one Stimulus at a time, submitted whole", () => {
     expect(onComplete).not.toHaveBeenCalled();
   });
 
-  it("keeps the key and the 錯題解析 out of the DOM until the Item is scored", async () => {
+  it("keeps the key and the Explanation out of the DOM until the Item is scored", async () => {
     const api = await import("../src/lib/api");
     (api.scoreDeterministicTask as any).mockImplementation(scoredEcho(false));
     const user = userEvent.setup();
@@ -259,14 +259,14 @@ describe("the Reading queue: one Stimulus at a time, submitted whole", () => {
 
     // CONTEXT.md's Explanation entry: hidden until the Item is scored. Read off the raw DOM, so a
     // rendered-but-hidden explanation would still fail.
-    expect(container.textContent).not.toContain("解析");
+    expect(container.textContent).not.toContain("Explanation for");
     expect(container.querySelectorAll("input[type='radio'][disabled]")).toHaveLength(0);
 
     await user.click(screen.getByRole("radio", { name: "At five" }));
     await user.click(screen.getByRole("button", { name: "Check Responses" }));
 
-    expect(await screen.findByText("dl-1-q1 的解析")).toBeInTheDocument();
-    expect(screen.getByText("dl-1-q2 的解析")).toBeInTheDocument();
+    expect(await screen.findByText("Explanation for dl-1-q1")).toBeInTheDocument();
+    expect(screen.getByText("Explanation for dl-1-q2")).toBeInTheDocument();
     // …and the Responses lock once scored, so the feedback cannot be answered around.
     expect(container.querySelectorAll("input[type='radio']:not([disabled])")).toHaveLength(0);
   });
@@ -329,7 +329,7 @@ describe("the Listening queue: the same queue, through the leak gate", () => {
       taskType: req.taskType,
       // The server sends a transcript only for a Conversation, an Announcement or an Academic
       // Talk; one is sent for the Listen and Choose a Response here too, to show it is never drawn.
-      items: req.items.map((i: any) => ({ itemId: i.itemId, correct: false, key: "o2", explanationZh: "解析", transcript })),
+      items: req.items.map((i: any) => ({ itemId: i.itemId, correct: false, key: "o2", explanation: "Explanation text", transcript })),
     }));
     const user = userEvent.setup();
     const { container } = render(

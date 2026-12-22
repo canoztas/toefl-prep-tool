@@ -1,7 +1,5 @@
 # TOEFL Prep Tool
 
-**English** | [繁體中文](README.zh-TW.md)
-
 A practice app for the TOEFL iBT® test in the format ETS introduced in January 2026. It runs on your
 own computer and covers all four sections: timed Drills, exam-condition Simulations and full-length
 Full-Test Runs, with Speaking and Writing scored by AI and Reading and Listening scored from the
@@ -78,7 +76,14 @@ The bank ships with Sets for all four sections.
 
 - **Claude Code or the Codex CLI, logged in.** You need one of them to generate new Sets, and to score
   Speaking and Writing: it runs the Arbiter, which writes the final Score Report. Either works on its
-  own.
+  own. The app's **Settings** page chooses who does what, the Antigravity CLI (`agy`) included:
+  which CLI writes a new Set and which checks it, which Judges score and who arbitrates, what
+  transcribes a recording, and what measures its pronunciation. With a CLI as transcriber and as a
+  Judge, Speaking and Writing can be scored with no API key at all.
+- **A pronunciation engine (optional).** Either the local one in `tools/pronunciation` (run its
+  setup script once; it uses a GPU when there is one and sends nothing off the machine) or an Azure
+  Speech key. It scores each recording's sounds word by word; the Judges read the figures and the
+  review shows them.
 - **A Gemini API key** for Speaking scoring (transcription and one Judge), a Writing Judge, and
   generating Speaking and Listening Sets.
 - **An OpenAI API key** for the second Speaking Judge, scene illustrations for new Speaking Sets, and
@@ -109,12 +114,12 @@ right for development and wrong in the middle of a Simulation.
 ## How scoring works
 
 - **Reading and Listening** are scored on your machine against each Set's answer key, with a
-  pre-written Explanation (錯題解析) per Item. Their Simulations are two-stage adaptive, like the
+  pre-written Explanation per Item. Their Simulations are two-stage adaptive, like the
   real test: the Router Module's score picks an easier or a harder second module.
 - **Speaking and Writing** go to two independent AI Judges, Gemini and OpenAI. Speaking Judges hear
   your recording, not just a transcript. An Arbiter, Claude or Codex, then commits its own score
   before reading the Judges' scores, and reconciles the three into a Score Report. The report has a
-  0–5 score, the Deductions with quotes from your Response, a summary in Traditional Chinese, and a
+  0–5 score, the Deductions with quotes from your Response, a summary, and a
   Model Rewrite built from your own ideas.
 - **A Band Estimate** appears only for an Attempt whose every Item is scored (a skipped Item counts
   as 0), across every Task Type of the section. The Overall band appears only when all four sections

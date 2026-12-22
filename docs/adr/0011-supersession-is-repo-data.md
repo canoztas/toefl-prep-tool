@@ -55,7 +55,7 @@ leave the Catalog and the picker).
 ## One exception: an Explanation that contradicts its own key
 
 "Never edited" protects what a past Response is compared with: Item ids, options, keys, tile orders
-and frames. An Explanation (錯題解析) is none of those. It is commentary shown after an Item is
+and frames. An Explanation is none of those. It is commentary shown after an Item is
 scored, and a wrong one misleads every later reader of it.
 
 So an Explanation that names a different option than its Item's key may be corrected in place, and

@@ -4,12 +4,13 @@ import { Hono } from "hono";
 import type {
   ReasoningFailureKind,
   RubricSource,
+  JudgeId,
   SetupCapability,
   SetupCliState,
   SetupPiece,
   SetupStatusVM,
 } from "@toefl-prep/shared";
-import type { CliProvider } from "../services/reasoning/contracts.js";
+import { CLI_PROVIDERS, type CliProvider } from "../services/reasoning/contracts.js";
 import type { PreflightOutcome, ProviderAvailabilitySnapshot } from "../services/reasoning/providerState.js";
 
 // GET /api/setup-status — which optional pieces of this installation are present, and which
@@ -27,7 +28,33 @@ export type SetupSettings = {
   geminiJudgeModel: string;
   openaiJudgeModel: string;
   openaiTextPrimary: "codex" | "http";
+  /** GENERATION_PROVIDERS and VERIFY_PROVIDERS, each in the order tried. */
+  generationProviders: readonly CliProvider[];
+  verifyProviders: readonly CliProvider[];
+  /** The Settings page's scoring choices. Left out, they are the defaults a new machine has. */
+  arbiterProviders?: readonly CliProvider[];
+  judges?: readonly JudgeId[];
+  transcription?: "gemini" | "agy" | "local";
+  pronunciation?: "off" | "local" | "azure";
+  /** Whether the local speech engine answered its readiness check. */
+  localSpeechEngine?: boolean;
+  /** Whether both AZURE_SPEECH_KEY and AZURE_SPEECH_REGION are set. */
+  azureSpeech?: boolean;
 };
+
+type ResolvedSettings = Required<SetupSettings>;
+
+function resolved(settings: SetupSettings): ResolvedSettings {
+  return {
+    arbiterProviders: ["claude", "codex"],
+    judges: ["gemini", "openai"],
+    transcription: "gemini",
+    pronunciation: "off",
+    localSpeechEngine: false,
+    azureSpeech: false,
+    ...settings,
+  };
+}
 
 /**
  * A CLI auth check's outcome, and whether it is still the newest evidence about that CLI: `current`
@@ -80,7 +107,7 @@ export function createCliPreflightRecord(deps: {
     },
     outcomes(): Partial<Record<CliProvider, RecordedPreflight>> {
       const recorded: Partial<Record<CliProvider, RecordedPreflight>> = {};
-      for (const provider of ["claude", "codex"] as const) {
+      for (const provider of CLI_PROVIDERS) {
         const check = checks[provider];
         if (check) recorded[provider] = { ...check.outcome, current: deps.activityVersion(provider) === check.version };
       }
@@ -123,37 +150,75 @@ const CAPABILITIES: readonly SetupCapability[] = [
 const PIECES: readonly SetupPiece[] = [
   "claude-cli",
   "codex-cli",
+  "agy-cli",
   "gemini-api-key",
   "openai-api-key",
   "gemini-judge-model",
   "openai-judge-model",
   "ffmpeg",
   "ffprobe",
+  "local-speech-engine",
+  "azure-speech-key",
 ];
 
 type Requirement = SetupPiece | { all: Requirement[] } | { any: Requirement[] };
 
-// What each capability needs, read off the code paths that use each piece:
-// - Skill-backed reasoning (generation, verification, the Arbiter) routes Claude, then Codex.
+// What each capability needs, read off the code paths that use each piece and the choices saved on
+// the Settings page:
+// - The Arbiter runs on its own provider list. Generation needs one provider of the writers' list
+//   for plan and generate, and one of the Verifier's list.
 // - Speaking and Listening audio is Gemini TTS, converted by ffmpeg and measured with ffprobe.
 //   Scene images can fail without failing a Set, so the OpenAI key is not a generation requirement.
-// - Essay scoring proceeds with one Judge ("both judges failed" is the only Judge failure that
-//   stops it). The OpenAI text Judge runs on Codex first unless OPENAI_TEXT_PRIMARY=http, then on
-//   OpenAI HTTP with OPENAI_JUDGE_MODEL.
-// - Speaking scoring needs a transcript from Ears (Gemini key and Judge model). The Gemini speaking
-//   Judge needs the same pair, so with Ears present one Judge always is.
+// - Scoring proceeds with one Judge of those chosen ("both judges failed" is the only Judge failure
+//   that stops it). The OpenAI text Judge runs on Codex first unless OPENAI_TEXT_PRIMARY=http, then
+//   on OpenAI HTTP with OPENAI_JUDGE_MODEL; its speaking Judge is audio over HTTP. The Claude and
+//   Antigravity Judges are their CLIs.
+// - Speaking scoring needs a transcript from whatever transcribes: Gemini (key and Judge model),
+//   the Antigravity CLI, or the local speech engine. A pronunciation engine is never a requirement:
+//   without its measurement a Response is still scored.
 // - Every Speaking upload is transcoded by ffmpeg before it is stored; ffprobe only reads its
 //   duration, and a failure there is tolerated.
-function requirements(openaiTextPrimary: SetupSettings["openaiTextPrimary"]): Record<SetupCapability, Requirement> {
-  const reasoningCli: Requirement = { any: ["claude-cli", "codex-cli"] };
+const CLI_PIECE: Record<CliProvider, SetupPiece> = { claude: "claude-cli", codex: "codex-cli", agy: "agy-cli" };
+
+function requirements(settings: ResolvedSettings): Record<SetupCapability, Requirement> {
+  const { openaiTextPrimary } = settings;
+  const arbiterCli: Requirement = { any: settings.arbiterProviders.map((provider) => CLI_PIECE[provider]) };
+  const generationCli: Requirement = {
+    all: [
+      { any: settings.generationProviders.map((provider) => CLI_PIECE[provider]) },
+      { any: settings.verifyProviders.map((provider) => CLI_PIECE[provider]) },
+    ],
+  };
   const geminiJudge: Requirement = { all: ["gemini-api-key", "gemini-judge-model"] };
   const openaiHttpJudge: Requirement = { all: ["openai-api-key", "openai-judge-model"] };
   const openaiTextJudge: Requirement = openaiTextPrimary === "codex" ? { any: ["codex-cli", openaiHttpJudge] } : openaiHttpJudge;
+  const essayJudge: Record<JudgeId, Requirement> = {
+    gemini: geminiJudge, openai: openaiTextJudge, claude: "claude-cli", agy: "agy-cli",
+  };
+  // The OpenAI speaking Judge listens over HTTP, and its Text Fallback is the text Judge.
+  const speakingJudge: Record<JudgeId, Requirement> = {
+    gemini: geminiJudge, openai: { any: ["openai-api-key", openaiTextJudge] }, claude: "claude-cli", agy: "agy-cli",
+  };
+  const transcriber: Requirement = settings.transcription === "gemini"
+    ? geminiJudge
+    : settings.transcription === "agy" ? "agy-cli" : "local-speech-engine";
+  // A Judge that needs exactly what the transcriber needs is there whenever a transcript is, so
+  // no other Judge's missing piece can be what turns Speaking scoring off.
+  const judgeComesWithTranscriber =
+    (settings.transcription === "gemini" && settings.judges.includes("gemini")) ||
+    (settings.transcription === "agy" && settings.judges.includes("agy"));
   return {
-    "reading-writing-generation": reasoningCli,
-    "speaking-listening-generation": { all: [reasoningCli, "gemini-api-key", "ffmpeg", "ffprobe"] },
-    "writing-scoring": { all: [reasoningCli, { any: [geminiJudge, openaiTextJudge] }] },
-    "speaking-scoring": { all: [reasoningCli, geminiJudge, "ffmpeg"] },
+    "reading-writing-generation": generationCli,
+    "speaking-listening-generation": { all: [generationCli, "gemini-api-key", "ffmpeg", "ffprobe"] },
+    "writing-scoring": { all: [arbiterCli, { any: settings.judges.map((judge) => essayJudge[judge]) }] },
+    "speaking-scoring": {
+      all: [
+        arbiterCli,
+        transcriber,
+        ...(judgeComesWithTranscriber ? [] : [{ any: settings.judges.map((judge) => speakingJudge[judge]) }]),
+        "ffmpeg",
+      ],
+    },
     "speaking-uploads": "ffmpeg",
   };
 }
@@ -205,27 +270,37 @@ function cliState(
 const isSet = (value: string | undefined) => value !== undefined && value.trim().length > 0;
 
 export function setupStatus(deps: SetupStatusDeps): SetupStatusVM {
-  const settings = deps.settings();
+  const settings = resolved(deps.settings());
   const snapshot = deps.providers();
   const preflight = deps.preflight();
   const claudeCli = cliState("claude", snapshot, preflight);
   const codexCli = cliState("codex", snapshot, preflight);
+  const agyInUse =
+    settings.generationProviders.includes("agy") || settings.verifyProviders.includes("agy") ||
+    settings.arbiterProviders.includes("agy") || settings.judges.includes("agy") || settings.transcription === "agy";
+  const localEngineInUse = settings.transcription === "local" || settings.pronunciation === "local";
+  const agyCli = agyInUse ? cliState("agy", snapshot, preflight) : "not-configured";
   const pieces: Record<SetupPiece, boolean | "unknown"> = {
     "claude-cli": claudeCli === "checking" ? "unknown" : claudeCli === "ready",
     "codex-cli": codexCli === "checking" ? "unknown" : codexCli === "ready",
+    // Unused, Antigravity is neither present nor missing: no capability reads it.
+    "agy-cli": agyCli === "checking" || agyCli === "not-configured" ? "unknown" : agyCli === "ready",
     "gemini-api-key": isSet(settings.geminiApiKey),
     "openai-api-key": isSet(settings.openaiApiKey),
     "gemini-judge-model": isSet(settings.geminiJudgeModel),
     "openai-judge-model": isSet(settings.openaiJudgeModel),
     ffmpeg: deps.onPath("ffmpeg"),
     ffprobe: deps.onPath("ffprobe"),
+    // Like Antigravity: an engine nothing uses is neither present nor missing.
+    "local-speech-engine": localEngineInUse ? settings.localSpeechEngine : "unknown",
+    "azure-speech-key": settings.pronunciation === "azure" ? settings.azureSpeech : "unknown",
   };
   // A capability is on only when everything it needs is known to be present; a piece is blamed
   // only when it is known to be missing. A CLI still being checked counts against neither.
   const knownPresent = (piece: SetupPiece) => pieces[piece] === true;
   const notKnownMissing = (piece: SetupPiece) => pieces[piece] !== false;
 
-  const needs = requirements(settings.openaiTextPrimary);
+  const needs = requirements(settings);
   const capabilities = Object.fromEntries(
     CAPABILITIES.map((capability) => [capability, satisfied(needs[capability], knownPresent)]),
   ) as Record<SetupCapability, boolean>;
@@ -237,6 +312,15 @@ export function setupStatus(deps: SetupStatusDeps): SetupStatusVM {
   return {
     claudeCli,
     codexCli,
+    agyCli,
+    generationProviders: [...settings.generationProviders],
+    verifyProviders: [...settings.verifyProviders],
+    arbiterProviders: [...settings.arbiterProviders],
+    judges: [...settings.judges],
+    transcription: settings.transcription,
+    pronunciation: settings.pronunciation,
+    localSpeechEngine: settings.localSpeechEngine,
+    azureSpeechKey: settings.azureSpeech,
     geminiApiKey: pieces["gemini-api-key"] === true,
     openaiApiKey: pieces["openai-api-key"] === true,
     geminiJudgeModel: pieces["gemini-judge-model"] === true,

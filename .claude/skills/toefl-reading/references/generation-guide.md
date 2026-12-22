@@ -83,7 +83,7 @@ a sentence that actually reads well. This applies identically to `ctwPassages` e
 Every `ctwPassages` entry is a **bare paragraph**: emit only
 `{id, taskType: "complete_words", topic, sourceParagraph}`. Never invent `segments` or `gaps` — the
 server derives both deterministically from `sourceParagraph` (see below). `dailyLife` and
-`academic` entries are authored in full, including `correctOptionId`, `skill`, and `explanationZh`
+`academic` entries are authored in full, including `correctOptionId`, `skill`, and `explanation`
 for every question — those are not derived.
 
 `id`s: stable and readable, unique **across the whole Set** (gap ids are minted from the passage
@@ -351,10 +351,10 @@ it never fails the job.
 ## Item language: stems and options are ALWAYS English
 
 `stem` and every `options[].text`, for every MCQ in every module (Daily Life and Academic Passage
-alike, including `lowerModule`) — are written in **English**, no exceptions. 繁體中文 belongs ONLY
-in `explanationZh`. This is a Reading comprehension test, not a translation exercise; a
-Chinese-language stem or option changes what skill the item measures and skews which module a test
-taker routes into. Never generalize the Explanation's 繁體中文 to the item itself.
+alike, including `lowerModule`) — are written in **English**, no exceptions, and so is every
+`explanation`. Nothing in a Set is in any other language: this is a Reading comprehension test, and
+a stem or option in another language changes what skill the item measures and skews which module a
+test taker routes into.
 
 ## Distractor rules (every MCQ, both Daily Life and Academic Passage)
 
@@ -389,9 +389,9 @@ taker routes into. Never generalize the Explanation's 繁體中文 to the item i
   ends up longest across the Set rather than defaulting to "the right answer needs the most words to
   be precise."
 
-## Explanation (錯題解析) — 繁體中文, ≤120 字 per item
+## Explanation — English, ≤70 words per item
 
-Every scoreable item — each CtW gap and each MCQ question — carries `explanationZh`.
+Every scoreable item — each CtW gap and each MCQ question — carries `explanation`.
 
 - **CtW gaps** (authored in the second, distinct `GENERATE reading` call, after real gaps exist):
   explain **why the completed word is correct in this exact context** — cite the surrounding
@@ -399,27 +399,29 @@ Every scoreable item — each CtW gap and each MCQ question — carries `explana
   no "why the alternatives are wrong" component here. Pick the single strongest reason (grammatical
   role, or the semantic/thematic echo, whichever is more decisive) and stop — do not stack both a
   full grammar analysis and a full thematic-echo analysis onto one gap; that combination is the
-  most common way a CtW explanation overruns the 120-字 budget. **Quote at most a short English
-  phrase (a handful of words), never the full sentence** — pasting the whole source sentence
-  verbatim in quotes (English characters count toward the same 120-字 budget as the 繁體中文 around
-  them) is the single most common overrun cause after the two-analyses-stacked pattern above; name
+  most common way a CtW explanation overruns the 70-word budget. **Quote at most a short phrase
+  (a handful of words), never the full sentence** — pasting the whole source sentence verbatim in
+  quotes (quoted words count toward the same 70-word budget) is the single most common overrun
+  cause after the two-analyses-stacked pattern above; name
   the word and, if needed, the two or three words immediately around it, not the clause.
 - **MCQ items** (Daily Life, Academic Passage): explain **why the key is right AND, briefly, why
-  each distractor is wrong** — one clause per distractor is enough given the 120-字 budget.
+  each distractor is wrong** — one clause per distractor is enough given the 70-word budget.
 - **Point at an option ONLY by what it says.** The options you see now are reordered before
   publishing, so anything that names a slot or a label names the WRONG option by the time a learner
-  reads it. The one permitted form: describe the option's own content — 「指出深夜甜點的選項」、
-  「提到停車場的那個」 — or quote its own English words. Set-wide phrasing that stays true under any
-  order is fine too (「其餘選項均無根據」、「四個選項都與原文無關」).
-  Forbidden, in every variant, not just the ones spelled out here: 選項一 · 選項A · 選項１ ·
-  選項（二） · 選項甲 · B選項 · 第一個選項 · 第二選項 · 第一個 · 第一項 · 最後一個選項 ·
-  最前面的選項 · 前兩個選項 · 上面那個選項 · 一號選項 · 首選 · 末項 · 答案為(B) · 正解為 A ·
-  "the first option" · "option B" · (B) 正確 · C 才是正解 · A：未提及 (a bare letter is a label too).
-  Note the trap: dropping 「選項一」 in favour of 「第一個」 or
-  「最後一個選項」 is the same mistake, not a fix — it is the ORDER that cannot be referred to, not
-  the word 選項. In practice your draft usually already says what each option contains and merely
+  reads it. The one permitted form: describe the option's own content — "the option about the
+  parking lot", "the one that says to move the meeting to Friday" — or quote its own words.
+  Set-wide phrasing that stays true under any order is fine too ("the other options have no
+  support in the text", "none of the four options is mentioned").
+  Forbidden, in every variant, not just the ones spelled out here: option A · Option (B) ·
+  choice C · option 2 · options A and C · the first option · the last option · the first two
+  options · the second choice is wrong · the first one is correct · the option listed last ·
+  the choice at the top · the answer is B · Answer: C · (B) is correct · A is wrong · B and D are incorrect ·
+  A: not mentioned · choose C (a bare letter is a label too).
+  Note the trap: dropping "option A" in favour of "the first one" or "the option listed last" is
+  the same mistake, not a fix — it is the ORDER that cannot be referred to, not the word
+  "option". In practice your draft usually already says what each option contains and merely
   hangs a position label in front of it; delete the label and keep the description.
-- Both: ≤120 字, 繁體中文, specific to that exact item — never generic filler, never explaining a
+- Both: ≤70 words, plain English, specific to that exact item — never generic filler, never explaining a
   different gap/question than the one it's attached to (the Verifier flags cross-attributed
   explanations as `"unfaithful-explanation"` and only the explanation gets regenerated, not the
   paragraph).
@@ -461,7 +463,7 @@ everyday texts and expository topics is large.
   from a real, domain-realistic specific (no invented fees/procedures/criteria a reader would
   reject on sight without the text), no "all/none of the above," no near-synonym vocabulary traps,
   no option conspicuously longer or shorter than the rest.
-- Every `explanationZh`: 繁體中文, ≤120 字, specific to its own item, key-plus-distractor reasoning
+- Every `explanation`: English, ≤70 words, specific to its own item, key-plus-distractor reasoning
   for MCQs.
 - All `id`s unique across the whole Set (passage ids especially — gap ids derive from them).
 - Every accepted-plan required concept is substantively covered in its own entry's generated text,

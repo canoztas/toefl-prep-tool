@@ -124,7 +124,7 @@ describe("listening deterministic scoring route", () => {
   // A Listen and Choose a Response utterance is never shown as text, even after the answer, as on
   // the exam. So unlike the other three Listening Task Types below, its scored Item carries no
   // `transcript` key at all.
-  it("scores a drill listen_choose item with key + 錯題解析, and NO transcript (the utterance is never rendered as text, ETS rule)", async () => {
+  it("scores a drill listen_choose item with key + Explanation, and NO transcript (the utterance is never rendered as text, ETS rule)", async () => {
     const { app } = buildTestApp();
     const { attemptId } = await createAttempt(app, { kind: "listening", mode: "drill", setId: SET_ID });
     const res = await postScore(app, attemptId, {
@@ -136,7 +136,7 @@ describe("listening deterministic scoring route", () => {
     expect(body.items).toEqual([
       {
         itemId: "lcr-1", correct: false, key: "a",
-        explanationZh: LISTENING_FIXTURE.router.listenChoose[0]!.explanationZh,
+        explanation: LISTENING_FIXTURE.router.listenChoose[0]!.explanation,
       },
     ]);
     expect(body.items[0]).not.toHaveProperty("transcript");
@@ -153,11 +153,11 @@ describe("listening deterministic scoring route", () => {
       ],
     });
     expect(res.status).toBe(200);
-    const body = (await res.json()) as { items: { itemId: string; transcript?: string; explanationZh?: string }[] };
+    const body = (await res.json()) as { items: { itemId: string; transcript?: string; explanation?: string }[] };
     const expectedTranscript = "student: Could I still get the lunch special after two o'clock.\ncashier: We stop serving it at one-thirty, sorry about that.";
     expect(body.items).toEqual([
-      { itemId: "conv-1-q1", correct: true, key: "a", explanationZh: expect.stringContaining("題目"), transcript: expectedTranscript },
-      { itemId: "conv-1-q2", correct: true, key: "b", explanationZh: expect.stringContaining("題目"), transcript: expectedTranscript },
+      { itemId: "conv-1-q1", correct: true, key: "a", explanation: expect.stringContaining("Item conv-1-q1:"), transcript: expectedTranscript },
+      { itemId: "conv-1-q2", correct: true, key: "b", explanation: expect.stringContaining("Item conv-1-q2:"), transcript: expectedTranscript },
     ]);
   });
 
@@ -193,7 +193,7 @@ describe("listening deterministic scoring route", () => {
     expect(body.items[1]).toMatchObject({ itemId: "talk-1-q3", correct: false, transcript: expectedTranscript });
   });
 
-  it("returns bare correctness in simulation mode — no key, no explanationZh, no transcript", async () => {
+  it("returns bare correctness in simulation mode — no key, no explanation, no transcript", async () => {
     const { app } = buildTestApp();
     const { attemptId } = await createAttempt(app, { kind: "listening", mode: "simulation", setId: SET_ID });
     const res = await postScore(app, attemptId, {
@@ -375,7 +375,7 @@ describe("deterministicScoring: the Attempt kind must match the Set kind", () =>
 // the transcript: each Item's DeterministicReviewItemVM.transcript is its Stimulus's transcript, and
 // a Listen and Choose a Response Item has none.
 describe("GET /:id — deterministicReview for Listening", () => {
-  it("attaches key + 錯題解析 + transcript once completed, but listen_choose carries NO transcript key at all", async () => {
+  it("attaches key + Explanation + transcript once completed, but listen_choose carries NO transcript key at all", async () => {
     const { app } = buildTestApp();
     const { attemptId } = await createAttempt(app, { kind: "listening", mode: "drill", setId: SET_ID });
     await postScore(app, attemptId, { taskType: "listen_choose", items: [{ itemId: "lcr-1", selectedOptionId: "a" }] }); // correct
@@ -400,7 +400,7 @@ describe("GET /:id — deterministicReview for Listening", () => {
 
     const after = await app.request(`/${attemptId}`);
     const afterBody = (await after.json()) as {
-      deterministicReview?: Array<{ itemId: string; taskType: string; correct: boolean; key?: string; explanationZh?: string; transcript?: string }>;
+      deterministicReview?: Array<{ itemId: string; taskType: string; correct: boolean; key?: string; explanation?: string; transcript?: string }>;
     };
     expect(afterBody.deterministicReview).toBeDefined();
     const byId = new Map(afterBody.deterministicReview!.map((i) => [i.itemId, i]));

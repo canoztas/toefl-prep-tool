@@ -543,7 +543,7 @@ describe("WritingDrill results: each essay with its task", () => {
         taskType,
         report: {
           taskType,
-          items: [{ itemId, ownScore: 3, finalScore: 3, maxScore: 5, dimensions: [], deductions: [], reconciliationNote: "", feedbackZh: "" }],
+          items: [{ itemId, ownScore: 3, finalScore: 3, maxScore: 5, dimensions: [], deductions: [], reconciliationNote: "", feedback: "" }],
         },
         judges: [],
         judgesFailed: [],
@@ -720,7 +720,7 @@ describe("WritingDrill: an essay with no words asks before it is handed in", () 
           items: [{
             itemId: "em-1", ownScore: 0, finalScore: 0, maxScore: 5, dimensions: [], deductions: [],
             reconciliationNote: "No Response was written for this task, so it was scored 0 without being sent to the Judges.",
-            feedbackZh: "這篇作答沒有寫下任何文字。", noWordsWritten: true,
+            feedback: "No text was written in this response.", noWordsWritten: true,
           }],
         },
         judges: [],
@@ -737,7 +737,7 @@ describe("WritingDrill: an essay with no words asks before it is handed in", () 
     const note = within(section).getByTestId("no-words-note");
     expect(note).toHaveTextContent("No Response written");
     expect(note).toHaveTextContent(/scored 0 without being sent to the Judges/);
-    expect(within(section).getByText("這篇作答沒有寫下任何文字。")).toBeInTheDocument();
+    expect(within(section).getByText("No text was written in this response.")).toBeInTheDocument();
     expect(section).not.toHaveTextContent(/How the Arbiter reached/);
     expect(section).not.toHaveTextContent(/Deductions/);
   });

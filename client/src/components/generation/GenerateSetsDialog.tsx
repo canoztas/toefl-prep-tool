@@ -6,7 +6,7 @@ import { ConfirmDialog } from "../../ui/ConfirmDialog";
 import { Dialog } from "../../ui/Dialog";
 import { SECTION_LABEL, advisoryNoteLines } from "../../ui/labels";
 import { Notice } from "../../ui/Notice";
-import { piecesPhrase } from "../setup/setupChecklist";
+import { generationRouteSentence, piecesPhrase } from "../setup/setupChecklist";
 import {
   BATCH_WINDOW,
   batchCost,
@@ -141,7 +141,7 @@ export function GenerateSetsDialog({ open, onClose, onStart, busy, setup }: Gene
           </>
         }
       >
-        <p>New Sets are written by Claude (or Codex) and checked before they join your bank; Speaking and Listening Sets also get recorded audio.</p>
+        <p>{setup ? generationRouteSentence(setup) : "New Sets are written and checked by AI."} Each is checked before it joins your bank; Speaking and Listening Sets also get recorded audio.</p>
 
         {allBlocked && (
           <Notice tone="caution">
@@ -212,8 +212,8 @@ export function GenerateSetsDialog({ open, onClose, onStart, busy, setup }: Gene
         onCancel={() => setConfirming(false)}
       >
         <p>
-          Normally about {cost.calls} AI calls; retries for variety can take that to {cost.maxCalls}. They run on your Claude or Codex
-          subscription{cost.total > BATCH_WINDOW ? `, at most ${BATCH_WINDOW} Sets at a time` : ""}.
+          Normally about {cost.calls} AI calls; retries for variety can take that to {cost.maxCalls}. They run on your CLI
+          subscriptions{cost.total > BATCH_WINDOW ? `, at most ${BATCH_WINDOW} Sets at a time` : ""}.
         </p>
         {cost.clips > 0 && (
           <p>

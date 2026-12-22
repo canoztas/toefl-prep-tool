@@ -236,7 +236,7 @@ describe("Attempt review — a Build a Sentence Response against a Set revised a
 
 // One scoring job's state is drawn over the Items it covers and no others.
 
-function scoredSpeakingItem(itemId: string, feedbackZh: string): ItemVM {
+function scoredSpeakingItem(itemId: string, feedback: string): ItemVM {
   return baseItem({
     itemId,
     taskType: "listen_repeat",
@@ -251,7 +251,7 @@ function scoredSpeakingItem(itemId: string, feedbackZh: string): ItemVM {
       dimensions: [{ name: "Accuracy", note: "Mostly accurate." }],
       deductions: [],
       reconciliationNote: "Judges agreed.",
-      feedbackZh,
+      feedback,
     },
   });
 }
@@ -277,7 +277,7 @@ describe("Attempt review — a scoring job covers only its own Items", () => {
 
   it("draws a failed re-score of one Item over that Item only, leaving the other scores on screen", async () => {
     vi.mocked(getAttempt).mockResolvedValue(speakingDetail(
-      [scoredSpeakingItem("lr-1", "第一句表現良好"), scoredSpeakingItem("lr-2", "第二句表現良好"), failedSpeakingItem("lr-3")],
+      [scoredSpeakingItem("lr-1", "The first sentence went well"), scoredSpeakingItem("lr-2", "The second sentence went well"), failedSpeakingItem("lr-3")],
       [{ jobId: "job-1", taskType: "listen_repeat", itemIds: ["lr-3"], stage: "judging", status: "running" }],
     ));
     vi.mocked(getScoreJob).mockResolvedValue(job({ status: "failed", stage: null, error: "arbiter failed" }));
@@ -286,7 +286,7 @@ describe("Attempt review — a scoring job covers only its own Items", () => {
     // The job's own failure is announced (role alert); the persisted failure beside it is not.
     const covered = await screen.findByTestId("item-lr-3");
     expect(await within(covered).findByRole("alert")).toHaveTextContent("Scoring failed");
-    for (const [id, feedback] of [["lr-1", "第一句表現良好"], ["lr-2", "第二句表現良好"]]) {
+    for (const [id, feedback] of [["lr-1", "The first sentence went well"], ["lr-2", "The second sentence went well"]]) {
       const card = screen.getByTestId(`item-${id}`);
       expect(within(card).queryByText("Scoring failed")).toBeNull();
       expect(within(card).getByText(feedback)).toBeInTheDocument();
@@ -295,7 +295,7 @@ describe("Attempt review — a scoring job covers only its own Items", () => {
 
   it("lets an Item the failed job did not cover start a fresh re-score of the Task Type's failed Items", async () => {
     vi.mocked(getAttempt).mockResolvedValue(speakingDetail(
-      [scoredSpeakingItem("lr-1", "第一句表現良好"), failedSpeakingItem("lr-3"), failedSpeakingItem("lr-5")],
+      [scoredSpeakingItem("lr-1", "The first sentence went well"), failedSpeakingItem("lr-3"), failedSpeakingItem("lr-5")],
       [{ jobId: "job-1", taskType: "listen_repeat", itemIds: ["lr-3"], stage: "judging", status: "running" }],
     ));
     vi.mocked(getScoreJob).mockResolvedValue(job({ status: "failed", stage: null, error: "arbiter failed" }));
@@ -314,7 +314,7 @@ describe("Attempt review — a scoring job covers only its own Items", () => {
   });
 
   it("follows the job that replaced a cancelled one, instead of staying on the cancellation", async () => {
-    const items = [scoredSpeakingItem("lr-1", "第一句表現良好"), failedSpeakingItem("lr-3")];
+    const items = [scoredSpeakingItem("lr-1", "The first sentence went well"), failedSpeakingItem("lr-3")];
     vi.mocked(getAttempt)
       .mockResolvedValueOnce(speakingDetail(items, [{ jobId: "job-1", taskType: "listen_repeat", itemIds: ["lr-3"], stage: "judging", status: "running" }]))
       .mockResolvedValue(speakingDetail(items, [{ jobId: "job-2", taskType: "listen_repeat", itemIds: ["lr-3"], stage: "judging", status: "running" }]));

@@ -260,7 +260,7 @@ describe("the remediation guard", () => {
           pass: "wholesale",
           targets: targetsOf("a"),
           onApply: async () => {
-            throw new RangeError("LEAK_TOKEN: the passage said 機密");
+            throw new RangeError("LEAK_TOKEN: the passage said something classified");
           },
         }),
       ]],

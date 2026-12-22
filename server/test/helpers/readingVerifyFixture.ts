@@ -55,7 +55,7 @@ export function mcq(id: string, correctId: string, skill: string = "detail") {
     ],
     correctOptionId: correctId,
     skill,
-    explanationZh: `題目 ${id}:正解說明文中明確提到的內容;其他選項與原文不符。`,
+    explanation: `Item ${id}: the key restates what the passage says outright; the other options do not match the text.`,
   };
 }
 
@@ -154,7 +154,7 @@ export function ctwExplanationsResponse(prompt: string) {
   return {
     explanations: payload.gaps.map((gap) => ({
       gapId: gap.id,
-      explanationZh: `語意上只有這個答案符合上下文 (${gap.id})。`,
+      explanation: `Only this word fits the meaning of the surrounding context (${gap.id}).`,
     })),
   };
 }

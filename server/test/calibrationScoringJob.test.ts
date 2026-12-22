@@ -19,7 +19,7 @@ const validResult = {
         dimensions: [{ name: "intelligibility", note: "clear" }],
         deductions: [],
         reconciliationNote: "agreed",
-        feedbackZh: "清楚。",
+        feedback: "Clear.",
       },
     ],
   },

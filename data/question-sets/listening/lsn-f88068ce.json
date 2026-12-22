@@ -96,7 +96,7 @@
         ],
         "correctOptionId": "o3",
         "skill": "function",
-        "explanationZh": "設施助理說剛補好釘書針抽屜,表示任務已完成,因此「正好需要」是最合適的回應。其餘選項與補貨完成的事實矛盾或無關。"
+        "explanation": "The facilities assistant says they just restocked the staple drawer, so the task is done and \"Oh perfect, I needed one\" fits best. The other replies contradict the restocking or have nothing to do with it."
       },
       {
         "id": "lcr-r2",
@@ -131,7 +131,7 @@
         ],
         "correctOptionId": "o2",
         "skill": "inference",
-        "explanationZh": "主管指出兩台卡車共用同一碼頭,聽者需推論出解決雙重預約的做法,故「移到三號碼頭」最合適;其餘選項與衝突無關。"
+        "explanation": "The supervisor says two trucks are booked at the same dock, so the listener must infer a fix for the double booking. \"I'll move one to dock three\" fits. The other replies do not relate to the conflict."
       },
       {
         "id": "lcr-r3",
@@ -166,7 +166,7 @@
         ],
         "correctOptionId": "o4",
         "skill": "function",
-        "explanationZh": "IT人員說明已重新寄出撥入碼,聽者應表達感謝,故正解為此;其餘選項的語用功能(道歉、繳費、改期)都不符合此情境。"
+        "explanation": "The IT worker says they resent the dial-in code, so the listener should thank them. The other replies (apologizing, paying a deposit, rescheduling) do not match this situation."
       },
       {
         "id": "lcr-r4",
@@ -201,7 +201,7 @@
         ],
         "correctOptionId": "o1",
         "skill": "detail",
-        "explanationZh": "市政專線人員表示週四前會補好坑洞，提到施工期間是否會封閉車道的選項才與補路進度直接相關；提到停車罰單、路燈故障或拖吊的選項都是與補坑洞無關的其他市政事務。"
+        "explanation": "The city hotline worker says the pothole will be patched Thursday, so asking whether a lane will close during the work relates directly to the repair. Parking fines, a flickering streetlight, and towing are unrelated city matters."
       },
       {
         "id": "lcr-r5",
@@ -236,7 +236,7 @@
         ],
         "correctOptionId": "o4",
         "skill": "function",
-        "explanationZh": "職員告知續辦許可需要新表格,最合適的回應是詢問去哪裡拿表格;其餘選項與罰單、取消登記或標示無關。"
+        "explanation": "The clerk says the permit renewal needs a new form, so asking where to pick one up fits best. The other replies about a ticket, canceling registration, or a sign are unrelated."
       },
       {
         "id": "lcr-r6",
@@ -271,7 +271,7 @@
         ],
         "correctOptionId": "o4",
         "skill": "detail",
-        "explanationZh": "調度員告知回收日已改到週三，提到會把回收桶放出去的選項最貼切；提到遺失回收桶、要求多給箱子或卡車遲到的選項都與改期訊息無關。"
+        "explanation": "The dispatcher says pickup has moved to Wednesday, so saying you will set the bins out then fits best. A missing bin, extra boxes, or a late truck have nothing to do with the schedule change."
       },
       {
         "id": "lcr-r7",
@@ -306,7 +306,7 @@
         ],
         "correctOptionId": "o3",
         "skill": "inference",
-        "explanationZh": "技術員指出屋頂感測器已逾期未校正,聽者需推論出合理回應是立刻前去處理;其餘選項轉移話題或提出不相關建議。"
+        "explanation": "The technician says the rooftop sensor is overdue for calibration, so the sensible reply is to go and do it right away. The other replies change the subject or offer unrelated suggestions."
       },
       {
         "id": "lcr-r8",
@@ -341,7 +341,7 @@
         ],
         "correctOptionId": "o2",
         "skill": "function",
-        "explanationZh": "協調員指出樣本瓶缺少標籤,最合適的回應是主動在離開前補貼標籤;其餘選項答非所問或反應過度。"
+        "explanation": "The coordinator says the sample jar has no label, so offering to relabel it before leaving fits best. The other replies do not answer or overreact."
       },
       {
         "id": "lcr-r9",
@@ -376,7 +376,7 @@
         ],
         "correctOptionId": "o4",
         "skill": "inference",
-        "explanationZh": "協調員抱怨堆肥箱又發臭,需推論出能解決臭味的做法是翻堆並加入葉子;其餘選項無助於解決臭味甚至使情況更糟。"
+        "explanation": "The coordinator complains that the compost bins smell again, so the sensible fix is to turn them and add leaves. The other replies do not help with the smell or would make it worse."
       },
       {
         "id": "lcr-r10",
@@ -411,7 +411,7 @@
         ],
         "correctOptionId": "o3",
         "skill": "function",
-        "explanationZh": "客服人員說明重設密碼後登入失敗,最合適的回應是請求重新發送驗證連結;其餘選項反應過度或答非所問。"
+        "explanation": "The support agent says the login failed after the password reset, so asking for a new verification link fits best. The other replies overreact or do not answer."
       }
     ],
     "conversations": [
@@ -488,7 +488,7 @@
             ],
             "correctOptionId": "o1",
             "skill": "detail",
-            "explanationZh": "對話開頭提到，男方交換計畫結束後，原本的房間已經重新分配給別人，所以答案是提到「房間已被重新分配」的選項；提到「錯過申請期限」、「宿舍因整修關閉」、「自己要求換房」的選項，原文均未提及，純屬干擾。"
+            "explanation": "At the start, the speaker says his original room was reassigned to someone else after his exchange ended, so the reassigned-room option is right. Missing a deadline, a renovation closure, and requesting a room change are never mentioned."
           },
           {
             "id": "conv-r1-q2",
@@ -513,7 +513,7 @@
             ],
             "correctOptionId": "o3",
             "skill": "function",
-            "explanationZh": "女方表示在等待名單期間可提供另一棟宿舍的臨時客房供暫住,故正解為提到「臨時客房」的選項;其餘選項文中未出現。"
+            "explanation": "The woman says that while he waits on the waiting list, she can offer a temporary guest room in another hall, so that option is right. The other options do not appear in the conversation."
           }
         ]
       },
@@ -590,7 +590,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "detail",
-            "explanationZh": "文中職員要求對方先在收發室簽到紀錄,再歸還包裹,故正解為「簽收發室紀錄」;其餘選項均未在原文出現。"
+            "explanation": "The clerk asks the employee to sign the mailroom log before returning the package, so signing the log is right. The other options do not appear in the conversation."
           },
           {
             "id": "conv-r2-q2",
@@ -615,7 +615,7 @@
             ],
             "correctOptionId": "o2",
             "skill": "inference",
-            "explanationZh": "女方說她注意到多了一個箱子但「以為是自己的」,因此誤收包裹,正解即此;其餘選項文中未提及。"
+            "explanation": "The woman says she noticed an extra box but \"thought it was hers,\" so she took the package by mistake. The other options are not mentioned."
           }
         ]
       },
@@ -692,7 +692,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "detail",
-            "explanationZh": "文中提到擁有權驗證那頁需要「公證過的簽名」,而該頁目前缺少,因此正解為此;其餘選項文中皆未提及。"
+            "explanation": "The conversation says the ownership verification page needs a \"notarized signature\" and that page is currently missing, so that is the answer. The other options are not mentioned."
           },
           {
             "id": "conv-r3-q2",
@@ -717,7 +717,7 @@
             ],
             "correctOptionId": "o3",
             "skill": "detail",
-            "explanationZh": "職員明確說明「到下週末前」都能重新送件,故正解為此;其餘時間選項與原文不符。"
+            "explanation": "The clerk clearly says the owner can resubmit \"until the end of next week.\" The other time options do not match the conversation."
           }
         ]
       }
@@ -761,7 +761,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "gist",
-            "explanationZh": "公告說明今後每兩個月在三個社區地點輪流收集，取代原本單一地點不變的做法，故提到每兩個月輪流收集三個地點的選項正確；提到要先上網預約才能丟棄的選項、提到要開始收取費用的選項，以及提到整個計畫即將終止的選項，原文都沒有提到，均無根據。"
+            "explanation": "The announcement says collection will now rotate among three community sites every two months instead of staying at one site. Online appointments, a fee, and ending the program are never mentioned."
           },
           {
             "id": "ann-r1-q2",
@@ -786,7 +786,7 @@
             ],
             "correctOptionId": "o2",
             "skill": "detail",
-            "explanationZh": "公告提到帶到錯誤地點「當天不會被接受」,故正解為此;其餘選項原文未提及。"
+            "explanation": "The announcement says items brought to the wrong site \"will not be accepted that day.\" The other options are not mentioned."
           }
         ]
       },
@@ -828,7 +828,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "detail",
-            "explanationZh": "公告提到過渡期間在新產線工作可領取一點五倍的加班費，所以提到加班費的選項才是正解；提到額外休假日、永久加薪、保留停車位的選項，原文都沒有提到，均無根據。"
+            "explanation": "The announcement says workers on the new line during the transition get time-and-a-half overtime pay. An extra day off, a permanent raise, and reserved parking are never mentioned."
           },
           {
             "id": "ann-r2-q2",
@@ -853,7 +853,7 @@
             ],
             "correctOptionId": "o2",
             "skill": "detail",
-            "explanationZh": "公告明確說明「隔週輪替」到下午班,故正解為此;其餘選項與原文不符。"
+            "explanation": "The announcement clearly says morning staff rotate to afternoons every other week. The other options do not match."
           }
         ]
       },
@@ -895,7 +895,7 @@
             ],
             "correctOptionId": "o1",
             "skill": "gist",
-            "explanationZh": "公告說明因主舞台平台在進行維修,週末場次改坐陽台區,故正解為此;其餘選項原文未提及。"
+            "explanation": "The announcement says weekend matinee seating moves to the balcony because repair work is under way on the main stage platform. The other reasons are not mentioned."
           },
           {
             "id": "ann-r3-q2",
@@ -920,7 +920,7 @@
             ],
             "correctOptionId": "o3",
             "skill": "detail",
-            "explanationZh": "公告提到原訂一樓座位的觀眾會換到「同等或更好價值」的陽台座位,故正解為此;其餘選項原文未提及。"
+            "explanation": "The announcement says orchestra-level ticket holders will get balcony seats of \"equal or better value.\" The other options are not mentioned."
           }
         ]
       }
@@ -964,7 +964,7 @@
             ],
             "correctOptionId": "o3",
             "skill": "gist",
-            "explanationZh": "說提取練習雖然當下感覺較吃力、但長期記憶效果較佳的選項正確，呼應原文提到的延後測驗結果；說兩者效果相同的選項、說重讀在延後測驗更有效的選項，以及說提取練習只對簡單短小事實有用的選項，都與原文內容相反或未提及，因此均不成立。"
+            "explanation": "The option saying retrieval practice feels harder in the moment but gives better long-term memory is right, matching the delayed-test results in the talk. Equal effects, rereading being better on delayed quizzes, and retrieval helping only with short simple facts contradict or go beyond the talk."
           },
           {
             "id": "talk-r1-q2",
@@ -989,7 +989,7 @@
             ],
             "correctOptionId": "o2",
             "skill": "detail",
-            "explanationZh": "原文提到重讀組「多次重讀文章」,故正解為此;其餘選項描述提取練習組或原文未提及的做法。"
+            "explanation": "The talk says the rereading group \"reread a passage several times.\" The other options describe the retrieval group or things not mentioned."
           },
           {
             "id": "talk-r1-q3",
@@ -1014,7 +1014,7 @@
             ],
             "correctOptionId": "o1",
             "skill": "inference",
-            "explanationZh": "教授以「踩出路徑凹痕」為比喻，說明從記憶中提取資訊會強化日後用來回想的那條路徑，所以說會強化日後取用的路徑的選項才正確；提到要多次重讀段落的選項、說不需要一週後測驗的選項,以及說會讓內容感覺更熟悉的選項,都與原文主旨不符。"
+            "explanation": "The professor uses the image of wearing a path to explain that pulling information from memory strengthens the pathway used to recall it later. Rereading several more times, a quiz being unnecessary, and greater familiarity do not match the main point."
           },
           {
             "id": "talk-r1-q4",
@@ -1039,7 +1039,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "attitude",
-            "explanationZh": "教授提到考前複習感覺輕鬆「可能是警訊而非安心的理由」,故正解為此;其餘選項與教授態度相反。"
+            "explanation": "The professor says that material feeling easy to review the night before \"may be a warning sign rather than a reason for reassurance.\" The other options are the opposite of the professor's attitude."
           }
         ]
       }
@@ -1081,7 +1081,7 @@
         ],
         "correctOptionId": "o3",
         "skill": "detail",
-        "explanationZh": "供應商告知碳粉匣已缺貨延後出貨,最合適的回應是詢問要等多久;其餘選項與缺貨通知無關。"
+        "explanation": "The supplier says the toner is on backorder, so asking how long the wait will be fits best. The other replies have nothing to do with the backorder notice."
       },
       {
         "id": "lcr-lo2",
@@ -1116,7 +1116,7 @@
         ],
         "correctOptionId": "o3",
         "skill": "function",
-        "explanationZh": "技術員建議重新打進通話，表示會先掛掉再重打的選項才真正回應這個建議；提到關閉鏡頭、電話線佔線中或已寄出會議記錄的選項都沒有回應「重新打給你」這個建議本身。"
+        "explanation": "The technician suggests restarting the call, so the reply that says you will hang up and call back actually responds. Turning the camera off, a busy line, and already sent notes do not respond to the suggestion."
       },
       {
         "id": "lcr-lo3",
@@ -1151,7 +1151,7 @@
         ],
         "correctOptionId": "o1",
         "skill": "function",
-        "explanationZh": "地勤人員告知行李的認領憑證不見了，提到要求重新列印一張的選項最合適；提到在登機門等候、班機已登機或把憑證放在隨身行李的選項都與憑證遺失無關。"
+        "explanation": "The agent says the bag's claim tag is missing, so asking for a new one to be printed fits best. Waiting at the gate, a flight already boarding, and keeping the receipt in a carry-on have nothing to do with the lost tag."
       },
       {
         "id": "lcr-lo4",
@@ -1186,7 +1186,7 @@
         ],
         "correctOptionId": "o4",
         "skill": "inference",
-        "explanationZh": "站務員指出該車無法從車架釋放,聽者需推論出合理的解決方式是改試其他插槽;其餘選項無助解決此問題。"
+        "explanation": "The attendant says the bike will not release from the dock, so the listener must infer that trying a different slot is a sensible fix. The other replies do not help."
       },
       {
         "id": "lcr-lo5",
@@ -1221,7 +1221,7 @@
         ],
         "correctOptionId": "o1",
         "skill": "detail",
-        "explanationZh": "導遊告知今天出發時間提早到九點,最合適的回應是表示感謝並準時到場;其餘選項與出發時間變更無關。"
+        "explanation": "The guide says the bus leaves earlier today, at nine, so thanking them and promising to be ready fits best. The other replies have nothing to do with the changed departure time."
       }
     ],
     "conversations": [
@@ -1298,7 +1298,7 @@
             ],
             "correctOptionId": "o3",
             "skill": "detail",
-            "explanationZh": "技術人員說明帳戶已有兩台裝置,平板是第三台,超過裝置上限,因此正解為此;其餘選項原文未提及。"
+            "explanation": "The technician explains that the account already has two devices and the tablet would be the third, over the device limit. The other options are not mentioned."
           },
           {
             "id": "conv-lo1-q2",
@@ -1323,7 +1323,7 @@
             ],
             "correctOptionId": "o1",
             "skill": "gist",
-            "explanationZh": "讀者說「先續借,之後再移除舊裝置」,故正解為此;其餘選項原文都沒有提到。"
+            "explanation": "The patron says she will renew first and remove the old device later. The other options are never mentioned."
           }
         ]
       },
@@ -1400,7 +1400,7 @@
             ],
             "correctOptionId": "o3",
             "skill": "gist",
-            "explanationZh": "協調員提到「下個月起維護費將上升」,因此正解為此;其餘選項文中皆未出現。"
+            "explanation": "The coordinator says the maintenance fee will go up starting next month. The other options do not appear in the conversation."
           },
           {
             "id": "conv-lo2-q2",
@@ -1425,7 +1425,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "detail",
-            "explanationZh": "協調員說明新方案依「使用排程的頻率」計費,使用越少付越少,故正解為此;其餘選項原文未提及。"
+            "explanation": "The coordinator says the new plan charges based on how often members use the press, so using it less costs less. The other options are not mentioned."
           }
         ]
       }
@@ -1469,7 +1469,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "detail",
-            "explanationZh": "公告說明篩檢站現在設在美食帳篷之後、靠近停車場入口，所以提到停車場的選項正確；提到主舞台旁的選項與公告說的「不再靠近主舞台」矛盾；提到報名桌的選項原文未提及；提到主舞台和美食帳篷並列的選項混淆了方位，也與原文不符。"
+            "explanation": "The announcement says the screening booths are now past the food tent, close to the parking lot entrance. Being next to the main stage contradicts \"no longer near the main stage,\" and the registration table is not mentioned. The option pairing the main stage with the food tent confuses the locations."
           },
           {
             "id": "ann-lo1-q2",
@@ -1494,7 +1494,7 @@
             ],
             "correctOptionId": "o3",
             "skill": "gist",
-            "explanationZh": "公告建議聽眾盡早前往，避免排隊人龍變長，所以說要提早去以避免排長龍的那個選項為正解。提到要先在線上預約時間的選項、提到要攜帶醫生轉診單的選項，以及建議等午餐後再去的選項，原文都沒有提到，故皆非正解。"
+            "explanation": "The announcement advises people to go early to avoid long lines. Booking online, bringing a doctor's referral, and waiting until after lunch are never mentioned."
           }
         ]
       },
@@ -1536,7 +1536,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "gist",
-            "explanationZh": "公告說明登機門已從「4號改為9號」,故正解為此;其餘選項原文未提及。"
+            "explanation": "The announcement says the departure gate has changed from Gate 4 to Gate 9. The other options are not mentioned."
           },
           {
             "id": "ann-lo2-q2",
@@ -1561,7 +1561,7 @@
             ],
             "correctOptionId": "o1",
             "skill": "detail",
-            "explanationZh": "公告提到在4號門附近有「接駁車」可協助前往新登機門,故正解為此;其餘選項原文未提及。"
+            "explanation": "The announcement says a shuttle cart near Gate 4 can help passengers reach the new gate. The other options are not mentioned."
           }
         ]
       }
@@ -1604,7 +1604,7 @@
         ],
         "correctOptionId": "o3",
         "skill": "inference",
-        "explanationZh": "解說員指出展示牌的日期似乎是打字錯誤,聽者需推論出合理回應是通知館長處理;其餘選項反應過度或答非所問。"
+        "explanation": "The guide says the exhibit date seems to be a typo, so the listener must infer that telling the curator is a sensible response. The other replies overreact or do not answer."
       },
       {
         "id": "lcr-up2",
@@ -1639,7 +1639,7 @@
         ],
         "correctOptionId": "o2",
         "skill": "function",
-        "explanationZh": "檔案管理員為訪談時段被佔用致歉,最合適的回應是表示理解並另選日期;其餘選項反應過度或與此無關。"
+        "explanation": "The archivist apologizes that the interview slot is no longer free, so accepting it and choosing another day fits best. The other replies overreact or are unrelated."
       },
       {
         "id": "lcr-up3",
@@ -1674,7 +1674,7 @@
         ],
         "correctOptionId": "o2",
         "skill": "inference",
-        "explanationZh": "導覽員說明因施工路線改道,聽者需推論出合理回應是關心原定景點是否仍會造訪;其餘選項反應過度或無關。"
+        "explanation": "The guide says construction has rerouted the tour around the square, so the listener must infer that asking whether the planned sight will still be visited makes sense. The other replies overreact or are unrelated."
       },
       {
         "id": "lcr-up4",
@@ -1709,7 +1709,7 @@
         ],
         "correctOptionId": "o4",
         "skill": "inference",
-        "explanationZh": "管理員說新鑰匙要兩週後才會到，提到先借室友鑰匙撐過這段時間的選項最合理；提到今天下午就能拿、已申請退款或要找維修處理門鎖的選項都忽略了「兩週後才到」這個時間點，與原文不符。"
+        "explanation": "The manager says the new keys are two weeks away, so borrowing a roommate's key until then makes the most sense. Picking one up this afternoon, getting a refund, and calling maintenance about the lock ignore the two-week timing."
       },
       {
         "id": "lcr-up5",
@@ -1744,7 +1744,7 @@
         ],
         "correctOptionId": "o3",
         "skill": "attitude",
-        "explanationZh": "鄰居為借用的割草機電池耗盡而道歉,最合適的回應是表示感謝告知;其餘選項與電池耗盡的事實無關甚至矛盾(提到汽油)。"
+        "explanation": "The neighbor apologizes that the borrowed mower's battery died, so thanking them for telling you fits best. The other replies are unrelated to a dead battery, and the one about gas even contradicts it."
       }
     ],
     "conversations": [
@@ -1821,7 +1821,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "detail",
-            "explanationZh": "櫃台人員說保險公司「拖延核保手續」，導致今天無法向其請款，因此正解是提到保險公司尚未完成核保程序的選項；提到忘記攜帶保險證明、提到帳務系統故障、提到已用完保險給付次數的選項，原文都未提及，均為干擾。"
+            "explanation": "The front desk says the insurer is \"delaying the pre-authorization,\" so the clinic cannot bill today. Forgetting proof of insurance, a billing system crash, and used-up coverage are never mentioned."
           },
           {
             "id": "conv-up1-q2",
@@ -1846,7 +1846,7 @@
             ],
             "correctOptionId": "o2",
             "skill": "inference",
-            "explanationZh": "櫃台人員表示直接向保險公司提出申訴表格，比排隊等候審核更快，因此正解是提到向保險公司提出申訴表格的選項；提到換成別家保險公司、提到減少治療次數、提到提前預付整年費用的選項，原文都未提及，均為干擾。"
+            "explanation": "The front desk says filing an appeal form directly with the insurer is faster than waiting in line for review. Switching insurers, fewer sessions, and prepaying for a year are never mentioned."
           }
         ]
       },
@@ -1923,7 +1923,7 @@
             ],
             "correctOptionId": "o3",
             "skill": "detail",
-            "explanationZh": "提到搬家、需要搬到新地區的選項為正解，符合原文她即將搬家、原本的航線之後不再方便使用的敘述；提到航線遭公司停駛的選項、提到找到更便宜競爭船班的選項、提到月票已經過期的選項，原文均未提及，故非正解。"
+            "explanation": "The commuter is moving, so relocating to a new area is right, since her old route will no longer be convenient. The service ending, a cheaper competitor, and an expired pass are never mentioned."
           },
           {
             "id": "conv-up2-q2",
@@ -1948,7 +1948,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "inference",
-            "explanationZh": "櫃台人員提到島嶼航線票價較高,乘客需補「兩航線間的票價差額」,扣除退款後結算,故正解為此;其餘選項原文未提及。"
+            "explanation": "The clerk says the island route costs more, so the passenger pays the fare difference between the two routes, settled after the refund. The other options are not mentioned."
           }
         ]
       }
@@ -1993,7 +1993,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "gist",
-            "explanationZh": "提到資料必須傳輸的實際距離的選項為正解，講者明確指出距離而非頻寬才是造成緩衝延遲的主因；提到頻寬不足、壓縮格式老舊、裝置過熱的選項均與原文不符。"
+            "explanation": "The physical distance the data must travel is right, since the speaker says distance, not bandwidth, is the main cause of buffering lag. Insufficient bandwidth, old compression, and overheating devices do not match the talk."
           },
           {
             "id": "talk-up1-q2",
@@ -2018,7 +2018,7 @@
             ],
             "correctOptionId": "o2",
             "skill": "detail",
-            "explanationZh": "講者說明邊緣快取是把熱門內容複製到更靠近觀眾的伺服器,縮短傳輸距離,因此說「把內容放到更靠近觀眾的本地伺服器」的選項正確;談到壓縮影片檔案大小的選項、談到限制同時觀看人數的選項,以及談到增加中央伺服器儲存容量的選項,原文皆未提及,均無根據。"
+            "explanation": "The speaker explains that edge caching copies popular content to servers closer to viewers, shortening the distance. Compressing files, limiting viewers, and adding central storage are never mentioned."
           },
           {
             "id": "talk-up1-q3",
@@ -2043,7 +2043,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "detail",
-            "explanationZh": "講者提到效果在「晚間高峰時段」最明顯,因為原本中央伺服器在此時最容易被大量請求淹沒,故正解為此;其餘選項原文未提及。"
+            "explanation": "The speaker says the effect was greatest during peak evening hours, when the central server was most easily overwhelmed by requests. The other options are not mentioned."
           },
           {
             "id": "talk-up1-q4",
@@ -2068,7 +2068,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "inference",
-            "explanationZh": "講者總結「距離的縮短往往比單純增加頻寬更有效」,故正解為此;其餘選項與原文相反或未提及。"
+            "explanation": "The speaker concludes that shortening distance is often more effective than simply adding bandwidth. The other options are the opposite of the talk or not mentioned."
           }
         ]
       },
@@ -2110,7 +2110,7 @@
             ],
             "correctOptionId": "o2",
             "skill": "detail",
-            "explanationZh": "原文提到研究人員找兩組受試者吃完全相同的一餐，只是進食時間不同——一組在早上八點、另一組在晚上八點，藉此比較兩組的血糖反應，因此提到「兩組受試者吃的是同一餐、只是進食時間早晚不同」的選項正確。提到兩組受試者在同一時間吃不同餐點的選項錯誤，因為原文強調的是同一餐在不同時間吃，而不是不同餐在同一時間吃。提到在沒有進食的情況下於不同時段測量胰島素敏感度的選項也錯，原文雖提到胰島素敏感度會隨時間變化，但這項研究本身是透過讓受試者實際進食來比較血糖反應，並不是單純測量胰島素敏感度。提到比較兩組進食後多快入睡的選項則完全不是原文所描述的研究內容。"
+            "explanation": "The talk says researchers had two groups eat exactly the same meal at different times, one at eight in the morning and the other at eight at night, and compared their blood sugar. Different meals at the same time is wrong because the study varied the time, not the meal. Measuring insulin sensitivity without eating is wrong because volunteers actually ate. Comparing how fast they fell asleep is not in the study."
           },
           {
             "id": "talk-up2-q2",
@@ -2135,7 +2135,7 @@
             ],
             "correctOptionId": "o1",
             "skill": "detail",
-            "explanationZh": "原文明確指出晚間組血糖「飆得更高，且回到基準線所需的時間更長」，故描述此現象的選項正確；提到血糖反而下降、整夜維持平穩、或與早上組反應幾乎相同的選項，皆與原文相反或未提及。"
+            "explanation": "The talk clearly says the evening group's blood sugar \"spiked higher and took longer to return to baseline.\" Dropping, staying flat, or matching the morning group contradicts the talk or is not mentioned."
           },
           {
             "id": "talk-up2-q3",
@@ -2160,7 +2160,7 @@
             ],
             "correctOptionId": "o1",
             "skill": "inference",
-            "explanationZh": "原文解釋到了夜晚，身體的胰島素敏感度已因準備入睡而下降，使葡萄糖滯留血液中，故描述「胰島素敏感度因準備入睡而下降」的選項正確；提到份量更大、運動較少或糖分較高的選項，原文並未提及，且與兩餐「成分完全相同」的設定矛盾。"
+            "explanation": "The talk explains that at night insulin sensitivity has already dropped as the body prepares for sleep, so glucose stays in the blood. Larger portions, less exercise, or a sweeter meal are not mentioned and contradict the meals being identical."
           },
           {
             "id": "talk-up2-q4",
@@ -2185,7 +2185,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "attitude",
-            "explanationZh": "原文總結「進食的時間點與進食的內容同樣會影響代謝結果」，挑戰僅計算卡路里的營養建議，故描述此結論的選項正確；聲稱卡路里是唯一要考量的因素、晚上吃必然更健康、或胰島素敏感度全天不變的選項，皆與原文相反。"
+            "explanation": "The talk concludes that when you eat matters for metabolism as much as what you eat, challenging advice that only counts calories. Calories being the only factor, eating late being healthier, and constant insulin sensitivity all contradict the talk."
           }
         ]
       },
@@ -2227,7 +2227,7 @@
             ],
             "correctOptionId": "o1",
             "skill": "detail",
-            "explanationZh": "提到郵資降為單一固定費率、且不論距離遠近的選項為正解，因原文明確指出改革把郵費改成不論距離的統一低價；提到郵務完全免費的選項、提到只限大城市的選項，以及提到把郵遞時間縮短一半的選項，原文都沒有提及，均非正解。"
+            "explanation": "The option about postage dropping to a single flat fee regardless of distance is right, since the talk says the reform made postage one low uniform price. Free mail, service only in large cities, and halved delivery times are never mentioned."
           },
           {
             "id": "talk-up3-q2",
@@ -2252,7 +2252,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "detail",
-            "explanationZh": "講者指出新郵路到達的地區,識字率在之後二十年間上升得「明顯更快」,故正解為此;其餘選項與原文相反或未提及。"
+            "explanation": "The speaker says literacy rose \"noticeably faster\" over the next twenty years in regions the new postal routes reached. The other options contradict the talk or are not mentioned."
           },
           {
             "id": "talk-up3-q3",
@@ -2277,7 +2277,7 @@
             ],
             "correctOptionId": "o4",
             "skill": "inference",
-            "explanationZh": "講者說明當信件、報紙變得便宜且經常收到時,人們有了「實際動機」去學習閱讀,而非仰賴鄰居代讀,故正解為此;其餘選項原文未提及。"
+            "explanation": "The speaker says that when letters and newspapers became cheap and frequent, people had a practical reason to learn to read instead of relying on neighbors. The other options are not mentioned."
           },
           {
             "id": "talk-up3-q4",
@@ -2302,7 +2302,7 @@
             ],
             "correctOptionId": "o1",
             "skill": "attitude",
-            "explanationZh": "講者表示學校、教育法等因素同時作用,但郵政改革與識字率上升的時間和地區模式相符,應視為「真正的促成原因之一」,故正解為此;其餘選項過度簡化或與原文相反。"
+            "explanation": "The speaker says schools and education laws also played a part, but the timing and regional pattern of postal reform match rising literacy, so it was a genuine contributing cause. The other options oversimplify or contradict the talk."
           }
         ]
       }

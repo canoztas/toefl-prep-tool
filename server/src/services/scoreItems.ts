@@ -408,6 +408,7 @@ async function scoreSpeaking(
   const { fulfilled, judgesFailed, openaiJudgeProvider } = await runJudges(
     (judge) => judgeSpeaking(judge, {
       taskType,
+      // Gemini takes the browser's webm; every other Judge that listens gets the mp3 beside it.
       items: judge === "gemini" ? judgeItems : judgeItems.map((it) => ({ ...it, audioPath: toMp3Path(it.audioPath) })),
       ...(signal ? { signal } : {}),
     }),

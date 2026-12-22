@@ -338,7 +338,7 @@ describe("sets routes", () => {
       expect(set.lowerModule.timeLimitSec).toBe(420);
       expect(set.upperModule.timeLimitSec).toBe(660);
       expect(JSON.stringify(set)).not.toContain("correctOptionId");
-      expect(JSON.stringify(set)).not.toContain("explanationZh");
+      expect(JSON.stringify(set)).not.toContain("explanation");
     }
   });
 

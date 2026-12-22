@@ -11,6 +11,7 @@ import {
   POSITION_REFERENCE_FORBIDDEN_EXAMPLES,
   POSITION_REFERENCE_PATTERNS,
   POSITION_REFERENCE_REQUIRED_EXAMPLES,
+  POSITION_REFERENCE_REQUIRED_FORM,
   positionReferenceInstruction,
   referencesOptionByPosition,
   tailAtLeast,
@@ -22,171 +23,157 @@ import {
 // (optionQuality.ts, part 1), pinned against each other here: a phrasing added to the prompt but not
 // the detector, or one the detector catches but the prompt never warns about, fails this file.
 
-/** Seven basic slot references: 選項 with a numeral or letter, or an ordinal before 選項. */
+/** Seven basic slot references: an option noun with a letter or a number, or an ordinal before
+ * "option". */
 const BASIC_SLOT_REFERENCES = [
-  "得體回應是表示得加快進度，即選項二。",
-  "答案為選項一。",
-  "選項1是正確答案。",
-  "選項A正確。",
-  "選項a正確。",
-  "第一個選項才是正解。",
-  "第二選項與原文矛盾。",
+  "The polite reply is the one about speeding up, that is, option B.",
+  "The answer is option 1.",
+  "Option 2 is the correct answer.",
+  "Option A is correct.",
+  "Choice C is not supported by the passage.",
+  "The first option is the right one.",
+  "The second option contradicts the passage.",
 ];
 
-/** Slot references in shapes other than the basic `選項X`, one or more per family. */
+/** Slot references in shapes other than the basic "option X", one or more per family. */
 const OTHER_SLOT_REFERENCE_SHAPES = [
-  // 第X個 / 第X項 with no 選項
-  "正確答案是第一個。",
-  "第一項才是正確的。",
-  "第二個答案才對。",
-  "第一個才是正確答案。",
-  "第三項才對。",
-  // 最後 / 最前 / 前N / 上面 + 選項
-  "最後一個選項才是正確的。",
-  "最後一項與原文不符。",
-  "最前面的選項是正確的。",
-  "前兩個選項都與原文無關。",
-  "上面那個選項才對。",
-  // a marker before 選項, the most common alternative in 繁中 test-prep prose
-  "B選項正確，A選項與C選項均為干擾。",
-  "Ａ選項才是正解。",
-  "甲選項才是正確答案。",
-  "一號選項才是正解。",
-  // a particle between the ordinal and 選項
-  "排在第一的選項是正確的。",
-  "第一句選項與原文無關。",
-  // bracketed ordinals
-  "選項（一）是正確答案。",
-  "選項【二】未提及。",
-  // full-width digits and letters
-  "選項１是正確答案。",
-  "選項Ｂ是正確答案。",
-  // 甲乙丙丁 / 壹貳參
-  "選項甲才是正確答案。",
-  "選項壹為正解。",
-  // bare label, no 選項
-  "答案為(B)。",
-  "正解為 A。",
-  // English, which the guides forbid outright
-  "The first option is correct.",
+  // an ordinal with "one", "choice" or "answer" and no "option"
+  "The correct answer is the first one.",
+  "The first one is the correct reply.",
+  "The second choice is wrong.",
+  "The third answer is the right one.",
+  "The last one contradicts the notice.",
+  // last / final / first N / above + "option"
   "The last option contradicts the passage.",
-  "答案是 option B。",
-  "Choice C is not supported.",
-  "option 3 is wrong.",
-  // 首 / 末
-  "首選為描述深夜甜點者。",
-  "末項與原文矛盾。",
-];
-
-/** Further slot references: more markers and brackets, the phrasings a model reaches for when told
- * not to name a slot, spatial words, English label forms and other counters. */
-const FURTHER_SLOT_REFERENCES = [
-  "選項乙與原文矛盾。",
-  "選項２、３皆錯。",
-  "選項(3)錯誤。",
-  "選項［B］正確。",
-  "二號答案與原文矛盾。",
-  "後兩個選項均為干擾。",
-  "下面那個選項錯誤。",
-  "最後那個選項提到停車場。",
-  "最前一個選項與原文無關。",
-  "首項才是正解。",
-  "第四個選項未提及。",
-  "答案應為選項四。",
-  "正解為選項d。",
-  "選項D正確。",
-  "正確答案是 C。",
-  "答案是2。",
-  "第 一 個 選項才是正解。",
-  "選項 一 是正確答案。",
-  // The remediation instruction's own pull: told "never a slot or letter", a model reaches for these
-  // two first, which is why the detector and the prompt are designed together.
-  "答案是第一個，其餘皆不符。",
-  "最後一個選項才對。",
-  // Spatial words, 項 after a letter, English label forms, and 則/條 counters.
-  "中間的選項才是正確的。",
-  "最上面那個才是正解。",
-  "答案是最上面那個。",
-  "最右邊的選項與原文無關。",
-  "最左邊那個選項才對。",
-  "B項正確。",
-  "A項與C項均為干擾。",
+  "The final option is the right one.",
+  "The first two options have nothing to do with the passage.",
+  "The above option is the right one.",
+  "The latter option is never brought up.",
+  // the position after the noun
+  "The option listed last is the right one.",
+  "The choice at the top is the right one.",
+  "The option shown first is about the parking lot.",
+  "The choice that comes last misreads the schedule.",
+  "The options below all misread the schedule.",
+  // bracketed labels, and more than one label
+  "Option (B) is the right one.",
+  "Option [C] is never brought up.",
+  "Options A and C both misread the notice.",
+  "Choices B, C and D have no support.",
+  // a number for a label
+  "option 3 misreads the notice.",
+  "Options 1 and 4 have no support.",
+  "Choice (2) is the right one.",
+  // a bare label after "answer"
+  "The answer is (B).",
+  "The correct answer is A.",
   "Answer: B",
-  "The 2nd option is correct.",
+  "The answers are B and D.",
+  // the label as what to choose
+  "So choose C.",
+  "A careful reader picks B, since the rest have no support.",
+  "Selecting A is the mistake here.",
+];
+
+/** Further slot references: more ordinals and position words, the phrasings a model reaches for when
+ * told not to name a slot, and labels at the edges of a sentence. */
+const FURTHER_SLOT_REFERENCES = [
+  "The 2nd option is the right one.",
   "the topmost option is right.",
-  "正確的是第一則。",
-  "正確的是第一條。",
-  // The marker and numeral vocabularies agree on 五, so both forms are caught, though no Item has
-  // more than four options.
-  "選項五未提及。",
-  "第五個選項才是正解。",
+  "The bottom option misreads the schedule.",
+  "The preceding option is about the parking lot.",
+  "The fourth option is never brought up.",
+  "The fifth option is never brought up.",
+  "The answer should be option 4.",
+  "The right reply is option D.",
+  "Option E is never brought up.",
+  "Option D fits the notice.",
+  "The correct answer is C, and the rest do not fit.",
+  "The last two options both misread the notice.",
+  "The first  option is the right one.",
+  "Option  B is the right one.",
+  // The remediation instruction's own pull: told "never a slot or letter", a model reaches for these
+  // first, which is why the detector and the prompt are designed together.
+  "The correct answer is the first one; the rest do not fit.",
+  "The last three choices are wrong.",
+  "The first two answers both misread the notice.",
+  "The former choice is correct and the latter one is not.",
+  "The choice presented first is the right one.",
+  "The option that is listed second misreads the schedule.",
+  "The option at the end of the list is the right one.",
+  "The choice given above is the right one.",
+  "The option above is the right one.",
 ];
 
-/** Ordinary 繁中 prose describing a transcript, which a Listening Explanation must cite, and
- * transcripts enumerate things. This is the expensive false positive: the phrase is legitimately not
- * about an option, so a rewrite cannot remove it, and the Item would re-flag every round until the
- * verify budget is gone. */
+/** Ordinary prose describing a transcript, which a Listening Explanation must cite, and transcripts
+ * enumerate things. This is the expensive false positive: the phrase is legitimately not about an
+ * option, so a rewrite cannot remove it, and the Item would re-flag every round until the verify
+ * budget is gone. */
 const TRANSCRIPT_DESCRIBING_PROSE = [
-  "第三個學生沒有發言。",
-  "第二個建議被接受。",
-  "第一個講者提到費用。",
-  "第二個實驗結果相反。",
-  "第三個樣本被汙染。",
-  "第一個假設被推翻。",
-  "第二個地點更方便。",
-  "第一個時間不合適。",
-  "第一個步驟需要準備器材。",
-  "第二個問題出現在下半場。",
-  "第三個原因並未提及。",
-  "第一個例子是關於遷徙。",
-  "第二個實驗需要重做。",
-  "第一個活動在週六舉行。",
-  "教授先講第一個主題,再回到第二個。",
-  "最後一個提問來自研究生。",
-  "最後一個環節是問答。",
+  "The third student never speaks.",
+  "The second suggestion is accepted.",
+  "The first speaker mentions the cost.",
+  "The second experiment gave the opposite result.",
+  "The third sample was contaminated.",
+  "The first hypothesis was overturned.",
+  "The second location is more convenient.",
+  "The first time slot does not suit her.",
+  "The first step is to prepare the equipment.",
+  "The second problem appears in the second half.",
+  "The third reason is never mentioned.",
+  "The first example is about migration.",
+  "The second experiment has to be repeated.",
+  "The first event takes place on Saturday.",
+  "The professor covers the first topic and then returns to the second.",
+  "The last question comes from a graduate student.",
+  "The last part is a question-and-answer session.",
+  "Of the two buses, the first one leaves at nine and the last one leaves at noon.",
+  "Her first choice was the library.",
+  "A and B are the two wings of the library.",
+  "Sample A was heated and sample B was cooled.",
 ];
 
-/** A Latin word ending in a-e before 選項, and set-wide quantifier phrasings, which are the required
- * form. `marker-then-noun`'s left guards keep it off all ten. */
-const QUANTIFIER_AND_LATIN_PROSE = [
-  "提到 pizza 選項的敘述不符。",
-  "與 data 答案無關。",
-  "任一選項皆可。",
-  "其中一選項提到停車場。",
-  "這四選項都與原文無關。",
-  "每一選項都提到時間。",
-  "另一選項描述的是天氣。",
-  "唯一答案來自第二段。",
-  "哪一選項最貼近原文?",
-  "某一選項提到經費。",
+/** Set-wide phrasings, which are the required form: "option" with a quantifier and no marker stays
+ * true under any order. */
+const SET_WIDE_PROSE = [
+  "All four options mention a time.",
+  "The other options have no support in the text.",
+  "None of the four options is mentioned in the notice.",
+  "Either option would be a guess.",
+  "One of the options mentions the parking lot.",
+  "Every option mentions a time.",
+  "Another option describes the weather.",
+  "The only answer that fits comes from the second paragraph.",
+  "Which option is closest to the passage?",
+  "The remaining options are never mentioned.",
+  "The three wrong options each misread the schedule.",
+  "Each of the other choices contradicts the notice.",
+  "Both of the other choices are wrong.",
 ];
 
-/** Must not match. The first six are known false-positive families (five 繁中, one English); the
- * rest are phrasings the published Sets use, or the required form itself. */
+/** Must not match: the required form itself, ordinals that count something other than an option, and
+ * English an Explanation quotes right after an answer word. */
 const MUST_NOT_MATCH = [
-  "其他選項一致指向錯誤的時間。",
-  "其餘選項一律與原文無關。",
-  "選項一旦提及具體數字就會失準。",
-  "這些選項二者皆非。",
-  "其餘選項三番兩次偏離主題。",
-  "選項 describes a different event.",
-  "其餘選項均無根據。",
-  "四個選項都與原文無關。",
-  "選項之一提到停車場。",
-  "提到約在畫廊的選項答非所問。",
-  "其餘選項分別回應弄壞器材、約中午見面、火車誤點。",
-  "通知明確寫出「Saturday morning volunteer sign-up now open」及集合時間地點。",
-  "選項一同出現時容易混淆。",
-  "選項一起被排除。",
-  "答案一致指向同一段。",
-  "文中第一段提到沙漠植物的葉片構造。",
-  "第一次提到的原因並非重點。",
-  "第二個原因與本題無關。",
-  "第三個步驟不影響答案。",
-  // The trap the tightened Latin arm exists for: an explanation quoting an English line right after
-  // an answer word, where the quote's own first word would otherwise read as an option label.
-  "答案是「A new station stop was added midweek at Fernbrook Junction」。",
-  "答案是 an important detail about the schedule。",
+  "The option about the parking lot is wrong.",
+  "The option about meeting at the gallery does not answer the question.",
+  "The one that says to move the meeting to Friday is correct.",
+  "The other options respond to broken equipment, a noon meeting and a late train.",
+  "Options that mention a specific number are easy to misread.",
+  "The correct choice describes a different event.",
+  'The notice says "Saturday morning volunteer sign-up now open" and gives the meeting time and place.',
+  "The first paragraph describes the leaf structure of desert plants.",
+  "The reason mentioned first is not the main point.",
+  "The second reason has nothing to do with this question.",
+  "The third step does not affect the answer.",
+  "The best answer is Carl's suggestion to book early.",
+  "The correct answer is Building C.",
+  "The answer is Dr. Evans.",
+  // The trap NOT_AN_ARTICLE exists for: an Explanation quoting an English line right after an answer
+  // word, where the quote's own first word would otherwise read as an option label.
+  'The answer is "A new station stop was added midweek at Fernbrook Junction".',
+  "The answer is A new station stop was added midweek at Fernbrook Junction.",
+  "The answer is an important detail about the schedule.",
+  "The answer is a detail about the schedule.",
 ];
 
 function falsePositivesIn(phrases: readonly string[]): { phrase: string; firedOn: string[] }[] {
@@ -196,22 +183,22 @@ function falsePositivesIn(phrases: readonly string[]): { phrase: string; firedOn
 }
 
 describe("referencesOptionByPosition — slot references and the prose around them", () => {
-  it("catches 選項 with a numeral or letter, and an ordinal before 選項", () => {
+  it("catches an option noun with a letter or a number, and an ordinal before \"option\"", () => {
     const missed = BASIC_SLOT_REFERENCES.filter((phrase) => !referencesOptionByPosition(phrase));
     expect(missed).toEqual([]);
   });
 
-  it("catches slot references without 選項, with a marker or particle beside it, bracketed, full-width, in 甲乙丙丁 or in English", () => {
+  it("catches slot references without \"option\", with the position after the noun, bracketed, numbered, or as what to choose", () => {
     const missed = OTHER_SLOT_REFERENCE_SHAPES.filter((phrase) => !referencesOptionByPosition(phrase));
     expect(missed).toEqual([]);
   });
 
-  it("catches further markers, spatial words, 項 after a letter, English labels and 則/條 counters", () => {
+  it("catches further ordinals, position words and the paraphrases a model reaches for", () => {
     const missed = FURTHER_SLOT_REFERENCES.filter((phrase) => !referencesOptionByPosition(phrase));
     expect(missed).toEqual([]);
   });
 
-  it("does not fire on ordinary 繁中 that merely starts a word with a numeral, nor on a quoted English line", () => {
+  it("does not fire on the required form, on an ordinal that counts something else, nor on a quoted English line", () => {
     expect(falsePositivesIn(MUST_NOT_MATCH)).toEqual([]);
   });
 
@@ -219,55 +206,191 @@ describe("referencesOptionByPosition — slot references and the prose around th
     expect(falsePositivesIn(TRANSCRIPT_DESCRIBING_PROSE)).toEqual([]);
   });
 
-  it("does not fire on set-wide quantifier phrasings or on a Latin word ending in a-e before 選項", () => {
-    expect(falsePositivesIn(QUANTIFIER_AND_LATIN_PROSE)).toEqual([]);
+  it("does not fire on set-wide quantifier phrasings", () => {
+    expect(falsePositivesIn(SET_WIDE_PROSE)).toEqual([]);
   });
 });
 
-/** Genuine label references after a determiner or quantifier. Only a numeral can end a Chinese
- * quantifier, so the quantifier guard applies to numeral markers and never to a Latin one. No other
- * arm catches these: `marker-then-item` needs 項 right after the letter, and 選 sits in between. */
-const LABEL_AFTER_DETERMINER = [
-  "其中B選項正確", "這A選項才對", "那A選項才是正解", "哪B選項正確?", "第B選項正確",
-  "某B選項提到經費", "唯D選項提到停車場", "每B選項都提到時間", "任C選項皆可", "全B答案都錯",
-  "同A選項一樣", "各A選項的長度不同", "兩A選項相同", "幾B選項重複", "單A選項不足",
-];
+/** One phrase per family that no other family catches, so deleting a family fails here by name. */
+const SOLE_FAMILY_PHRASES: Record<string, string> = {
+  "noun-then-letter": "option A",
+  "noun-then-number": "option 2",
+  "ordinal-then-option": "the first option",
+  "ordinal-loose": "the first one is correct",
+  "option-then-position": "the option listed last",
+  "parenthesized-letter": "(B) is correct",
+  "letter-verdict": "A is wrong",
+  "letter-colon": "A: not mentioned",
+  "letter-pair": "A and C, both wrong",
+  "choose-letter": "choose C",
+};
 
-/** `marker-then-item` is guarded on the right as well as the left: 項目, 項鍊, 項研究 are words. */
-const LATIN_ITEM_COMPOUNDS = [
-  "教授提到 A 項目的預算", "B項目的成本更高", "研究員說 C 項研究仍在進行",
-  "他買了 a 項鍊當禮物", "pizza項目與本題無關",
-];
+/** Several phrasings per family, each asserted to trip THAT family, whatever else it trips. */
+const FAMILY_PHRASES: Record<string, readonly string[]> = {
+  "noun-then-letter": [
+    "Option B fits the notice.", "choice C", "Choices A and D", "the answer is B", "The answers are A and C.",
+    "Answer: C", "Option (B", "Option [D] fits.", "Option A says the meeting moved.", "Choice A mentions parking.", "the answer is A because the notice says so",
+    "The answer is A, since the notice says so.", "The answer is A and nothing else.", "The answer is E.",
+  ],
+  "noun-then-number": ["Option 1 fits the notice.", "choice 3", "options 1 and 4", "Option (2) fits.", "the options are 2 and 5", "Choice: 4"],
+  "ordinal-then-option": [
+    "the last option", "The final option fits.", "the first two options", "the last three options", "the 3rd option",
+    "the latter option", "the former option", "the above options", "the below option", "The bottommost option fits.",
+  ],
+  "ordinal-loose": [
+    "the second choice is wrong", "The last one is incorrect.", "The first two answers fit the notice.",
+    "The final choice is the correct reply.", "The top one is never mentioned.", "The latter one is false.",
+  ],
+  "option-then-position": [
+    "the choice at the top", "the option at the bottom", "the options listed first", "the choice that is shown second",
+    "the option placed third", "the choice appearing fourth", "the option that appears last", "the option above",
+    "the choices below", "the option given at the end", "the choice at the start", "the choice at the end of the list",
+  ],
+  "parenthesized-letter": ["(A)", "[c]", "( d )", "so (b) fits the notice", "The talk rules out (a), (c) and (d)."],
+  "letter-verdict": [
+    "B is correct.", "C was never mentioned.", "D contradicts the notice.", "A misreads the schedule, so it is wrong.",
+    "Neither B nor D is correct.", "So A is wrong.", "B isn't supported, which makes it wrong.", "C says the opposite, so it is incorrect.",
+  ],
+  "letter-colon": ["A: not mentioned in the talk.", "The speaker only gives the time. B: contradicts the talk.", "C: correct, because the notice says so."],
+  "letter-pair": ["B and D are incorrect", "A, C are wrong.", "A or B would be wrong.", "A & D are distractors.", "The wrong ones are B, C and D."],
+  "choose-letter": [
+    "Pick B.", "pick C instead", "picked D", "chose A", "A careful reader chooses C.", "selecting A", "Select D, which fits the notice.",
+    "choose A because the notice says so",
+  ],
+};
 
-/** Spatial description inside a clause that legitimately is about the answer, so the
- * answer-context guard cannot help. Common in this app's own content: campus directions and
- * lab-equipment walkthroughs. */
-const SPATIAL_IN_ANSWER_CLAUSE = [
-  "正確答案是女生說要在中間那個路口轉彎",
-  "正確的描述是最右邊那個展櫃裡的化石",
-  "答案指的是他放在左邊那個櫃子的資料",
-  "不符的是最上面那個抽屜",
-  "正解是他坐在最前面那個座位",
-];
+describe("matchingPositionReferencePatterns — family by family", () => {
+  const familyNames = POSITION_REFERENCE_PATTERNS.map((pattern) => pattern.name);
 
-describe("referencesOptionByPosition — labels after a determiner, and words that only look like references", () => {
-  it("catches a label reference after a determiner or quantifier — 其中B選項, 這A選項, 第B選項", () => {
-    const missed = LABEL_AFTER_DETERMINER.filter((phrase) => !referencesOptionByPosition(phrase));
+  it("every family has cases here, so a new family cannot arrive untested", () => {
+    expect(Object.keys(SOLE_FAMILY_PHRASES).sort()).toEqual([...familyNames].sort());
+    expect(Object.keys(FAMILY_PHRASES).sort()).toEqual([...familyNames].sort());
+  });
+
+  it.each(Object.entries(SOLE_FAMILY_PHRASES))("%s is the only family that catches \"%s\"", (name, phrase) => {
+    expect(matchingPositionReferencePatterns(phrase)).toEqual([name]);
+  });
+
+  it.each(Object.entries(FAMILY_PHRASES))("%s catches each of its phrasings", (name, phrases) => {
+    const missed = phrases.filter((phrase) => !matchingPositionReferencePatterns(phrase).includes(name));
     expect(missed).toEqual([]);
   });
+});
 
-  it("does not fire on 項目 / 項鍊 / 項研究 after a Latin letter", () => {
-    expect(falsePositivesIn(LATIN_ITEM_COMPOUNDS)).toEqual([]);
+/** The four arms that name an option by ordinal or bare letter alone, each with the same phrase shape
+ * in a sentence that is not about the answer and in one that is. */
+const ANSWER_CONTEXT_PAIRS: [family: string, description: string, verdict: string][] = [
+  ["ordinal-loose", "The first one leaves at nine.", "The first one is wrong."],
+  ["letter-verdict", "A is the larger of the two halls.", "A is wrong."],
+  ["letter-colon", "A: Yes, within a week.", "A: not mentioned in the talk."],
+  ["letter-pair", "A and B were compared for six weeks.", "A and B are incorrect."],
+];
+
+describe("matchingPositionReferencePatterns — the answer-context requirement", () => {
+  it("covers exactly the families that carry the requirement", () => {
+    const required = POSITION_REFERENCE_PATTERNS.filter((pattern) => pattern.needsAnswerContext).map((pattern) => pattern.name);
+    expect(ANSWER_CONTEXT_PAIRS.map(([family]) => family).sort()).toEqual([...required].sort());
   });
 
-  it("does not fire on spatial description inside an answer clause", () => {
-    expect(falsePositivesIn(SPATIAL_IN_ANSWER_CLAUSE)).toEqual([]);
+  it.each(ANSWER_CONTEXT_PAIRS)("%s leaves \"%s\" alone and catches \"%s\"", (family, description, verdict) => {
+    expect(matchingPositionReferencePatterns(description)).toEqual([]);
+    expect(matchingPositionReferencePatterns(verdict)).toContain(family);
   });
 
-  it("still catches those words when they anchor on an option noun", () => {
+  it("takes the context from the phrase's own sentence, not from a neighbouring one", () => {
+    expect(falsePositivesIn([
+      "The first one leaves at nine. The correct answer is the nine o'clock bus.",
+      "A is the larger of the two halls; the correct reply says so.",
+      "The speaker lists two shuttles, and the first one leaves at nine!\nThe other options are wrong.",
+      "Is the first one free? The answer about the fee says it is not.",
+    ])).toEqual([]);
+  });
+
+  it("reads a sentence whole, commas included", () => {
+    expect(matchingPositionReferencePatterns("The first one, about parking, is wrong.")).toEqual(["ordinal-loose"]);
+    expect(matchingPositionReferencePatterns("A, which is about parking, contradicts the notice, so A is wrong.")).toContain("letter-verdict");
+  });
+
+  it("recognises each way a sentence says it is about the answer", () => {
+    const verdicts = [
+      "The first one is correct.", "The first one is incorrect.", "The first one is wrong.", "The first one is the answer.",
+      "The first one is the key.", "The first one is keyed.", "The first one is a distractor.", "The first one contradicts the talk.",
+      "The first one is unsupported.", "The first one is irrelevant.", "The first one is not mentioned.", "The first one is not stated.",
+      "The first one is not supported.", "The first one was never mentioned.", "The first one is right.", "The first one is true.",
+      "The first one is false.",
+    ];
+    expect(verdicts.filter((phrase) => !matchingPositionReferencePatterns(phrase).includes("ordinal-loose"))).toEqual([]);
+  });
+
+  it("does not take \"key\" before a noun for the answer key", () => {
+    expect(falsePositivesIn([
+      "The key detail is that the first one leaves at nine.",
+      "The key phrase is that A and B were compared.",
+    ])).toEqual([]);
+  });
+
+  it("needs no answer context for a family that names the option noun, a bracket or a choosing verb", () => {
+    const unconditional = ["option A", "option 2", "the first option", "the option listed last", "(B)", "choose C"];
+    expect(unconditional.filter((phrase) => !referencesOptionByPosition(phrase))).toEqual([]);
+  });
+});
+
+/** Capital letters that name the Stimulus's own things, each in a sentence that is about the answer,
+ * so only the LETTERED_NOUN and article guards keep the bare-letter arms off them. */
+const LETTERED_THINGS_IN_ANSWER_SENTENCES = [
+  "Plan B is cheaper, so the correct answer is the one about saving money.",
+  "The speaker says plan B is cheaper, so the correct answer is the one about saving money.",
+  "Vitamin C is never mentioned in the talk.",
+  "Hall A was closed, which is why the option about moving rooms is correct.",
+  "The announcement says Hall B is the old room, so the reply about the service desk is wrong.",
+  "Section C describes the refund policy, so the answer is the one about receipts.",
+  "Groups A and B were compared, so the answer about a control group is correct.",
+  "The talk says groups A and B were compared, which the wrong options ignore.",
+  "Rooms A, B and C are wrong for the event, according to the notice.",
+  "Samples A and B are not mentioned again after the first trial.",
+  "Getting an A is not mentioned as a requirement.",
+  "Whether she earns an A or B is not mentioned.",
+  "The student needs a B or C to pass, so the answer about failing is wrong.",
+];
+
+/** Position words beside an option noun that describe the Stimulus, inside a sentence that is about
+ * the answer. Common in this app's own content: advising conversations and campus directions. */
+const POSITION_WORDS_ABOUT_THE_STIMULUS = [
+  "The correct answer is that the advisor suggests trying the online option first.",
+  "The student made that choice last semester, so the answer about switching majors is wrong.",
+  "He must make his choice at the end of the week, which is why the Friday answer is correct.",
+  "She has to state her choice at the start of the term, so the answer about waiting is wrong.",
+  "The correct answer is that the woman turns at the middle intersection.",
+  "The correct description is the fossil in the case on the far right.",
+  "The answer refers to the notes he left in the cabinet on the left.",
+  "What does not fit is the top drawer.",
+  "The correct answer is that he sat in the front row.",
+  "The correct answer is that the last bus leaves at nine.",
+];
+
+describe("referencesOptionByPosition — lettered things, and words that only look like references", () => {
+  it("does not fire on Plan B, Hall A, groups A and B or a grade, even in a sentence about the answer", () => {
+    expect(falsePositivesIn(LETTERED_THINGS_IN_ANSWER_SENTENCES)).toEqual([]);
+  });
+
+  it("still catches the same verdicts once the noun is gone", () => {
+    const labels = [
+      "B is cheaper, so the correct answer is the one about saving money.",
+      "C is never mentioned in the talk.",
+      "A and B were compared, so the answer about a control group is correct.",
+      "A, B and C are wrong for the event, according to the notice.",
+    ];
+    expect(labels.filter((phrase) => !referencesOptionByPosition(phrase))).toEqual([]);
+  });
+
+  it("does not fire on a position word that describes the Stimulus inside an answer sentence", () => {
+    expect(falsePositivesIn(POSITION_WORDS_ABOUT_THE_STIMULUS)).toEqual([]);
+  });
+
+  it("still catches those words when they place an option", () => {
     const anchored = [
-      "中間的選項才是正確的。", "最右邊的選項與原文無關。", "最左邊那個選項才對。",
-      "最上面那個才是正解。", "答案是最上面那個。", "B項正確。", "A項與C項均為干擾。",
+      "The option listed first is correct.", "The choice at the end is wrong.", "The choice at the end of the list is wrong.",
+      "The option at the top is the right one.", "The last option is wrong.", "The top one is the correct reply.",
     ];
     expect(anchored.filter((phrase) => !referencesOptionByPosition(phrase))).toEqual([]);
   });
@@ -276,105 +399,137 @@ describe("referencesOptionByPosition — labels after a determiner, and words th
 /** A bare option letter as the subject of a verdict, with no option noun: the shuffle relabels the
  * options, so each of these names a different option than the key once the Set publishes. */
 const BARE_LETTER_LABELS = [
-  "(B) 正確，文中提到停車場。",
-  "C 才是正確答案，因為…",
-  "B 錯誤，…",
-  "C 才是正確答案，因為講者明確說要延期。",
-  "A：文中未提及。",
-  "B 錯誤，講者並沒有這樣說。",
-  "A 為正解。",
-  "（D）與原文矛盾。",
+  "(B) is correct because the notice mentions the parking lot.",
+  "C is the correct answer because the speaker says the event is postponed.",
+  "B is wrong; the speaker never says that.",
+  "A: not mentioned in the passage.",
+  "A is the key.",
+  "(D) contradicts the passage.",
   // The same forms after clause punctuation, mid-Explanation.
-  "文中提到停車場，(B) 正確。",
-  "其餘說法都不對；C 才是正確答案。",
-  "講者只提到時間。B：與原文不符。",
-  // Full-width, lower case, other brackets.
-  "Ｂ：與原文不符。",
-  "b 錯誤，文中沒提到。",
-  "【C】才是正解。",
-  "「D」與原文矛盾。",
-  // After a Chinese word rather than punctuation, and bracketed anywhere.
-  "因此 B 正確。",
-  "其中（C）未提及。",
-  "所以 (b)：文中沒有提到。",
+  "The notice mentions the parking lot, so (B) is correct.",
+  "The other statements do not fit; C is the correct answer.",
+  "The speaker only mentions the time. B: contradicts the talk.",
+  // Lower case and square brackets.
+  "(b) is wrong, because the passage never says so.",
+  "[C] is the right one.",
+  // After a word rather than punctuation, and bracketed anywhere.
+  "Therefore B is correct.",
+  "Of these, (c) is never brought up.",
+  "So (b): the passage does not say so.",
   // Two letters in one verdict.
-  "A 與 C 均為干擾。",
-  "A、C 皆錯。",
-  "B 和 D 都不對。",
-  // Forms the banked Sets use (rd-1d6486b7, lsn-03948a55, lsn-6de33148, lsn-7c5cf3f6,
-  // lsn-fc96bdab): a lower-case letter after 故, a list of letters, a letter in parentheses with no
-  // verdict beside it, and the letter as what to choose.
-  "文章明確指出協會沒有法定否決權,故b錯;文中未提及強制註冊規定,故c錯。",
-  "b、c、d 皆與對話內容矛盾或未提及。",
-  "(b)(c)(d)在原文中皆無根據，屬於干擾選項。",
-  "(b)僅為支持性解釋而非主旨、(c)原文未評價APP可靠性。",
-  "文章未提法定回覆期限(b)、電話自動併入請願(c)或市府不留紀錄(d),均缺乏文本依據。",
-  "修復師說明動物膠可逆，故選(a)。",
-  "應選 B，其餘皆不符。",
-  "得體回應應追問新班別的上課時間;b誤把情境當作退選,c答非所問要求改約。",
+  "A and C are both distractors.",
+  "A, C are wrong.",
+  "B and D are incorrect.",
+  // A list of letters, a letter in parentheses with no verdict beside it, and the letter as what to
+  // choose.
+  "A, B and D contradict the conversation or are never mentioned.",
+  "(b)(c)(d) have no support in the passage.",
+  "(b) is only a supporting detail, and (c) is about the app's reliability, which the passage never rates.",
+  "The passage gives no legal reply deadline (b), no automatic merge (c) and no missing record (d).",
+  "The restorer says animal glue is reversible, so choose (a).",
+  "Pick B; the rest do not fit.",
+  "B misreads the situation as dropping the class, and C is irrelevant.",
 ];
 
-/** Single capitals that are not option labels: English the Explanation quotes, a CEFR level, a
- * Latin name with a letter in it, an id, and the four banked Explanations that would catch a looser
- * rule (rd-6d02b750 dl-r2-q1 and dl-r3-q2, rd-efd07fb4 dl-r1-q1, lsn-0488674a ann-lo2-q1). */
+/** Single capitals that are not option labels: English the Explanation quotes, a CEFR level, a name
+ * with a letter in it, an id, a possessive, and Explanations about a Stimulus that letters its own
+ * rooms and seats. */
 const LETTER_LOOKALIKES = [
   "A student asked about the deadline.",
-  "講者說「A student asked about the deadline」。",
-  "屬於 B2 程度的字彙。",
-  "達到 C1 程度即可。",
-  "CEFR B1 等級的用語。",
-  "他們決定改用 Plan B，因為場地太小。",
-  "補充 vitamin C 才是重點。",
-  "題目 q-A 的敘述與原文矛盾。",
-  "Room 2B 正確的開放時間是九點。",
-  "FAQ 寫著「Q: Can I return it? A: Yes, within a week」。",
-  "清單寫著「A, B and C are due Friday」。",
-  "教授把受試者分成 A、B 兩組，結果相反。",
-  "拿到 A 的學生不多。",
-  "B 非常重要的一點是時間。",
-  "請從標示「B」的入口進場。",
-  "展品「Exhibit (A) shows the oldest map」是講者舉的例子。",
-  "乘客說「switch to a window」，告知六B可用正好同意。",
-  "時刻表註記寫明「A new station stop was added midweek at Fernbrook Junction」,並在該站旁標示「(new stop)」,可知新增停靠站為Fernbrook Junction,其餘車站原本皆已存在。",
-  "「Fixed」段落指出「A login bug ... has been fixed in this latest update」,可知修正的是登入問題;交易紀錄載入速度屬於「Improved」項目,共享預算是尚未推出的「Coming Soon」功能。",
-  "公告明確指出改到Baxter Hall 220室，Hall B 104室是原本的舊教室，服務台只是詢問處，並非新教室位置。",
-  "公告說明原教室容納不下這麼多人，因此更換到 Hall B。提到設備問題、講者要求更大舞台、教室被重複預約的選項原文均未提到。",
+  'The speaker says "A student asked about the deadline".',
+  "This is B2-level vocabulary.",
+  "C1 is the correct level for this word.",
+  "The word is correct at CEFR B1.",
+  "The answer is B2-level vocabulary.",
+  "The answer is C1.",
+  "Options A1 and A2 are the levels the notice lists.",
+  "They switch to Plan B because the room is too small.",
+  "Taking vitamin C is the correct advice.",
+  "The stem of q-A is wrong about the schedule.",
+  "Item q-A1 is wrong about the schedule.",
+  "Room 2B is the correct room, and it opens at nine.",
+  "Speaker B's point is the correct one.",
+  'The FAQ reads "Q: Can I return it? A: Yes, within a week".',
+  'The list reads "A, B and C are due Friday".',
+  "The professor splits the subjects into groups A and B, with opposite results.",
+  "Few students earned an A.",
+  "The passenger asks to switch to a window seat, and 6B is free, so the reply agreeing is correct.",
+  'The timetable note says "A new station stop was added midweek at Fernbrook Junction" and marks it "(new stop)", so the new stop is Fernbrook Junction.',
+  'The "Fixed" section says "A login bug ... has been fixed in this latest update", so the answer is the login problem.',
+  "The announcement moves the class to Baxter Hall 220, and Hall B 104 is the old room, so the answer naming it is wrong.",
+  "The announcement says the original room cannot hold everyone, so the class moves to Hall B.",
+];
+
+/** An option pointed at by quoting its own words, which the required form allows. */
+const QUOTED_OPTION_TEXT = [
+  'The option that says "A new stop was added" is correct.',
+  'The reply "Sure, no problem" is the only one that answers the request.',
+  'The answer "Be there at nine" is correct, and "Call the office" is wrong.',
+  'The correct answer is "B vitamins are added to the flour".',
+  'The option "Choose a quieter room" is correct.',
 ];
 
 describe("referencesOptionByPosition — a bare option letter", () => {
-  it("catches a letter that leads a clause or is the subject of a verdict, in every bracket, width and case", () => {
+  it("catches a letter that leads a sentence or is the subject of a verdict, bracketed or not", () => {
     const missed = BARE_LETTER_LABELS.filter((phrase) => !referencesOptionByPosition(phrase));
     expect(missed).toEqual([]);
   });
 
-  it("does not fire on quoted English, a CEFR level, a Latin name, an id, or the banked Explanations a looser rule would catch", () => {
+  it("does not fire on quoted English, a CEFR level, a lettered name, an id or a possessive", () => {
     expect(falsePositivesIn(LETTER_LOOKALIKES)).toEqual([]);
+  });
+
+  it("does not fire on an option's own words in quotation marks", () => {
+    expect(falsePositivesIn(QUOTED_OPTION_TEXT)).toEqual([]);
+  });
+
+  it("tells a label from the article \"A\" by the word that follows it", () => {
+    const article = [
+      "the answer is A new station stop was added",
+      "Her answer: A week from Friday.",
+      "The best choice: A quieter room on the second floor.",
+      "They choose A new topic for the project.",
+    ];
+    expect(falsePositivesIn(article)).toEqual([]);
+    const label = [
+      "the answer is A because the notice says so",
+      "The answer is A since the notice says so.",
+      "The answer is A as the notice says.",
+      "The answer is A and the rest have no support.",
+      "The answer is A or possibly the one about parking.",
+      "The answer is A not the one about parking.",
+      "Option A is the reply that fits.",
+      "The answer is A.",
+      "They choose A because it is shorter.",
+    ];
+    expect(label.filter((phrase) => !referencesOptionByPosition(phrase))).toEqual([]);
   });
 });
 
 describe("the detector and the remediation prompt are one artifact", () => {
-  it("every forbidden example the prompt names is caught by the detector, in the context it appears in", () => {
-    // Two of the 24, 第一個 and 第一項, are caught only inside a clause about the answer, because
-    // standing alone they ordinarily describe a transcript. So the prompt forbids a strict superset
-    // of what the detector catches, the right way round (target inside tolerance), and the coupling
-    // is asserted at the level where it holds.
-    const uncaught = POSITION_REFERENCE_FORBIDDEN_EXAMPLES.filter(
-      (example) => !referencesOptionByPosition(`正確答案是${example}，其餘皆不符。`),
-    );
+  it("every forbidden example the prompt names is caught by the detector, standing alone", () => {
+    // Standing alone is the strict form: several examples carry their own answer word ("the first
+    // one is correct", "A is wrong") because their families fire only in a sentence about the
+    // answer, so no surrounding sentence is lent to them here.
+    const uncaught = POSITION_REFERENCE_FORBIDDEN_EXAMPLES.filter((example) => !referencesOptionByPosition(example));
     expect(uncaught).toEqual([]);
-    const contextDependent = POSITION_REFERENCE_FORBIDDEN_EXAMPLES.filter((e) => !referencesOptionByPosition(e));
-    expect(contextDependent).toEqual(["第一個", "第一項"]);
+  });
+
+  it("the forbidden examples between them exercise every family", () => {
+    const exercised = new Set(POSITION_REFERENCE_FORBIDDEN_EXAMPLES.flatMap((example) => matchingPositionReferencePatterns(example)));
+    expect([...exercised].sort()).toEqual(POSITION_REFERENCE_PATTERNS.map((pattern) => pattern.name).sort());
   });
 
   // The list is pinned exactly, so dropping an example from the prompt fails here rather than
   // leaving the suite green.
   it("the forbidden list is exactly this, so an entry cannot be quietly dropped from the prompt", () => {
     expect([...POSITION_REFERENCE_FORBIDDEN_EXAMPLES]).toEqual([
-      "選項一", "選項A", "選項１", "選項（二）", "選項甲", "B選項",
-      "第一個選項", "第二選項", "第一個", "第一項",
-      "最後一個選項", "最前面的選項", "前兩個選項", "上面那個選項", "一號選項",
-      "首選", "末項", "答案為(B)", "正解為 A", "the first option", "option B",
-      "(B) 正確", "C 才是正解", "A：未提及",
+      "option A", "Option (B)", "choice C", "option 2", "options A and C",
+      "the first option", "the last option", "the first two options",
+      "the second choice is wrong", "the first one is correct",
+      "the option listed last", "the choice at the top",
+      "the answer is B", "Answer: C", "(B) is correct",
+      "A is wrong", "B and D are incorrect", "A: not mentioned", "choose C",
     ]);
   });
 
@@ -385,11 +540,20 @@ describe("the detector and the remediation prompt are one artifact", () => {
 
   it("the instruction ships both lists, and states the required form before the ban", () => {
     const instruction = positionReferenceInstruction();
-    for (const example of POSITION_REFERENCE_FORBIDDEN_EXAMPLES) expect(instruction).toContain(example);
-    for (const example of POSITION_REFERENCE_REQUIRED_EXAMPLES) expect(instruction).toContain(example);
+    for (const example of POSITION_REFERENCE_FORBIDDEN_EXAMPLES) expect(instruction).toContain(`"${example}"`);
+    for (const example of POSITION_REFERENCE_REQUIRED_EXAMPLES) expect(instruction).toContain(`"${example}"`);
     // A bare prohibition pushes the model into unnamed paraphrases, so the permitted form comes
     // first, stated as a form rather than as an absence.
-    expect(instruction.indexOf("唯一允許的寫法")).toBeLessThan(instruction.indexOf("禁止使用下列"));
+    expect(instruction).toContain("the only permitted form");
+    expect(instruction).toContain("Never write any of these");
+    expect(instruction.indexOf("the only permitted form")).toBeLessThan(instruction.indexOf("Never write any of these"));
+  });
+
+  it("the instruction's ban is itself caught by the detector and its required form is not", () => {
+    // The ban quotes the forbidden class, so the detector must see it there; the required form is
+    // what the model is asked to write, so the detector must pass it.
+    expect(referencesOptionByPosition(positionReferenceInstruction())).toBe(true);
+    expect(matchingPositionReferencePatterns(POSITION_REFERENCE_REQUIRED_FORM)).toEqual([]);
   });
 
   it("the two generation guides warn about the same near-miss paraphrases the detector catches", () => {
@@ -399,10 +563,12 @@ describe("the detector and the remediation prompt are one artifact", () => {
       ".claude/skills/toefl-reading/references/generation-guide.md",
       ".claude/skills/toefl-listening/references/generation-guide.md",
     ]) {
-      const text = fs.readFileSync(path.join(root, guide), "utf8");
+      // The guides are hard-wrapped prose, so an example may break across a line.
+      const text = fs.readFileSync(path.join(root, guide), "utf8").replace(/\s+/gu, " ");
       // Every entry: the guides' lists are hand-written copies of the exported array, and this keeps
       // them from drifting apart.
-      for (const example of POSITION_REFERENCE_FORBIDDEN_EXAMPLES) expect(text).toContain(example);
+      const missing = POSITION_REFERENCE_FORBIDDEN_EXAMPLES.filter((example) => !text.includes(example));
+      expect({ guide, missing }).toEqual({ guide, missing: [] });
       // ...and no gate-only number appears in a model-visible file: a model that learns a tolerance
       // drifts toward it.
       expect(text).not.toContain("0.01");
@@ -415,35 +581,43 @@ describe("referencesOptionByPosition — the real published Sets", () => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
   const readingSet = JSON.parse(
     fs.readFileSync(path.join(root, "data/question-sets/reading/rd-6d02b750.json"), "utf8"),
-  ) as Record<string, { dailyLife: { questions: { explanationZh: string }[] }[]; academic: { questions: { explanationZh: string }[] }[] }>;
+  ) as Record<string, { dailyLife: { questions: { explanation: string }[] }[]; academic: { questions: { explanation: string }[] }[] }>;
   const listeningSet = JSON.parse(
     fs.readFileSync(path.join(root, "data/question-sets/listening/lsn-14659f38.json"), "utf8"),
   ) as Record<string, {
-    listenChoose: { explanationZh: string }[];
-    conversations: { questions: { explanationZh: string }[] }[];
-    announcements: { questions: { explanationZh: string }[] }[];
-    academicTalks: { questions: { explanationZh: string }[] }[];
+    listenChoose: { explanation: string }[];
+    conversations: { questions: { explanation: string }[] }[];
+    announcements: { questions: { explanation: string }[] }[];
+    academicTalks: { questions: { explanation: string }[] }[];
   }>;
   const MODULES = ["router", "lowerModule", "upperModule"] as const;
+  const listeningExplanations = MODULES.flatMap((m) => [
+    ...listeningSet[m]!.listenChoose.map((i) => i.explanation),
+    ...listeningSet[m]!.conversations.flatMap((s) => s.questions.map((q) => q.explanation)),
+    ...listeningSet[m]!.announcements.flatMap((s) => s.questions.map((q) => q.explanation)),
+    ...listeningSet[m]!.academicTalks.flatMap((s) => s.questions.map((q) => q.explanation)),
+  ]);
 
-  it("matches all 60 Explanations of lsn-14659f38, a published Set whose Explanations name options by position", () => {
-    const explanations = MODULES.flatMap((m) => [
-      ...listeningSet[m]!.listenChoose.map((i) => i.explanationZh),
-      ...listeningSet[m]!.conversations.flatMap((s) => s.questions.map((q) => q.explanationZh)),
-      ...listeningSet[m]!.announcements.flatMap((s) => s.questions.map((q) => q.explanationZh)),
-      ...listeningSet[m]!.academicTalks.flatMap((s) => s.questions.map((q) => q.explanationZh)),
-    ]);
-    expect(explanations).toHaveLength(60);
-    expect(explanations.filter((e) => !referencesOptionByPosition(e))).toEqual([]);
+  it("matches none of the 60 Explanations of lsn-14659f38, which cite a transcript and point at options by what they say", () => {
+    expect(listeningExplanations).toHaveLength(60);
+    expect(falsePositivesIn(listeningExplanations)).toEqual([]);
   });
 
-  it("matches none of the 28 MCQ Explanations of rd-6d02b750 — no false positive on published 繁中 prose", () => {
+  it("matches every one of those 60 once a position label is hung in front of it", () => {
+    // The published text is the "description" half of what a model drafts; this is the draft the
+    // prompt describes, with the label still in front of it.
+    const labels = ["Option B is correct.", "The first one is correct.", "(C) is wrong.", "B and D are incorrect."];
+    const labelled = listeningExplanations.map((explanation, i) => `${labels[i % labels.length]!} ${explanation}`);
+    expect(labelled.filter((explanation) => !referencesOptionByPosition(explanation))).toEqual([]);
+  });
+
+  it("matches none of the 28 MCQ Explanations of rd-6d02b750 — no false positive on published prose", () => {
     const explanations = MODULES.flatMap((m) => [
-      ...readingSet[m]!.dailyLife.flatMap((t) => t.questions.map((q) => q.explanationZh)),
-      ...readingSet[m]!.academic.flatMap((p) => p.questions.map((q) => q.explanationZh)),
+      ...readingSet[m]!.dailyLife.flatMap((t) => t.questions.map((q) => q.explanation)),
+      ...readingSet[m]!.academic.flatMap((p) => p.questions.map((q) => q.explanation)),
     ]);
     expect(explanations).toHaveLength(28);
-    expect(explanations.filter((e) => referencesOptionByPosition(e))).toEqual([]);
+    expect(falsePositivesIn(explanations)).toEqual([]);
   });
 });
 

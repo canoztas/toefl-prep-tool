@@ -18,7 +18,7 @@ const writing = readBankSet("writing", WRITING_SET_ID) as Extract<AnySet, { kind
 const emailId = writing.email.id;
 const discussionId = writing.academicDiscussion.id;
 
-function judgeReport(judge: "gemini" | "openai", taskType: "email" | "discussion", itemId: string, score: number): JudgeReport {
+function judgeReport(judge: "gemini" | "openai" | "claude" | "agy", taskType: "email" | "discussion", itemId: string, score: number): JudgeReport {
   return { judge, taskType, items: [{ itemId, score, dimensions: [{ name: "d", score, evidence: "e" }], deductions: [] }] };
 }
 
@@ -27,7 +27,7 @@ function scoreReport(taskType: "email" | "discussion", itemId: string, finalScor
     taskType,
     items: [{
       itemId, ownScore: finalScore, finalScore, maxScore: 5,
-      dimensions: [{ name: "d", note: "n" }], deductions: [], reconciliationNote: "agreed", feedbackZh: "好。",
+      dimensions: [{ name: "d", note: "n" }], deductions: [], reconciliationNote: "agreed", feedback: "Good.",
     }],
   };
 }
@@ -108,7 +108,7 @@ describe("an essay with no words", () => {
     const scoreJson = JSON.parse(row.score_json!);
     expect(scoreJson).toEqual({
       itemId: emailId, ownScore: 0, finalScore: 0, maxScore: 5, dimensions: [], deductions: [],
-      reconciliationNote: expect.stringMatching(/No Response was written/), feedbackZh: expect.any(String),
+      reconciliationNote: expect.stringMatching(/No Response was written/), feedback: expect.any(String),
       noWordsWritten: true,
     });
     expect(row.score_json).not.toMatch(/claude|codex|gemini|openai/i);

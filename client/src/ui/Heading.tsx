@@ -62,7 +62,6 @@ export function SectionHeader({ title, description, action, as: Tag = "h2", id, 
 /**
  * A small label naming what follows: a card's section name ("Speaking"), a field name ("Target"),
  * a column of a Score Report ("Your Response"). Set in small capitals, not shouted uppercase.
- * English only — never wrap Chinese in it.
  */
 export function Kicker({ children, className, as: Tag = "span" }: { children: ReactNode; className?: string; as?: "span" | "p" | "h2" | "h3" | "h4" | "dt" }) {
   return <Tag className={cx("text-ui font-semibold tracking-[0.05em] text-graphite [font-variant-caps:all-small-caps]", className)}>{children}</Tag>;

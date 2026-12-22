@@ -30,7 +30,7 @@ Four decisions carry the look. Keep them on every page:
    is a different role from `critical` (faults).
 4. **Serif only for titles and figures.** Page titles and score figures use a system serif with
    lining figures (Charter, Sitka, Cambria). Everything else, including all prose, uses the system
-   sans with an explicit Traditional Chinese face.
+   sans.
 
 ## Tokens
 
@@ -70,11 +70,8 @@ clock states its threshold in words.
 
 Families. Every font is a system font. The app is offline and loads nothing.
 
-- `font-sans` (the default, also applied to `html`): the platform UI face for Latin, then
-  **PingFang TC → Hiragino Sans CNS → Microsoft JhengHei → Noto Sans TC / CJK TC → Source Han
-  Sans TC** for Han characters. This order means Chinese text never falls back to a Simplified or
-  Japanese face.
-- `font-serif`: Charter → Sitka → Cambria → Iowan → Noto Serif, then Songti TC / Noto Serif TC.
+- `font-sans` (the default, also applied to `html`): the platform UI face.
+- `font-serif`: Charter → Sitka → Cambria → Iowan → Noto Serif.
   Use it **only** for the page title (`PageHeader`, an exam intro's title), the brand in the top
   nav, band and score figures, and the step numbers of the first-run "Start here" list. Every face
   listed draws lining figures.
@@ -93,7 +90,7 @@ Scale. Each step is named by its job. Line-heights are built into each step.
 | `text-meta` | 13 | Dates, counts, helper lines, Disclosure bodies, row meta. |
 | `text-ui` | 14 | Buttons, nav, Notice bodies, Issue/Fix lines, dialog bodies. |
 | `text-body` | 15 | Default running text on planning screens; row titles; exam facts. |
-| `text-prose` | 16 / 1.75 | Long reading on review screens: Responses, Model Rewrites, Summaries (1.85 for Chinese via `Prose`). |
+| `text-prose` | 16 / 1.75 | Long reading on review screens: Responses, Model Rewrites, Summaries. |
 | `text-stimulus` | 17 / 1.7 | Exam Stimuli, question stems, a Complete the Words gap. |
 | `text-heading` | 18 | Section headings (`SectionHeader` h2), dialog titles, an exam status screen's heading. |
 | `text-title` | 28, serif | The page title. One per page. |
@@ -104,24 +101,11 @@ Weight: 400 for text, 500 for row titles and labels, 600 for headings and figure
 Use the `figures` utility (lining, tabular numerals) on any number that is compared down a column
 or that ticks: clocks, percentages, counts in progress bars. The primitives already apply it.
 
-### Bilingual typesetting
+### Language
 
-The UI is English. Feedback prose, Explanations (錯題解析) and Score Report summaries are
-繁體中文, and they often quote English.
-
-- Wrap every block of Chinese in `<Prose lang="zh-Hant">`. The `lang` attribute selects
-  Traditional glyph forms. It also turns on the `:lang(zh-Hant)` rules in `index.css`
-  (`line-break: strict`, `text-autospace` for CJK/Latin spacing, `text-spacing-trim`, no italic,
-  no tracking, no uppercase) and the right screen-reader voice. Mixed text that is mostly Chinese
-  is `zh-Hant`.
-- Chinese gets taller leading (1.85) and the same measure as English (`max-w-measure`, about 40
-  Han characters per line). Do not justify.
-- Never set Chinese in italic, small caps, uppercase or letter-spaced labels. `Kicker` is
-  English-only.
-- Short English quotes inside Chinese keep their straight quotes or 「」 as the source has them.
-  Do not convert them.
-- The one piece of Chinese in the interface itself is the Drill Lab's technique name, 倒序堆疊, as
-  a subtitle beside its English title.
+Everything is English: the UI, feedback prose, Explanations and Score Report summaries. Long
+running text goes in `Prose`, which keeps the measure (`max-w-measure`) and the leading. Do not
+justify.
 
 ### Space, measure, radii, depth, motion
 
@@ -169,7 +153,7 @@ Import from `client/src/ui/<File>`. Each file opens with a comment saying when t
 | `TopNav` | `TopNav.tsx` | Rendered by `components/AppNav`, which owns the four links. Pages never render `TopNav` directly. | |
 | `PageHeader` | `Heading.tsx` | The top of a page: serif title, an optional one-line lede, a back link in `kicker`, facts in `meta`, and actions (at most one primary). | |
 | `SectionHeader` | `Heading.tsx` | Opening a page section (h2) or a block inside a card (`as="h3"`), with an optional description and a trailing action. | |
-| `Kicker` | `Heading.tsx` | Small-capital English labels: "Overall", "Reading Drill", "Question 3 of 5". | Chinese. Sentences. |
+| `Kicker` | `Heading.tsx` | Small-capital labels: "Overall", "Reading Drill", "Question 3 of 5". | Sentences. |
 | `Card`, `Divider` | `Card.tsx` | `sheet`: a unit of content. `well`: recessed text such as a Response. `plain`: an outline inside a sheet. | Sheet inside sheet. |
 | `List`, `SetRow`, `AttemptRow` | `ListRow.tsx` | Ruled lists. A `SetRow` leads with the Set's title, then its summary, source, date and the id in small mono; its advisory notes sit behind a toggle as sentences (`noteLines`). An `AttemptRow` is named "{Section} {Mode}", then the Set title and when, with the band or the status on the right. The whole row is the link; row buttons sit above it. | Tables of numbers. |
 | `EmptyState` | `EmptyState.tsx` | A space with nothing in it yet. It says what will fill it and, if there is one, gives the next step. | Errors, loading. |
@@ -287,7 +271,7 @@ Recipes, as the pages are built.
   `SectionHeader` with "Hide attempted" and "Start Simulation" over a `List` of `SetRow`s **with**
   state chips (New / Started / Attempted). Sets that failed to load are reported above.
 - **Drill Lab** (`/drill-lab`): `PageShell` (it is not an Attempt, so it keeps the navigation);
-  title "Backward buildup" with 倒序堆疊 as its subtitle; a caution `Notice` that the page shows
+  title "Backward buildup"; a caution `Notice` that the page shows
   sentences in full; "Practice queue" (the ten worst sentences first, "Show all"), each named by
   its Set and its place in it ("Sentence 6"); "Every sentence", one row per Set, opening to its
   numbered sentences, asking before revealing an unattempted Set's.
@@ -304,7 +288,7 @@ Recipes, as the pages are built.
     ("Re-score 3 Items"). Each card keeps its own reason.
   - A judged Item is a `Card as="article"`: header (Kicker "Item n of N", its name, chips,
     `ScoreFigure`), then the task, the recording, `ScoringOutcome` when it has no Score Report, and
-    the `ScoreReport`: Summary (`Prose lang="zh-Hant"`), Your Response in red pen beside the Model
+    the `ScoreReport`: Summary (`Prose`), Your Response in red pen beside the Model
     Rewrite, numbered Deductions, By dimension, and Disclosures for the Arbiter and the Judges.
   - Reading and Listening Items group by Stimulus, each row with its `ResultMark` (Correct /
     Incorrect / No Response) and the key and Explanation behind it. Once the Attempt is complete,
@@ -393,8 +377,7 @@ Disclosure.
   an ellipsis ("Discard…", "Submit Module…").
 - **Confirmations state the consequence concretely:** "3 of 12 Items have no Response. As on the
   test, they will score 0". "This cannot be undone" only when it is true.
-- **Language:** the UI is English. Feedback, Explanations and coaching are 繁體中文 in `Prose
-  lang="zh-Hant"`. Do not put the same fact in both languages side by side. Directions on exam
+- **Language:** everything is English, feedback, Explanations and coaching included. Directions on exam
   screens are this app's own words, not ETS's.
 
 ## Do not
@@ -406,8 +389,6 @@ Disclosure.
 - Do not nest a `sheet` card inside a `sheet` card.
 - Do not set anything in serif except titles and figures, and nothing in mono except identifiers
   and a Complete the Words passage.
-- Do not put Chinese in italic, small caps, uppercase or tracked type. Do not leave Chinese without
-  `lang="zh-Hant"`.
 - Do not show a band without `BandFigure`, a CEFR level outside it, or an unpencilled estimate.
 - Do not show an Overall band unless all four sections have one.
 - Do not put navigation, decoration, estimates or chips on exam screens. Do not render an answer

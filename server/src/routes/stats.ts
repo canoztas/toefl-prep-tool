@@ -108,14 +108,15 @@ function computeWeaknesses(rows: { scoreJson: string }[]): { category: string; c
     .sort((a, b) => b.count - a.count || a.category.localeCompare(b.category));
 }
 
-// Mean |Gemini score - OpenAI score| over every (Attempt, Item) pair with both Judge Reports
-// persisted. An Item scored by one Judge (the other failed) is left out of both the mean and the
-// sample size. Corrupt report_json, or a report missing the matching Item, is skipped.
+// The mean gap between the Judges' scores, highest to lowest, over every (Attempt, Item) pair with
+// two or more Judge Reports persisted; with two Judges that is the absolute difference. An Item
+// scored by one Judge (the others failed) is left out of both the mean and the sample size. Corrupt
+// report_json, or a report missing the matching Item, is skipped.
 function computeJudgeAgreement(rows: { attemptId: string; itemId: string; judge: string; reportJson: string }[]): {
   avgDelta: number | null;
   sampleSize: number;
 } {
-  const byKey = new Map<string, { gemini?: number; openai?: number }>();
+  const byKey = new Map<string, Map<string, number>>();
   for (const row of rows) {
     let parsed: unknown;
     try {
@@ -129,14 +130,15 @@ function computeJudgeAgreement(rows: { attemptId: string; itemId: string; judge:
       : undefined;
     if (!item || typeof item.score !== "number") continue;
     const key = `${row.attemptId}:${row.itemId}`;
-    const entry = byKey.get(key) ?? {};
-    if (row.judge === "gemini") entry.gemini = item.score;
-    else if (row.judge === "openai") entry.openai = item.score;
+    const entry = byKey.get(key) ?? new Map<string, number>();
+    entry.set(row.judge, item.score);
     byKey.set(key, entry);
   }
   const deltas: number[] = [];
-  for (const { gemini, openai } of byKey.values()) {
-    if (typeof gemini === "number" && typeof openai === "number") deltas.push(Math.abs(gemini - openai));
+  for (const scores of byKey.values()) {
+    if (scores.size < 2) continue;
+    const values = [...scores.values()];
+    deltas.push(Math.max(...values) - Math.min(...values));
   }
   const sampleSize = deltas.length;
   // null, not 0, when there is nothing to average: 0 would read as perfect agreement.

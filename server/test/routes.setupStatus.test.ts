@@ -34,7 +34,7 @@ const checking = (provider: "claude" | "codex"): ProviderAvailabilitySnapshot =>
 const NOTHING: SetupStatusDeps = {
   providers: () => [checking("claude"), checking("codex")],
   preflight: () => ({ claude: { ok: false, kind: "missing-cli" }, codex: { ok: false, kind: "missing-cli" } }),
-  settings: () => ({ geminiApiKey: undefined, openaiApiKey: undefined, geminiJudgeModel: "", openaiJudgeModel: "", openaiTextPrimary: "codex" }),
+  settings: () => ({ geminiApiKey: undefined, openaiApiKey: undefined, geminiJudgeModel: "", openaiJudgeModel: "", openaiTextPrimary: "codex", generationProviders: ["claude", "codex"], verifyProviders: ["claude", "codex"] }),
   onPath: () => false,
   rubricsSource: () => "rewritten",
   recheckClis: async () => undefined,
@@ -49,6 +49,8 @@ const EVERYTHING: SetupStatusDeps = {
     geminiJudgeModel: "gemini-judge",
     openaiJudgeModel: "openai-judge",
     openaiTextPrimary: "codex",
+    generationProviders: ["claude", "codex"],
+    verifyProviders: ["claude", "codex"],
   }),
   onPath: () => true,
   rubricsSource: () => "rewritten",

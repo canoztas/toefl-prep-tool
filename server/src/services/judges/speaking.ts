@@ -1,11 +1,14 @@
 import fs from "node:fs";
-import type { JudgeReport } from "@toefl-prep/shared";
+import path from "node:path";
+import type { JudgeId, JudgeReport } from "@toefl-prep/shared";
 import { config } from "../../lib/config.js";
 import { abortableDelay } from "../../lib/abortableDelay.js";
 import { runOpenAiText as realRunOpenAiText } from "../reasoning/router.js";
 import {
   JudgeError,
   openaiCall,
+  openAiJudgeIsCodexOnly,
+  runCliJudge,
   runOpenAiJudgeText,
   safeResponseJson,
   safeParseReport,
@@ -22,7 +25,7 @@ export type { SpeakingJudgeItem };
 export type SpeakingJudgeResult = {
   report: JudgeReport;
   mode: "audio" | "text-fallback";
-  provider: "gemini-http" | "openai-http" | "codex";
+  provider: "gemini-http" | "openai-http" | "codex" | "claude" | "agy";
 };
 
 type SpeakingJudgeInput = { taskType: "listen_repeat" | "interview"; items: SpeakingJudgeItem[]; signal?: AbortSignal };
@@ -36,11 +39,50 @@ export type SpeakingJudgeDeps = OpenAiTextJudgeDeps;
  * text route and returns mode "text-fallback". A 429, 5xx or auth failure is thrown, never degraded.
  */
 export async function judgeSpeaking(
-  judge: "gemini" | "openai",
+  judge: JudgeId,
   input: SpeakingJudgeInput,
   deps: SpeakingJudgeDeps = {}
 ): Promise<SpeakingJudgeResult> {
   const { fetchImpl = fetch, runOpenAiText = realRunOpenAiText, delay = abortableDelay } = deps;
+
+  // The Antigravity CLI listens to the recordings: each is copied into the call's working directory
+  // and the prompt names it there. The Claude CLI cannot take audio, so as a Judge it scores from
+  // the transcript, the Delivery Report and whatever a pronunciation engine measured, and says so
+  // (mode "text-fallback").
+  if (judge === "agy") {
+    const files = input.items.map((item, index) => ({
+      itemId: item.itemId,
+      name: `recording-${index + 1}${path.extname(item.audioPath).toLowerCase() || ".mp3"}`,
+      path: item.audioPath,
+    }));
+    const report = await runCliJudge(
+      "agy",
+      {
+        prompt: composeSpeakingJudgePrompt(input.taskType, input.items, "audio-files", files),
+        attachments: files.map(({ name, path: source }) => ({ name, path: source })),
+        ...(input.signal ? { signal: input.signal } : {}),
+      },
+      deps.runCliText,
+    );
+    return { report: stamp(report, "agy", input.taskType), mode: "audio", provider: "agy" };
+  }
+  // The same holds for the OpenAI Judge on a machine with no OpenAI key or model: it is Codex alone.
+  if (judge === "claude" || (judge === "openai" && openAiJudgeIsCodexOnly())) {
+    const report = await runCliJudge(
+      judge,
+      {
+        prompt: composeSpeakingJudgePrompt(input.taskType, input.items, "text-fallback"),
+        ...(input.signal ? { signal: input.signal } : {}),
+      },
+      deps.runCliText,
+    );
+    return {
+      report: stamp(report, judge, input.taskType),
+      mode: "text-fallback",
+      provider: judge === "claude" ? "claude" : "codex",
+    };
+  }
+
   const prompt = composeSpeakingJudgePrompt(input.taskType, input.items);
 
   if (judge === "gemini") {
@@ -109,7 +151,7 @@ export async function judgeSpeakingTextFallback(
   };
 }
 
-function stamp(report: JudgeReport, judge: "gemini" | "openai", taskType: "listen_repeat" | "interview"): JudgeReport {
+function stamp(report: JudgeReport, judge: JudgeId, taskType: "listen_repeat" | "interview"): JudgeReport {
   return { ...report, judge, taskType };
 }
 

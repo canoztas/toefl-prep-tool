@@ -64,8 +64,8 @@ describe("stripAnswers declares the served union", () => {
 
     // @ts-expect-error the deleted letters are stripped
     void reading.router.ctwPassages[0].gaps[0].completion;
-    // @ts-expect-error the 錯題解析 is withheld until the Item is scored
-    void reading.router.ctwPassages[0].gaps[0].explanationZh;
+    // @ts-expect-error the Explanation is withheld until the Item is scored
+    void reading.router.ctwPassages[0].gaps[0].explanation;
     // @ts-expect-error the paragraph the letters were deleted from is stripped
     void reading.router.ctwPassages[0].sourceParagraph;
     // @ts-expect-error the MCQ key is stripped

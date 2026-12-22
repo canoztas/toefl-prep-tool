@@ -1,6 +1,6 @@
 ---
 name: toefl-speaking
-description: Score, aggregate judge verdicts for, plan, generate, or coach TOEFL iBT 2026 Speaking (Listen and Repeat; Take an Interview). Use for any TOEFL speaking scoring, feedback, question generation, or 批改/打分 request.
+description: Score, aggregate judge verdicts for, plan, generate, or coach TOEFL iBT 2026 Speaking (Listen and Repeat; Take an Interview). Use for any TOEFL speaking scoring, feedback, question generation request.
 ---
 
 # TOEFL Speaking (2026 format)
@@ -29,7 +29,7 @@ disk, the path on each supplied block already names the copy to use.
 - Prompt starts with `PLAN speaking` + fenced catalog JSON → Planning procedure.
 - Prompt starts with `GENERATE speaking` → Generation procedure.
 - Prompt starts with `IMPORT speaking` + source text/path → Import procedure.
-- Anything else → interactive coaching (answer in the user's language; cite the rubric).
+- Anything else → interactive coaching (answer in English; cite the rubric).
 
 ## Arbiter procedure (AGGREGATE)
 
@@ -47,7 +47,7 @@ disk, the path on each supplied block already names the copy to use.
    set `singleJudge: true` — the learner should know a score rests on one opinion plus yours.
 5. ASR caveat: transcript-derived intelligibility judgments are proxies; weight the Delivery Report
    and judges' audio observations for delivery dimensions.
-6. For each item: deductions (quote → issue → fix → category), `feedbackZh` (1–3 句繁體中文總評),
+6. For each item: deductions (quote → issue → fix → category), `feedback` (an overall comment of 1–3 sentences, in English),
    and for interview items a `modelRewrite` pitched at a high-scoring response (target band 5.5
    overall): a 5-level response on this item's 0–5 scale, reusing the test taker's own ideas.
 7. Output ONLY JSON matching the provided schema. No prose.
@@ -97,7 +97,7 @@ exactly; where audio timing metadata is absent, apply the standard windows above
 
 ## Interactive coaching (no mode prefix)
 
-Answer in the user's language — if they write 中文, reply in 繁體中文. Ground every claim in the
+Answer in English. Ground every claim in the
 rubric files rather than general test-prep advice, and quote the band descriptor you're applying so
 the learner can see the standard rather than trusting your verdict. Band numbers are estimates;
 label them that way.

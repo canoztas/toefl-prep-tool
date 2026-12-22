@@ -42,7 +42,7 @@ const scoreReport: ScoreReport = {
   items: [{
     itemId: emailId, ownScore: 4, finalScore: 4, maxScore: 5,
     dimensions: [{ name: "mechanics", note: "solid" }], deductions: [],
-    reconciliationNote: "judges agreed closely", feedbackZh: "寫得不錯。",
+    reconciliationNote: "judges agreed closely", feedback: "Well written.",
   }],
 };
 
@@ -58,7 +58,7 @@ function scoringWorld() {
   return { r, deps, judgeEssay };
 }
 
-function judgeSuccess(judge: "gemini" | "openai") {
+function judgeSuccess(judge: "gemini" | "openai" | "claude" | "agy") {
   return {
     report: {
       judge, taskType: "email" as const,
@@ -235,7 +235,7 @@ describe("the shared durable-job lifecycle", () => {
       let started = 0;
       let bothStarted!: () => void;
       const startedPromise = new Promise<void>((resolve) => { bothStarted = resolve; });
-      judgeEssay.mockImplementation(async (judge: "gemini" | "openai") => {
+      judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") => {
         started += 1;
         if (started === 2) bothStarted();
         await gate;

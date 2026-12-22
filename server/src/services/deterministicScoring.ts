@@ -44,15 +44,15 @@ export type AttemptWithItems = AttemptRow & { items: ItemResultRow[] };
 type McqTaskType = Exclude<AnyTaskType, "complete_words" | SpeakingWritingTaskType>;
 
 export type DeterministicItemRef =
-  | { taskType: "complete_words"; module: "router" | "lower" | "upper"; prefix: string; completion: string; explanationZh: string }
+  | { taskType: "complete_words"; module: "router" | "lower" | "upper"; prefix: string; completion: string; explanation: string }
   | {
       taskType: McqTaskType;
       module: "router" | "lower" | "upper";
-      question: { options: { id: string; text: string }[]; correctOptionId: string; skill: string; explanationZh: string };
+      question: { options: { id: string; text: string }[]; correctOptionId: string; skill: string; explanation: string };
       transcript?: string;
     };
 
-type McqQuestionLike = { id: string; options: { id: string; text: string }[]; correctOptionId: string; skill: string; explanationZh: string };
+type McqQuestionLike = { id: string; options: { id: string; text: string }[]; correctOptionId: string; skill: string; explanation: string };
 
 // One entry of the walk: an Item id and what the Set says about it.
 type DeterministicItemEntry = readonly [id: string, ref: DeterministicItemRef];
@@ -68,7 +68,7 @@ function mcqEntry(
 ): DeterministicItemEntry {
   return [question.id, {
     taskType, module: modulePath,
-    question: { options: question.options, correctOptionId: question.correctOptionId, skill: question.skill, explanationZh: question.explanationZh },
+    question: { options: question.options, correctOptionId: question.correctOptionId, skill: question.skill, explanation: question.explanation },
     ...(transcript !== undefined ? { transcript } : {}),
   }];
 }
@@ -76,7 +76,7 @@ function mcqEntry(
 function* readingModuleEntries(module: ReadingModule, modulePath: "router" | "lower" | "upper"): Generator<DeterministicItemEntry> {
   for (const passage of module.ctwPassages) {
     for (const gap of passage.gaps) {
-      yield [gap.id, { taskType: "complete_words", module: modulePath, prefix: gap.prefix, completion: gap.completion, explanationZh: gap.explanationZh }];
+      yield [gap.id, { taskType: "complete_words", module: modulePath, prefix: gap.prefix, completion: gap.completion, explanation: gap.explanation }];
     }
   }
   for (const text of module.dailyLife) for (const question of text.questions) yield mcqEntry("daily_life", modulePath, question);
@@ -166,9 +166,9 @@ export class KindMismatchError extends Error {}
 // tells them apart.
 export class ModuleLockedError extends Error {}
 
-// `key`, `explanationZh` and `transcript` are Drill-only and never persisted: score_json does not
+// `key`, `explanation` and `transcript` are Drill-only and never persisted: score_json does not
 // store them.
-type DeterministicScoreItem = { itemId: string; correct: boolean; key?: string; explanationZh?: string; transcript?: string };
+type DeterministicScoreItem = { itemId: string; correct: boolean; key?: string; explanation?: string; transcript?: string };
 
 /**
  * Router Module census for POST /api/attempts/:id/route: how many of the Set's Router Module Items
@@ -286,7 +286,7 @@ export function scoreDeterministicItems(args: {
     }
   }
 
-  // A Drill discloses each Item's key and Explanation (錯題解析); a Simulation returns bare
+  // A Drill discloses each Item's key and Explanation; a Simulation returns bare
   // correctness. Decided from attempt.mode, never from client input.
   const drill = attempt.mode === "drill";
 
@@ -295,7 +295,7 @@ export function scoreDeterministicItems(args: {
   const computed = planned.map(({ itemId, ref, raw }) => {
     let correct: boolean;
     let key: string;
-    let explanationZh: string;
+    let explanation: string;
     let skill: string | undefined;
     let answer: string;
     let transcript: string | undefined;
@@ -306,7 +306,7 @@ export function scoreDeterministicItems(args: {
       const typed = "typed" in raw ? raw.typed : "";
       correct = scoreCtwGap(ref.completion, typed);
       key = ref.completion;
-      explanationZh = ref.explanationZh;
+      explanation = ref.explanation;
       answer = typed;
       answered = { prefix: ref.prefix };
       // A gap carries no skill tag and no transcript.
@@ -315,7 +315,7 @@ export function scoreDeterministicItems(args: {
       // MCQ_UNANSWERED_SENTINEL, and any option id that names no option, scores incorrect.
       correct = scoreMcq(ref.question, selectedOptionId).correct;
       key = ref.question.correctOptionId;
-      explanationZh = ref.question.explanationZh;
+      explanation = ref.question.explanation;
       skill = ref.question.skill;
       answer = selectedOptionId;
       transcript = ref.transcript;
@@ -325,7 +325,7 @@ export function scoreDeterministicItems(args: {
       answered = selectedOptionIndex < 0 ? {} : { selectedOptionText: ref.question.options[selectedOptionIndex].text, selectedOptionIndex };
     }
 
-    return { itemId, module: ref.module, correct, key, explanationZh, skill, answer, answered, transcript };
+    return { itemId, module: ref.module, correct, key, explanation, skill, answer, answered, transcript };
   });
 
   repo.scoreDeterministicItemsBatch(
@@ -346,8 +346,8 @@ export function scoreDeterministicItems(args: {
 
   // `transcript` is spread in only when present, so a Reading Drill response carries no
   // `transcript` key at all, and a Simulation response carries no review field of any kind.
-  const items: DeterministicScoreItem[] = computed.map(({ itemId, correct, key, explanationZh, transcript }) =>
-    drill ? { itemId, correct, key, explanationZh, ...(transcript !== undefined ? { transcript } : {}) } : { itemId, correct }
+  const items: DeterministicScoreItem[] = computed.map(({ itemId, correct, key, explanation, transcript }) =>
+    drill ? { itemId, correct, key, explanation, ...(transcript !== undefined ? { transcript } : {}) } : { itemId, correct }
   );
 
   return { taskType, items };

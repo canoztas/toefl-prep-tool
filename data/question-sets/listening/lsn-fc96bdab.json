@@ -173,7 +173,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "顧問確認選課異動已核准,得體回應應追問新班別的上課時間,而非泛用感謝語;b誤把情境當作退選,c答非所問要求改約,d為無關的辦公室資訊,均與確認訊息無關。"
+        "explanation": "The advisor confirms the section switch is approved, so a polite reply asks about the new class time. Saying you already dropped the course misreads the situation, asking to reschedule an appointment is off topic, and the registrar's closing time has nothing to do with the confirmation."
       },
       {
         "id": "r-lc-02",
@@ -208,7 +208,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "館員同意延長讀書室使用時間,合宜回應應表達需要並感謝,其餘選項離題。"
+        "explanation": "The librarian agrees to extend the study room, so a fitting reply says you need it and gives thanks. The other replies are off topic."
       },
       {
         "id": "r-lc-03",
@@ -243,7 +243,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "對方告知新鍵盤即將送達,合理回應應提及舊鍵盤故障需求,其餘無關。"
+        "explanation": "The speaker says the new keyboard will arrive soon, so a reasonable reply mentions that the old keyboard has been faulty. The other replies are unrelated."
       },
       {
         "id": "r-lc-04",
@@ -278,7 +278,7 @@
         ],
         "correctOptionId": "d",
         "skill": "inference",
-        "explanationZh": "對方確認重複收費,合宜回應應追問是否退款,其餘選項與帳單無關。"
+        "explanation": "The speaker confirms the duplicate charge, so a fitting reply asks whether it will be refunded. The other replies have nothing to do with the bill."
       },
       {
         "id": "r-lc-05",
@@ -313,7 +313,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "對方告知路燈將於週五修復,合宜回應應表達期待已久,其餘無關。"
+        "explanation": "The speaker says the streetlight will be fixed Friday, so a fitting reply says it has been a long wait. The other replies are unrelated."
       },
       {
         "id": "r-lc-06",
@@ -348,7 +348,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "對方確認志工排班,合宜回應應詢問到場時間,其餘無關。"
+        "explanation": "The speaker confirms the volunteer shift, so a fitting reply asks what time to arrive. The other replies are unrelated."
       },
       {
         "id": "r-lc-07",
@@ -383,7 +383,7 @@
         ],
         "correctOptionId": "b",
         "skill": "function",
-        "explanationZh": "主管提醒戴護目鏡,合宜回應應詢問存放位置,其餘與實驗安全無關。"
+        "explanation": "The supervisor reminds you to wear goggles, so a fitting reply asks where they are kept. The other replies have nothing to do with lab safety."
       },
       {
         "id": "r-lc-08",
@@ -418,7 +418,7 @@
         ],
         "correctOptionId": "a",
         "skill": "inference",
-        "explanationZh": "對方提及暴風雨可能延誤調查,合宜回應應表示可接受並改期,其餘無關。"
+        "explanation": "The speaker says the storm may delay the survey, so a fitting reply accepts that and reschedules. The other replies are unrelated."
       },
       {
         "id": "r-lc-09",
@@ -453,7 +453,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "對方告知密碼已重設,合宜回應應表示將登入,其餘與帳戶無關。"
+        "explanation": "The speaker says the account password has been reset, so a fitting reply says you will log in. The other replies have nothing to do with the account."
       },
       {
         "id": "r-lc-10",
@@ -488,7 +488,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "對方告知節目應可下載,合宜回應應表示會查看手機,其餘無關。"
+        "explanation": "The speaker says the episode should be downloaded now, so a fitting reply says you will check your phone. The other replies are unrelated."
       }
     ],
     "conversations": [
@@ -569,7 +569,7 @@
             ],
             "correctOptionId": "d",
             "skill": "gist",
-            "explanationZh": "對話一開始即說明客戶要求砍預算兩成,兩人接著討論刪減印刷廣告、僅保留社群與電子郵件,是在調整專案範圍以因應預算削減,其餘選項均未於對話中提及。"
+            "explanation": "At the start the client's request to cut the budget by twenty percent is explained, and the two then discuss dropping print ads and keeping only social media and email. They are adjusting the project scope for the cut. The other options are never mentioned."
           },
           {
             "id": "r-cv-01-q2",
@@ -594,7 +594,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "經理提議刪除的是印刷廣告,保留社群與電子郵件行銷,對話中明確提到。"
+            "explanation": "The manager proposes cutting the print ads and keeping social media and email marketing, which the conversation states clearly."
           }
         ]
       },
@@ -675,7 +675,7 @@
             ],
             "correctOptionId": "a",
             "skill": "gist",
-            "explanationZh": "旅客的接駁列車已於抵達前離站,因此需要改搭另一班車,其餘選項均與對話內容不符。"
+            "explanation": "The traveler's connecting train left before he arrived, so he needs a different one. The other options do not match the conversation."
           },
           {
             "id": "r-cv-02-q2",
@@ -700,7 +700,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "站務員明確表示因誤點造成的改票不另外收費。"
+            "explanation": "The agent clearly says there is no extra charge for rebooking after a delay."
           }
         ]
       },
@@ -781,7 +781,7 @@
             ],
             "correctOptionId": "c",
             "skill": "gist",
-            "explanationZh": "教練因該伸展動作造成過度緊繃而更換動作,其餘選項未提及。"
+            "explanation": "The trainer changes the exercise because the stretch put too much strain on the client. The other options are not mentioned."
           },
           {
             "id": "r-cv-03-q2",
@@ -806,7 +806,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "教練因學員拉伸時感到緊繃而立即換成更溫和的動作,可推斷其傷勢尚未完全康復,需謹慎恢復。"
+            "explanation": "The trainer switches at once to a gentler move because the client felt strain while stretching, so you can infer the injury has not fully healed and recovery needs care."
           }
         ]
       }
@@ -850,7 +850,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告明確指出新的報銷上限為三百五十美元。"
+            "explanation": "The announcement clearly says the new reimbursement limit is three hundred fifty dollars."
           },
           {
             "id": "r-an-01-q2",
@@ -875,7 +875,7 @@
             ],
             "correctOptionId": "a",
             "skill": "function",
-            "explanationZh": "提及入口網站是為了說明收據現在必須改用這個新系統提交，而非透過電子郵件寄送。"
+            "explanation": "The company portal is mentioned to explain that receipts must now be submitted through this new system rather than sent by email."
           }
         ]
       },
@@ -917,7 +917,7 @@
             ],
             "correctOptionId": "d",
             "skill": "gist",
-            "explanationZh": "公告開頭即說明各實驗室正在安裝新的節能冷卻設備,以取代舊系統,這是全文主旨。"
+            "explanation": "The announcement opens by saying the labs are getting new energy-saving cooling equipment to replace the old system, which is the main point."
           },
           {
             "id": "r-an-02-q2",
@@ -942,7 +942,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "公告提到研究人員在安裝期間應預期短暫斷電。"
+            "explanation": "The announcement says researchers should expect brief power interruptions during installation."
           }
         ]
       },
@@ -984,7 +984,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "公告提到新增的是每週三的晚間場次。"
+            "explanation": "The announcement says the new session added is a Wednesday evening one."
           },
           {
             "id": "r-an-03-q2",
@@ -1009,7 +1009,7 @@
             ],
             "correctOptionId": "b",
             "skill": "function",
-            "explanationZh": "提及晨間與晚間內容相同,是為了說明只需擇一參加即可。"
+            "explanation": "The speaker says the morning and evening sessions cover the same material to make clear that attendees only need to attend one."
           }
         ]
       }
@@ -1053,7 +1053,7 @@
             ],
             "correctOptionId": "d",
             "skill": "gist",
-            "explanationZh": "本篇主旨為彈性休息時間安排如何影響職場專注力的研究,比較固定休息與彈性休息兩組員工的表現差異。"
+            "explanation": "The talk is about a study of how flexible break timing affects workplace focus, comparing employees on fixed breaks with those on flexible breaks."
           },
           {
             "id": "r-at-01-q2",
@@ -1078,7 +1078,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "研究顯示彈性組在需要持續專注的任務(如資料輸入、校對)中犯的錯誤較少,而不是工時、病假或會議次數的差異。"
+            "explanation": "The study shows the flexible group made fewer errors on tasks needing sustained attention, such as data entry and proofreading. It does not show differences in hours worked, sick days, or meetings."
           },
           {
             "id": "r-at-01-q3",
@@ -1103,7 +1103,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "由於彈性組下午專注力與錯誤率明顯較佳,可推論固定時間組在下午的表現可能較弱,而非進步更多、未被測量或與早上完全相同。"
+            "explanation": "Because the flexible group had clearly better afternoon focus and error rates, you can infer the fixed-schedule group's afternoon performance was probably weaker. It did not improve more, go unmeasured, or match morning performance exactly."
           },
           {
             "id": "r-at-01-q4",
@@ -1128,7 +1128,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "講者提到此研究僅涵蓋辦公室性質的工作,具有侷限性。"
+            "explanation": "The speaker mentions that the study covered only office-type work, which is a limitation."
           }
         ]
       }
@@ -1170,7 +1170,7 @@
         ],
         "correctOptionId": "b",
         "skill": "function",
-        "explanationZh": "對方說明十人以上享團體折扣,合宜回應應說明己方人數符合資格,其餘三項分別談展期、紀念品與票券損壞,均與折扣資訊無關。"
+        "explanation": "The speaker says groups of ten or more get a discount, so a fitting reply says your group qualifies. The other replies about the exhibit's end, a poster, and a damaged ticket have nothing to do with the discount."
       },
       {
         "id": "l-lc-02",
@@ -1205,7 +1205,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "劇院人員提議代為存放樂器,合宜回應應表達不必再攜帶樂器的輕鬆感,其餘選項分別談排練、樂譜與燈光,均與此提議無關。"
+        "explanation": "The theater worker offers to store your instrument, so a fitting reply expresses relief at not having to carry it. The other replies about rehearsal, sheet music, and lights are unrelated to the offer."
       },
       {
         "id": "l-lc-03",
@@ -1240,7 +1240,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "診所人員告知已改期,合宜回應應表示新時間更方便,其餘無關。"
+        "explanation": "The clinic worker says the visit has been moved, so a fitting reply says the new time suits you better. The other replies are unrelated."
       },
       {
         "id": "l-lc-04",
@@ -1275,7 +1275,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "對方告知課程額滿,合宜回應應要求加入候補名單,其餘選項皆答非所問。"
+        "explanation": "The speaker says the class is full, so a fitting reply asks to be put on the waitlist. The other replies do not answer."
       },
       {
         "id": "l-lc-05",
@@ -1310,7 +1310,7 @@
         ],
         "correctOptionId": "c",
         "skill": "inference",
-        "explanationZh": "對方告知列車誤點兩小時,合宜回應應追問能否退費,其餘選項與情境無關。"
+        "explanation": "The speaker says the train arrived two hours late, so a fitting reply asks about a refund. The other replies are unrelated to the situation."
       }
     ],
     "conversations": [
@@ -1391,7 +1391,7 @@
             ],
             "correctOptionId": "a",
             "skill": "gist",
-            "explanationZh": "對話一開始，剪輯師表示找不到當天訪談的影片檔案，這是他遇到的第一個問題。"
+            "explanation": "At the start the editor says he cannot find that day's interview video file, which is the first problem he meets."
           },
           {
             "id": "l-cv-01-q2",
@@ -1416,7 +1416,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "兩人確認的播出順序為訪談、天氣、結尾致詞。"
+            "explanation": "The order the two agree on is interview, weather, closing remarks."
           }
         ]
       },
@@ -1497,7 +1497,7 @@
             ],
             "correctOptionId": "b",
             "skill": "gist",
-            "explanationZh": "協調員的主要任務是在活動前修復受損的畫框。"
+            "explanation": "The coordinator's main task is to repair a damaged picture frame before the event."
           },
           {
             "id": "l-cv-02-q2",
@@ -1522,7 +1522,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "協調員提到會用小盆栽稍微遮掩修補痕跡。"
+            "explanation": "The coordinator says they will use a small plant to help hide the repair a little."
           }
         ]
       }
@@ -1566,7 +1566,7 @@
             ],
             "correctOptionId": "c",
             "skill": "gist",
-            "explanationZh": "公告主旨是售票櫃檯因車站整修暫時遷移至十二號登機門附近的臨時地點，約六週後恢復原位。"
+            "explanation": "The announcement is about the ticket counter temporarily moving to a spot near Gate twelve during station renovation, returning in about six weeks."
           },
           {
             "id": "l-an-01-q2",
@@ -1591,7 +1591,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告指出遷移預計持續約六週。"
+            "explanation": "The announcement says the move is expected to last about six weeks."
           }
         ]
       },
@@ -1633,7 +1633,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "新設立的解說牌聚焦於城市早期的改革運動歷史。"
+            "explanation": "The new markers focus on the history of the city's early reform movement."
           },
           {
             "id": "l-an-02-q2",
@@ -1658,7 +1658,7 @@
             ],
             "correctOptionId": "b",
             "skill": "function",
-            "explanationZh": "提及手機條碼是為了說明民眾可藉此取得更多資訊。"
+            "explanation": "The smartphone code is mentioned to explain how visitors can get more information."
           }
         ]
       }
@@ -1701,7 +1701,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "櫃檯人員表示今日可提早入住,合宜回應應簡短詢問可入住的時間,其餘選項分別談泳池、押金與航班,均與此議題無關。"
+        "explanation": "The desk clerk says early check-in should be possible today, so a fitting reply briefly asks what time works. The other replies about the pool, a deposit, and a flight are unrelated."
       },
       {
         "id": "u-lc-02",
@@ -1736,7 +1736,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "對方同意接受家族信件捐贈,合宜回應應簡短詢問送交的時間,其餘選項分別談展期、會員與設備故障,均與此捐贈事宜無關。"
+        "explanation": "The speaker agrees to accept the family letter donation, so a fitting reply briefly asks when would be a good time to bring it. The other replies about the exhibit, membership, and a computer crash are unrelated to the donation."
       },
       {
         "id": "u-lc-03",
@@ -1771,7 +1771,7 @@
         ],
         "correctOptionId": "d",
         "skill": "function",
-        "explanationZh": "對方告知閱覽室延長開放,合宜回應應簡短表示稍後會前往,其餘選項分別談封存紀錄、微縮膠捲與導覽時間,均與開放時間變更無關。"
+        "explanation": "The speaker says the reading room now stays open later, so a fitting reply briefly says you will stop by then. The other replies about sealed records, microfilm, and a tour time have nothing to do with the hours change."
       },
       {
         "id": "u-lc-04",
@@ -1806,7 +1806,7 @@
         ],
         "correctOptionId": "c",
         "skill": "inference",
-        "explanationZh": "對方描述找到符合特徵的襯衫,合宜回應應確認那是自己的物品,其餘無關。"
+        "explanation": "The speaker says they found a shirt matching your description, so a fitting reply confirms it is yours. The other replies are unrelated."
       },
       {
         "id": "u-lc-05",
@@ -1841,7 +1841,7 @@
         ],
         "correctOptionId": "d",
         "skill": "inference",
-        "explanationZh": "對方說明包裹到貨通知延誤發送,合宜回應應表示這解釋了先前的困惑,其餘無關。"
+        "explanation": "The speaker says the delivery alert was sent late, so a fitting reply says that explains the earlier confusion. The other replies are unrelated."
       }
     ],
     "conversations": [
@@ -1922,7 +1922,7 @@
             ],
             "correctOptionId": "d",
             "skill": "gist",
-            "explanationZh": "對話一開始就在感謝對方捐贈堆肥桶,接著討論取貨地點與擺放位置(社區花園、學校門口),可知主旨是安排堆肥桶的捐贈與擺放,而非退款、修繕貨架或宣傳特賣活動。"
+            "explanation": "The conversation opens by thanking someone for donating compost bins, then discusses pickup and where to place them (community garden, school entrance). So the purpose is arranging the donation and placement, not a refund, shelf repairs, or advertising a sale."
           },
           {
             "id": "u-cv-01-q2",
@@ -1947,7 +1947,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "店主表示可到店鋪的裝卸區領取堆肥桶。"
+            "explanation": "The shop owner says the bins can be picked up at his shop's loading dock."
           }
         ]
       },
@@ -2028,7 +2028,7 @@
             ],
             "correctOptionId": "a",
             "skill": "gist",
-            "explanationZh": "房客提議分攤停車證,因為兩人這個週末都要租搬家卡車,需要臨時停車空間,合租一張證件可省下一半費用。"
+            "explanation": "The tenant suggests splitting a parking permit because both neighbors are renting moving trucks this weekend and need temporary parking, so sharing one permit halves the cost."
           },
           {
             "id": "u-cv-02-q2",
@@ -2053,7 +2053,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "對話提到租金總共三十美元，兩人平分，所以每人負擔十五美元。"
+            "explanation": "The conversation says the permit costs thirty dollars in total, split between the two, so each pays fifteen dollars."
           }
         ]
       }
@@ -2098,7 +2098,7 @@
             ],
             "correctOptionId": "a",
             "skill": "gist",
-            "explanationZh": "本篇主旨為即時到站顯示器如何影響乘客對等候時間的感受,而非比較票價、增設路線或調查民眾對紙本時刻表的滿意度。"
+            "explanation": "The talk is about how real-time arrival displays affect riders' sense of waiting. It is not a fare comparison, a proposal for new routes, or a survey of satisfaction with printed schedules."
           },
           {
             "id": "u-at-01-q2",
@@ -2123,7 +2123,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "裝有顯示器站點的乘客表示等候感覺較短,即使實際等候時間並未改變;文中並未提及乘客抱怨顯示器難懂、偏好舊時刻表,或等候時間實際增加。"
+            "explanation": "Passengers at stops with displays said the wait felt shorter even though actual wait times did not change. The talk does not mention complaints that the displays were confusing, a preference for old schedules, or longer actual waits."
           },
           {
             "id": "u-at-01-q3",
@@ -2148,7 +2148,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "談話提到「not knowing when the bus would arrive made uncertainty feel worse than the wait itself」，可推論不確定性本身就會讓乘客感到不舒服，而非等待時間本身造成的。"
+            "explanation": "The talk says not knowing when the bus would arrive made uncertainty feel worse than the wait itself, so you can infer that uncertainty is unpleasant in itself, not caused by the waiting time."
           },
           {
             "id": "u-at-01-q4",
@@ -2173,7 +2173,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "談話指出效果在「stops where wait times tended to be longer」最明顯，因為不確定性在那些地方本來就最高。"
+            "explanation": "The talk says the effect was strongest at stops where wait times tended to be longer, because uncertainty was already highest there."
           }
         ]
       },
@@ -2215,7 +2215,7 @@
             ],
             "correctOptionId": "c",
             "skill": "gist",
-            "explanationZh": "本篇主旨為傍晚光照如何影響入睡速度,呼應原文開頭「evening light exposure and sleep onset」。提到睡眠追蹤設備種類比較、咖啡因影響、午睡習慣與情緒的選項均與原文主旨無關,屬於干擾選項。"
+            "explanation": "The talk is about how evening light affects how quickly people fall asleep, echoing \"evening light exposure and sleep onset\" at the start. Sleep-tracker comparisons, caffeine, and napping and mood are unrelated distractors."
           },
           {
             "id": "u-at-02-q2",
@@ -2240,7 +2240,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "原文提到\"the dimmed-light group fell asleep about twenty minutes faster\"，說明使用漸暗燈光的組別平均比對照組快二十分鐘入睡，故正確答案為「大約二十分鐘」。提到五分鐘、一小時、四十五分鐘的選項皆與原文所述的數字不符，原文全程只提及「二十分鐘」這個具體差距，並無其他時間長度的描述可以支持。"
+            "explanation": "The talk says \"the dimmed-light group fell asleep about twenty minutes faster,\" so the dimmed group fell asleep on average about twenty minutes sooner. Five minutes, an hour, and forty-five minutes do not match; the talk gives only the twenty-minute gap."
           },
           {
             "id": "u-at-02-q3",
@@ -2265,7 +2265,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "原文指出改為調暗燈光後入睡時間也隨之改善,\"supporting the idea that the light itself...was driving the difference\",顯示是光線本身造成差異。提到裝置讀數不一致、參與者偏好明亮光線、入睡時間無法改變的選項均與原文不符。"
+            "explanation": "The talk says sleep time also improved after switching to dimmer light, \"supporting the idea that the light itself...was driving the difference.\" Inconsistent readings, a preference for bright light, and sleep onset being unchangeable do not match the talk."
           },
           {
             "id": "u-at-02-q4",
@@ -2290,7 +2290,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "講者提到強光會延遲有助睡眠之荷爾蒙的釋放,原文為「delays the body's natural release of a hormone that signals it's time to sleep」。消化過程、飢餓感、晨間清醒訊號皆未在原文中提及,屬於無根據的干擾選項。"
+            "explanation": "The speaker says bright light delays the release of a sleep-promoting hormone: \"delays the body's natural release of a hormone that signals it's time to sleep.\" Digestion, hunger, and the morning wake-up signal are never mentioned."
           }
         ]
       },
@@ -2332,7 +2332,7 @@
             ],
             "correctOptionId": "a",
             "skill": "gist",
-            "explanationZh": "本篇主旨為自動提醒系統如何影響志工留任率。"
+            "explanation": "The talk is mainly about how an automated reminder system affected volunteer retention."
           },
           {
             "id": "u-at-03-q2",
@@ -2357,7 +2357,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "系統導入前,市府僅於每季發放紙本行事曆供志工參考。"
+            "explanation": "Before the system, the city only handed out a printed calendar each season for volunteers to consult."
           },
           {
             "id": "u-at-03-q3",
@@ -2382,7 +2382,7 @@
             ],
             "correctOptionId": "d",
             "skill": "function",
-            "explanationZh": "提及簡訊提醒是為了說明系統簡單易用、無需額外訓練。"
+            "explanation": "Text message reminders are mentioned to explain why the system was easy to use, needing no extra training."
           },
           {
             "id": "u-at-03-q4",
@@ -2407,7 +2407,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "受訪志工表示提醒讓他們感覺更有責任感。"
+            "explanation": "The volunteers interviewed said the reminders made them feel more accountable."
           }
         ]
       }

@@ -144,8 +144,8 @@ describe("setTitleFor — never answer-bearing", () => {
       ...LISTENING_FIXTURE.router.announcements.map((a) => a.transcript),
       ...LISTENING_FIXTURE.router.academicTalks.map((t) => t.transcript),
       ...LISTENING_FIXTURE.router.conversations.flatMap((c) => c.transcript.map((turn) => turn.text)),
-      ...READING_FIXTURE.router.ctwPassages.flatMap((p) => p.gaps.flatMap((g) => [g.completion, g.explanationZh])),
-      ...READING_FIXTURE.router.academic.flatMap((p) => p.questions.map((q) => q.explanationZh)),
+      ...READING_FIXTURE.router.ctwPassages.flatMap((p) => p.gaps.flatMap((g) => [g.completion, g.explanation])),
+      ...READING_FIXTURE.router.academic.flatMap((p) => p.questions.map((q) => q.explanation)),
     ];
     for (const set of [READING_FIXTURE, LISTENING_FIXTURE]) {
       const { title, summary } = setTitleFor(set);

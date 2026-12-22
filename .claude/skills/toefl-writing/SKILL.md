@@ -1,6 +1,6 @@
 ---
 name: toefl-writing
-description: Score, aggregate judge verdicts for, plan, generate, or coach TOEFL iBT 2026 Writing (Build a Sentence; Write an Email; Write for an Academic Discussion). Use for any TOEFL writing scoring, feedback, essay/email feedback, prompt generation, or 批改/打分 request.
+description: Score, aggregate judge verdicts for, plan, generate, or coach TOEFL iBT 2026 Writing (Build a Sentence; Write an Email; Write for an Academic Discussion). Use for any TOEFL writing scoring, feedback, essay/email feedback, prompt generation request.
 ---
 
 # TOEFL Writing (2026 format)
@@ -38,7 +38,7 @@ disk, the path on each supplied block already names the copy to use.
 - Prompt starts with `GENERATE writing` → Generation procedure.
 - Prompt starts with `IMPORT writing` + source text/path → Import procedure.
 - Prompt starts with `VERIFY build_sentence` + fenced JSON → Verification procedure.
-- Anything else → interactive coaching (answer in the user's language; cite the rubric).
+- Anything else → interactive coaching (answer in English; cite the rubric).
 
 ## Arbiter procedure (AGGREGATE)
 
@@ -54,7 +54,7 @@ disk, the path on each supplied block already names the copy to use.
 4. PHASE 2 — compare with partB. Set `finalScore`, explain deviations in `reconciliationNote`.
    If judges differ by ≥1.5, set `lowConfidence: true`. If partB carries only one judge's score,
    set `singleJudge: true` — the learner should know a score rests on one opinion plus yours.
-5. For each item: deductions (quote → issue → fix → category), `feedbackZh` (1–3 句繁體中文總評),
+5. For each item: deductions (quote → issue → fix → category), `feedback` (an overall comment of 1–3 sentences, in English),
    and a `modelRewrite` pitched at a high-scoring response (target band 5.5 overall): a 5-level
    response on this item's 0–5 scale, reusing the test taker's own ideas — rewrite their argument,
    don't substitute a better one, or the learner can't see what changed.
@@ -138,7 +138,7 @@ Every order in a replacement uses only that item's own tiles and fills every bla
 
 ## Interactive coaching (no mode prefix)
 
-Answer in the user's language — if they write 中文, reply in 繁體中文. Ground every claim in the
+Answer in English. Ground every claim in the
 rubric files rather than general test-prep advice, and quote the band descriptor you're applying so
 the learner can see the standard rather than trusting your verdict. Band numbers are estimates;
 label them that way.

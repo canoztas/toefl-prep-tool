@@ -23,19 +23,20 @@ function runner(answer: (request: SkillTaskRequest<unknown>) => unknown): SkillT
 describe("Reading verify diagnostics carry no Set text", () => {
   it("names a failing gate's violations by id and kind, never by the stem, option, explanation or leaked word", async () => {
     const set = await assembledReadingSet();
-    const stem = "這份通知的主要目的是什麼";
-    const option = "以上皆非之選項";
-    const explanation = "Only the housing office text supports this answer";
+    // A Chinese stem, option and Explanation, written as escapes so this file holds no such character.
+    const stem = "\u9019\u4efd\u901a\u77e5\u7684\u4e3b\u8981\u76ee\u7684\u662f\u4ec0\u9ebc";
+    const option = "\u4ee5\u4e0a\u7686\u975e\u4e4b\u9078\u9805";
+    const explanation = "\u53ea\u6709\u9019\u500b\u5b57\u7b26\u5408\u4e0a\u4e0b\u6587 housing office text supports this answer";
     const question = set.router.dailyLife[0]!.questions[0]!;
     question.stem = stem;
     question.options = question.options.map((o, i) => (i === 1 ? { ...o, text: option } : o));
-    question.explanationZh = explanation;
+    question.explanation = explanation;
     const { segments, gaps } = deriveCtwGaps("ctw-r1", LEAKY_PARAGRAPH);
     set.router.ctwPassages[0] = {
       ...set.router.ctwPassages[0]!,
       sourceParagraph: LEAKY_PARAGRAPH,
       segments,
-      gaps: gaps.map((gap) => ({ ...gap, explanationZh: "只有這個字符合上下文。" })),
+      gaps: gaps.map((gap) => ({ ...gap, explanation: "Only this word fits the context." })),
     };
     // A module one Daily Life text short is the fatal `composition` kind, so the gate throws with
     // every violation it found before any model call.
@@ -68,7 +69,7 @@ describe("Reading verify diagnostics carry no Set text", () => {
       ...set.router.ctwPassages[0]!,
       sourceParagraph: LEAKY_PARAGRAPH,
       segments,
-      gaps: gaps.map((gap) => ({ ...gap, explanationZh: "只有這個字符合上下文。" })),
+      gaps: gaps.map((gap) => ({ ...gap, explanation: "Only this word fits the context." })),
     };
     const repairPrompts: string[] = [];
     const run = runner((request) => {

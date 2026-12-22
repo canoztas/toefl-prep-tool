@@ -1,4 +1,4 @@
-import type { CancellationReason } from "@toefl-prep/shared";
+import type { CancellationReason, CliReasoningProvider } from "@toefl-prep/shared";
 import type { ScoringJobUiStatus } from "../hooks/useScoringJob";
 import { cancellationStatusLabel, formatElapsed, scoringInterrupted } from "../lib/progressUtils";
 import { Button } from "../ui/Button";
@@ -8,7 +8,7 @@ import { Chip } from "../ui/Chip";
 import { Notice } from "../ui/Notice";
 import { StepProgress, type Step, type StepState } from "../ui/Progress";
 import { asSentence } from "../ui/format";
-import { SCORING_JOB_STATUS } from "../ui/labels";
+import { CLI_PROVIDER_NAME, SCORING_JOB_STATUS, judgeLabel } from "../ui/labels";
 
 /**
  * Everything this panel draws, as one object: structurally a subset of `useScoringJob`'s
@@ -19,11 +19,12 @@ import { SCORING_JOB_STATUS } from "../ui/labels";
 export type ScoringProgressJob = {
   status: ScoringJobUiStatus;
   stage: string | null;
+  judges?: string[];
   judgesDone: string[];
   judgesFailed: string[];
   openaiJudgeProvider: "codex" | "openai-http" | null;
-  arbiterProvider: "claude" | "codex" | null;
-  fallbackFrom: "claude" | "codex" | null;
+  arbiterProvider: CliReasoningProvider | null;
+  fallbackFrom: CliReasoningProvider | null;
   queuePosition: number | null;
   elapsedMs: number;
   error: string | null;
@@ -58,7 +59,7 @@ function stepState(stage: (typeof STAGES)[number], current: string | null, allDo
 
 // Which service is doing the work is shown while it runs: an operational fact about a live job, not
 // part of the Score Report it produces.
-const ROUTE = { claude: "Claude", codex: "Codex" } as const;
+const ROUTE = CLI_PROVIDER_NAME;
 
 function arbiterDetail(job: ScoringProgressJob): string | null {
   const { arbiterProvider, fallbackFrom, queuePosition } = job;
@@ -128,10 +129,13 @@ export default function ScoringProgress({ job, onRetry, section }: ScoringProgre
 
   const allDone = status === "done";
   const waiting = status === "starting" || (status === "queued" && stage === null);
-  const judges = [
-    { key: "gemini", label: "Gemini" },
-    { key: "openai", label: openaiJudgeProvider ? `OpenAI · ${openaiJudgeProvider === "codex" ? "Codex" : "HTTP"}` : "OpenAI" },
-  ];
+  // The Judges the job says it asked; before its first progress arrives, the two a new machine has.
+  const judges = (job.judges ?? ["gemini", "openai"]).map((key) => ({
+    key,
+    label: key === "openai" && openaiJudgeProvider
+      ? `OpenAI · ${openaiJudgeProvider === "codex" ? "Codex" : "HTTP"}`
+      : judgeLabel(key),
+  }));
   const showJudges = stage === "judging" || judgesDone.length > 0 || judgesFailed.length > 0;
 
   const steps: Step[] = [

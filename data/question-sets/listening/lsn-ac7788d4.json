@@ -230,7 +230,7 @@
         ],
         "correctOptionId": "lcr-r1-o4",
         "skill": "detail",
-        "explanationZh": "「Hold's lifted」及「by Friday」表示可在期限內補件；詢問課程、停車費與改約皆非此事。"
+        "explanation": "\"Hold's lifted\" and \"by Friday\" mean the paperwork can be submitted before the deadline, so the thanking reply fits. Asking about a full course, the parking fee, and rescheduling advising do not respond to this."
       },
       {
         "id": "lcr-r2",
@@ -265,7 +265,7 @@
         ],
         "correctOptionId": "lcr-r2-o4",
         "skill": "inference",
-        "explanationZh": "「part's late」與借用設備表示先用替代品保暖；押金、室友及洗衣房均不回應維修延誤。"
+        "explanation": "\"Part's late\" and the loaner unit mean a substitute heater will keep the room warm meanwhile. The housing deposit, the roommate, and the laundry room do not respond to the repair delay."
       },
       {
         "id": "lcr-r3",
@@ -300,7 +300,7 @@
         ],
         "correctOptionId": "lcr-r3-o1",
         "skill": "detail",
-        "explanationZh": "「Attach」及期限要求補上購買證明再送件；會議、採購信封與指定帳戶都未處理缺件。"
+        "explanation": "\"Attach\" and the deadline ask for proof of purchase to be added and resent, so the reply agreeing to add it fits. The client meeting, ordering envelopes, and the savings account do not deal with the missing document."
       },
       {
         "id": "lcr-r4",
@@ -335,7 +335,7 @@
         ],
         "correctOptionId": "lcr-r4-o1",
         "skill": "function",
-        "explanationZh": "「use the open room」是在提出替代地點，通知團隊前往最合適；取消、保固與寄議程並非回應。"
+        "explanation": "\"Use the open room\" proposes a substitute location, so the best reply is to send the team there. Canceling, the projector warranty, and sending the agenda to remote clients are not responses."
       },
       {
         "id": "lcr-r5",
@@ -370,7 +370,7 @@
         ],
         "correctOptionId": "lcr-r5-o4",
         "skill": "detail",
-        "explanationZh": "「repairs should take a week」給出處理時程，等待人員到場合理；稅單、標誌與聽證會不是回應。"
+        "explanation": "\"Repairs should take a week\" gives a timeline, so it is reasonable to expect the crew in several days. The tax statement, the crossing sign, and the council hearing are not responses."
       },
       {
         "id": "lcr-r6",
@@ -405,7 +405,7 @@
         ],
         "correctOptionId": "lcr-r6-o2",
         "skill": "detail",
-        "explanationZh": "「larger」及「Tuesday」點出換桶時間，屆時把舊桶擺出合理；回收分類、水費與漏收都是不同話題。"
+        "explanation": "\"Larger\" and \"Tuesday\" give the bin swap time, so putting the bin out then makes sense. Recycling items, the water bill, and a skipped pickup are different topics."
       },
       {
         "id": "lcr-r7",
@@ -440,7 +440,7 @@
         ],
         "correctOptionId": "lcr-r7-o2",
         "skill": "inference",
-        "explanationZh": "「recalibrate before」表示先修正讀值再種植，可避免錯誤環境；澆水、訂種子與調查地點無關。"
+        "explanation": "\"Recalibrate before\" means the reading will be corrected before planting, which avoids a faulty environment for the seedlings. Watering, the seed order, and moving the survey indoors are unrelated."
       },
       {
         "id": "lcr-r8",
@@ -475,7 +475,7 @@
         ],
         "correctOptionId": "lcr-r8-o1",
         "skill": "inference",
-        "explanationZh": "「overnight more」解決採樣容器不足，隔日可繼續收集；冷凍、電池與安全表並未回應短缺。"
+        "explanation": "\"Overnight more\" solves the shortage of sampling containers, so collecting can continue tomorrow. Freezing samples, the safety form, and the gauge battery do not respond to the shortage."
       },
       {
         "id": "lcr-r9",
@@ -510,7 +510,7 @@
         ],
         "correctOptionId": "lcr-r9-o1",
         "skill": "detail",
-        "explanationZh": "「Update」指出版本過舊，安裝最新版正面解決；加購容量、重設密碼與路由器位置皆非原因。"
+        "explanation": "\"Update\" points to an outdated version, so installing the latest release directly solves it. More storage, a password reset, and the router's location are not the cause."
       },
       {
         "id": "lcr-r10",
@@ -545,7 +545,7 @@
         ],
         "correctOptionId": "lcr-r10-o4",
         "skill": "function",
-        "explanationZh": "「smaller segments」建議分段處理以避開當機；錄旁白、片頭長度與調亮畫面都不解決匯出問題。"
+        "explanation": "\"Smaller segments\" suggests splitting the work to avoid crashes, so splitting the project into parts fits. Recording narration, brightening a shot, and the opening scene length do not solve the export problem."
       }
     ],
     "conversations": [
@@ -622,7 +622,7 @@
             ],
             "correctOptionId": "conv-r1-q1-o1",
             "skill": "gist",
-            "explanationZh": "導師明確建議「focus on how dedicated bus lanes affect commuting」，故應將論點聚焦於公車專用道；擴大範圍、更換資料來源或搬動論點位置皆非導師所建議。"
+            "explanation": "The tutor clearly recommends focusing on how dedicated bus lanes affect commuting, so the thesis should focus on bus lanes. Broadening the scope, replacing the data, and moving the thesis statement are not what the tutor suggests."
           },
           {
             "id": "conv-r1-q2",
@@ -647,7 +647,7 @@
             ],
             "correctOptionId": "conv-r1-q2-o2",
             "skill": "function",
-            "explanationZh": "導師先說「add one counterargument」再舉施工壅塞為例；並非否定數據、刪證據或延後研究。"
+            "explanation": "The tutor says to add one counterargument and then gives construction congestion as an example. The tutor does not call the data unreliable, remove evidence, or delay the research."
           }
         ]
       },
@@ -724,7 +724,7 @@
             ],
             "correctOptionId": "conv-r2-q1-o2",
             "skill": "detail",
-            "explanationZh": "對話提到廠商外包裝寫著「labeled them as paper」，碳粉紙箱因此被誤歸類為影印紙；跨部門借用、廠商少送貨、收貨時點錯數量等說法，原文均未提及或已被明確排除。"
+            "explanation": "The conversation says the vendor's outer labels marked the toner cartons as paper, so they were counted as copier paper. A miscount at receiving, a borrowing department, and a short shipment are not mentioned or are clearly ruled out."
           },
           {
             "id": "conv-r2-q2",
@@ -749,7 +749,7 @@
             ],
             "correctOptionId": "conv-r2-q2-o2",
             "skill": "inference",
-            "explanationZh": "助理說「I'll do that now」，接著會重新貼標並更正兩筆存貨紀錄；向廠商加訂碳粉、把影印紙搬去儲藏室、延後稽核等做法，原文皆無根據。"
+            "explanation": "The assistant says \"I'll do that now,\" and will relabel the cartons and correct both inventory entries. Ordering more toner, moving paper to the closet, and postponing the audit have no basis in the conversation."
           }
         ]
       },
@@ -830,7 +830,7 @@
             ],
             "correctOptionId": "conv-r3-q1-o3",
             "skill": "detail",
-            "explanationZh": "協調員明說「Cedar Street from eight to nine on Thursday」；其餘地點、日期或時段均不符。"
+            "explanation": "The coordinator states \"Cedar Street from eight to nine on Thursday.\" The other places, days, and times do not match."
           },
           {
             "id": "conv-r3-q2",
@@ -855,7 +855,7 @@
             ],
             "correctOptionId": "conv-r3-q2-o3",
             "skill": "detail",
-            "explanationZh": "協調員指定「use the watch group's reporting app」並附地點、時間、描述；接近、報警或等開會皆不對。"
+            "explanation": "The coordinator says to use the watch group's reporting app and include the location, time, and description. Approaching the person, calling emergency services first, and waiting for the meeting are wrong."
           }
         ]
       }
@@ -899,7 +899,7 @@
             ],
             "correctOptionId": "ann-r1-q1-o4",
             "skill": "detail",
-            "explanationZh": "公告說「posted on the student union website」；報到標誌、設備表與入口都不是攤位分配來源。"
+            "explanation": "The announcement says the assignments are posted on the student union website. Check-in signs, the equipment form, and the entrance are not where booth assignments appear."
           },
           {
             "id": "ann-r1-q2",
@@ -924,7 +924,7 @@
             ],
             "correctOptionId": "ann-r1-q2-o3",
             "skill": "detail",
-            "explanationZh": "「Setup runs from 8:00 to 9:30」直接給出布置時段；其餘是開門前後或表單截止時間。"
+            "explanation": "\"Setup runs from 8:00 to 9:30\" directly gives the setup window. The other options refer to times after opening or form deadlines."
           }
         ]
       },
@@ -966,7 +966,7 @@
             ],
             "correctOptionId": "ann-r2-q1-o2",
             "skill": "gist",
-            "explanationZh": "公告說通道讓動物「move safely between forest areas」；增車道、步道與移除植被均未提及。"
+            "explanation": "The announcement says the crossing lets animals move safely between forest areas. Adding traffic lanes, a walking trail, and removing vegetation are not mentioned."
           },
           {
             "id": "ann-r2-q2",
@@ -991,7 +991,7 @@
             ],
             "correctOptionId": "ann-r2-q2-o1",
             "skill": "detail",
-            "explanationZh": "「overnight」且限定「Tuesdays and Thursdays」；白天開放，也不是每晚或僅開工日封路。"
+            "explanation": "The closure is overnight and only on Tuesdays and Thursdays. The road stays open during the day, and is not closed every night or only on the start date."
           }
         ]
       },
@@ -1033,7 +1033,7 @@
             ],
             "correctOptionId": "ann-r3-q1-o4",
             "skill": "detail",
-            "explanationZh": "公告明說團隊「completed its work ahead of time」；售罄、會員要求與休館皆未被列為原因。"
+            "explanation": "The announcement clearly says the team completed its work ahead of time. Sold-out tickets, member requests, and the center closing are not given as reasons."
           },
           {
             "id": "ann-r3-q2",
@@ -1058,7 +1058,7 @@
             ],
             "correctOptionId": "ann-r3-q2-o1",
             "skill": "detail",
-            "explanationZh": "公告邀會員參加「preview night on June 11」；工作坊、換票活動與閉幕酒會均未提及。"
+            "explanation": "The announcement invites members to a preview night on June 11. A workshop, a ticket exchange, and a closing reception are not mentioned."
           }
         ]
       }
@@ -1102,7 +1102,7 @@
             ],
             "correctOptionId": "talk-r1-q1-o3",
             "skill": "gist",
-            "explanationZh": "開頭提出「how crop rotation affects microbial diversity」，後文比較輪作與連作；其餘皆誤述研究目的或結果。"
+            "explanation": "The talk opens by asking how crop rotation affects microbial diversity and then compares rotation with continuous planting. The other options misstate the purpose or the findings."
           },
           {
             "id": "talk-r1-q2",
@@ -1127,7 +1127,7 @@
             ],
             "correctOptionId": "talk-r1-q2-o4",
             "skill": "detail",
-            "explanationZh": "講者明說「By the end of the second cycle」差異才明顯；首次收成、種植前與停止連作皆不符。"
+            "explanation": "The lecturer says the difference was clear only by the end of the second cycle. After the first harvest, before planting, and after continuous corn stopped do not match."
           },
           {
             "id": "talk-r1-q3",
@@ -1152,7 +1152,7 @@
             ],
             "correctOptionId": "talk-r1-q3-o3",
             "skill": "detail",
-            "explanationZh": "「different mixture」會提供「varied food sources and habitats」；移除微生物、妨礙測量與採樣添加皆錯。"
+            "explanation": "The lecturer says each crop creates a different mixture, providing varied food sources and habitats. Removing microbes, blocking measurement, and sampling adding microbes are all wrong."
           },
           {
             "id": "talk-r1-q4",
@@ -1177,7 +1177,7 @@
             ],
             "correctOptionId": "talk-r1-q4-o4",
             "skill": "function",
-            "explanationZh": "講者指出差異「became clear only after multiple rotation cycles」，用以說明長期觀察必要；其餘均無根據。"
+            "explanation": "The lecturer says the difference became clear only after multiple rotation cycles, which shows why long-term observation is needed. The other options have no support."
           }
         ]
       }
@@ -1219,7 +1219,7 @@
         ],
         "correctOptionId": "lcr-lo1-o3",
         "skill": "detail",
-        "explanationZh": "「Send insurance before」要求出貨前補齊承保文件；展示位置、牆標與木箱狀況都不處理缺件。"
+        "explanation": "\"Send insurance before\" asks for the insurance documents before shipping, so promising to get the coverage document fits. The display location, the wall label, and the crate's condition do not deal with the missing document."
       },
       {
         "id": "lcr-lo2",
@@ -1254,7 +1254,7 @@
         ],
         "correctOptionId": "lcr-lo2-o1",
         "skill": "detail",
-        "explanationZh": "「in the annex」說明因整修而更換集合地點，通知團員合理；樂譜、入場及伴奏皆非回應。"
+        "explanation": "\"In the annex\" gives a changed meeting place because of repairs, so telling the singers where to meet is sensible. Music scores, audience entry, and accompaniment are not responses."
       },
       {
         "id": "lcr-lo3",
@@ -1289,7 +1289,7 @@
         ],
         "correctOptionId": "lcr-lo3-o1",
         "skill": "function",
-        "explanationZh": "「pending」且承諾致電表示代為追蹤核准；提早到、寄檢驗結果與停車狀況皆無關。"
+        "explanation": "\"Pending\" and the promise to call mean the insurer will be followed up on, so asking them to speed it up fits. Arriving early, test results, and parking are unrelated."
       },
       {
         "id": "lcr-lo4",
@@ -1324,7 +1324,7 @@
         ],
         "correctOptionId": "lcr-lo4-o4",
         "skill": "detail",
-        "explanationZh": "「canceled」及「refund Friday」確認取消與退款時間，之後查帳合理；換菜單、改目標與評價清單不符。"
+        "explanation": "\"Canceled\" and \"refund Friday\" confirm the cancellation and refund timing, so checking the account afterward makes sense. Changing the menu, dietary goals, and praising the grocery list do not fit."
       },
       {
         "id": "lcr-lo5",
@@ -1359,7 +1359,7 @@
         ],
         "correctOptionId": "lcr-lo5-o2",
         "skill": "detail",
-        "explanationZh": "「Use Oak Street」把旅客轉往替代取車處；加駕駛、還車加油與車型空間都不是地點變更。"
+        "explanation": "\"Use Oak Street\" redirects the traveler to another pickup location. Adding a driver, returning with a full tank, and luggage space are not about the location change."
       }
     ],
     "conversations": [
@@ -1440,7 +1440,7 @@
             ],
             "correctOptionId": "conv-lo1-q1-o4",
             "skill": "detail",
-            "explanationZh": "技術員說「Channel two stopped receiving a signal」；控制板正常、線材已換，備用頻道讀值穩定。"
+            "explanation": "The technician says channel two stopped receiving a signal. The control board is fine, the cable was replaced, and the backup channel reads stable."
           },
           {
             "id": "conv-lo1-q2",
@@ -1465,7 +1465,7 @@
             ],
             "correctOptionId": "conv-lo1-q2-o3",
             "skill": "detail",
-            "explanationZh": "技術員說「Channel four is our backup」並立即切換；未換控制板、延訪談或播放預錄內容。"
+            "explanation": "The technician says channel four is the backup and switches over immediately. The control board is not replaced, the interview is not postponed, and no prerecorded segment is played."
           }
         ]
       },
@@ -1546,7 +1546,7 @@
             ],
             "correctOptionId": "conv-lo2-q1-o4",
             "skill": "detail",
-            "explanationZh": "演員說肩線「pulls tightly」且無法完成轉身；袖長已合適，顏色與過鬆都不是問題。"
+            "explanation": "The actor says the shoulder seam pulls tightly and prevents a turn on stage. The sleeve length is already fine, and the color and looseness are not the problem."
           },
           {
             "id": "conv-lo2-q2",
@@ -1571,7 +1571,7 @@
             ],
             "correctOptionId": "conv-lo2-q2-o2",
             "skill": "detail",
-            "explanationZh": "設計師明說「insert a narrow stretch panel under the arm」；並未重做外套、拆袖裡或修改動作。"
+            "explanation": "The designer clearly says to insert a narrow stretch panel under the arm. The jacket is not remade, the sleeve lining is not removed, and the movement is not changed."
           }
         ]
       }
@@ -1615,7 +1615,7 @@
             ],
             "correctOptionId": "ann-lo1-q1-o1",
             "skill": "detail",
-            "explanationZh": "公告列出「describe」「track progress」及收電子副本；繳費、預約與修改既有紀錄均未提及。"
+            "explanation": "The announcement lists describing the request, tracking progress, and receiving electronic copies. Paying fees, booking appointments, and revising published records are not mentioned."
           },
           {
             "id": "ann-lo1-q2",
@@ -1640,7 +1640,7 @@
             ],
             "correctOptionId": "ann-lo1-q2-o3",
             "skill": "inference",
-            "explanationZh": "「do not need to be entered again」且會沿用舊系統，故不必重送；紙本與到場領件皆無此要求。"
+            "explanation": "The announcement says earlier requests do not need to be entered again and will continue under the old system, so no resubmission is needed. A paper form or collecting at city hall is not required."
           }
         ]
       },
@@ -1682,7 +1682,7 @@
             ],
             "correctOptionId": "ann-lo2-q1-o1",
             "skill": "gist",
-            "explanationZh": "公告說巴士「stop only at」三站並跳過四個地方站；非全天營運，也不需特別票或六分鐘一班。"
+            "explanation": "The announcement says the bus stops only at three stops and skips four local ones. It does not run all day, require a special ticket, or come every six minutes."
           },
           {
             "id": "ann-lo2-q2",
@@ -1707,7 +1707,7 @@
             ],
             "correctOptionId": "ann-lo2-q2-o3",
             "skill": "detail",
-            "explanationZh": "公告明說「on weekdays from 6:30 to 9:30 a.m.」；週末、晚間及僅開辦日均不符。"
+            "explanation": "The announcement clearly says weekdays from 6:30 to 9:30 a.m. Weekends, evenings, and only the start date do not match."
           }
         ]
       }
@@ -1750,7 +1750,7 @@
         ],
         "correctOptionId": "lcr-up1-o2",
         "skill": "inference",
-        "explanationZh": "「discounted seat upgrades」鼓勵現在升等，改至高級艙最合適；改航班、取票與行李規則皆非回應。"
+        "explanation": "\"Discounted seat upgrades\" encourages upgrading now, so moving to the premium cabin fits best. Changing the departure, collecting a boarding pass, and luggage rules are not responses."
       },
       {
         "id": "lcr-up2",
@@ -1785,7 +1785,7 @@
         ],
         "correctOptionId": "lcr-up2-o2",
         "skill": "function",
-        "explanationZh": "「next Tuesday」是在提出新的錄製日期，確認可行最合適；捐照片、開館時間與辨認錄音皆非回應。"
+        "explanation": "\"Next Tuesday\" proposes a new recording date, so confirming that it works fits best. Donating photographs, opening hours, and identifying a recording are not responses."
       },
       {
         "id": "lcr-up3",
@@ -1820,7 +1820,7 @@
         ],
         "correctOptionId": "lcr-up3-o2",
         "skill": "attitude",
-        "explanationZh": "「correct that wording」表示已記錄並將修改，致謝最自然；導覽、會員資格與雕像年份是其他話題。"
+        "explanation": "\"Correct that wording\" means the concern was noted and will be fixed, so thanking them is most natural. The tour, membership, and statue date are other topics."
       },
       {
         "id": "lcr-up4",
@@ -1855,7 +1855,7 @@
         ],
         "correctOptionId": "lcr-up4-o4",
         "skill": "detail",
-        "explanationZh": "「what pickup time」直接詢問領取時間，回答約七點符合；門、地址與借推車都未回答時間。"
+        "explanation": "\"What pickup time\" asks directly for a time, so saying around seven fits. The gate, the address, and borrowing a cart do not give a time."
       },
       {
         "id": "lcr-up5",
@@ -1890,7 +1890,7 @@
         ],
         "correctOptionId": "lcr-up5-o3",
         "skill": "inference",
-        "explanationZh": "「check before」表示需先確認行程才能答覆，因此請對方查證後回覆；加油、約地點與路況皆非確認換班的回應。"
+        "explanation": "\"Check before\" means the speaker must confirm their schedule before answering, so asking them to report back fits. Fueling up, meeting by the library, and highway traffic do not respond to swapping days."
       }
     ],
     "conversations": [
@@ -1971,7 +1971,7 @@
             ],
             "correctOptionId": "conv-up1-q1-o3",
             "skill": "detail",
-            "explanationZh": "病人表示不適出現在站姿小腿伸展、當身體前傾時；坐姿伸展反而較舒緩，肌力運動與起身動作均未提及此情形。"
+            "explanation": "The patient feels discomfort during the standing calf stretch when leaning forward. The seated stretch actually feels more comfortable, and the strengthening exercises and standing up are not mentioned as the cause."
           },
           {
             "id": "conv-up1-q2",
@@ -1996,7 +1996,7 @@
             ],
             "correctOptionId": "conv-up1-q2-o3",
             "skill": "detail",
-            "explanationZh": "治療師將動作改為坐姿並縮小活動範圍；加毛巾支撐加壓、停止所有肌力運動、增加站姿前傾角度皆與對話不符。"
+            "explanation": "The therapist changes the movement to a seated stretch with a smaller range of motion. Adding a towel for pressure, stopping all strengthening exercises, and leaning further forward do not match."
           }
         ]
       },
@@ -2077,7 +2077,7 @@
             ],
             "correctOptionId": "conv-up2-q1-o2",
             "skill": "detail",
-            "explanationZh": "服務員說「connection was too short」，行李來不及轉運到下一班機；標籤錯誤、超賣卸下、拿錯轉盤皆未提及。"
+            "explanation": "The agent says the connection was too short, so the bag could not transfer to the next flight. A wrong tag, an overbooked flight, and the wrong carousel are not mentioned."
           },
           {
             "id": "conv-up2-q2",
@@ -2102,7 +2102,7 @@
             ],
             "correctOptionId": "conv-up2-q2-o3",
             "skill": "detail",
-            "explanationZh": "服務員明說「deliver it to your hotel at no charge」；未提供返程車資、替代行李或隔夜寄存。"
+            "explanation": "The agent clearly says the suitcase will be delivered to the hotel at no charge. A return trip fare, a replacement suitcase, and overnight storage are not offered."
           }
         ]
       }
@@ -2147,7 +2147,7 @@
             ],
             "correctOptionId": "talk-up1-q1-o4",
             "skill": "detail",
-            "explanationZh": "講者定義新使用者「has no such history」即為 cold start；舊評分消失、單一項目過度點擊與問卷容量皆未提及。"
+            "explanation": "The lecturer defines a new user as having no such history, which is the cold-start problem. Disappearing ratings, one item being over-clicked, and survey storage are not mentioned."
           },
           {
             "id": "talk-up1-q2",
@@ -2172,7 +2172,7 @@
             ],
             "correctOptionId": "talk-up1-q2-o3",
             "skill": "detail",
-            "explanationZh": "系統依共享特徵的既有用戶提供「initial guess」；並非立即證明個人興趣，也不取代新資料或消除偏見。"
+            "explanation": "The system gives an initial guess based on existing users who share features. It does not prove personal interests right away, replace new data, or remove bias."
           },
           {
             "id": "talk-up1-q3",
@@ -2197,7 +2197,7 @@
             ],
             "correctOptionId": "talk-up1-q3-o2",
             "skill": "function",
-            "explanationZh": "「exploration」展示多樣內容以「observes the response」並學習偏好；其餘選項均未在文中提及。"
+            "explanation": "Exploration shows varied items so the system observes the response and learns preferences. The other options are not mentioned in the talk."
           },
           {
             "id": "talk-up1-q4",
@@ -2222,7 +2222,7 @@
             ],
             "correctOptionId": "talk-up1-q4-o2",
             "skill": "inference",
-            "explanationZh": "講者說互動累積後系統「reduces its reliance」於代理資料，改重視個人行為；停止更新或回到熱門項目皆與文意不符。"
+            "explanation": "The lecturer says that as interactions build up, the system reduces its reliance on proxy data and weights the user's own behavior. Stopping updates or reverting to popular items does not fit."
           }
         ]
       },
@@ -2264,7 +2264,7 @@
             ],
             "correctOptionId": "talk-up2-q1-o4",
             "skill": "gist",
-            "explanationZh": "工人集資大量採購，使會員可「obtain goods more cheaply」；提高店價、以貨代薪與阻止批發皆相反。"
+            "explanation": "Workers pooled money to buy in bulk, letting members obtain goods more cheaply. Raising shop prices, paying in goods, and blocking wholesalers are the opposite."
           },
           {
             "id": "talk-up2-q2",
@@ -2289,7 +2289,7 @@
             ],
             "correctOptionId": "talk-up2-q2-o2",
             "skill": "detail",
-            "explanationZh": "講者說「Bulk purchasing lowered the price per item」；記帳仍必要，也不保證成功或轉讓所有權。"
+            "explanation": "The lecturer says bulk purchasing lowered the price per item. Record keeping was still needed, and success was not guaranteed or ownership transferred."
           },
           {
             "id": "talk-up2-q3",
@@ -2314,7 +2314,7 @@
             ],
             "correctOptionId": "talk-up2-q3-o3",
             "skill": "inference",
-            "explanationZh": "合作社依賴「careful records and trust」，定期報告用來管理共同資金；廣告、算工資與取消委員會均不符。"
+            "explanation": "Cooperatives relied on careful records and trust, and regular reports helped manage shared funds. Advertising, calculating wages, and eliminating committees do not match."
           },
           {
             "id": "talk-up2-q4",
@@ -2339,7 +2339,7 @@
             ],
             "correctOptionId": "talk-up2-q4-o2",
             "skill": "detail",
-            "explanationZh": "講者說會員練習管理與投票，形成「local democratic participation」；其餘皆與內容相反或過度推論。"
+            "explanation": "The lecturer says members practiced managing and voting, creating local democratic participation. The other options contradict the talk or go beyond it."
           }
         ]
       },
@@ -2381,7 +2381,7 @@
             ],
             "correctOptionId": "talk-up3-q1-o2",
             "skill": "detail",
-            "explanationZh": "講者說老織工退休時「had few learners」，技法因此瀕臨失傳；織機、銷售與禁新設計皆非原因。"
+            "explanation": "The lecturer says older weavers retired with few learners, so the technique risked disappearing. Looms, sales, and a ban on new designs are not the cause."
           },
           {
             "id": "talk-up3-q2",
@@ -2406,7 +2406,7 @@
             ],
             "correctOptionId": "talk-up3-q2-o2",
             "skill": "detail",
-            "explanationZh": "學員需觀看織工如何「corrected uneven tension by touch」；並非未記錄、改用機器或只畫現代作品。"
+            "explanation": "Learners needed to see how weavers corrected uneven tension by touch, which diagrams cannot show. It is not that the patterns were undocumented, that machines were used, or that only modern works were drawn."
           },
           {
             "id": "talk-up3-q3",
@@ -2431,7 +2431,7 @@
             ],
             "correctOptionId": "talk-up3-q3-o2",
             "skill": "detail",
-            "explanationZh": "協會提供「small stipends」並安排合作市場，讓學習者有時間與收入；縮短訓練、用手冊取代師傅皆錯。"
+            "explanation": "The association provided small stipends and arranged a cooperating market, giving learners time and income. Shortening training and replacing masters with manuals are wrong."
           },
           {
             "id": "talk-up3-q4",
@@ -2456,7 +2456,7 @@
             ],
             "correctOptionId": "talk-up3-q4-o1",
             "skill": "inference",
-            "explanationZh": "講者說傳統圖樣被用於現代包袋與壁飾，保存技藝卻未「freezing the craft」；其餘皆誤述結論。"
+            "explanation": "The lecturer says traditional patterns were used in modern bags and wall hangings, preserving the craft without freezing it. The other options misstate the conclusion."
           }
         ]
       }

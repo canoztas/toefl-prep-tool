@@ -16,19 +16,16 @@
  */
 @theme {
   /* ── Type families ─────────────────────────────────────────────────────────────────────────
-     Latin face first, then an explicit Traditional Chinese face per platform, so Han characters
-     never fall through to a Simplified or Japanese default. Every family is a system font: this
-     app runs offline and loads nothing from a network. */
+     Every family is a system font: this app runs offline and loads nothing from a network. */
   --font-sans:
     -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei UI", "Microsoft JhengHei",
-    "Noto Sans TC", "Noto Sans CJK TC", "Source Han Sans TC", system-ui, sans-serif,
+    Arial, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji";
   /* Display only: page titles and score figures. Charter/Sitka/Cambria all draw lining figures,
      so "5.5" never gets an old-style descending 5 (Georgia, last resort, would). */
   --font-serif:
     Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", "Noto Serif",
-    "Songti TC", "Noto Serif TC", "Noto Serif CJK TC", "Source Han Serif TC", Georgia, serif;
+    Georgia, serif;
   /* Identifiers only (Set ids, internal method names) — never prose, never numbers to compare. */
   --font-mono:
     ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, "Liberation Mono",
@@ -175,17 +172,6 @@
      with no heading of its own (hooks/useStageEntry.ts). It is not a control, so it draws no ring. */
   main[tabindex="-1"]:focus-visible {
     outline: none;
-  }
-
-  /* Traditional Chinese prose (feedback, Explanations, summaries). Prose.tsx sets lang="zh-Hant";
-     these rules depend on it. Never italic, never tracked, never uppercased. */
-  :lang(zh-Hant) {
-    line-break: strict;
-    font-style: normal;
-    letter-spacing: 0;
-    text-transform: none;
-    text-autospace: normal;
-    text-spacing-trim: normal;
   }
 
   @media (prefers-reduced-motion: reduce) {

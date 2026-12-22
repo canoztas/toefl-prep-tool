@@ -31,7 +31,13 @@ export function inferCancellationReason(
   return asCancellationReason(reason) ?? asCancellationReason(carried) ?? "parent_cancelled";
 }
 
-export type CliProvider = Extract<ReasoningProvider, "claude" | "codex">;
+export type CliProvider = Extract<ReasoningProvider, "claude" | "codex" | "agy">;
+export const CLI_PROVIDERS = ["claude", "codex", "agy"] as const satisfies readonly CliProvider[];
+export function isCliProvider(value: unknown): value is CliProvider {
+  return typeof value === "string" && (CLI_PROVIDERS as readonly string[]).includes(value);
+}
+/** The CLIs that score: the Arbiter's route. Antigravity serves generation only. */
+export type ScoringCliProvider = Extract<CliProvider, "claude" | "codex">;
 
 export type ReasoningFamily = "scoring" | "generation";
 
@@ -98,6 +104,7 @@ export type ReasoningEvent =
 export const PROVIDER_LABELS: Readonly<Record<ReasoningProvider, string>> = {
   claude: "Claude",
   codex: "Codex",
+  agy: "Antigravity",
   "openai-http": "OpenAI HTTP",
 };
 

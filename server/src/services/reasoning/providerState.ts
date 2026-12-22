@@ -3,6 +3,7 @@ import {
   isReasoningFailureKind,
   opensCircuit,
   snapshotOwnProperty,
+  CLI_PROVIDERS,
   type CliProvider,
   type ProviderResult,
   type ReasoningEvent,
@@ -13,9 +14,11 @@ import { ProviderCircuit } from "./providerCircuit.js";
 import type { PersistedHardQuotaCircuit } from "./providerCircuit.js";
 import { abortableDelay } from "../../lib/abortableDelay.js";
 import { config } from "../../lib/config.js";
+import { agyInUse } from "../appSettings.js";
 import type { ReasoningFamily } from "./contracts.js";
 
 export const CIRCUIT_MS = 10 * 60 * 1_000;
+const DEFAULT_REPORTED_PROVIDERS: readonly CliProvider[] = ["claude", "codex"];
 
 export interface ProviderAvailabilitySnapshot {
   readonly provider: CliProvider;
@@ -166,15 +169,24 @@ export function createProviderState(options?: {
   now?: () => number;
   capacity?: number;
   reservedScoring?: number;
-  admission?: Readonly<Record<CliProvider, {
+  admission?: Readonly<Partial<Record<CliProvider, {
     readonly initial: number;
     readonly floor: number;
     readonly ceiling: number;
     readonly scoringReserve: number;
     readonly cooldownsMs: readonly number[];
-  }>>;
+  }>>>;
   persistence?: ProviderCircuitPersistence;
+  /**
+   * The providers the snapshots report. Claude and Codex always; Antigravity only where a provider
+   * list names it, so a machine that never uses it is not told it is "checking" for good. Every
+   * provider is admitted and tracked whether reported or not.
+   */
+  reported?: readonly CliProvider[] | (() => readonly CliProvider[]);
 }): ProviderState {
+  const reportedOption = options?.reported ?? DEFAULT_REPORTED_PROVIDERS;
+  const reportedNow = (): readonly CliProvider[] =>
+    typeof reportedOption === "function" ? reportedOption() : reportedOption;
   let persistence = options?.persistence;
   const now = options?.now ?? (() => Date.now());
   const initialCapacity = options?.capacity ?? 1;
@@ -186,35 +198,26 @@ export function createProviderState(options?: {
     scoringReserve: reservedScoring,
     cooldownsMs: [CIRCUIT_MS],
   };
-  const queues: Record<CliProvider, QueueState> = {
-    claude: newQueue(),
-    codex: newQueue(),
-  };
-  const schedulers: Record<CliProvider, AdmissionScheduler> = {
-    claude: new AdmissionScheduler({ capacity: policy("claude").initial, reservedScoring: policy("claude").scoringReserve, now }),
-    codex: new AdmissionScheduler({ capacity: policy("codex").initial, reservedScoring: policy("codex").scoringReserve, now }),
-  };
-  const capacities: Record<CliProvider, AdaptiveCapacity> = {
-    claude: new AdaptiveCapacity({
-      floor: policy("claude").floor,
-      initial: policy("claude").initial,
-      ceiling: policy("claude").ceiling,
+  const perProvider = <V>(build: (provider: CliProvider) => V): Record<CliProvider, V> => ({
+    claude: build("claude"),
+    codex: build("codex"),
+    agy: build("agy"),
+  });
+  const queues = perProvider(() => newQueue());
+  const schedulers = perProvider((provider) =>
+    new AdmissionScheduler({ capacity: policy(provider).initial, reservedScoring: policy(provider).scoringReserve, now }));
+  const capacities = perProvider((provider) =>
+    new AdaptiveCapacity({
+      floor: policy(provider).floor,
+      initial: policy(provider).initial,
+      ceiling: policy(provider).ceiling,
       now,
-    }),
-    codex: new AdaptiveCapacity({
-      floor: policy("codex").floor,
-      initial: policy("codex").initial,
-      ceiling: policy("codex").ceiling,
-      now,
-    }),
-  };
-  const circuits: Record<CliProvider, ProviderCircuit> = {
-    claude: new ProviderCircuit({ now, cooldownsMs: policy("claude").cooldownsMs }),
-    codex: new ProviderCircuit({ now, cooldownsMs: policy("codex").cooldownsMs }),
-  };
+    }));
+  const circuits = perProvider((provider) =>
+    new ProviderCircuit({ now, cooldownsMs: policy(provider).cooldownsMs }));
   const probes = new Set<string>();
   const heldAt = new Map<string, { provider: CliProvider; atMs: number }>();
-  const pressureEpoch: Record<CliProvider, number> = { claude: 0, codex: 0 };
+  const pressureEpoch: Record<CliProvider, number> = { claude: 0, codex: 0, agy: 0 };
   const executionPressureEpoch = new Map<string, number>();
   // The circuit's opening count when each request was admitted (ProviderCircuit.opening).
   const executionOpening = new Map<string, number>();
@@ -533,7 +536,7 @@ export function createProviderState(options?: {
   }
 
   function snapshot(): readonly ProviderAvailabilitySnapshot[] {
-    return (["claude", "codex"] as const).map((provider) => {
+    return reportedNow().map((provider) => {
       const circuit = circuits[provider].snapshot();
       if (circuit.state !== "closed") {
         return {
@@ -551,7 +554,7 @@ export function createProviderState(options?: {
   }
 
   function operationalSnapshot(): readonly ProviderOperationalSnapshot[] {
-    return (["claude", "codex"] as const).map((provider) => {
+    return reportedNow().map((provider) => {
       const scheduler = schedulers[provider].snapshot();
       const adaptive = capacities[provider].snapshot();
       const circuit = circuits[provider].snapshot();
@@ -579,7 +582,7 @@ export function createProviderState(options?: {
   /** Reopens a hard-quota circuit whose reset (plus its five-second margin) is still ahead. */
   function configurePersistence(next: ProviderCircuitPersistence): void {
     persistence = next;
-    for (const provider of ["claude", "codex"] as const) {
+    for (const provider of CLI_PROVIDERS) {
       const restored = next.load(provider);
       if (restored && restored.resetAtMs + 5_000 > now()) {
         resetCleanWave(provider);
@@ -608,4 +611,5 @@ export function createProviderState(options?: {
 
 export const providerState = createProviderState({
   admission: config.admission,
+  reported: () => CLI_PROVIDERS.filter((provider) => provider !== "agy" || agyInUse()),
 });

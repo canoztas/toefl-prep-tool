@@ -154,17 +154,41 @@ a Sentence gates.
 
 ## The reasoning route
 
-Model calls go to one of three places:
+Who does each piece of model work is a setting. The Settings page (`/settings`, `GET` and `PUT
+/api/settings`) saves the choices in `data/settings.json` (`services/appSettings.ts`); the two
+provider lists in `.env` are only what a machine starts with. A saved change applies to the next
+call, and a job already running finishes with the choices it started with.
 
-| Work | First | Fallback | Never |
+| Work | Chosen as | Runs on | Never |
 |---|---|---|---|
-| Plan, generate, verify, import, and the Arbiter (skill-backed) | Claude CLI | Codex CLI | OpenAI HTTP |
-| OpenAI text Judge (essays; Speaking Text Fallback) | Codex CLI | OpenAI HTTP | |
-| OpenAI speaking Judge | OpenAI audio HTTP | Text Fallback, only on a structural audio failure | |
-| Gemini Judges, Ears, TTS, image, vision | HTTP | (none) | |
+| The Arbiter (skill-backed) | an ordered list of CLIs | the first; a later one only after a failure it could survive | OpenAI HTTP |
+| Plan, generate, import (skill-backed) | an ordered list of CLIs | as above | OpenAI HTTP |
+| Verify (skill-backed) | an ordered list of CLIs | as above | OpenAI HTTP |
+| The Judges | any of Gemini, OpenAI, Claude, Antigravity | every one chosen, independently | |
+| Gemini Judge | | Gemini HTTP; hears the recording | |
+| OpenAI Judge | | essays: Codex CLI, then OpenAI HTTP. Speaking: OpenAI audio HTTP, Text Fallback only on a structural audio failure | |
+| Claude Judge | | the Claude CLI; for Speaking it reads the transcript and the measured delivery, and its report says so | |
+| Antigravity Judge | | the Antigravity CLI; for Speaking it is handed each recording as a file and listens | |
+| Transcript of a recording | Gemini, Antigravity or this machine | Gemini HTTP (Ears), the Antigravity CLI, or the local speech engine | |
+| Pronunciation measurement | off, this machine or Azure | the local speech engine, or Azure Speech HTTP | |
+| TTS, image, vision | | Gemini and OpenAI HTTP | |
 
-`OPENAI_TEXT_PRIMARY=http` makes the OpenAI text Judge HTTP-only. When both CLIs are unavailable,
-skill-backed work stops and reports both failures. Reading and Listening scoring needs no model at
+The CLIs are `claude`, `codex` and `agy` (the Antigravity CLI). Putting a different CLI first under
+"writes" and "checks" has one model write a Set and another check it; with one name in each the two
+never overlap. A CLI acting as a Judge or as the transcriber (`runCliText` in `reasoning/router.ts`)
+is one call on that CLI with no stand-in: a Judge is one opinion.
+
+A pronunciation measurement (`services/hearing.ts`, `services/pronunciation/`) is taken when a
+recording is transcribed and stored inside its Delivery Report: accuracy, fluency, prosody and
+completeness on 0 to 100 scales, and every word with its own accuracy. It is measured against the
+sentence a Listen and Repeat Item asked for, otherwise against the transcript. The Judges and the
+Arbiter read it as evidence and the review shows it word by word; it is never a score on the TOEFL
+scale by itself, and a failed measurement never holds a Response back. The local engine
+(`tools/pronunciation/assess.py`) is a Python program the server starts per recording; Azure's
+REST API takes 30 seconds a request, so a longer recording is measured in parts.
+
+`OPENAI_TEXT_PRIMARY=http` makes the OpenAI text Judge HTTP-only. When every CLI in a list is
+unavailable, skill-backed work stops and reports each failure. Reading and Listening scoring needs no model at
 all.
 
 The CLI side (`server/src/services/reasoning/`, ADRs 0003 and 0007) owns three things:
@@ -184,6 +208,10 @@ The spawned processes are locked down:
   setting turns those off. It keeps no session.
 - **`codex exec`** runs `--ephemeral` in an empty temporary directory with a read-only sandbox.
   That sandbox blocks writes and network access but not reads (ADR 0003).
+- **`agy`** runs in an empty temporary directory with `--sandbox`, slash commands off, and no
+  permission to approve a tool request. Like Codex it gets the skill text packaged into its prompt.
+  It keeps a conversation record of each call in its own store; the CLI has no switch for that.
+  A recording it is to hear is copied into that directory and named in the prompt by file name only.
 
 Every text model call writes a diagnostic row: prompt and response, redacted, capped at 1 MiB per
 field. Rows older than `MODEL_CALL_RETENTION_DAYS` (30) are pruned at boot and once a day, and the

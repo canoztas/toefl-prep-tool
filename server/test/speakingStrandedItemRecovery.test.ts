@@ -206,7 +206,7 @@ describe("one stranded speaking item recovers without damaging its siblings", ()
     advance(15_000);
     hearRecording.mockResolvedValue({ transcript: "recovered transcript", deliveryReport: flatDeliveryReport });
     judgeSpeaking.mockImplementation(async (
-      judgeName: "gemini" | "openai",
+      judgeName: "gemini" | "openai" | "claude" | "agy",
       input: { taskType: "listen_repeat" | "interview"; items: { itemId: string }[] },
     ) => ({
       report: {
@@ -233,7 +233,7 @@ describe("one stranded speaking item recovers without damaging its siblings", ()
           dimensions: [{ name: "intelligibility", note: "ok" }],
           deductions: [],
           reconciliationNote: "agreed",
-          feedbackZh: "表現不錯。",
+          feedback: "A solid performance.",
         })),
       },
       provider: "claude" as const,

@@ -7,7 +7,7 @@ describe("scoreCtwGap", () => {
   it("matches exactly after NFKC + trim", () => {
     expect(scoreCtwGap("ght", " ght ")).toBe(true);
     expect(scoreCtwGap("ght", "ght")).toBe(true);
-    expect(scoreCtwGap("ght", "ｇｈｔ")).toBe(true); // fullwidth normalizes via NFKC
+    expect(scoreCtwGap("ght", "\uff47\uff48\uff54")).toBe(true); // full-width "ght", written as escapes; it normalizes via NFKC
   });
   it("is case-sensitive — no mercy, the ETS rule", () => {
     expect(scoreCtwGap("ght", "Ght")).toBe(false);

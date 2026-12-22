@@ -102,70 +102,70 @@
             "prefix": "lea",
             "completion": "ving",
             "blankLength": 4,
-            "explanationZh": "此處應填 leaving，與句首的 Before 搭配構成「Before leaving」（離開之前），指外出的倉庫主管在下班離開前先做交接紀錄，符合上下文描述主管在離開崗位前列出待辦事項的情境。"
+            "explanation": "\"leaving\" fits after \"Before\" to give \"Before leaving\": the outgoing warehouse supervisors write handover notes before they leave their posts."
           },
           {
             "id": "ctw-r1-g2",
             "prefix": "li",
             "completion": "st",
             "blankLength": 2,
-            "explanationZh": "此處應填 list，主詞 they（外出主管）需要一個動詞來說明他們「列出」哪些裝卸任務尚未完成，list 作動詞使用，後接 which loading tasks remain unfinished 作受詞子句，語意通順。"
+            "explanation": "\"list\" is the verb for what the supervisors do with the unfinished loading tasks. It takes the clause \"which loading tasks remain unfinished\" as its object."
           },
           {
             "id": "ctw-r1-g3",
             "prefix": "loa",
             "completion": "ding",
             "blankLength": 4,
-            "explanationZh": "此處應填 loading，修飾 tasks，構成 loading tasks（裝卸貨任務），呼應段落主題為倉庫交接日誌，內容涉及尚未完成的裝卸作業，符合倉庫工作情境。"
+            "explanation": "\"loading\" modifies \"tasks\" to make \"loading tasks\", which matches the warehouse handover-log topic about unfinished loading work."
           },
           {
             "id": "ctw-r1-g4",
             "prefix": "rem",
             "completion": "ain",
             "blankLength": 3,
-            "explanationZh": "此處應填 remain，與 unfinished 搭配構成「remain unfinished」（仍未完成），說明這些裝卸任務的狀態尚未結束，符合前後文列出待辦事項的邏輯。"
+            "explanation": "\"remain\" pairs with \"unfinished\" to mean the tasks are still not done, which fits a list of what is left to do."
           },
           {
             "id": "ctw-r1-g5",
             "prefix": "s",
             "completion": "o",
             "blankLength": 1,
-            "explanationZh": "此處應填 so，作為連接詞表示「因此／以便」，連接前面「主管列出未完成任務」與後面「下一班可以立即接續」的因果關係，符合交接日誌的目的。"
+            "explanation": "\"so\" is a conjunction showing purpose or result: supervisors list unfinished tasks so the next shift can carry on, which is the point of a handover log."
           },
           {
             "id": "ctw-r1-g6",
             "prefix": "ne",
             "completion": "xt",
             "blankLength": 2,
-            "explanationZh": "此處應填 next，修飾 team 構成「the next team」（下一班團隊），對應句首提到的 incoming crew（接手的班次），語意前後一致。"
+            "explanation": "\"next\" modifies \"team\" to make \"the next team\", matching the \"incoming crew\" mentioned at the start of the sentence."
           },
           {
             "id": "ctw-r1-g7",
             "prefix": "c",
             "completion": "an",
             "blankLength": 2,
-            "explanationZh": "此處應填 can，作為情態助動詞，與後面的 continue 搭配構成「can continue」（能夠繼續），說明下一班團隊因看到交接紀錄而能夠立即接續工作。"
+            "explanation": "\"can\" is a modal verb that goes with \"continue\" to give \"can continue\": the next team, having read the log, is able to carry on."
           },
           {
             "id": "ctw-r1-g8",
             "prefix": "ri",
             "completion": "ght",
             "blankLength": 3,
-            "explanationZh": "此處應填 right，與後面的 away 搭配構成慣用語「right away」（立刻、馬上），強調下一班團隊可以毫不延遲地接續未完成的任務。"
+            "explanation": "\"right\" pairs with \"away\" in the idiom \"right away\", meaning immediately. The next team can resume the unfinished tasks without delay."
           },
           {
             "id": "ctw-r1-g9",
             "prefix": "Equi",
             "completion": "pment",
             "blankLength": 5,
-            "explanationZh": "此處應填 Equipment，作為句子主詞，構成「Equipment trouble」（設備故障），承接段落內容從裝卸任務轉到另一類交接資訊——設備問題，如後文提到的堆高機故障。"
+            "explanation": "\"Equipment\" is the subject, forming \"Equipment trouble\". The text moves from loading tasks to another kind of handover information, equipment problems such as the forklift fault mentioned later."
           },
           {
             "id": "ctw-r1-g10",
             "prefix": "ge",
             "completion": "ts",
             "blankLength": 2,
-            "explanationZh": "此處應填 gets，與 mentioned 搭配構成被動語態「gets mentioned」（被提及），說明設備故障也是交接日誌中會記錄提及的內容之一，符合列舉交接事項的語境。"
+            "explanation": "\"gets\" goes with \"mentioned\" to form the passive \"gets mentioned\". Equipment trouble is one more item recorded in the handover log."
           }
         ],
         "sourceParagraph": "A shift handoff log lets an outgoing warehouse manager brief the incoming crew without holding a meeting. Before leaving, they list which loading tasks remain unfinished so the next team can continue right away. Equipment trouble gets mentioned too, such as a forklift that stopped operating and now needs a technician before anyone can use it again. Customer requests appear in the same entry, like a pickup time confirmed for an early delivery set for the following morning. Anyone starting the new rotation can simply read these notes and start immediately instead of searching for someone with answers."
@@ -266,70 +266,70 @@
             "prefix": "th",
             "completion": "ey",
             "blankLength": 2,
-            "explanationZh": "此處指代前句主詞「A fisheries biologist」,由於主詞是單數但可能為任一性別,故用代名詞 they 來回指該生物學家,作為 record 的主詞,合乎上下文邏輯。"
+            "explanation": "\"they\" refers back to \"A fisheries biologist\". It is a singular, gender-neutral pronoun and is the subject of \"record\"."
           },
           {
             "id": "ctw-r2-g2",
             "prefix": "h",
             "completion": "ow",
             "blankLength": 2,
-            "explanationZh": "they record how much vegetation grows 為間接問句結構,how much 用來修飾 vegetation,表示「記錄植被生長的多寡」,是此子句必要的疑問詞。"
+            "explanation": "\"how\" begins the indirect question \"how much vegetation grows\", meaning the biologist records the amount of plant growth. The question word is required here."
           },
           {
             "id": "ctw-r2-g3",
             "prefix": "veget",
             "completion": "ation",
             "blankLength": 5,
-            "explanationZh": "vegetation 是 how much 所修飾的名詞,指「植被」,呼應後文 dense greenery(茂密的綠色植物),語意上與生物學家觀察湖岸植物生長情形一致。"
+            "explanation": "\"vegetation\" is the noun modified by \"how much\" and means plants. It fits the later \"dense greenery\" and the biologist's observation of plant growth on the shore."
           },
           {
             "id": "ctw-r2-g4",
             "prefix": "al",
             "completion": "ong",
             "blankLength": 3,
-            "explanationZh": "along the shoreline 表示「沿著湖岸」,along 為介系詞,說明植被生長的位置分布在湖岸線上,符合描述生物學家觀察範圍的語境。"
+            "explanation": "\"along\" is the preposition in \"along the shoreline\", showing where the vegetation grows: stretched out along the lake edge."
           },
           {
             "id": "ctw-r2-g5",
             "prefix": "shor",
             "completion": "eline",
             "blankLength": 5,
-            "explanationZh": "shoreline 指「湖岸線」,是 along 之後的受詞,說明植被生長的具體地點,並與後文 greenery(綠色植物)所在位置相呼應。"
+            "explanation": "\"shoreline\" is the object of \"along\". It names the place where the vegetation grows and matches the later \"greenery\" location."
           },
           {
             "id": "ctw-r2-g6",
             "prefix": "de",
             "completion": "nse",
             "blankLength": 3,
-            "explanationZh": "dense greenery 意指「茂密的綠色植物」,dense 形容植被的濃密程度,說明其足以提供幼魚躲藏空間,語意上與後文 offers...places to hide 相連貫。"
+            "explanation": "\"dense\" describes how thick the greenery is, thick enough to give young fish places to hide, which connects to \"offers ... places to hide\"."
           },
           {
             "id": "ctw-r2-g7",
             "prefix": "off",
             "completion": "ers",
             "blankLength": 3,
-            "explanationZh": "dense greenery offers young trout places to hide 中,offers 為主詞 greenery 的動詞,表示「提供」躲藏之處,符合茂密植被具遮蔽功能的敘述邏輯。"
+            "explanation": "\"offers\" is the verb for the subject \"greenery\" and means provides. Dense plants giving hiding places fits their sheltering role."
           },
           {
             "id": "ctw-r2-g8",
             "prefix": "tr",
             "completion": "out",
             "blankLength": 3,
-            "explanationZh": "trout(鱒魚)是此段主題「魚類棲地容量」中具體提及的魚種,young trout 指幼鱒魚,說明茂密植被為其提供躲避掠食者的場所。"
+            "explanation": "\"trout\" is the fish named in the passage's topic of fish habitat capacity. \"Young trout\" means juvenile trout, which the dense plants shelter from predators."
           },
           {
             "id": "ctw-r2-g9",
             "prefix": "t",
             "completion": "o",
             "blankLength": 1,
-            "explanationZh": "places to hide 為不定詞片語修飾 places,表示「可供躲藏的地方」,to hide 說明該場所的功能用途,是此處文法上必要的不定詞結構。"
+            "explanation": "\"to\" begins the infinitive phrase \"to hide\" that modifies \"places\", meaning places where fish can hide. The infinitive is grammatically required."
           },
           {
             "id": "ctw-r2-g10",
             "prefix": "fr",
             "completion": "om",
             "blankLength": 2,
-            "explanationZh": "hide from larger predators 表示「躲避體型較大的掠食者」,from 為介系詞,標示躲藏行為所欲迴避的對象,符合幼鱒魚利用植被自我保護的語境。"
+            "explanation": "\"from\" is the preposition marking what the hiding avoids: \"hide from larger predators\". It fits young trout protecting themselves in the vegetation."
           }
         ],
         "sourceParagraph": "A fisheries biologist visits a lake each autumn to estimate how many fish its habitat can support through winter. First, they record how much vegetation grows along the shoreline, since dense greenery offers young trout places to hide from larger predators. Next, crew members lower a weighted line at several spots across the water to check depth and locate cooler zones reached during warm afternoons. Oxygen readings and algae growth near the bottom further limit the remaining usable space once ice begins forming. Combining these measurements lets the team project a realistic capacity before conditions turn severe."
@@ -365,7 +365,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "收據上「Glazing Fee」欄位明確標示為 $8.00,與燒製費、折扣、總金額等其他數字不同,需依項目名稱對應金額作答。"
+            "explanation": "The receipt line \"Glazing Fee\" clearly shows $8.00. The other amounts belong to the firing fee, the discount and the total, so match the amount to the item name."
           },
           {
             "id": "dl-r1-q2",
@@ -386,7 +386,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "收據底部註明超過30天未取件的作品「可能會被捐出」,額外倉儲費與免費重燒兩個選項皆未於收據中提及,屬合理但無根據的推測。"
+            "explanation": "The receipt says pieces not collected within 30 days \"may be donated\". The extra storage fee and the free refiring are never mentioned, so they are plausible but unsupported guesses."
           },
           {
             "id": "dl-r1-q3",
@@ -407,7 +407,7 @@
             ],
             "correctOptionId": "c",
             "skill": "purpose",
-            "explanationZh": "燒製費與上釉費屬製作流程中不同階段的收費,分開列出是為呈現各步驟成本,而非暗示燒製非必要;且燒製費($12)實際高於上釉費($8),故該選項與事實不符。"
+            "explanation": "The two fees are charges for different stages of the process, so they are listed separately to show each step's cost. Firing is not implied to be optional, and the firing fee ($12) is higher than the glazing fee ($8), so the claim that glazing costs more is false."
           }
         ]
       },
@@ -436,7 +436,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "表格註明若轉診欄勾選「No」,必須在治療開始前提供醫師轉診證明,保險資訊與緊急聯絡人屬表格其他欄位,與此規定無關。"
+            "explanation": "The form says that if the referral box is \"No\", a doctor's referral must be provided before treatment starts. Insurance information and the emergency contact are other fields and are unrelated to this rule."
           },
           {
             "id": "dl-r2-q2",
@@ -457,7 +457,7 @@
             ],
             "correctOptionId": "c",
             "skill": "purpose",
-            "explanationZh": "疼痛量表(0–10)讓工作人員快速了解患者不適的嚴重程度,與保險方案或緊急聯絡人順序皆無關聯,表格中亦無相關規定。"
+            "explanation": "The 0-10 pain scale lets staff quickly see how bad the patient's discomfort is. It has nothing to do with the insurance plan or emergency contact order, and the form says nothing about either."
           }
         ]
       },
@@ -486,7 +486,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "時刻表列出週六共六個發船時間(7:00至17:00,間隔約兩小時),十二班與每30分鐘一班皆為平日班次資訊,與週六不符。"
+            "explanation": "The timetable lists six Saturday departures (7:00 to 17:00, about every two hours). Twelve departures and every 30 minutes are weekday information, so they do not match Saturday."
           },
           {
             "id": "dl-r3-q2",
@@ -507,7 +507,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "時刻表註明可隨時上網購票,週末售票櫃檯下午4:30即關閉,故晚間仍可透過線上購票,而非等到週一或向船長購票。"
+            "explanation": "The timetable says tickets can be bought online at any time, while the weekend counter closes at 4:30 p.m. So in the evening travelers can still buy online, not wait for Monday or buy from the captain."
           }
         ]
       }
@@ -539,7 +539,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "文中說明訂單量低時,供應商已擁有工具與機械,並將成本分攤給多位客戶,因此價格較低,與原料成本或法規要求無關。"
+            "explanation": "The passage says that at low volumes the supplier already owns the tools and machinery and spreads their cost across many customers, which keeps the price low. Raw material costs and legal rules are not the reason."
           },
           {
             "id": "ap-r1-q2",
@@ -560,7 +560,7 @@
             ],
             "correctOptionId": "c",
             "skill": "vocabulary",
-            "explanationZh": "insource在文中指公司選擇將生產「移回廠內自製」,而非外包銷售新市場或聘請外部顧問管理品質。"
+            "explanation": "In the passage, \"insource\" means the company chooses to bring production back in-house. It is not about selling to a new market or hiring outside consultants to manage quality."
           },
           {
             "id": "ap-r1-q3",
@@ -581,7 +581,7 @@
             ],
             "correctOptionId": "b",
             "skill": "inference",
-            "explanationZh": "文中指出即使尚未達到成本門檻,部分公司仍選擇自製,顯示他們更重視品質掌控,而非供應商定價過高或訂單量將永久下滑。"
+            "explanation": "The passage says some companies make the part themselves even before reaching the cost threshold, which shows they value quality control more than lowest unit cost. It does not say the supplier overcharges or that volume will fall permanently."
           },
           {
             "id": "ap-r1-q4",
@@ -602,7 +602,7 @@
             ],
             "correctOptionId": "b",
             "skill": "organization",
-            "explanationZh": "第二段在第一段成本考量之外,補充品質控管這項另一項自製理由,而非反駁第一段論點或單純重述全文。"
+            "explanation": "The second paragraph adds another reason to insource, quality control, beyond the cost reasoning of the first paragraph. It neither contradicts the first paragraph nor merely repeats the whole passage."
           },
           {
             "id": "ap-r1-q5",
@@ -623,7 +623,7 @@
             ],
             "correctOptionId": "c",
             "skill": "purpose",
-            "explanationZh": "該句描述部分公司選擇等到訂單量明顯超過門檻,顯示他們寧可延後享有品質優勢,也要避免設備因需求變化而閒置,並非主張禁止自製或涉及法規。"
+            "explanation": "The sentence describes companies that wait until volume clearly passes the threshold, showing they would rather delay quality benefits than risk idle equipment if demand changes. It does not state a legal requirement or forbid insourcing."
           }
         ]
       }
@@ -728,70 +728,70 @@
             "prefix": "sel",
             "completion": "ect",
             "blankLength": 3,
-            "explanationZh": "主詞為 Organizers（複數），此句描述例行性安排，須用現在式動詞 select，語意為「挑選演出時段」，與後文 performance times 搭配。"
+            "explanation": "The subject \"Organizers\" is plural and the sentence describes routine arrangements, so the present-tense verb \"select\" is needed, meaning choose the performance times."
           },
           {
             "id": "ctw-lo1-g2",
             "prefix": "ti",
             "completion": "mes",
             "blankLength": 3,
-            "explanationZh": "select 之後需接受詞，performance times 指「演出時段」，與下一句 several weeks before the event begins 的時間規劃語境呼應。"
+            "explanation": "\"select\" needs an object. \"Performance times\" means the time slots for acts and fits the next phrase's planning timeline, \"several weeks before the event begins\"."
           },
           {
             "id": "ctw-lo1-g3",
             "prefix": "we",
             "completion": "eks",
             "blankLength": 3,
-            "explanationZh": "several 後須接複數名詞表示期間長度，weeks（週）符合「活動開始前數週」規劃時程的語意。"
+            "explanation": "\"several\" must be followed by a plural noun giving the length of time. \"weeks\" fits planning that happens before the event begins."
           },
           {
             "id": "ctw-lo1-g4",
             "prefix": "t",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "event 為前文已提及的特定音樂節活動，故需用定冠詞 the 表示特指，而非泛指的一般活動。"
+            "explanation": "\"the event\" is a specific festival already mentioned earlier, so the definite article \"the\" is needed rather than a general reference."
           },
           {
             "id": "ctw-lo1-g5",
             "prefix": "beg",
             "completion": "ins",
             "blankLength": 3,
-            "explanationZh": "主詞 the event 為單數第三人稱，現在式動詞須加 -s，begins 表示活動「開始」，與 before 搭配表時間先後。"
+            "explanation": "The subject \"the event\" is third-person singular, so the present-tense verb takes -s: \"begins\". Together with \"before\" it shows the order in time."
           },
           {
             "id": "ctw-lo1-g6",
             "prefix": "ba",
             "completion": "nds",
             "blankLength": 3,
-            "explanationZh": "Local 為形容詞需修飾名詞，bands（樂團）為本句主詞，且與後文 Bigger acts 形成對比，指本地樂團與大牌演出者的差異。"
+            "explanation": "\"Local\" is an adjective and must modify a noun. \"bands\" is the subject of the sentence and contrasts with \"Bigger acts\" later, local bands versus headliners."
           },
           {
             "id": "ctw-lo1-g7",
             "prefix": "rec",
             "completion": "eive",
             "blankLength": 4,
-            "explanationZh": "主詞 bands 為複數，現在式動詞不加 -s，receive（獲得）符合「樂團獲得時段」的語意，並與 typically 的例行語氣一致。"
+            "explanation": "The subject \"bands\" is plural, so the present-tense verb has no -s: \"receive\" means get, matching the routine meaning of \"typically\"."
           },
           {
             "id": "ctw-lo1-g8",
             "prefix": "afte",
             "completion": "rnoon",
             "blankLength": 5,
-            "explanationZh": "afternoon（下午）修飾 slots，與後句 evening crowds 形成時間對比，說明本地樂團排在較早的下午時段演出。"
+            "explanation": "\"afternoon\" modifies \"slots\" and contrasts with the \"evening crowds\" in the next sentence: local bands play earlier, in the afternoon."
           },
           {
             "id": "ctw-lo1-g9",
             "prefix": "i",
             "completion": "n",
             "blankLength": 1,
-            "explanationZh": "slots 與 lineup 之間須用介系詞 in 表示「在陣容/節目表之中的時段」，符合英文慣用搭配 in the lineup。"
+            "explanation": "\"in\" is the preposition needed between \"slots\" and \"lineup\", giving the standard phrase \"in the lineup\"."
           },
           {
             "id": "ctw-lo1-g10",
             "prefix": "lin",
             "completion": "eup",
             "blankLength": 3,
-            "explanationZh": "lineup（節目陣容、演出名單）為介系詞 in the 之後的名詞，指音樂節整體的演出排程表，與全文討論 stage schedule 的主題一致。"
+            "explanation": "\"lineup\" is the noun after \"in the\" and means the festival's schedule of performers, consistent with the text's topic of the stage schedule."
           }
         ],
         "sourceParagraph": "Every year, a small town organizes the stage schedule for its music festival. Organizers select performance times several weeks before the event begins. Local bands typically receive early afternoon slots in the lineup. Bigger acts then perform later once evening crowds gather and fill the entire park. Food vendors carefully plan their serving hours around that posted timetable. They expect that hungry visitors will buy more snacks whenever lines stay short. This steady approach keeps everyone ready for opening day."
@@ -823,7 +823,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "發票上「Labor charge」項目金額為 $25.00,其餘兩個金額分別對應新輪胎與煞車來令片零件費用,並非工資費用。"
+            "explanation": "On the invoice, \"Labor charge\" is $25.00. The other two amounts are for the new tire and the brake pad parts, not labor."
           },
           {
             "id": "dl-lo1-q2",
@@ -844,7 +844,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "發票說明逾期費用是因物品在店內存放超過7天所產生,與付款方式或零件是否需特別訂購無關。"
+            "explanation": "The invoice says the late pickup fee was charged because the item stayed in the shop more than 7 days. Payment method and special-ordering the parts are unrelated."
           }
         ]
       },
@@ -873,7 +873,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "Sam提到因下雨,集合地點改到「食物攤旁的帳篷下」,公園入口是原本的地點,劇院大廳則從未被提及。"
+            "explanation": "Sam says that because of rain, they will meet \"under the tent by the food stalls\". The park entrance was the original spot, and the theater lobby is never mentioned."
           },
           {
             "id": "dl-lo2-q2",
@@ -894,7 +894,7 @@
             ],
             "correctOptionId": "b",
             "skill": "inference",
-            "explanationZh": "對話中Sam明確說明是因為下雨才改變集合地點,並未提到表演時間提早或公園入口整修等原因。"
+            "explanation": "Sam clearly says the meeting place changed because of the rain. The messages do not say the show started earlier or the park entrance was closed for repairs."
           }
         ]
       }
@@ -926,7 +926,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "文中說明蚯蚓形成的通道能讓空氣到達植物根部,並非讓空氣完全逸出土壤表面或與雨水混合後蒸發。"
+            "explanation": "The passage says earthworm tunnels let air reach plant roots. It does not say air escapes the soil surface completely or mixes with rainwater and evaporates."
           },
           {
             "id": "ap-lo1-q2",
@@ -947,7 +947,7 @@
             ],
             "correctOptionId": "a",
             "skill": "vocabulary",
-            "explanationZh": "castings指蚯蚓消化後留下的排泄物,富含養分,並非挖土工具或園丁播下的種子。"
+            "explanation": "\"Castings\" means the waste left behind after worms digest soil, which is rich in nutrients. It does not mean digging tools or seeds planted by gardeners."
           },
           {
             "id": "ap-lo1-q3",
@@ -968,7 +968,7 @@
             ],
             "correctOptionId": "b",
             "skill": "inference",
-            "explanationZh": "文中指出蚯蚓通道數量多代表土壤通氣良好,因此雨後通道開口很少,合理推論代表蚯蚓數量少、土壤通氣較差。"
+            "explanation": "The passage says many tunnels mean well-aerated soil, so very few openings after rain suggest fewer earthworms and less aerated soil."
           },
           {
             "id": "ap-lo1-q4",
@@ -989,7 +989,7 @@
             ],
             "correctOptionId": "c",
             "skill": "organization",
-            "explanationZh": "第二段在第一段的通氣效果之外,補充蚯蚓排泄物提供養分這項改善土壤的另一方式,並未推翻或單純重複第一段內容。"
+            "explanation": "The second paragraph adds a second way earthworms improve soil, nutrient-rich castings, beyond the air channels in the first paragraph. It neither disproves nor merely repeats the first paragraph."
           },
           {
             "id": "ap-lo1-q5",
@@ -1010,7 +1010,7 @@
             ],
             "correctOptionId": "a",
             "skill": "purpose",
-            "explanationZh": "文中提到園丁藉由雨後計算通道開口數量,簡單判斷土壤健康狀況,並非主張此方法比實驗室檢測更準確或建議避免澆水。"
+            "explanation": "The passage mentions counting tunnel openings after rain as a simple way for gardeners to judge soil health. It does not claim this beats lab tests or advise avoiding watering."
           }
         ]
       }
@@ -1115,70 +1115,70 @@
             "prefix": "ra",
             "completion": "ise",
             "blankLength": 3,
-            "explanationZh": "主詞為複數的 Clinicians，且全句用現在式描述臨床常規做法，故動詞須用原形 raise（提高），與後面受詞 exertion levels 搭配，指「提高所指派的運動強度」。"
+            "explanation": "The subject \"Clinicians\" is plural and the sentence describes routine clinical practice, so the base-form verb \"raise\" is needed. Its object \"exertion levels\" means increasing the assigned exercise intensity."
           },
           {
             "id": "ctw-up1-g2",
             "prefix": "assi",
             "completion": "gned",
             "blankLength": 4,
-            "explanationZh": "assigned 為過去分詞作形容詞，修飾 exertion levels，表示「（先前）被指派的」運動強度等級，語意上與病人被分配到的訓練強度相符。"
+            "explanation": "\"assigned\" is a past participle used as an adjective modifying \"exertion levels\", meaning the intensity levels previously given to the patient."
           },
           {
             "id": "ctw-up1-g3",
             "prefix": "lev",
             "completion": "els",
             "blankLength": 3,
-            "explanationZh": "levels 是動詞 raise 的受詞，與前面的 exertion 組成複合名詞 exertion levels（運動強度等級），指臨床人員調整的對象。"
+            "explanation": "\"levels\" is the object of \"raise\" and forms the compound noun \"exertion levels\" with \"exertion\". These are what the clinicians adjust."
           },
           {
             "id": "ctw-up1-g4",
             "prefix": "car",
             "completion": "eful",
             "blankLength": 4,
-            "explanationZh": "careful 為形容詞，與後面並列的 incremental 一起修飾 stages，表示調整是「謹慎且漸進的」階段，呼應全文強調循序漸進、而非一次到位的核心概念。"
+            "explanation": "\"careful\" is an adjective that, together with \"incremental\", modifies \"stages\". It means the changes are cautious and gradual, matching the text's stress on step-by-step progress."
           },
           {
             "id": "ctw-up1-g5",
             "prefix": "sta",
             "completion": "ges",
             "blankLength": 3,
-            "explanationZh": "stages 為名詞，作介系詞 in 的受詞，與 careful, incremental 兩個形容詞搭配，指「謹慎漸進的階段」，說明強度提升是分階段進行的。"
+            "explanation": "\"stages\" is the noun after \"in\" and goes with \"careful\" and \"incremental\", meaning the intensity rises in careful, gradual steps."
           },
           {
             "id": "ctw-up1-g6",
             "prefix": "th",
             "completion": "an",
             "blankLength": 2,
-            "explanationZh": "than 與前面的 rather 構成固定搭配 rather than（而非），用以對比「分階段漸進」與「一次全部調整」兩種做法，凸顯文章強調前者。"
+            "explanation": "\"than\" completes the fixed phrase \"rather than\", contrasting gradual stages with changing everything at once, which the text favors."
           },
           {
             "id": "ctw-up1-g7",
             "prefix": "a",
             "completion": "t",
             "blankLength": 1,
-            "explanationZh": "at 與 all... once 構成固定片語 all at once（一次全部），在此表示與漸進方式相對立的做法，符合 rather than all at once 的語意。"
+            "explanation": "\"at\" completes the fixed phrase \"all at once\", the opposite of the gradual approach, which fits \"rather than all at once\"."
           },
           {
             "id": "ctw-up1-g8",
             "prefix": "Exer",
             "completion": "cise",
             "blankLength": 4,
-            "explanationZh": "Exercise 為名詞，與 intensity 組成複合名詞 Exercise intensity（運動強度），作為該句主詞，句首字母須大寫。"
+            "explanation": "\"Exercise\" is a noun forming \"Exercise intensity\" with \"intensity\". It is the subject of the sentence, so it is capitalized at the start."
           },
           {
             "id": "ctw-up1-g9",
             "prefix": "i",
             "completion": "s",
             "blankLength": 1,
-            "explanationZh": "主詞 Exercise intensity 為單數（不可數概念視為單一整體），故 be 動詞須用 is，與被動語態 is adjusted（被調整）搭配。"
+            "explanation": "The subject \"Exercise intensity\" is singular, so the verb \"is\" is used, forming the passive \"is adjusted\"."
           },
           {
             "id": "ctw-up1-g10",
             "prefix": "acco",
             "completion": "rding",
             "blankLength": 5,
-            "explanationZh": "according 與後面的 to 構成固定片語 according to（根據），表示強度調整的依據是病人回報的不適程度，而非固定行事曆。"
+            "explanation": "\"according\" goes with \"to\" to form \"according to\", showing that intensity is adjusted based on the patient's reported discomfort, not a fixed calendar."
           }
         ],
         "sourceParagraph": "Occupational health clinics often rely on a recovery-pacing plan to guide an injured worker safely back toward full activity. Clinicians raise the assigned exertion levels in careful, incremental stages rather than all at once. Exercise intensity is adjusted according to the discomfort a patient reports during each session, not according to a fixed calendar. Subsequent visits then track whether fatigue is trending downward across consecutive appointments, confirming that the regimen remains appropriate. Only once this evidence accumulates consistently does a provider authorize a complete, unrestricted return to ordinary duties."
@@ -1210,7 +1210,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "貼文列出課程時間為「週一與週四」,每週共兩次,並非每天或僅一次。"
+            "explanation": "The post lists the class times as Monday and Thursday, so it meets twice a week, not every day or only once."
           },
           {
             "id": "dl-up1-q2",
@@ -1231,7 +1231,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "貼文說明租借瑜珈墊費用僅收取一次,之後自備瑜珈墊即可免除該費用,與會員折扣或免費報名課程無關。"
+            "explanation": "The post says the mat rental fee is charged only once, and after that bringing your own mat avoids it. It has nothing to do with membership discounts or free registration."
           },
           {
             "id": "dl-up1-q3",
@@ -1252,7 +1252,7 @@
             ],
             "correctOptionId": "b",
             "skill": "purpose",
-            "explanationZh": "貼文主要目的是宣布新增的日出瑜珈課程並說明首次收取的墊子租借費,並未提及會員折扣或教練招募。"
+            "explanation": "The post's main purpose is to announce the new Sunrise Yoga class and explain the one-time mat rental fee. It does not mention membership discounts or recruiting trainers."
           }
         ]
       }
@@ -1284,7 +1284,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "文中說明改革前信件費用取決於信紙張數與寄送距離,與寄件人身分地位或收件對象是商家或個人住宅無關。"
+            "explanation": "The passage says that before the reform, a letter's cost depended on the number of sheets and the distance traveled, not on the sender's status or whether the recipient was a business or a home."
           },
           {
             "id": "ap-up1-q2",
@@ -1305,7 +1305,7 @@
             ],
             "correctOptionId": "c",
             "skill": "vocabulary",
-            "explanationZh": "sweeping在文中意指改革「範圍廣泛、影響深遠」,而非短暫倉促或秘密漸進式的變化。"
+            "explanation": "In the passage, \"sweeping\" describes a reform that is wide in scope and far-reaching. It does not mean brief, rushed, secret or gradual."
           },
           {
             "id": "ap-up1-q3",
@@ -1326,7 +1326,7 @@
             ],
             "correctOptionId": "b",
             "skill": "inference",
-            "explanationZh": "文中指出許多家庭因費用昂貴而將寫信侷限於緊急或少數場合,可推論當時家庭部分因費用而限制通信頻率。"
+            "explanation": "The passage says many families limited letter writing to emergencies or a few occasions because of the cost, so the inference is that cost partly limited how often households wrote."
           },
           {
             "id": "ap-up1-q4",
@@ -1347,7 +1347,7 @@
             ],
             "correctOptionId": "b",
             "skill": "organization",
-            "explanationZh": "第三段延續第二段個人通信增加的討論,進一步說明改革如何影響商家的商業紀錄方式,並非反駁通信增加的說法或回頭描述改革前定價制度。"
+            "explanation": "The third paragraph continues from the second paragraph's rise in personal letters and extends the reform's effects to how shopkeepers kept business records. It does not challenge the increase or return to the old pricing system."
           },
           {
             "id": "ap-up1-q5",
@@ -1368,7 +1368,7 @@
             ],
             "correctOptionId": "c",
             "skill": "purpose",
-            "explanationZh": "文中提到史學家將這些商業書信視為研究當時商業生活的珍貴史料,強調其超越原本郵政用途的長期歷史價值,而非比較郵政紀錄與人口資料的可靠性。"
+            "explanation": "Historians treating the business letters as valuable evidence of commercial life stresses their lasting historical value beyond their postal purpose. The passage does not compare postal records with population data."
           }
         ]
       }

@@ -1,7 +1,6 @@
 /**
  * The demo User's emails and discussion posts, and the Score Reports they earned, keyed by the
- * Writing Set they answer. Written for this demo in the voice of an upper-intermediate learner whose
- * first language is Mandarin: recurring article, agreement and tense slips, comma splices, and
+ * Writing Set they answer. Written for this demo in the voice of an upper-intermediate learner: recurring article, agreement and tense slips, comma splices, and
  * content that gets more specific over the three weeks. Nothing here comes from ETS or from anyone's
  * real practice.
  *
@@ -44,7 +43,7 @@ Wei-Ting Chen`,
         ["I waited for some minutes and then I have to walk", "The story is in the past, but 'have to' is present.", "I waited a few minutes and then had to walk", "grammar"],
         ["check if the bike is really at the station before it accept a reservation", "The suggestion is reasonable but general; it doesn't say how the office would act on it.", "confirm that a bike is actually docked before accepting a reservation, and send an alert if it is moved overnight", "elaboration"],
       ],
-      zh: "三個要點都有回應，語氣也得體，但每一點都只寫了一兩句，主辦單位看完不太知道該怎麼處理。主詞動詞一致（who uses、class starts）和時態（had to walk）是這篇最常扣分的地方，寫完後專門檢查一次動詞。",
+      summary: "You responded to all three points and your tone is appropriate, but each point got only one or two sentences, so the organizers would not know quite what to do after reading it. Subject-verb agreement (who uses, class starts) and tense (had to walk) are where this piece loses the most points, so do a separate pass for verbs after you finish writing.",
       rewrite: `Dear Bike-Share Program Office,
 
 I'm a first-year student who reserves a bike almost every morning, and the program has made a real difference for me. My first class starts at 8 a.m. in the engineering building, a twenty-minute walk from my dorm, so riding cuts my commute in half.
@@ -77,7 +76,7 @@ Wei-Ting Chen`,
         ["there is a street that become a walking street on weekends and many people go there", "The Taichung example is the strongest part, but it stops at 'many people go there' without saying what changed.", "there is a street that becomes pedestrian-only on weekends, and the shops along it now do most of their business on those two days", "elaboration"],
         ["more better", "Double comparative.", "better", "grammar"],
       ],
-      zh: "立場清楚，也有提到兩位同學的觀點，但大多是在重複 Priya 的理由，沒有加入自己的新論點。台中步行街的例子很好，可惜只寫了一句就結束，應該說明改成步行街之後商家或居民有什麼具體變化。比較級（nicer、better）和用逗號連接兩個句子的問題要特別注意。",
+      summary: "Your position is clear and you mention both classmates' views, but most of it repeats Priya's reasons without adding a new argument of your own. The Taichung pedestrian street is a good example, but it gets only one sentence; explain what concretely changed for shops or residents after it became a pedestrian street. Pay special attention to comparatives (nicer, better) and to joining two sentences with a comma.",
       rewrite: `I think cities should convert at least some downtown parking into public space, but street by street rather than all at once. Priya's experience matches what I saw in my hometown, Taichung: one shopping street became pedestrian-only on weekends, and within a year the small shops there were doing most of their business on Saturdays and Sundays. At the same time, Marcus is right that some people cannot simply switch to the bus. A practical answer is to keep a few accessible spaces and a drop-off zone on each converted block. That way the city gains space people actually use without cutting off residents who depend on driving.`,
     },
   },
@@ -108,7 +107,7 @@ Wei-Ting Chen`,
         ["But I found a problem in the confirmation email.", "Opening a paragraph with 'But' sounds abrupt in a formal email.", "However, I noticed an error in the confirmation email.", "register"],
         ["but I think this is wrong", "'I think' weakens a point you can support; you know the room is wrong.", "which appears to be a mistake", "register"],
       ],
-      zh: "三個要點都有完成，而且用櫃台人員說過的話來說明為什麼教室有誤，這個細節很有說服力。扣分主要在語氣：so fast、段首的 But、I think this is wrong 對診所的協調人員來說都太口語或太不確定，可以改用 so quickly、However、appears to be a mistake。",
+      summary: "You completed all three points and used what the front-desk staff said to explain why the classroom is wrong, a detail that makes your case convincing. The deductions are mainly about tone: so fast, a paragraph starting with But, and I think this is wrong are too casual or too tentative for a clinic coordinator; use so quickly, However, and appears to be a mistake.",
       rewrite: `Dear Scheduling Coordinator,
 
 Thank you for confirming my place in the new evening stretching class so quickly; I'm looking forward to the first session.
@@ -136,7 +135,7 @@ Wei-Ting Chen`,
         ["If the program plant fast-growing trees", "Subject-verb agreement.", "If the program plants fast-growing trees", "grammar"],
         ["the most balance way", "Word form: the adjective is 'balanced'.", "the most balanced approach", "vocab"],
       ],
-      zh: "立場明確，也用了 36 度高溫的具體例子支持論點，這點做得很好。不過只是提到 Priya 的觀點，沒有真正回應她，學術討論的題目會看你有沒有和其他人的論點對話。另外注意 plants 的主詞動詞一致，以及 balanced 的詞性。",
+      summary: "Your position is clear, and the specific example of 36-degree heat supports it well, which you did nicely. However, you only mention Priya's view without really responding to it, and an academic discussion prompt checks whether you engage with others' arguments. Also watch the subject-verb agreement of plants and the part of speech of balanced.",
       rewrite: `I agree with Marcus that a mixed approach is fairer, although Priya is right that native trees do more for local wildlife. The problem is timing: in my city, summer afternoons regularly pass 36 degrees, and streets without mature trees are almost impossible to walk along. Asking residents to wait ten years for shade puts the cost of the program on the people who need relief now. A better plan would be to plant fast-growing trees and native species side by side, then remove the fast-growing ones once the native trees are large enough to shade the street. Residents would get shade within a few years, and the program would still end up with the long-term ecological value Priya wants to protect.`,
     },
   },
@@ -170,7 +169,7 @@ Wei-Ting Chen`,
         ["at the sign number 5", "Unnatural phrasing for a numbered sign.", "at the stop marked 5", "vocab"],
         ["I think it will help a lot of visitors.", "Ends on a vague benefit; a closing that asks for something specific is stronger.", "I would also appreciate a short reply once it is ready.", "elaboration"],
       ],
-      zh: "這封信的具體例子（地圖上的 3 號是銅馬，實際卻是玻璃雕塑）讓問題一看就懂，第三段描述其他遊客的反應也很生動。扣分在 Me and other visitors 這種主格錯誤，以及結尾太空泛。結尾可以直接請對方在修正後回信通知你。",
+      summary: "The specific example in this email (3 on the map is a bronze horse, but it is actually a glass sculpture) makes the problem obvious at a glance, and the third paragraph describing other visitors' reactions is lively. Points were lost for a subject-case error like Me and other visitors, and for a vague ending. In the closing you could simply ask them to reply and let you know once it has been corrected.",
       rewrite: `Dear Visitor Programs Team,
 
 I took the self-guided sculpture tour at Willowbrook Art Garden last Saturday and wanted to let you know about a problem with the printed stop map.
@@ -204,7 +203,7 @@ Wei-Ting Chen`,
       ],
       reconciliation:
         "The Judges split by 1.5 points: one read the verb errors as limiting (2.5), the other weighted the engagement with both classmates (4). The Arbiter's own reading was 3: the argument reaches band 4, but errors in almost every other sentence hold the language at band 3, and the rubric places a response by its whole profile.",
-      zh: "這篇的論點其實不錯：你接續 Tomas 的看法，用自己被推薦 K-pop 的經驗當例子，也回應了 Maya 的反對意見。但幾乎每兩句就有一個動詞錯誤（it gave、the app learns），這讓兩位評分者的分數差了 1.5 分，所以這題的分數比較不確定。先把動詞時態和第三人稱單數修好，這篇就有機會到 4。",
+      summary: "The argument here is actually good: you build on Tomas's view, use your own experience of being recommended K-pop as an example, and also respond to Maya's objection. But there is a verb error in almost every other sentence (it gave, the app learns), which made the two raters' scores differ by 1.5 points, so the score for this task is less certain. Fix verb tense and third-person singular first, and this piece could reach a 4.",
       rewrite: `I think new users should start with an empty library, mainly for the reason Tomas gives: the first few songs become the data the algorithm relies on. When I started using a music app last year, I played one K-pop song on the first day, and for weeks afterward the app filled my recommendations with K-pop. I spent more time skipping songs than listening to them. If I had built my library myself, the app would have learned what I actually enjoy. Maya worries that a blank library feels like extra work, but the platform could still show a few popular tracks as suggestions without adding them to the library, which keeps the start easy while leaving the early choices to the listener.`,
     },
   },
@@ -237,7 +236,7 @@ Wei-Ting Chen`,
         ["says the tour is on next Wednesday", "'On' is not used before 'next'.", "says the tour is next Wednesday", "grammar"],
         ["I am sure I chose Saturday, because I am not free on weekdays.", "Explains why you're sure but gives no booking reference to find the reservation by.", "I'm certain I selected Saturday (booking reference BK-2291), since I work on weekdays.", "elaboration"],
       ],
-      zh: "語氣有禮貌、三個要點順序合理，退款的問法也很得體。主要缺少的是具體資訊：訂單編號、訂的是哪個時段，對方才能馬上找到你的預約。on next Wednesday 的 on 要拿掉。",
+      summary: "Your tone is polite, the three points are in a sensible order, and the way you ask about the refund is appropriate. What is mainly missing is specific information: the order number and which time slot you booked, so they can find your booking right away. Remove the on in on next Wednesday.",
       rewrite: `Dear Bluewater Kayak Tours,
 
 I booked a guided kayak tour on your website for this coming Saturday at 9 a.m. (booking reference BK-2291). However, the payment confirmation I just received lists the tour as next Wednesday. I'm certain I selected Saturday, since I work on weekdays and couldn't attend midweek.
@@ -268,7 +267,7 @@ Wei-Ting Chen`,
         ["If the price follow the demand", "Agreement, and no articles before general nouns.", "If prices follow demand", "grammar"],
         ["for example donation or selling snacks during the break", "Alternative funding is a good reply to Theo, but two examples in a list don't show it would cover the cost.", "for example, a donor program that funds set upgrades, which many community theaters already run", "elaboration"],
       ],
-      zh: "你接了 Mara 的立場，也直接回應 Theo 的論點，結構是對的。可惜回應 Theo 的部分只列了「捐款、賣零食」兩個點，沒有說明這些錢夠不夠支付佈景，論證就弱了。用逗號連接兩個完整句子在這篇出現兩次，要改成句號或加連接詞。",
+      summary: "You took up Mara's position and responded directly to Theo's argument, so the structure is right. However, your response to Theo only lists two points, \"donations and selling snacks\", without explaining whether that money would be enough to pay for the sets, so the argument is weak. A comma joining two full sentences appears twice in this piece; change it to a period or add a conjunction.",
       rewrite: `I agree with Mara that community theaters should cap their price increases. A community theater is not a commercial venue: its audience is mostly local families and students on limited budgets, and its purpose is to keep live performance within their reach. If prices simply followed demand, the most popular shows would be the first ones those families could no longer afford. Theo is right that theaters need money for bigger sets and guest directors, but demand pricing is not the only way to raise it. Many community theaters run donor programs or sponsor nights that fund specific productions, which lets people who can pay more choose to do so. Keeping the regular audience matters more in the long run than one season's larger set.`,
     },
   },
@@ -298,7 +297,7 @@ Wei-Ting Chen`,
         ["it was sitting on the shelf without an acid-free sleeve", "Doesn't say where the diary is, which the manager needs to find it.", "it was on the second shelf of the new-donations cart, without an acid-free sleeve", "elaboration"],
         ["if that is useful", "Slightly unnatural for an offer of help.", "if that would help", "vocab"],
       ],
-      zh: "這封信完成度很高：感謝的部分有提到具體學到的內容，描述日記時也有外觀細節，最後還主動提出可以幫忙，語氣非常適合志工寫給館員。要拿 5 分，可以補上日記放在哪個位置，讓對方能馬上找到；if that is useful 改成 if that would help 會更自然。",
+      summary: "This email is very well finished: the thanks mention what you specifically learned, the description of the diary includes details of its appearance, and you end by offering to help, a tone that suits a volunteer writing to a librarian very well. To earn a 5, add where the diary is kept so they can find it right away, and change if that is useful to if that would help, which is more natural.",
       rewrite: `Dear Collections Manager,
 
 Thank you for Saturday's cataloging orientation. The part on recording each letter's condition before it is shelved was especially useful, and I used it for the first time that same afternoon.
@@ -342,7 +341,7 @@ Wei-Ting`,
         ["one of the support poles of your tent broke", "Wordy possessive.", "one of your tent's support poles broke", "vocab"],
         ["I already found the same pole", "Present perfect fits an action that matters now.", "I've already found the same pole", "grammar"],
       ],
-      zh: "道歉真誠、有承擔責任，也說清楚桿子是怎麼斷的，最後還提出兩個解決方案讓朋友選，這封信的溝通目的完成得很好。小地方：I already found 用現在完成式 I've already found 更自然，one of the support poles of your tent 可以簡化成 one of your tent's support poles。",
+      summary: "Your apology is sincere and accepts responsibility, you explain clearly how the pole broke, and you finish by offering two solutions for your friend to choose from, so this email achieves its communicative purpose very well. Small points: I already found is more natural as the present perfect I've already found, and one of the support poles of your tent can be simplified to one of your tent's support poles.",
       rewrite: `Hi Jordan,
 
 I'm really sorry, but one of your tent's support poles broke during our trip. It's completely my fault for not checking the forecast more carefully, and I'll take care of it.

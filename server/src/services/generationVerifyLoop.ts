@@ -73,7 +73,7 @@ export function assertVerdictCoverage(
 /**
  * When a remediation is dispatched, and therefore the loop's answer to the explanations-first rule.
  *
- *  - `"explanation"` — rewrites explanation prose (錯題解析) and nothing else.
+ *  - `"explanation"` — rewrites explanation prose and nothing else.
  *  - `"wholesale"`   — replaces the content that prose explains: a whole CtW paragraph, a whole MCQ
  *                      question, a whole Listen-and-Choose item, a whole Stimulus.
  *

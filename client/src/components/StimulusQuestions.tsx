@@ -39,7 +39,7 @@ export type StimulusItemResult = {
   itemId: string;
   correct: boolean;
   key?: string;
-  explanationZh?: string;
+  explanation?: string;
   /**
    * What the Stimulus said, for a Listening Conversation, Announcement or Academic Talk scored in a
    * Drill. Never sent for a Listen and Choose a Response, and never rendered for one.
@@ -196,7 +196,7 @@ export default function StimulusQuestions({
         stem={q.stem}
         options={q.options}
         selected={answers.get(q.itemId)}
-        result={r ? { correct: r.correct, key: r.key, explanationZh: r.explanationZh } : undefined}
+        result={r ? { correct: r.correct, key: r.key, explanation: r.explanation } : undefined}
         onSelect={(optionId) => onAnswer(q.itemId, optionId)}
         autoFocus={autoFocus && position === 0}
         focusInPlace={opensText}
@@ -285,9 +285,9 @@ function CtwFeedback({
                   </span>
                 )}
               </p>
-              {r.explanationZh && (
-                <Prose lang="zh-Hant" size="body" className="text-ink-soft">
-                  {r.explanationZh}
+              {r.explanation && (
+                <Prose size="body" className="text-ink-soft">
+                  {r.explanation}
                 </Prose>
               )}
             </div>

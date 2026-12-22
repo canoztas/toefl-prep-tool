@@ -2,6 +2,8 @@ node_modules/
 .env
 data/db.sqlite*
 data/audio/responses/
+# The Settings page's choices for this machine.
+data/settings.json
 dist/
 *.log
 .DS_Store

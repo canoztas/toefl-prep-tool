@@ -39,7 +39,7 @@
         ],
         "correctOptionId": "lcr-r1-o2",
         "skill": "function",
-        "explanationZh": "教授告知報告繳交期限提前到週五，得體回應是表示得加快進度，即選項二。選項一像約在畫廊、選項三像代班請求、選項四像遺失鑰匙，皆答非所問。"
+        "explanation": "The professor says the proposal deadline moved up to Friday, so the polite reply is that you had better speed up your work. The replies about meeting at the gallery, covering a shift, and losing a key do not answer the news."
       },
       {
         "id": "lcr-r2",
@@ -74,7 +74,7 @@
         ],
         "correctOptionId": "lcr-r2-o3",
         "skill": "function",
-        "explanationZh": "員工詢問是否能明天在家工作，得體回應是同意沒問題，即選項三。其餘選項分別回應弄壞器材、約中午見面、火車誤點，皆答非所問。"
+        "explanation": "The employee asks whether working from home tomorrow is okay, so the polite reply is to agree that it should be fine. The replies about breaking equipment, meeting at noon, and a late train do not answer the question."
       },
       {
         "id": "lcr-r3",
@@ -109,7 +109,7 @@
         ],
         "correctOptionId": "lcr-r3-o4",
         "skill": "attitude",
-        "explanationZh": "協調員主動提議開車載對方去清掃地點，得體回應是感謝並表示能省下時間，即選項四。其餘選項分別回應修好鏟子、吃午餐邀約、商店提早關門，皆答非所問。"
+        "explanation": "The coordinator offers to drive you to the cleanup site, so the polite reply thanks them and says it would save time. The replies about fixing the shovel, lunch plans, and the store closing early do not answer the offer."
       },
       {
         "id": "lcr-r4",
@@ -144,7 +144,7 @@
         ],
         "correctOptionId": "lcr-r4-o1",
         "skill": "function",
-        "explanationZh": "實驗夥伴請求先幫忙複核數據，得體回應是答應並請對方傳送資料，即選項一。其餘選項分別回應印表機沒紙、聽podcast邀約、公車已離開，皆答非所問。"
+        "explanation": "The lab partner asks you to double-check the data first, so the polite reply agrees and asks them to send it over. The replies about the printer being out of paper, a podcast invitation, and a bus that left do not answer the request."
       },
       {
         "id": "lcr-r5",
@@ -179,7 +179,7 @@
         ],
         "correctOptionId": "lcr-r5-o2",
         "skill": "function",
-        "explanationZh": "朋友提到這間咖啡廳新推出深夜甜點，得體回應是表示想一起去嚐鮮，即選項二。其餘選項分別回應還書、會議取消、論文延期，皆答非所問。"
+        "explanation": "The friend mentions the cafe's new late-night desserts, so the polite reply shows interest in going to try them together. The replies about returning a book, a canceled meeting, and an extension do not fit."
       },
       {
         "id": "lcr-r6",
@@ -214,7 +214,7 @@
         ],
         "correctOptionId": "lcr-r6-o3",
         "skill": "detail",
-        "explanationZh": "導覽員糾正這個展廳禁止拍照，得體回應是道歉並收起相機，即選項三。其餘選項分別回應代班、約中午見面、公車已離開，皆答非所問。"
+        "explanation": "The guide corrects you that photography is not allowed in this room, so the polite reply apologizes and puts the camera away. The replies about covering a shift, meeting at noon, and a bus that left do not fit."
       },
       {
         "id": "lcr-r7",
@@ -249,7 +249,7 @@
         ],
         "correctOptionId": "lcr-r7-o4",
         "skill": "attitude",
-        "explanationZh": "教練抱怨健身房最近太擁擠，得體回應是提議改成早上時段，即選項四。其餘選項分別回應缺席會議、明天續借、畫廊未開，皆答非所問。"
+        "explanation": "The trainer complains that the gym has been too crowded lately, so the polite reply suggests trying mornings instead. The replies about missing a meeting, renewing tomorrow, and a gallery that is not open do not fit."
       },
       {
         "id": "lcr-r8",
@@ -284,7 +284,7 @@
         ],
         "correctOptionId": "lcr-r8-o1",
         "skill": "detail",
-        "explanationZh": "司機告知此路線因施工改道，得體回應是感謝提醒，即選項一。其餘選項分別回應請假不上課、看展覽邀約、電梯故障，皆答非所問。"
+        "explanation": "The driver says the route is detoured because of construction, so the polite reply thanks them for the heads-up. The replies about skipping class, an exhibit invitation, and a broken elevator do not fit."
       },
       {
         "id": "lcr-r9",
@@ -319,7 +319,7 @@
         ],
         "correctOptionId": "lcr-r9-o2",
         "skill": "function",
-        "explanationZh": "同學表示找不到上課筆記，得體回應是主動提出分享自己的筆記，即選項二。其餘選項分別回應澆花、喝咖啡邀約、博物館休館，皆答非所問。"
+        "explanation": "The classmate says they cannot find their lecture notes, so the polite reply offers to send yours. The replies about watering plants, a coffee invitation, and the museum being closed do not fit."
       },
       {
         "id": "lcr-r10",
@@ -354,7 +354,7 @@
         ],
         "correctOptionId": "lcr-r10-o3",
         "skill": "function",
-        "explanationZh": "室友主動提議下班順路買日用品，得體回應是感謝接受提議，即選項三。其餘選項分別回應遺失鑰匙、論文延期、畫廊未開，皆答非所問。"
+        "explanation": "The roommate offers to pick up groceries on the way home, so the polite reply accepts and says thanks. The replies about a lost key, an extension, and a gallery that is not open do not fit."
       }
     ],
     "conversations": [
@@ -435,7 +435,7 @@
             ],
             "correctOptionId": "conv-r1-q1-o1",
             "skill": "detail",
-            "explanationZh": "圖書館員說明need student ID核對才能check in，答案為選項一。選項二、三未在對話中提及，屬臆測。"
+            "explanation": "The librarian says a student ID is needed to check in, which is why the answer is the one about the student ID. The options about overdue books and a reservation under someone else's name are never mentioned in the conversation and are guesses."
           },
           {
             "id": "conv-r1-q2",
@@ -456,7 +456,7 @@
             ],
             "correctOptionId": "conv-r1-q2-o2",
             "skill": "detail",
-            "explanationZh": "圖書館員提到quiet hours start at eight，提醒學生八點後需保持安靜，答案為選項二。選項一、三與對話內容不符。"
+            "explanation": "The librarian says quiet hours start at eight, reminding the student to stay quiet after eight, so the answer is the one about quiet hours. The options about reserving online and the room closing at seven do not match the conversation."
           }
         ]
       },
@@ -537,7 +537,7 @@
             ],
             "correctOptionId": "conv-r2-q1-o1",
             "skill": "gist",
-            "explanationZh": "經理提到deadline moved up a week，答案為選項一。對話未提及預算或取消專案，選項二、三錯誤。"
+            "explanation": "The manager says the deadline moved up a week, so that is the answer. The conversation does not mention a budget cut or a canceled project, so those options are wrong."
           },
           {
             "id": "conv-r2-q2",
@@ -558,7 +558,7 @@
             ],
             "correctOptionId": "conv-r2-q2-o2",
             "skill": "function",
-            "explanationZh": "經理說安排extra staff meeting on Thursday是為了go over the new timeline，答案為選項二。對話未提到招募新人或客訴，選項一、三錯誤。"
+            "explanation": "The manager says the extra staff meeting on Thursday is to go over the new timeline, so that is the answer. The conversation does not mention hiring someone or a client complaint, so those options are wrong."
           }
         ]
       },
@@ -639,7 +639,7 @@
             ],
             "correctOptionId": "conv-r3-q1-o2",
             "skill": "detail",
-            "explanationZh": "站務員說earlier train already fully booked，答案為選項二。對話未提及天候取消或週末限定，選項一、三錯誤。"
+            "explanation": "The station worker says the earlier train is already fully booked, so that is the answer. The conversation does not mention weather cancellations or weekends only, so those options are wrong."
           },
           {
             "id": "conv-r3-q2",
@@ -660,7 +660,7 @@
             ],
             "correctOptionId": "conv-r3-q2-o3",
             "skill": "detail",
-            "explanationZh": "站務員提到platform changed to platform six，答案為選項三。對話未提及關閉維修，選項一錯誤；月台已變更非維持原狀，選項二錯誤。"
+            "explanation": "The station worker says the platform has changed to platform six, so that is the answer. Closure for repairs is never mentioned, and the platform did change rather than stay the same, so the other options are wrong."
           }
         ]
       }
@@ -700,7 +700,7 @@
             ],
             "correctOptionId": "ann-r1-q1-o1",
             "skill": "detail",
-            "explanationZh": "公告說laboratory wing will be closed for cleaning tomorrow，答案為選項一。公告未提到延長開放或展覽，選項二、三錯誤。"
+            "explanation": "The announcement says the laboratory wing will be closed for cleaning tomorrow, so that is the answer. Extended hours and a new exhibit are never mentioned, so those options are wrong."
           },
           {
             "id": "ann-r1-q2",
@@ -721,7 +721,7 @@
             ],
             "correctOptionId": "ann-r1-q2-o2",
             "skill": "detail",
-            "explanationZh": "公告提到recycling bins moved to the east hallway，答案為選項二。公告未提及大廳入口或停車場，選項一、三錯誤。"
+            "explanation": "The announcement says the recycling bins moved to the east hallway, so the answer is the east hallway near the stairwell. The main lobby entrance and the parking garage are never mentioned, so those options are wrong."
           }
         ]
       },
@@ -759,7 +759,7 @@
             ],
             "correctOptionId": "ann-r2-q1-o2",
             "skill": "detail",
-            "explanationZh": "公告提到front desk will be closed for renovation，答案為選項二。公告未提及假期或會議，選項一、三錯誤。"
+            "explanation": "The announcement says the front desk will be closed for renovation, so that is the answer. A holiday and a staff meeting are never mentioned, so those options are wrong."
           },
           {
             "id": "ann-r2-q2",
@@ -780,7 +780,7 @@
             ],
             "correctOptionId": "ann-r2-q2-o3",
             "skill": "detail",
-            "explanationZh": "公告提到elevator out of service until Friday，答案為選項三。公告未提及新裝或永久關閉，選項一、二錯誤。"
+            "explanation": "The announcement says the elevator will be out of service until Friday, so that is the answer. Being newly installed or closed permanently is never mentioned, so those options are wrong."
           }
         ]
       },
@@ -818,7 +818,7 @@
             ],
             "correctOptionId": "ann-r3-q1-o2",
             "skill": "detail",
-            "explanationZh": "公告說course registration opens next Monday，答案為選項二。公告未提及本週五或考試期末，選項一、三錯誤。"
+            "explanation": "The announcement says course registration opens next Monday, so that is the answer. This Friday and the end of the exam period are never mentioned, so those options are wrong."
           },
           {
             "id": "ann-r3-q2",
@@ -839,7 +839,7 @@
             ],
             "correctOptionId": "ann-r3-q2-o3",
             "skill": "function",
-            "explanationZh": "公告提到library extending hours during exam period，答案為選項三。公告未提及整修或節慶活動，選項一、二錯誤。"
+            "explanation": "The announcement says the library is extending its hours during the exam period, so that is the answer. A renovation and a holiday event are never mentioned, so those options are wrong."
           }
         ]
       }
@@ -883,7 +883,7 @@
             ],
             "correctOptionId": "talk-r1-q1-o1",
             "skill": "gist",
-            "explanationZh": "整段講述energy trapped by greenhouse gases讓地球保持溫暖，答案為選項一。其餘選項與講座主旨無關。"
+            "explanation": "The whole talk is about how energy trapped by greenhouse gases keeps the Earth warm, so that is the answer. The other options have nothing to do with the talk's main point."
           },
           {
             "id": "talk-r1-q2",
@@ -908,7 +908,7 @@
             ],
             "correctOptionId": "talk-r1-q2-o2",
             "skill": "detail",
-            "explanationZh": "講者說greenhouse gases trap some of that energy，答案為選項二。其餘選項未在講座中提及。"
+            "explanation": "The speaker says greenhouse gases trap some of that energy, so that is the answer. The other options are never mentioned in the talk."
           },
           {
             "id": "talk-r1-q3",
@@ -933,7 +933,7 @@
             ],
             "correctOptionId": "talk-r1-q3-o3",
             "skill": "function",
-            "explanationZh": "講者用car heating in sunlight作為everyday example，說明熱能被困住的原理，答案為選項三。其餘選項偏離講座目的。"
+            "explanation": "The speaker uses a car heating up in sunlight as an everyday example to explain how heat gets trapped, so that is the answer. The other options stray from the talk's purpose."
           },
           {
             "id": "talk-r1-q4",
@@ -958,7 +958,7 @@
             ],
             "correctOptionId": "talk-r1-q4-o2",
             "skill": "inference",
-            "explanationZh": "講者提到temperature differences between layers of atmosphere，可推知各層溫度不同，答案為選項二。其餘選項與內容矛盾或無根據。"
+            "explanation": "The speaker mentions temperature differences between layers of the atmosphere, so you can infer that the layers have different temperatures. The other options contradict the talk or have no basis in it."
           }
         ]
       }
@@ -1000,7 +1000,7 @@
         ],
         "correctOptionId": "lcr-lo1-o4",
         "skill": "function",
-        "explanationZh": "館員告知該書已被借走，得體回應是請對方幫忙預約下一位借閱，即選項四。其餘選項分別回應請假兩天、吃午餐邀約、工作坊延期，皆答非所問。"
+        "explanation": "The librarian says that title is already checked out, so the polite reply asks them to hold it for you next. The replies about taking two days off, lunch, and a postponed workshop do not fit."
       },
       {
         "id": "lcr-lo2",
@@ -1035,7 +1035,7 @@
         ],
         "correctOptionId": "lcr-lo2-o1",
         "skill": "detail",
-        "explanationZh": "店員告知這款商品特價到週五，得體回應是表示要趁現在購買，即選項一。其餘選項分別回應缺席會議、電梯故障、請假兩天，皆答非所問。"
+        "explanation": "The clerk says this model is on sale through Friday, so the polite reply says you will buy one now. The replies about missing a meeting, a broken elevator, and taking two days off do not fit."
       },
       {
         "id": "lcr-lo3",
@@ -1070,7 +1070,7 @@
         ],
         "correctOptionId": "lcr-lo3-o2",
         "skill": "function",
-        "explanationZh": "社區協會成員在為社區花園募款，得體回應是表示願意捐款，即選項二。其餘選項分別回應錯過截止日、聽podcast邀約、火車誤點，皆答非所問。"
+        "explanation": "The community association member is collecting donations for the community garden, so the polite reply offers to contribute. The replies about missing a deadline, a podcast invitation, and a late train do not fit."
       },
       {
         "id": "lcr-lo4",
@@ -1105,7 +1105,7 @@
         ],
         "correctOptionId": "lcr-lo4-o3",
         "skill": "function",
-        "explanationZh": "生物課同學提醒樣本需冷藏過夜，得體回應是表示會立刻放進冰箱，即選項三。其餘選項分別回應澆花、錯過截止日、商店提早關門，皆答非所問。"
+        "explanation": "The biology classmate says the samples must stay refrigerated overnight, so the polite reply says you will put them in the fridge now. The replies about watering plants, a missed deadline, and a store closing early do not fit."
       },
       {
         "id": "lcr-lo5",
@@ -1140,7 +1140,7 @@
         ],
         "correctOptionId": "lcr-lo5-o4",
         "skill": "attitude",
-        "explanationZh": "隊友擔心報告來不及完成，得體回應是提議今晚分工完成剩餘部分，即選項四。其餘選項分別回應印表機沒紙、續借書籍、會議取消，皆答非所問。"
+        "explanation": "The teammate worries the report will not be finished in time, so the polite reply suggests splitting the remaining sections tonight. The replies about the printer, renewing a book, and a canceled meeting do not fit."
       }
     ],
     "conversations": [
@@ -1221,7 +1221,7 @@
             ],
             "correctOptionId": "conv-lo1-q1-o1",
             "skill": "detail",
-            "explanationZh": "接待員說doctor running fifteen minutes late，答案為選項一。對話未提及人手不足或提早到達，選項二、三錯誤。"
+            "explanation": "The receptionist says the doctor is running fifteen minutes late, so that is the answer. Being short-staffed and a patient arriving too early are never mentioned, so those options are wrong."
           },
           {
             "id": "conv-lo1-q2",
@@ -1242,7 +1242,7 @@
             ],
             "correctOptionId": "conv-lo1-q2-o2",
             "skill": "detail",
-            "explanationZh": "接待員說insurance card required at check-in，答案為選項二。對話未提及轉診信或現金付款，選項一、三錯誤。"
+            "explanation": "The receptionist says an insurance card is required at check-in, so that is the answer. A referral letter and cash payment are never mentioned, so those options are wrong."
           }
         ]
       },
@@ -1319,7 +1319,7 @@
             ],
             "correctOptionId": "conv-lo2-q1-o1",
             "skill": "detail",
-            "explanationZh": "工程師說recording software crashed again，答案為選項一。對話未提及麥克風或網路問題，選項二、三錯誤。"
+            "explanation": "The engineer says the recording software crashed again, so that is the answer. A microphone problem and an internet outage are never mentioned, so those options are wrong."
           },
           {
             "id": "conv-lo2-q2",
@@ -1340,7 +1340,7 @@
             ],
             "correctOptionId": "conv-lo2-q2-o2",
             "skill": "inference",
-            "explanationZh": "主持人提到upload deadline tonight，暗示延誤會影響上傳時間，答案為選項二。其餘選項未在對話中提及。"
+            "explanation": "The host mentions an upload deadline tonight, implying a delay would affect the upload time, so that is the answer. The other options are never mentioned in the conversation."
           }
         ]
       }
@@ -1380,7 +1380,7 @@
             ],
             "correctOptionId": "ann-lo1-q1-o1",
             "skill": "detail",
-            "explanationZh": "公告說route seven detour due to road construction，答案為選項一。公告未提及司機短缺或節日，選項二、三錯誤。"
+            "explanation": "The announcement says route seven is detoured because of road construction, so that is the answer. A driver shortage and a holiday are never mentioned, so those options are wrong."
           },
           {
             "id": "ann-lo1-q2",
@@ -1401,7 +1401,7 @@
             ],
             "correctOptionId": "ann-lo1-q2-o2",
             "skill": "function",
-            "explanationZh": "公告提到ticket machines temporarily out of order，並說tickets can be purchased at the counter，答案為選項二。其餘選項未提及。"
+            "explanation": "The announcement says the ticket machines are temporarily out of order and that tickets can be purchased at the counter, so that is the answer. The other options are never mentioned."
           }
         ]
       },
@@ -1439,7 +1439,7 @@
             ],
             "correctOptionId": "ann-lo2-q1-o2",
             "skill": "detail",
-            "explanationZh": "公告說guided tour starts at noon，答案為選項二。公告未提及上午十點或下午兩點，選項一、三錯誤。"
+            "explanation": "The announcement says the guided tour starts at noon, so that is the answer. Ten in the morning and two in the afternoon are never mentioned, so those options are wrong."
           },
           {
             "id": "ann-lo2-q2",
@@ -1460,7 +1460,7 @@
             ],
             "correctOptionId": "ann-lo2-q2-o3",
             "skill": "gist",
-            "explanationZh": "公告提到new exhibit about early trade practices，答案為選項三。公告未提及現代藝術或野生動物，選項一、二錯誤。"
+            "explanation": "The announcement mentions a new exhibit about early trade practices, so that is the answer. Modern art techniques and local wildlife are never mentioned, so those options are wrong."
           }
         ]
       }
@@ -1503,7 +1503,7 @@
         ],
         "correctOptionId": "lcr-up1-o1",
         "skill": "attitude",
-        "explanationZh": "朋友提到市區那間書店下個月要結束營業，得體回應是表示應趁機會去逛逛，即選項一。其餘選項分別回應請假不上課、約在畫廊、工作坊延期，皆答非所問。"
+        "explanation": "The friend says the downtown bookstore is closing next month, so the polite reply says you should visit before it is gone. The replies about skipping class, meeting at the gallery, and a postponed workshop do not fit."
       },
       {
         "id": "lcr-up2",
@@ -1538,7 +1538,7 @@
         ],
         "correctOptionId": "lcr-up2-o2",
         "skill": "function",
-        "explanationZh": "諮商師建議每晚花幾分鐘寫日記，得體回應是表示今晚就開始嘗試，即選項二。其餘選項分別回應歸還物品、喝咖啡邀約、博物館休館，皆答非所問。"
+        "explanation": "The counselor suggests journaling a few minutes each evening, so the polite reply says you will start tonight. The replies about returning something, a coffee invitation, and the museum being closed do not fit."
       },
       {
         "id": "lcr-up3",
@@ -1573,7 +1573,7 @@
         ],
         "correctOptionId": "lcr-up3-o3",
         "skill": "detail",
-        "explanationZh": "櫃檯人員糾正退房時間其實是十一點而非中午，得體回應是感謝對方更正，即選項三。其餘選項分別回應明天續借、錯過公車、畫廊未開，皆答非所問。"
+        "explanation": "The front desk corrects the checkout time to eleven rather than noon, so the polite reply thanks them for the correction. The replies about renewing tomorrow, missing the bus, and a gallery that is not open do not fit."
       },
       {
         "id": "lcr-up4",
@@ -1608,7 +1608,7 @@
         ],
         "correctOptionId": "lcr-up4-o4",
         "skill": "detail",
-        "explanationZh": "家教糾正該條約其實較早簽訂，得體回應是感謝並表示會修正筆記，即選項四。其餘選項分別回應續借書籍、看展覽邀約、電梯故障，皆答非所問。"
+        "explanation": "The tutor corrects you that the treaty was signed earlier, so the polite reply thanks them and says you will fix your notes. The replies about renewing a book, an exhibit invitation, and a broken elevator do not fit."
       },
       {
         "id": "lcr-up5",
@@ -1643,7 +1643,7 @@
         ],
         "correctOptionId": "lcr-up5-o1",
         "skill": "function",
-        "explanationZh": "朋友邀請看電影前一起分享披薩，得體回應是答應一起吃，即選項一。其餘選項分別回應弄壞器材、火車誤點、論文延期，皆答非所問。"
+        "explanation": "The friend invites you to split a pizza before the movie, so the polite reply agrees to eat together. The replies about breaking equipment, a late train, and an extension do not fit."
       }
     ],
     "conversations": [
@@ -1724,7 +1724,7 @@
             ],
             "correctOptionId": "conv-up1-q1-o1",
             "skill": "detail",
-            "explanationZh": "店員說poster print sold out in that size，答案為選項一。對話未提及停產或價格過高，選項二、三錯誤。"
+            "explanation": "The clerk says the poster print is sold out in that size, so that is the answer. Being discontinued or costing too much are never mentioned, so those options are wrong."
           },
           {
             "id": "conv-up1-q2",
@@ -1745,7 +1745,7 @@
             ],
             "correctOptionId": "conv-up1-q2-o2",
             "skill": "function",
-            "explanationZh": "店員說museum member discount applies today，答案為選項二。對話未提及買二件或商品損壞，選項一、三錯誤。"
+            "explanation": "The clerk says the museum member discount applies today, so that is the answer. Buying two items and a damaged poster are never mentioned, so those options are wrong."
           }
         ]
       },
@@ -1822,7 +1822,7 @@
             ],
             "correctOptionId": "conv-up2-q1-o1",
             "skill": "detail",
-            "explanationZh": "工作人員請志工把collection bins放在near the door，答案為選項一。對話未提及列印表單或聯絡市府，選項二、三錯誤。"
+            "explanation": "The staff member asks the volunteer to place collection bins near the door, so that is the answer. Printing forms and contacting the city office are never mentioned, so those options are wrong."
           },
           {
             "id": "conv-up2-q2",
@@ -1843,7 +1843,7 @@
             ],
             "correctOptionId": "conv-up2-q2-o3",
             "skill": "gist",
-            "explanationZh": "工作人員提到city permit required for the event，答案為選項三。對話未提及需要更多捐贈箱或新的協調員，選項一、二錯誤。"
+            "explanation": "The staff member says a city permit is required for the event, so that is the answer. More donation bins and a new coordinator are never mentioned, so those options are wrong."
           }
         ]
       }
@@ -1888,7 +1888,7 @@
             ],
             "correctOptionId": "talk-up1-q1-o1",
             "skill": "gist",
-            "explanationZh": "整段講述訊息如何靠騎士與驛站系統跨越長距離傳遞的歷史，答案為選項一。其餘選項與講座主旨無關。"
+            "explanation": "The whole talk describes the history of how messages crossed long distances through riders and relay stations, so that is the answer. The other options have nothing to do with the talk's main point."
           },
           {
             "id": "talk-up1-q2",
@@ -1913,7 +1913,7 @@
             ],
             "correctOptionId": "talk-up1-q2-o2",
             "skill": "detail",
-            "explanationZh": "講者說relay stations讓rider交接給fresh rider與馬匹，答案為選項二。其餘選項未在講座中提及。"
+            "explanation": "The speaker says relay stations let one rider hand off to a fresh rider and horse, so that is the answer. The other options are never mentioned in the talk."
           },
           {
             "id": "talk-up1-q3",
@@ -1938,7 +1938,7 @@
             ],
             "correctOptionId": "talk-up1-q3-o3",
             "skill": "detail",
-            "explanationZh": "講者提到system worked well for governments and merchants，答案為選項三。其餘選項未提及。"
+            "explanation": "The speaker says the system worked well for governments and merchants, so that is the answer. The other groups are never mentioned."
           },
           {
             "id": "talk-up1-q4",
@@ -1963,7 +1963,7 @@
             ],
             "correctOptionId": "talk-up1-q4-o2",
             "skill": "inference",
-            "explanationZh": "講者說postal reform expanding access to letters，讓一般民眾也能負擔寄信費用，可推知選項二為正確答案。其餘選項與內容矛盾或無根據。"
+            "explanation": "The speaker says postal reform expanded access to letters so ordinary people could afford to send them, so the answer is the one about affordability. The other options contradict the talk or have no basis in it."
           }
         ]
       },
@@ -2005,7 +2005,7 @@
             ],
             "correctOptionId": "talk-up2-q1-o1",
             "skill": "gist",
-            "explanationZh": "整段講述small company如何setting prices，答案為選項一。其餘選項未在講座中討論。"
+            "explanation": "The whole talk is about how a small company sets its prices, so that is the answer. The other topics are never discussed in the talk."
           },
           {
             "id": "talk-up2-q2",
@@ -2030,7 +2030,7 @@
             ],
             "correctOptionId": "talk-up2-q2-o2",
             "skill": "inference",
-            "explanationZh": "講者說if price太高，customers may not buy，可推知只看成本訂價並不足夠，答案為選項二。其餘選項與內容矛盾。"
+            "explanation": "The speaker says that if the price is too high, customers may not buy, so you can infer that pricing by cost alone is not enough. The other options contradict the talk."
           },
           {
             "id": "talk-up2-q3",
@@ -2055,7 +2055,7 @@
             ],
             "correctOptionId": "talk-up2-q3-o2",
             "skill": "detail",
-            "explanationZh": "講者提到competitors影響pricing decisions，rival降價時company may need to respond，答案為選項二。其餘選項未提及。"
+            "explanation": "The speaker says competitors affect pricing decisions, and when a rival cuts its price the company may need to respond. The other options are never mentioned."
           },
           {
             "id": "talk-up2-q4",
@@ -2080,7 +2080,7 @@
             ],
             "correctOptionId": "talk-up2-q4-o3",
             "skill": "function",
-            "explanationZh": "講者解釋balancing的意思是找出covers expenses又能attract buyers的價格，答案為選項三。其餘選項曲解原意。"
+            "explanation": "The speaker explains that balancing means finding a price that covers expenses and still attracts buyers, so that is the answer. The other options distort that meaning."
           }
         ]
       },
@@ -2122,7 +2122,7 @@
             ],
             "correctOptionId": "talk-up3-q1-o1",
             "skill": "gist",
-            "explanationZh": "整段說明睡眠分階段、伴隨賀爾蒙變化，且good habits可改善睡眠品質，答案為選項一。其餘選項與內容矛盾。"
+            "explanation": "The talk explains that sleep has stages with hormone changes, and that good habits can improve sleep quality, so that is the answer. The other options contradict the talk."
           },
           {
             "id": "talk-up3-q2",
@@ -2147,7 +2147,7 @@
             ],
             "correctOptionId": "talk-up3-q2-o2",
             "skill": "detail",
-            "explanationZh": "講者說hormones related to growth peak during the deepest stages，答案為選項二。其餘選項與內容不符。"
+            "explanation": "The speaker says hormones related to growth peak during the deepest stages of sleep, so that is the answer. The other options do not match the talk."
           },
           {
             "id": "talk-up3-q3",
@@ -2172,7 +2172,7 @@
             ],
             "correctOptionId": "talk-up3-q3-o2",
             "skill": "function",
-            "explanationZh": "講者提到late-night screen use可能disrupting sleep，作為擾亂睡眠的例子，答案為選項二。其餘選項曲解用意。"
+            "explanation": "The speaker mentions late-night screen use as an example of something that can disrupt sleep, so that is the answer. The other options misread the speaker's purpose."
           },
           {
             "id": "talk-up3-q4",
@@ -2197,7 +2197,7 @@
             ],
             "correctOptionId": "talk-up3-q4-o3",
             "skill": "detail",
-            "explanationZh": "講者建議keeping a consistent sleep schedule等habits能improve sleep quality，答案為選項三。其餘選項與建議相反。"
+            "explanation": "The speaker recommends habits such as keeping a consistent sleep schedule to improve sleep quality, so that is the answer. The other options are the opposite of the advice."
           }
         ]
       }

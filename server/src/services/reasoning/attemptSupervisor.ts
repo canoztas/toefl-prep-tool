@@ -34,7 +34,14 @@ const [bin, encodedArgs, encodedGrace, encodedDrainGrace] = process.argv.slice(1
 const args = JSON.parse(encodedArgs);
 const grace = Number(encodedGrace);
 const drainGrace = Number(encodedDrainGrace);
-const target = spawn(bin, args, { cwd: process.cwd(), env: { ...process.env, TOEFL_ATTEMPT_OWNER_PID: String(process.ppid) }, stdio: ["pipe", "pipe", "pipe"] });
+const target = spawn(bin, args, { cwd: process.cwd(), env: { ...process.env, TOEFL_ATTEMPT_OWNER_PID: String(process.ppid) }, stdio: ["pipe", "pipe", "pipe"], windowsHide: true });
+// Windows has no process groups to signal: a negative pid reaches nothing there. The tree under a
+// live process is killed with taskkill instead, and this leader ends with a plain exit.
+const isWindows = process.platform === "win32";
+function killWindowsTree(pid) {
+  if (pid === undefined) return;
+  try { require("node:child_process").spawnSync("taskkill", ["/PID", String(pid), "/T", "/F"], { stdio: "ignore", windowsHide: true }); } catch {}
+}
 let stopping = false;
 let killTimer;
 let drainTimer;
@@ -57,6 +64,7 @@ function teardown() {
   tornDown = true;
   if (drainTimer) clearTimeout(drainTimer);
   control.destroy();
+  if (isWindows) { process.exit(exitFallbackCode); }
   // A successful CLI may have detached logical work without creating a new OS
   // process group. Reap every such descendant before reporting completion.
   try { process.kill(-process.pid, "SIGKILL"); } catch { process.exit(exitFallbackCode); }
@@ -100,6 +108,11 @@ function forward(source, sink) {
 function stop(group = false) {
   if (stopping) return;
   stopping = true;
+  if (isWindows) {
+    killWindowsTree(target.pid);
+    killTimer = setTimeout(() => process.exit(1), Math.min(grace, 250));
+    return;
+  }
   if (group) {
     try { process.kill(-process.pid, "SIGTERM"); } catch { try { target.kill("SIGTERM"); } catch {} }
   } else {
@@ -118,7 +131,11 @@ process.on("SIGINT", () => stop(false));
 process.stdin.pipe(target.stdin);
 forward(target.stdout, process.stdout);
 forward(target.stderr, process.stderr);
-const control = fs.createReadStream(null, { fd: 3, autoClose: false });
+// On Windows a file read stream over the control pipe parks a blocking read on the thread pool,
+// and the process then cannot exit; a socket over the same handle reads it without blocking.
+const control = isWindows
+  ? new (require("node:net").Socket)({ fd: 3, readable: true, writable: false })
+  : fs.createReadStream(null, { fd: 3, autoClose: false });
 control.on("end", () => stop(true));
 control.on("close", () => stop(true));
 control.on("error", () => stop(true));
@@ -176,6 +193,21 @@ function signalGroup(
   signal: NodeJS.Signals,
 ): void {
   if (processGroupId === undefined) return;
+  if (process.platform === "win32") {
+    // No process groups on Windows: end the leader and everything under it by tree. There is no
+    // polite signal to send first, so TERM and KILL are the same forced kill.
+    try {
+      const killer = spawn("taskkill", ["/PID", String(processGroupId), "/T", "/F"], {
+        stdio: "ignore",
+        windowsHide: true,
+      });
+      killer.on("error", () => undefined);
+      killer.unref();
+    } catch {
+      // Best effort, as below.
+    }
+    return;
+  }
   try {
     process.kill(-processGroupId, signal);
   } catch {
@@ -211,7 +243,10 @@ export function superviseAttempt(
       String(drainGraceMs),
     ], {
       cwd: options.cwd,
-      detached: true,
+      // On Windows `detached` would open a console window per call and buys nothing: there is no
+      // process group to signal, and the tree is killed by pid.
+      detached: process.platform !== "win32",
+      windowsHide: true,
       env: options.env,
       stdio: ["pipe", "pipe", "pipe", "pipe", "pipe"],
     });
@@ -245,8 +280,12 @@ export function superviseAttempt(
       if (settleTimer) clearTimeout(settleTimer);
       options.signal?.removeEventListener("abort", abort);
       closeControl();
-      // A successful direct child can leave descendants in the dedicated group.
-      signalGroup(processGroupId, "SIGKILL");
+      // A successful direct child can leave descendants in the dedicated group. On Windows the
+      // kill is by pid, so it is sent only while the leader is still alive: a pid that has exited
+      // may already belong to another process.
+      if (process.platform !== "win32" || (child.exitCode === null && child.signalCode === null)) {
+        signalGroup(processGroupId, "SIGKILL");
+      }
       resolve({
         code,
         signal,

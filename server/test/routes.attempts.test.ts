@@ -58,7 +58,7 @@ const TINY_WEBM = new Uint8Array(fs.readFileSync(path.join(import.meta.dirname, 
 // the "guards against absurd paceWpm" test below).
 const THREE_SEC_WEBM = new Uint8Array(fs.readFileSync(path.join(import.meta.dirname, "fixtures/three-sec.webm")));
 
-function makeJudgeReport(judge: "gemini" | "openai", score: number): JudgeReport {
+function makeJudgeReport(judge: "gemini" | "openai" | "claude" | "agy", score: number): JudgeReport {
   return {
     judge,
     taskType: "email",
@@ -74,7 +74,7 @@ function makeJudgeReport(judge: "gemini" | "openai", score: number): JudgeReport
 }
 
 function essayJudgeResult(
-  judge: "gemini" | "openai",
+  judge: "gemini" | "openai" | "claude" | "agy",
   score: number,
   provider:
     | "gemini-http"
@@ -99,7 +99,7 @@ const fixedScoreReport: ScoreReport = {
       dimensions: [{ name: "mechanics", note: "solid" }],
       deductions: [],
       reconciliationNote: "judges agreed closely",
-      feedbackZh: "寫得不錯。",
+      feedback: "Well written.",
     },
   ],
 };
@@ -211,7 +211,7 @@ async function scoreAsync(app: ReturnType<typeof buildAttemptsRoutes>, attemptId
   return { jobId, job };
 }
 
-function makeSpeakingJudgeReport(judgeName: "gemini" | "openai", itemIds: string[], score: number): JudgeReport {
+function makeSpeakingJudgeReport(judgeName: "gemini" | "openai" | "claude" | "agy", itemIds: string[], score: number): JudgeReport {
   return {
     judge: judgeName, taskType: "listen_repeat",
     items: itemIds.map((itemId) => ({
@@ -228,7 +228,7 @@ function makeSpeakingScoreReport(itemIds: string[], finalScore = 4): ScoreReport
     items: itemIds.map((itemId) => ({
       itemId, ownScore: finalScore, finalScore, maxScore: 5,
       dimensions: [{ name: "intelligibility", note: "ok" }],
-      deductions: [], reconciliationNote: "agreed", feedbackZh: "表現不錯。",
+      deductions: [], reconciliationNote: "agreed", feedback: "A solid performance.",
     })),
   };
 }
@@ -339,7 +339,7 @@ describe("attempts routes", () => {
 
   it("scores email with both judges resolving and an arbiter stub: 202+jobId, job resolves done with report + judges + judgesFailed [], 2 judge_reports rows, item score = finalScore", async () => {
     const { attemptId } = await createAttempt(ctx.app);
-    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai") =>
+    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") =>
       judge === "gemini" ? essayJudgeResult("gemini", 4) : essayJudgeResult("openai", 3.5)
     );
 
@@ -378,7 +378,7 @@ describe("attempts routes", () => {
     const { attemptId } = await createAttempt(ctx.app);
     let openaiProvider: "codex" | "openai-http" = "codex";
     let modelClaim = false;
-    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai") =>
+    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") =>
       judge === "gemini"
         ? essayJudgeResult("gemini", 4)
         : essayJudgeResult("openai", 4, openaiProvider)
@@ -486,7 +486,7 @@ describe("attempts routes", () => {
 
   it("keeps the OpenAI essay report and its Codex provenance when progress reporting throws", async () => {
     const { attemptId } = await createAttempt(ctx.app);
-    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai") =>
+    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") =>
       judge === "gemini"
         ? essayJudgeResult("gemini", 4)
         : essayJudgeResult("openai", 4, "codex")
@@ -539,7 +539,7 @@ describe("attempts routes", () => {
 
   it("scores email when gemini rejects: judgesFailed [gemini], arbiter receives only 1 report, report still present", async () => {
     const { attemptId } = await createAttempt(ctx.app);
-    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai") => {
+    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") => {
       if (judge === "gemini") throw new Error("gemini unavailable");
       return essayJudgeResult("openai", 3.5, "openai-http");
     });
@@ -569,7 +569,7 @@ describe("attempts routes", () => {
       try {
         const { attemptId } = await createAttempt(ctx.app);
         ctx.judgeEssay.mockImplementation(
-          async (judge: "gemini" | "openai") => {
+          async (judge: "gemini" | "openai" | "claude" | "agy") => {
             if (judge === "openai") throw makeError();
             return essayJudgeResult("gemini", 4);
           }
@@ -599,7 +599,7 @@ describe("attempts routes", () => {
   it("counts a terminal Codex+HTTP OpenAI route failure as one rejected OpenAI judge", async () => {
     const { attemptId } = await createAttempt(ctx.app);
     ctx.judgeEssay.mockImplementation(
-      async (judge: "gemini" | "openai") => {
+      async (judge: "gemini" | "openai" | "claude" | "agy") => {
         if (judge === "openai") {
           throw new Error(
             "Structured reasoning unavailable: Codex (invalid-output) → OpenAI HTTP (authentication)."
@@ -649,7 +649,7 @@ describe("attempts routes", () => {
 
   it("GET /:id returns an AttemptDetailVM: camelCased attempt + items with parsed scoreJson + judge reports parsed with judge/mode surfaced", async () => {
     const { attemptId } = await createAttempt(ctx.app);
-    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai") =>
+    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") =>
       judge === "gemini" ? essayJudgeResult("gemini", 4) : essayJudgeResult("openai", 3.5)
     );
     const { job } = await scoreAsync(ctx.app, attemptId, { taskType: "email", items: [{ itemId: emailId, text: "Dear team, ...", secondsUsed: 200 }] });
@@ -743,7 +743,7 @@ describe("attempts routes", () => {
         ],
       }),
     });
-    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai") =>
+    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") =>
       judge === "gemini" ? essayJudgeResult("gemini", 4) : essayJudgeResult("openai", 3.5)
     );
     const { job } = await scoreAsync(ctx.app, attemptId, { taskType: "email", items: [{ itemId: emailId, text: "Dear team, ...", secondsUsed: 200 }] });
@@ -812,7 +812,7 @@ describe("attempts routes", () => {
 
   it("rescoring an essay after an arbiter rejection: job 1 ends failed + item failed + 2 judge_reports rows first, then retry (job 2) ends done scored with exactly 2 judge_reports rows (no duplicates)", async () => {
     const { attemptId } = await createAttempt(ctx.app);
-    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai") =>
+    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") =>
       judge === "gemini" ? essayJudgeResult("gemini", 4) : essayJudgeResult("openai", 3.5)
     );
     ctx.aggregate.mockRejectedValueOnce(new Error("arbiter down"));
@@ -1644,7 +1644,7 @@ describe("speaking scoring (POST /:id/score, listen_repeat/interview)", () => {
         items: aggInput.items.map((i) => ({
           itemId: i.itemId, ownScore: 4, finalScore: 4, maxScore: 5 as const,
           dimensions: [{ name: "topical elaboration", note: "ok" }],
-          deductions: [], reconciliationNote: "agreed", feedbackZh: "不錯。",
+          deductions: [], reconciliationNote: "agreed", feedback: "Not bad.",
         })),
       }));
 
@@ -1694,7 +1694,7 @@ describe("speaking scoring (POST /:id/score, listen_repeat/interview)", () => {
         items: aggInput.items.map((i) => ({
           itemId: i.itemId, ownScore: 3, finalScore: 3, maxScore: 5 as const,
           dimensions: [{ name: "topical elaboration", note: "ok" }],
-          deductions: [], reconciliationNote: "agreed", feedbackZh: "不錯。",
+          deductions: [], reconciliationNote: "agreed", feedback: "Not bad.",
         })),
       }));
 
@@ -1741,7 +1741,7 @@ describe("speaking scoring (POST /:id/score, listen_repeat/interview)", () => {
         items: aggInput.items.map((i) => ({
           itemId: i.itemId, ownScore: 3, finalScore: 3, maxScore: 5 as const,
           dimensions: [{ name: "topical elaboration", note: "ok" }],
-          deductions: [], reconciliationNote: "agreed", feedbackZh: "還可以。",
+          deductions: [], reconciliationNote: "agreed", feedback: "Acceptable.",
         })),
       }));
 
@@ -2009,7 +2009,7 @@ describe("async scoring jobs (202 + polling, GET /:id/score-jobs/:jobId, superse
 
     const { promise: geminiGate, resolve: releaseGemini } = deferred<ReturnType<typeof essayJudgeResult>>();
     const { promise: openaiGate, resolve: releaseOpenai } = deferred<ReturnType<typeof essayJudgeResult>>();
-    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai") => (judge === "gemini" ? geminiGate : openaiGate));
+    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") => (judge === "gemini" ? geminiGate : openaiGate));
 
     const { promise: arbiterGate, resolve: releaseArbiter } = deferred<ReturnType<typeof arbitration>>();
     ctx.aggregate.mockImplementation(async (_input: AggregateInput, options?: AggregateOptions) => {
@@ -2046,7 +2046,7 @@ describe("async scoring jobs (202 + polling, GET /:id/score-jobs/:jobId, superse
     await vi.waitFor(async () => {
       current = await getScoreJob(ctx.app, attemptId, jobId);
       expect(current.body.progress).toEqual({
-        judgesDone: ["openai"],
+        judges: ["gemini", "openai"], judgesDone: ["openai"],
         judgesFailed: [],
         openaiJudgeProvider: "codex",
       });
@@ -2060,7 +2060,7 @@ describe("async scoring jobs (202 + polling, GET /:id/score-jobs/:jobId, superse
     });
     expect(current.body.status).toBe("running");
     expect(current.body.progress).toEqual({
-      judgesDone: ["openai", "gemini"],
+      judges: ["gemini", "openai"], judgesDone: ["openai", "gemini"],
       judgesFailed: [],
       openaiJudgeProvider: "codex",
       arbiterProvider: "codex",
@@ -2085,7 +2085,7 @@ describe("async scoring jobs (202 + polling, GET /:id/score-jobs/:jobId, superse
     const unknown = await ctx.app.request(`/${attemptA}/score-jobs/does-not-exist`);
     expect(unknown.status).toBe(404);
 
-    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai") =>
+    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") =>
       judge === "gemini" ? essayJudgeResult("gemini", 4) : essayJudgeResult("openai", 3.5)
     );
     const { jobId, job } = await scoreAsync(ctx.app, attemptA, { taskType: "email", items: [{ itemId: emailId, text: "Dear team, ...", secondsUsed: 200 }] });
@@ -2140,7 +2140,7 @@ describe("async scoring jobs (202 + polling, GET /:id/score-jobs/:jobId, superse
     });
 
     // Job 2 resubmits the same Task Type, and its Judges and Arbiter resolve at once.
-    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai") =>
+    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") =>
       judge === "gemini" ? essayJudgeResult("gemini", 5) : essayJudgeResult("openai", 5)
     );
     const job2Report: ScoreReport = {
@@ -2217,7 +2217,7 @@ describe("async scoring jobs (202 + polling, GET /:id/score-jobs/:jobId, superse
     });
 
     // Job 2 resubmits the same Task Type, and its Judges and Arbiter resolve at once.
-    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai") =>
+    ctx.judgeEssay.mockImplementation(async (judge: "gemini" | "openai" | "claude" | "agy") =>
       judge === "gemini" ? essayJudgeResult("gemini", 5) : essayJudgeResult("openai", 5)
     );
     const job2Report: ScoreReport = {

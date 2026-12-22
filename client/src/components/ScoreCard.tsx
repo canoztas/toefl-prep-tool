@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { JudgeId } from "@toefl-prep/shared";
 import { ScoreFigure } from "../ui/BandFigure";
 import { Card } from "../ui/Card";
 import { Chip, StatusChip } from "../ui/Chip";
@@ -28,7 +29,7 @@ export type ScoreReportItem = {
   dimensions: Dimension[];
   deductions: Deduction[];
   reconciliationNote: string;
-  feedbackZh: string;
+  feedback: string;
   modelRewrite?: string;
   singleJudge?: boolean;
   lowConfidence?: boolean;
@@ -40,7 +41,7 @@ export type ScoreReportItem = {
 };
 
 export type JudgeSummary = {
-  judge: "gemini" | "openai";
+  judge: JudgeId;
   score: number;
   dimensions: JudgeDimension[];
   deductions: Deduction[];
@@ -124,9 +125,9 @@ export function ScoreReport({ item, judges, responseText, responseLabel = "Your 
 
   return (
     <div className="space-y-8">
-      {item.feedbackZh && (
+      {item.feedback && (
         <Section title="Summary" level={headingLevel}>
-          <Prose lang="zh-Hant">{item.feedbackZh}</Prose>
+          <Prose>{item.feedback}</Prose>
         </Section>
       )}
 
@@ -296,9 +297,9 @@ export default function ScoreCard({ result, userText }: ScoreCardProps) {
                 {item.reconciliationNote}
               </Notice>
             </div>
-            {item.feedbackZh && (
+            {item.feedback && (
               <Section title="Summary" level="h3">
-                <Prose lang="zh-Hant">{item.feedbackZh}</Prose>
+                <Prose>{item.feedback}</Prose>
               </Section>
             )}
           </>

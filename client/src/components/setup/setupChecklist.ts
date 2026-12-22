@@ -1,7 +1,7 @@
-import type { SetupCapability, SetupCliState, SetupPiece } from "@toefl-prep/shared";
+import type { CliReasoningProvider, SetupCapability, SetupCliState, SetupPiece } from "@toefl-prep/shared";
 import type { SetupStatus } from "../../lib/api";
 import { joinAnd } from "../../ui/format";
-import type { SetupCheckState } from "../../ui/labels";
+import { CLI_PROVIDER_NAME, judgeLabel, type SetupCheckState } from "../../ui/labels";
 
 export type { SetupStatus };
 
@@ -38,12 +38,15 @@ const CAPABILITY_ORDER: readonly SetupCapability[] = [
 const PIECE_NAME: Record<SetupPiece, string> = {
   "claude-cli": "Claude Code",
   "codex-cli": "the Codex CLI",
+  "agy-cli": "the Antigravity CLI",
   "gemini-api-key": "a Gemini key",
   "openai-api-key": "an OpenAI key",
   "gemini-judge-model": "the Gemini Judge model",
   "openai-judge-model": "the OpenAI Judge model",
   ffmpeg: "ffmpeg",
   ffprobe: "ffprobe",
+  "local-speech-engine": "the local speech engine",
+  "azure-speech-key": "an Azure Speech key",
 };
 
 /** Setup pieces named in a sentence: "Claude Code, a Gemini key and ffmpeg". */
@@ -72,6 +75,95 @@ function consequence(state: SetupCheckState, off: string[], coveredBy: string): 
   if (state === "missing" && off.length > 0) return ` Until then: ${joinAnd(off.map((phrase) => `no ${phrase}`))}.`;
   if (state === "optional") return ` ${coveredBy}`;
   return "";
+}
+
+/** "Claude, then Codex": a provider list in the order it is tried. */
+export function providerOrderPhrase(providers: readonly CliReasoningProvider[]): string {
+  return providers.map((provider) => CLI_PROVIDER_NAME[provider]).join(", then ");
+}
+
+/** Who writes a new Set and who checks it, as one sentence (GENERATION_PROVIDERS, VERIFY_PROVIDERS). */
+export function generationRouteSentence(status: Pick<SetupStatus, "generationProviders" | "verifyProviders">): string {
+  const writes = providerOrderPhrase(status.generationProviders);
+  const checks = providerOrderPhrase(status.verifyProviders);
+  return writes === checks
+    ? `New Sets are written and checked by ${writes}.`
+    : `New Sets are written by ${writes} and checked by ${checks}.`;
+}
+
+// Listed only when a provider list names it: Antigravity does nothing on a machine that has not
+// asked for it.
+function agyRow(status: SetupStatus, cli: SetupCliState): SetupRow {
+  const state = rowState(status, ["agy-cli"], cli === "ready");
+  const tail = consequence(state, turnsOff(status, ["agy-cli"]), "Another CLI in the same list does this job.");
+  const detail: Instruction =
+    cli === "ready"
+      ? ["Signed in."]
+      : cli === "checking"
+        ? ["The server is checking whether it is installed and signed in."]
+        : cli === "not-installed"
+          ? ["Not found. Install it so the server can run ", { code: "agy" }, " (or point ", { code: "AGY_BIN" }, " in ", { code: ".env" }, ` at it), then sign in.${tail}`]
+          : cli === "not-logged-in"
+            ? ["Installed, not signed in. Run ", { code: "agy login" }, `.${tail}`]
+            : [`Installed, but its last check or calls failed (a quota, a time-out). It is tried again on its own; check again later.${tail}`];
+  return {
+    key: "agy-cli",
+    name: "Antigravity CLI",
+    state,
+    purpose: "Named in this machine's Settings, to write or check Sets, to judge, to arbitrate or to transcribe.",
+    detail,
+  };
+}
+
+const TRANSCRIBER_NAME: Record<SetupStatus["transcription"], string> = {
+  gemini: "Gemini",
+  agy: "Antigravity",
+  local: "this machine's speech engine",
+};
+const PRONUNCIATION_NAME: Record<SetupStatus["pronunciation"], string> = {
+  off: "",
+  local: "this machine's speech engine",
+  azure: "Azure Speech",
+};
+
+/** Who scores, as the Settings page has it, in one sentence. */
+export function scoringRouteSentence(
+  status: Pick<SetupStatus, "judges" | "arbiterProviders" | "transcription" | "pronunciation">,
+): string {
+  const judges = joinAnd(status.judges.map((judge) => judgeLabel(judge)));
+  const measured = status.pronunciation === "off" ? "" : ` Pronunciation is measured by ${PRONUNCIATION_NAME[status.pronunciation]}.`;
+  return `Judged by ${judges}, arbitrated by ${providerOrderPhrase(status.arbiterProviders)}. Recordings are transcribed by ${TRANSCRIBER_NAME[status.transcription]}.${measured}`;
+}
+
+// The engines a recording goes through, listed only when a choice on the Settings page names one.
+function speechEngineRows(status: SetupStatus): SetupRow[] {
+  const rows: SetupRow[] = [];
+  if (status.transcription === "local" || status.pronunciation === "local") {
+    const state = rowState(status, ["local-speech-engine"], status.localSpeechEngine);
+    const tail = consequence(state, turnsOff(status, ["local-speech-engine"]), "Scoring runs without its pronunciation measurement.");
+    rows.push({
+      key: "local-speech-engine",
+      name: "Local speech engine",
+      state,
+      purpose: "Transcribes recordings or measures their pronunciation on this machine, as chosen in Settings.",
+      detail: status.localSpeechEngine
+        ? ["Installed."]
+        : ["Not installed. Run the setup script in ", { code: "tools/pronunciation" }, `, then check again.${tail}`],
+    });
+  }
+  if (status.pronunciation === "azure") {
+    const state = rowState(status, ["azure-speech-key"], status.azureSpeechKey);
+    rows.push({
+      key: "azure-speech-key",
+      name: "Azure Speech key",
+      state,
+      purpose: "Measures pronunciation, as chosen in Settings.",
+      detail: status.azureSpeechKey
+        ? ["Key and region are set."]
+        : ["Add ", { code: "AZURE_SPEECH_KEY" }, " and ", { code: "AZURE_SPEECH_REGION" }, " to ", { code: ".env" }, " and restart the server. Scoring runs without the measurement until then."],
+    });
+  }
+  return rows;
 }
 
 function cliRow(
@@ -181,6 +273,8 @@ export function setupRows(status: SetupStatus): SetupRow[] {
     judgeRow(status, "openai"),
     cliRow(status, "claude-cli", status.claudeCli, status.codexCli),
     cliRow(status, "codex-cli", status.codexCli, status.claudeCli),
+    ...(status.agyCli === "not-configured" ? [] : [agyRow(status, status.agyCli)]),
+    ...speechEngineRows(status),
     audioToolsRow(status),
   ];
   rows.push(

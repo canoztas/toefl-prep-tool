@@ -24,7 +24,8 @@ describe("ModelCallRecorder", () => {
   it("redacts secrets and truncates UTF-8 bodies to one MiB while reporting omitted bytes", async () => {
     const r = sqliteStores(openDb(":memory:"));
     const recorder = new ModelCallRecorder(r, { capacity: 3 });
-    const huge = `begin sk-test-secret ${"界".repeat(400_000)} end`;
+    // A three-byte UTF-8 character (written as an escape), so the cut falls inside multi-byte text.
+    const huge = `begin sk-test-secret ${"\u754c".repeat(400_000)} end`;
     recorder.route({ id: "r", operation: "generate", family: "generation", queuedAtMs: 1, finishedAtMs: 3, outcome: "success" });
     recorder.execution({ id: "e", routeInvocationId: "r", sequence: 1, provider: "claude", family: "generation", operation: "generate", queuedAtMs: 1, startedAtMs: 1, finishedAtMs: 3, outcome: "success" });
     recorder.attempt({ id: "a", providerExecutionId: "e", sequence: 1, kind: "initial", prompt: huge, response: "Authorization: Bearer token-value", startedAtMs: 1, finishedAtMs: 3, outcome: "success" });

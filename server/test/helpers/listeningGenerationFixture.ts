@@ -31,7 +31,7 @@ export function listeningMcq(id: string, correct: string) {
     ],
     correctOptionId: correct,
     skill: "detail" as const,
-    explanationZh: `題目 ${id}:正解說明錄音明確提到的內容;其他選項與內容不符。`,
+    explanation: `Item ${id}: the key restates what the recording says outright; the other options do not match what was said.`,
   };
 }
 
@@ -59,7 +59,7 @@ function lcrEntry(id: string) {
     ],
     correctOptionId: "a",
     skill: "function" as const,
-    explanationZh: `題目 ${id}:正解說明錄音明確提到請求關門;其他選項與內容不符。`,
+    explanation: `Item ${id}: the key responds to the request to close the door that the recording states outright; the other options do not match what was said.`,
   };
 }
 

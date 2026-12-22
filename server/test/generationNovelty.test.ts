@@ -151,7 +151,8 @@ describe("novelty normalization and comparison", () => {
   it("normalizes Unicode, punctuation, boilerplate, stop words, and conservative suffixes", () => {
     expect(
       normalizeNoveltyText(
-        "Ｔｈａｎｋｓ for speaking with me today! Great. The STUDENTS were planning classes.",
+        // "Thanks" in full-width letters, written as escapes: NFKC folds it to ASCII.
+        "\uff34\uff48\uff41\uff4e\uff4b\uff53 for speaking with me today! Great. The STUDENTS were planning classes.",
       ),
     ).toBe("plan class");
     expect(contentTokens("OK. Next, I'd like your opinion about buses."))

@@ -55,8 +55,8 @@ import {
   CJK_RE,
   contentGateNotes,
   contentGateTiers,
-  EXPLANATION_HARD_LIMIT_CODE_POINTS,
-  EXPLANATION_TARGET_CODE_POINTS,
+  EXPLANATION_HARD_LIMIT_WORDS,
+  EXPLANATION_TARGET_WORDS,
   explanationLength,
   finishVerifiedSet,
   itemQualityNotes,
@@ -140,7 +140,7 @@ const MAX_CTW_REPAIR_ATTEMPTS = 3;
  *
  * A model-visible TARGET, which is why the gate and the prompt may share it: the generation guide
  * already publishes 70–100 words, so a repair prompt restating it discloses nothing new. A gate-only
- * TOLERANCE (EXPLANATION_HARD_LIMIT_CODE_POINTS, CTW_CONTENT_LEAK_TOLERANCE_PER_PASSAGE) is the
+ * TOLERANCE (EXPLANATION_HARD_LIMIT_WORDS, CTW_CONTENT_LEAK_TOLERANCE_PER_PASSAGE) is the
  * opposite and must never appear in a prompt, or the model writes to the slack. The two kinds never
  * leak into each other in either direction. The gate fires at exactly these bounds, so there is no
  * slack here for a model to discover.
@@ -249,14 +249,14 @@ async function deriveWithRepair(input: {
 }
 
 // ---------------------------------------------------------------------------
-// Per-passage Explanation (錯題解析) call: a separate generate:reading call, made after derivation
+// Per-passage Explanation call: a separate generate:reading call, made after derivation
 // because the gaps it explains do not exist before it.
 // ---------------------------------------------------------------------------
 
 const CtwExplanationsSchema = z.object({
   explanations: z.array(z.object({
     gapId: z.string().min(1),
-    explanationZh: z.string().min(1),
+    explanation: z.string().min(1),
   })).length(10),
 });
 
@@ -271,8 +271,8 @@ function ctwExplanationsPrompt(input: {
     "/toefl-reading",
     "GENERATE reading",
     "",
-    "Write the 繁體中文 Explanation (錯題解析) for each derived Complete-the-Words gap below: why the completed word is correct in this exact context.",
-    "Return ONLY {\"explanations\":[{\"gapId\":string,\"explanationZh\":string}, ...]} — exactly one entry per gap listed, using its own gapId.",
+    "Write the Explanation, in English, for each derived Complete-the-Words gap below: why the completed word is correct in this exact context.",
+    "Return ONLY {\"explanations\":[{\"gapId\":string,\"explanation\":string}, ...]} — exactly one entry per gap listed, using its own gapId.",
     ...(input.feedback ? ["", "```explanation-feedback", input.feedback, "```"] : []),
     "",
     "```ctw-derived-gaps",
@@ -305,7 +305,7 @@ async function generateCtwExplanations(input: {
     onProgress: input.onProgress,
   });
   if (!result.ok) throw new Error(result.error);
-  const byGapId = new Map(result.value.explanations.map((e) => [e.gapId, e.explanationZh]));
+  const byGapId = new Map(result.value.explanations.map((e) => [e.gapId, e.explanation]));
   for (const gap of input.gaps) {
     if (!byGapId.has(gap.id)) {
       throw new Error(
@@ -328,7 +328,7 @@ function assembleCtwPassage(entryId: string, derived: DerivedPassageContent, exp
       prefix: gap.prefix,
       completion: gap.completion,
       blankLength: gap.blankLength,
-      explanationZh: explanations.get(gap.id) ?? "",
+      explanation: explanations.get(gap.id) ?? "",
     })),
   };
 }
@@ -431,7 +431,7 @@ export type ReadingViolationKind =
   | "ctw-gap-leak"
   // A Set-wide distribution property rather than a single-Item defect (longestOptionBiasViolations).
   | "option-length-bias"
-  // An explanationZh that names an option by position instead of content (optionQuality's
+  // An explanation that names an option by position instead of content (optionQuality's
   // referencesOptionByPosition). The finishing shuffle would make such a reference false, so a
   // flagged Item keeps its option order (finishVerifiedSet).
   | "explanation-position-reference"
@@ -687,19 +687,19 @@ export function readingContentViolations(set: {
     kind: "explanation-length-ctw" | "explanation-length-mcq",
     label: string,
     id: string,
-    explanationZh: string,
+    explanation: string,
   ): void => {
-    const length = explanationLength(explanationZh);
-    if (length > EXPLANATION_HARD_LIMIT_CODE_POINTS) {
+    const length = explanationLength(explanation);
+    if (length > EXPLANATION_HARD_LIMIT_WORDS) {
       violations.push({
         kind, label, id, actualLength: length,
-        detail: `explanationZh is ${length} 字, past the ${EXPLANATION_HARD_LIMIT_CODE_POINTS}-字 runaway limit (target is ${EXPLANATION_TARGET_CODE_POINTS})`,
+        detail: `explanation is ${length} words, past the ${EXPLANATION_HARD_LIMIT_WORDS}-word runaway limit (target is ${EXPLANATION_TARGET_WORDS})`,
       });
     }
-    if (!CJK_RE.test(explanationZh)) {
+    if (CJK_RE.test(explanation)) {
       violations.push({
         kind: "explanation-language", label, id,
-        detail: `explanationZh contains no CJK character at all (繁體中文 expected)`,
+        detail: `explanation is not written in English`,
       });
     }
   };
@@ -720,14 +720,14 @@ export function readingContentViolations(set: {
     if (CJK_RE.test(question.stem)) {
       violations.push({
         kind: "item-language", label, id: question.id,
-        detail: `stem is not English (explanationZh is the only 繁體中文 field)`,
+        detail: `stem is not English`,
       });
     }
     for (const option of question.options) {
       if (CJK_RE.test(option.text)) {
         violations.push({
           kind: "item-language", label, id: question.id,
-          detail: `option "${option.id}" is not English (explanationZh is the only 繁體中文 field)`,
+          detail: `option "${option.id}" is not English`,
         });
       }
     }
@@ -740,14 +740,14 @@ export function readingContentViolations(set: {
         detail: `has ${question.options.length} options, expected exactly ${READING_MCQ_OPTION_COUNT}`,
       });
     }
-    checkExplanation("explanation-length-mcq", label, question.id, question.explanationZh);
+    checkExplanation("explanation-length-mcq", label, question.id, question.explanation);
     // `detail` quotes no explanation text, because formatReadingViolations can carry it into a job's
     // error and from there to the API. The repair prompt serialises the whole flagged question, so
     // the model still sees the text it must fix.
-    if (referencesOptionByPosition(question.explanationZh)) {
+    if (referencesOptionByPosition(question.explanation)) {
       violations.push({
         kind: "explanation-position-reference", label, id: question.id,
-        detail: `explanationZh refers to an option by POSITION or LABEL, which the answer-key rebalance (the pipeline's own last mutation) can and does invalidate — describe the key and distractors by CONTENT instead`,
+        detail: `explanation refers to an option by POSITION or LABEL, which the answer-key rebalance (the pipeline's own last mutation) can and does invalidate — describe the key and distractors by CONTENT instead`,
       });
     }
     mcqSamples.push({ label, id: question.id, options: question.options, correctOptionId: question.correctOptionId });
@@ -805,7 +805,7 @@ export function readingContentViolations(set: {
         });
       }
       for (const gap of passage.gaps) {
-        checkExplanation("explanation-length-ctw", label, gap.id, gap.explanationZh);
+        checkExplanation("explanation-length-ctw", label, gap.id, gap.explanation);
       }
       // `detail` names the leaked gaps by id, never their words (which are answer keys) and never the
       // gate-only tolerance. The repair reads the words from the Set (ctwGapLeakFeedback).
@@ -1067,7 +1067,7 @@ function readingVerifyRequest(set: ReadingGeneratedSet, pending: ReadonlySet<str
       sourceParagraph: passage.sourceParagraph,
       gaps: passage.gaps.map((gap) => ({
         id: gap.id, prefix: gap.prefix, completion: gap.completion, blankLength: gap.blankLength,
-        explanationZh: gap.explanationZh,
+        explanation: gap.explanation,
       })),
     }))
   );
@@ -1080,7 +1080,7 @@ function readingVerifyRequest(set: ReadingGeneratedSet, pending: ReadonlySet<str
     if (questions.length > 0) stimuli.push({ id: stimulus.id, taskType, text: stimulus.text });
     return questions.map((question) => ({
       id: question.id, stimulusId: stimulus.id, stem: question.stem, options: question.options,
-      correctOptionId: question.correctOptionId, explanationZh: question.explanationZh,
+      correctOptionId: question.correctOptionId, explanation: question.explanation,
     }));
   });
   const prompt = [
@@ -1088,8 +1088,8 @@ function readingVerifyRequest(set: ReadingGeneratedSet, pending: ReadonlySet<str
     "VERIFY reading",
     "",
     "Each CtW gap shows the learner its `prefix` followed by exactly `blankLength` letter boxes, and the input accepts no more letters than that. So a gap is ambiguous only over an alternate word that starts with that prefix and has exactly prefix-length + blankLength letters — a word of any other length cannot be typed into the blank and is never a reason to call it ambiguous.",
-    "For each CtW passage: verdict \"ambiguous\" if ANY gap has a genuinely plausible alternate completion in context that fits its blank exactly as above (not merely a synonym spelled differently), listing each such gap in `ambiguousGaps` with the full alternate word; verdict \"unfaithful-explanation\" (listing the offending gapIds) if one or more gaps' explanationZh is factually wrong, explains a DIFFERENT gap, or does not actually justify why that gap's own completed word fits its context; otherwise \"ok\".",
-    "For each MCQ item: verdict \"issue\" if the key is wrong for a learner — correctOptionId is wrong, another option is equally defensible from the text, the question cannot be answered from the text, or explanationZh misstates the key or cites a detail the text does not contain. Otherwise verdict \"quality\" if the item is keyed correctly but weak — a distractor is not genuinely plausible (obviously wrong without reading the text), or the stem or any option is not written in English (explanationZh is the only field that is 繁體中文). \"issue\" takes precedence when both apply; otherwise \"ok\".",
+    "For each CtW passage: verdict \"ambiguous\" if ANY gap has a genuinely plausible alternate completion in context that fits its blank exactly as above (not merely a synonym spelled differently), listing each such gap in `ambiguousGaps` with the full alternate word; verdict \"unfaithful-explanation\" (listing the offending gapIds) if one or more gaps' explanation is factually wrong, explains a DIFFERENT gap, or does not actually justify why that gap's own completed word fits its context; otherwise \"ok\".",
+    "For each MCQ item: verdict \"issue\" if the key is wrong for a learner — correctOptionId is wrong, another option is equally defensible from the text, the question cannot be answered from the text, or explanation misstates the key or cites a detail the text does not contain. Otherwise verdict \"quality\" if the item is keyed correctly but weak — a distractor is not genuinely plausible (obviously wrong without reading the text), or the stem or any option is not written in English. \"issue\" takes precedence when both apply; otherwise \"ok\".",
     "Every `mcqItems` entry's `stimulusId` names the `stimuli` entry it is asked about, and that entry's `text` is the full Daily Life text or Academic passage. Read it: judge the key, every distractor and the explanation against what that text actually says, never against the explanation alone.",
     "Return {\"ctwPassages\":[{\"id\",\"verdict\":\"ok\"}|{\"id\",\"verdict\":\"ambiguous\",\"ambiguousGaps\":[{\"gapId\",\"alternate\"}],\"reason\"}|{\"id\",\"verdict\":\"unfaithful-explanation\",\"gapIds\",\"reason\"}],\"mcqItems\":[{\"id\",\"verdict\":\"ok\"}|{\"id\",\"verdict\":\"issue\"|\"quality\",\"reason\"}]}, one entry per passage/item supplied.",
     "",
@@ -1162,7 +1162,7 @@ async function regenerateWholesalePassages(
 /**
  * Rewrites a passage's explanations when its paragraph and gaps are fine and only the explanation
  * prose is wrong: a Verifier "unfaithful-explanation" verdict, or a gap explanation the content gate
- * found with no 繁體中文 in it. Re-runs generateCtwExplanations (the call assembleReadingContent
+ * found not written in English. Re-runs generateCtwExplanations (the call assembleReadingContent
  * uses) with the reason and the offending gapIds as feedback; it never touches the paragraph.
  */
 async function regenerateUnfaithfulExplanations(
@@ -1189,7 +1189,7 @@ async function regenerateUnfaithfulExplanations(
         gaps: passage.gaps,
         run,
         onProgress,
-        feedback: `A previous draft's explanations were flagged for gap(s) ${flagged.gapIds.join(", ")}: ${flagged.reason}. Rewrite the explanationZh for every gap in this passage, in 繁體中文, so each one accurately and specifically explains why THAT gap's own completed word is correct in this exact context — never another gap's word.`,
+        feedback: `A previous draft's explanations were flagged for gap(s) ${flagged.gapIds.join(", ")}: ${flagged.reason}. Rewrite the explanation for every gap in this passage, in English, so each one accurately and specifically explains why THAT gap's own completed word is correct in this exact context — never another gap's word.`,
       });
       ctwPassages.push({
         ...passage,
@@ -1197,7 +1197,7 @@ async function regenerateUnfaithfulExplanations(
         // rather than an empty one should that ever not hold.
         gaps: passage.gaps.map((gap) => ({
           ...gap,
-          explanationZh: explanations.get(gap.id) ?? gap.explanationZh,
+          explanation: explanations.get(gap.id) ?? gap.explanation,
         })),
       });
     }
@@ -1209,7 +1209,7 @@ async function regenerateUnfaithfulExplanations(
 
 /**
  * Rewrites the explanations of a passage whose CtW gap explanations ran over the hard limit, keeping
- * the paragraph and gaps. The feedback quotes each gap's measured 字 count, because a model cannot
+ * the paragraph and gaps. The feedback quotes each gap's measured word count, because a model cannot
  * count its own characters: "this one was 260" is actionable where "keep it to about 120" is not.
  * `overlong` arrives already filtered by the verify loop, which drops every gap of a passage another
  * remediation rewrites this round (the policy's `scope`).
@@ -1231,7 +1231,7 @@ async function regenerateOverlongCtwExplanations(
         ctwPassages.push(passage);
         continue;
       }
-      const counts = flagged.map((gap) => `${gap.id} (${overlong.get(gap.id)} 字)`).join(", ");
+      const counts = flagged.map((gap) => `${gap.id} (${overlong.get(gap.id)} words)`).join(", ");
       const explanations = await generateCtwExplanations({
         passageId: passage.id,
         topic: passage.topic,
@@ -1239,13 +1239,13 @@ async function regenerateOverlongCtwExplanations(
         gaps: passage.gaps,
         run,
         onProgress,
-        feedback: `A previous draft's explanations ran far too long. These counts were measured by the server and are the real lengths: ${counts}. Rewrite the explanationZh for every gap in this passage to about ${EXPLANATION_TARGET_CODE_POINTS} 字 each. That means cutting real content, not rephrasing: give the single strongest reason that gap's own completed word fits, and stop. Do not stack a grammatical-role analysis and a semantic analysis onto one gap, and do not quote more than a few words of English.`,
+        feedback: `A previous draft's explanations ran far too long. These counts were measured by the server and are the real lengths: ${counts}. Rewrite the explanation for every gap in this passage to about ${EXPLANATION_TARGET_WORDS} words each. That means cutting real content, not rephrasing: give the single strongest reason that gap's own completed word fits, and stop. Do not stack a grammatical-role analysis and a semantic analysis onto one gap, and do not quote more than a few words of English.`,
       });
       ctwPassages.push({
         ...passage,
         gaps: passage.gaps.map((gap) => ({
           ...gap,
-          explanationZh: explanations.get(gap.id) ?? gap.explanationZh,
+          explanation: explanations.get(gap.id) ?? gap.explanation,
         })),
       });
     }
@@ -1274,10 +1274,10 @@ function mcqRegenerationPrompt(input: {
     "GENERATE reading",
     "",
     "Regenerate ONLY the flagged MCQ question(s) below for one stimulus; keep every other question and the stimulus text untouched.",
-    "Return ONLY {\"questions\":[{\"id\",\"stem\",\"options\":[{\"id\",\"text\"}, ...],\"correctOptionId\",\"skill\",\"explanationZh\"}, ...]}, exactly one replacement per flagged question, reusing its own id and carrying exactly 4 options.",
+    "Return ONLY {\"questions\":[{\"id\",\"stem\",\"options\":[{\"id\",\"text\"}, ...],\"correctOptionId\",\"skill\",\"explanation\"}, ...]}, exactly one replacement per flagged question, reusing its own id and carrying exactly 4 options.",
     // A regenerated question carries a fresh explanation, and the options are shuffled after the
     // last remediation, so the explanation rule applies here exactly as it does to a rewrite.
-    `In explanationZh: ${positionReferenceInstruction()}`,
+    `In explanation: ${positionReferenceInstruction()}`,
     "",
     "```mcq-regeneration",
     JSON.stringify({
@@ -1354,14 +1354,14 @@ async function regenerateRejectedMcqs(
 
 // ---------------------------------------------------------------------------
 // MCQ explanation-only rewrite, for an over-long explanation. Not regenerateFlaggedQuestions, which
-// would churn the stem, options and key of a question whose only fault is its 錯題解析: this call
-// returns {id, explanationZh} and nothing else, so nothing else can change.
+// would churn the stem, options and key of a question whose only fault is its Explanation: this call
+// returns {id, explanation} and nothing else, so nothing else can change.
 // ---------------------------------------------------------------------------
 
 const McqExplanationRewritesSchema = z.object({
   explanations: z.array(z.object({
     id: z.string().min(1),
-    explanationZh: z.string().min(1),
+    explanation: z.string().min(1),
   })).min(1),
 });
 
@@ -1374,16 +1374,16 @@ function mcqExplanationRewritePrompt(input: {
     "/toefl-reading",
     "GENERATE reading",
     "",
-    "Rewrite ONLY the 繁體中文 Explanation (錯題解析) of the MCQ question(s) below, each of which ran far too long; change no other field.",
-    "Return ONLY {\"explanations\":[{\"id\":string,\"explanationZh\":string}, ...]}, exactly one entry per question listed, reusing its own id.",
-    `Each question's \`actualLength\` is its current draft's 字 count, measured by the server — cut real content until it is about ${EXPLANATION_TARGET_CODE_POINTS} 字, keeping the key's own justification plus one short clause per distractor, and stop.`,
-    `In every explanationZh you write: ${positionReferenceInstruction()}`,
+    "Rewrite ONLY the Explanation of the MCQ question(s) below, each of which ran far too long; change no other field.",
+    "Return ONLY {\"explanations\":[{\"id\":string,\"explanation\":string}, ...]}, exactly one entry per question listed, reusing its own id.",
+    `Each question's \`actualLength\` is its current draft's word count, measured by the server — cut real content until it is about ${EXPLANATION_TARGET_WORDS} words, keeping the key's own justification plus one short clause per distractor, and stop.`,
+    `In every explanation you write: ${positionReferenceInstruction()}`,
     "",
     "```mcq-explanation-rewrite",
     JSON.stringify({
       stimulusId: input.stimulusId,
       stimulusText: input.stimulusText,
-      targetZh: EXPLANATION_TARGET_CODE_POINTS,
+      targetWords: EXPLANATION_TARGET_WORDS,
       overlongExplanations: input.overlong,
     }),
     "```",
@@ -1391,7 +1391,7 @@ function mcqExplanationRewritePrompt(input: {
 }
 
 /**
- * Rewrites the explanationZh of the over-long questions of one Stimulus in a single call, with the
+ * Rewrites the explanation of the over-long questions of one Stimulus in a single call, with the
  * same reply filtering as regenerateFlaggedQuestions. Every other field stays as it was, since the
  * reply carries no other field. `overlong` arrives already filtered by the verify loop, which drops a
  * question another remediation regenerates whole this round.
@@ -1426,7 +1426,7 @@ async function rewriteOverlongExplanations(
   });
   return questions.map((question) => {
     const rewrite = byId.get(question.id);
-    return rewrite === undefined ? question : { ...question, explanationZh: rewrite.explanationZh };
+    return rewrite === undefined ? question : { ...question, explanation: rewrite.explanation };
   });
 }
 
@@ -1468,11 +1468,11 @@ function mcqPositionReferenceRewritePrompt(input: {
     "/toefl-reading",
     "GENERATE reading",
     "",
-    "Rewrite ONLY the 繁體中文 Explanation (錯題解析) of the MCQ question(s) below; change no other field.",
+    "Rewrite ONLY the Explanation of the MCQ question(s) below; change no other field.",
     // Shared with Listening and pinned against the detector by optionQuality.test.ts, so the wording
     // and the gate cannot drift apart.
     positionReferenceInstruction(),
-    "Return ONLY {\"explanations\":[{\"id\":string,\"explanationZh\":string}, ...]}, exactly one entry per question listed, reusing its own id.",
+    "Return ONLY {\"explanations\":[{\"id\":string,\"explanation\":string}, ...]}, exactly one entry per question listed, reusing its own id.",
     "",
     "```mcq-position-reference-rewrite",
     JSON.stringify({ stimulusId: input.stimulusId, stimulusText: input.stimulusText, flagged: input.flagged }),
@@ -1508,7 +1508,7 @@ async function rewritePositionReferenceExplanations(
   });
   return questions.map((question) => {
     const rewrite = byId.get(question.id);
-    return rewrite === undefined ? question : { ...question, explanationZh: rewrite.explanationZh };
+    return rewrite === undefined ? question : { ...question, explanation: rewrite.explanation };
   });
 }
 
@@ -1571,7 +1571,7 @@ type ReadingVerdict = z.infer<typeof ReadingVerifierSchema>;
  *
  * Each round runs the content gate, then the Verifier on every unit not yet passed at its current
  * content. A CtW passage flagged "ambiguous" (or by the gate's `ctw-gap-leak`) is rewritten whole;
- * one flagged "unfaithful-explanation" (or with an Explanation not in 繁體中文) gets only its
+ * one flagged "unfaithful-explanation" (or with an Explanation not in English) gets only its
  * Explanations rewritten. An MCQ "issue" or "quality" verdict, option-length bias, or a stem, option
  * or Explanation not in its language regenerates the question; "issue" stays outstanding until
  * fixed, while "quality" buys one regeneration and is then accepted with a note. Over-long and
@@ -1744,7 +1744,7 @@ function readingVerifyPolicy(input: {
         }
       }
 
-      // An explanation with no 繁體中文 in it: a CtW gap's goes to its passage's explanation rewrite
+      // An explanation not written in English: a CtW gap's goes to its passage's explanation rewrite
       // beside any Verifier "unfaithful-explanation" verdict on the same passage; an MCQ's is
       // regenerated with the question.
       const ctwExplanationRewrites = new Map<string, { reason: string; gapIds: string[] }>(
@@ -1753,10 +1753,10 @@ function readingVerifyPolicy(input: {
       for (const id of explanationLanguage) {
         const passageId = passageIdByGapId.get(id);
         if (passageId === undefined) {
-          addReason(mcqWholesale, id, "Its explanationZh contained no 繁體中文 at all; write it genuinely in 繁體中文.");
+          addReason(mcqWholesale, id, "Its explanation was not written in English; write it entirely in English.");
           continue;
         }
-        const reason = `gap ${id}'s explanationZh contained no 繁體中文 at all; write it genuinely in 繁體中文`;
+        const reason = `gap ${id}'s explanation was not written in English; write it entirely in English`;
         const existing = ctwExplanationRewrites.get(passageId);
         ctwExplanationRewrites.set(passageId, existing
           ? { reason: `${existing.reason} Separately: ${reason}`, gapIds: [...existing.gapIds, id] }

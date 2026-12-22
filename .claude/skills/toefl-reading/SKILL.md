@@ -30,15 +30,15 @@ breaks it.
   1. "Produce one complete Reading Set as JSON…" → full-set generation from an accepted plan.
   2. "Regenerate ONE Complete-the-Words source paragraph…" → a single paragraph repair (either the
      gap count came out wrong, or the Verifier flagged the paragraph ambiguous).
-  3. "Write the 繁體中文 Explanation (錯題解析) for each derived Complete-the-Words gap…" → per-gap
+  3. "Write the Explanation, in English, for each derived Complete-the-Words gap…" → per-gap
      Explanation authoring, run only after the server has derived real gaps.
   4. "Regenerate ONLY the flagged MCQ question(s) below for one stimulus…" → targeted MCQ
      distractor regeneration, run only after the Verifier flagged one or more MCQ items "issue" or "quality".
-  5. "Rewrite ONLY the 繁體中文 Explanation (錯題解析) of the MCQ question(s) below…" → an
-     explanation-only rewrite, run when the server measured one or more MCQ `explanationZh` as
-     running far past the ≤120-字 target.
+  5. "Rewrite ONLY the Explanation of the MCQ question(s) below…" → an
+     explanation-only rewrite, run when the server measured one or more MCQ `explanation` as
+     running far past the ≤70-word target.
 - Prompt starts with `VERIFY reading` + fenced JSON → Verify procedure.
-- Anything else → interactive coaching (answer in the user's language; ground claims in this
+- Anything else → interactive coaching (answer in English; ground claims in this
   guide's CEFR/skill breakdown rather than general test-prep advice).
 
 ## Generation procedure (GENERATE)
@@ -60,21 +60,21 @@ regeneration too).
   planned topic. Return ONLY `{"sourceParagraph": string}`.
 - **CtW Explanation authoring** — the prompt contains a fenced `` ```ctw-derived-gaps` `` block
   with the real, already-derived gap ids and completed words. Return ONLY
-  `{"explanations":[{"gapId","explanationZh"}, …]}`, exactly one entry per gap listed, using its
+  `{"explanations":[{"gapId","explanation"}, …]}`, exactly one entry per gap listed, using its
   own `gapId`.
 - **MCQ distractor regeneration** — the prompt contains a fenced `` ```mcq-regeneration` `` block
   with one stimulus's `stimulusId`, `stimulusText`, and its `flaggedQuestions` (each carrying the
   Verifier's own `reason`). Apply the same distractor rules below to every flagged question, keep
   every other question and the stimulus text untouched, and return ONLY
   `{"questions":[{"id","stem","options":[{"id","text"}, …],"correctOptionId","skill",
-  "explanationZh"}, …]}`, exactly one replacement per flagged question, reusing its own `id` and
+  "explanation"}, …]}`, exactly one replacement per flagged question, reusing its own `id` and
   carrying exactly 4 options.
 - **MCQ Explanation rewrite** — the prompt contains a fenced `` ```mcq-explanation-rewrite` `` block
-  with one stimulus's `stimulusId`, `stimulusText`, the `targetZh`, and its `overlongExplanations`
-  (each the whole question plus `actualLength`, the measured 字 count of its current draft). The
-  question is otherwise fine: rewrite only its `explanationZh` down to `targetZh` (120 字) — cut a whole line
+  with one stimulus's `stimulusId`, `stimulusText`, the `targetWords`, and its `overlongExplanations`
+  (each the whole question plus `actualLength`, the measured word count of its current draft). The
+  question is otherwise fine: rewrite only its `explanation` down to `targetWords` (70 words) — cut a whole line
   of reasoning rather than rephrasing, since `actualLength` is how far over it actually is — and
-  return ONLY `{"explanations":[{"id","explanationZh"}, …]}`, one entry per question listed,
+  return ONLY `{"explanations":[{"id","explanation"}, …]}`, one entry per question listed,
   reusing its own `id`. Nothing else about the question may change.
 
 ## Planning procedure (PLAN reading)
@@ -104,7 +104,7 @@ wrongly mark incorrect. List every such gap in `ambiguousGaps` as `{gapId, alter
 `alternate` is the full alternate word. The server checks each one against the blank and discards
 any claim whose word does not fit. Verdict `"unfaithful-explanation"` (listing the offending
 `gapIds`) if one or more gaps'
-`explanationZh` is factually wrong, explains a *different* gap, or doesn't actually justify why
+`explanation` is factually wrong, explains a *different* gap, or doesn't actually justify why
 that gap's own completed word fits its context; otherwise `"ok"`.
 
 The payload carries the text every MCQ is about: `stimuli` holds each Daily Life text and Academic
@@ -118,11 +118,11 @@ differently:
 
 - `"issue"` — the key would teach the learner something wrong: `correctOptionId` is wrong, another
   option is equally defensible from the text, the question cannot be answered from the text, or
-  `explanationZh` misstates the key or cites a detail the text does not contain. The Set cannot
+  `explanation` misstates the key or cites a detail the text does not contain. The Set cannot
   publish until this is fixed.
 - `"quality"` — the item is keyed correctly but weak: a distractor is not genuinely plausible
   (obviously wrong without reading the text), or the `stem` or any `options[].text` is not written
-  in English (`explanationZh` is the only field that is ever 繁體中文). The item is regenerated once
+  in English. The item is regenerated once
   and otherwise published with a note.
 
 `"issue"` takes precedence when both apply; otherwise `"ok"`.
@@ -136,7 +136,7 @@ rejected and requested again.
 
 ## Interactive coaching (no mode prefix)
 
-Answer in the user's language — if they write 中文, reply in 繁體中文. Ground every claim in this
+Answer in English. Ground every claim in this
 guide's CEFR descriptors and skill breakdown (`main_idea`/`detail`/`inference`/`vocabulary`/
 `purpose`/`organization`, plus the academic-passage rotation alternates `figurative_language`/
 `grammatical_complexity`/`rhetorical_structure`) rather than general test-prep advice, and name

@@ -9,6 +9,7 @@ import { Prose } from "../../ui/Prose";
 import { ScoreCautionChips, ScoreCautionNotes, ScoreReport } from "../ScoreCard";
 import TranscriptDiff from "../TranscriptDiff";
 import { scoreCautions } from "../scoreCautions";
+import PronunciationPanel from "./PronunciationPanel";
 import { ItemCard, RescoreAction } from "./ReviewParts";
 import { ScoringOutcome } from "./ScoringOutcome";
 import { itemStatusChip } from "./reviewText";
@@ -132,6 +133,8 @@ export default function SpokenItemReview({
         </div>
       )}
 
+      {delivery?.pronunciation && <PronunciationPanel report={delivery.pronunciation} />}
+
       {/* Rendered from the Item on every load, alongside a scoring job's own progress: it says how
           the Item got here. A recovered Item can carry one at 'awaiting_score' or 'done' while it is
           still pending, so this does not hang off the scoring status. */}
@@ -148,10 +151,10 @@ export default function SpokenItemReview({
         discarded={discarded}
       />
 
-      {showReport && noSpeech && report.feedbackZh && (
+      {showReport && noSpeech && report.feedback && (
         <section className="space-y-2">
           <h4 className="text-body font-semibold text-ink">Summary</h4>
-          <Prose lang="zh-Hant">{report.feedbackZh}</Prose>
+          <Prose>{report.feedback}</Prose>
         </section>
       )}
 

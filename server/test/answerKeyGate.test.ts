@@ -111,7 +111,7 @@ describe("a Listening item with two options sharing an id, fresh from the genera
       flagged.push(...payload.items.map((entry) => entry.id));
       return routed(request, {
         items: payload.items.map(({ id }) => ({
-          id, utterance: item.utterance, options: FIXED_OPTIONS, correctOptionId: "a", skill: item.skill, explanationZh: item.explanationZh,
+          id, utterance: item.utterance, options: FIXED_OPTIONS, correctOptionId: "a", skill: item.skill, explanation: item.explanation,
         })),
       });
     });

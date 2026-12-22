@@ -23,7 +23,7 @@ const deliveryReport: DeliveryReport = {
   paceWpm: 120, pauses: "none", intelligibility: "clear", suspectedMispronunciations: [], intonation: "natural",
 };
 
-function judgeReport(judge: "gemini" | "openai", itemIds: string[], taskType: "listen_repeat" | "interview"): JudgeReport {
+function judgeReport(judge: "gemini" | "openai" | "claude" | "agy", itemIds: string[], taskType: "listen_repeat" | "interview"): JudgeReport {
   return {
     judge, taskType,
     items: itemIds.map((itemId) => ({ itemId, score: 4, dimensions: [{ name: "accuracy", score: 4, evidence: "ok" }], deductions: [] })),
@@ -35,7 +35,7 @@ function scoreReport(itemIds: string[], taskType: "listen_repeat" | "interview")
     taskType,
     items: itemIds.map((itemId) => ({
       itemId, ownScore: 4, finalScore: 4, maxScore: 5 as const,
-      dimensions: [{ name: "accuracy", note: "ok" }], deductions: [], reconciliationNote: "agreed", feedbackZh: "很好。",
+      dimensions: [{ name: "accuracy", note: "ok" }], deductions: [], reconciliationNote: "agreed", feedback: "Very good.",
     })),
   };
 }
@@ -117,7 +117,7 @@ describe("a recording with no speech", () => {
         itemId: item.id, noSpeechDetected: true, ownScore: 0, finalScore: 0, maxScore: 5,
         dimensions: [], deductions: [], meta: { target: item.sentence },
       });
-      expect(scoreJson.feedbackZh).toMatch(/語音/);
+      expect(scoreJson.feedback).toMatch(/^No speech was detected in this recording/);
     }
     expect(r.getJudgeReports("att-silent").filter((j) => j.item_id === lr2.id)).toEqual([]);
 
@@ -136,7 +136,7 @@ describe("a recording with no speech", () => {
     expect(reviewed.scoreJson).toMatchObject({
       finalScore: 0, maxScore: 5, dimensions: [], deductions: [], noSpeechDetected: true, meta: { target: lr2.sentence },
     });
-    expect(typeof reviewed.scoreJson.feedbackZh).toBe("string");
+    expect(typeof reviewed.scoreJson.feedback).toBe("string");
   });
 
   it("scores a request made only of silent Items without calling a Judge or the Arbiter", async () => {

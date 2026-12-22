@@ -19,7 +19,7 @@ function result(deductions: Array<{ quote: string }>): EssayScoreResult {
           dimensions: [],
           deductions: deductions.map((d) => ({ ...d, issue: "Dropped a word.", fix: "—", category: "grammar" })),
           reconciliationNote: "",
-          feedbackZh: "",
+          feedback: "",
         },
       ],
     },

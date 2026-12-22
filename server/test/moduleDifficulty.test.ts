@@ -167,7 +167,7 @@ describe("the failure is fatal, and says so in numbers only", () => {
 
   it("tells a retry what to change without showing it the number it is graded on", () => {
     expect(UPPER_MODULE_HARDER_RETRY).toContain("no harder to understand");
-    // Gate-only, exactly like EXPLANATION_HARD_LIMIT_CODE_POINTS: a model shown the index optimises
+    // Gate-only, exactly like EXPLANATION_HARD_LIMIT_WORDS: a model shown the index optimises
     // the index rather than writing genuinely harder prose.
     expect(UPPER_MODULE_HARDER_RETRY).not.toMatch(/\d/u);
     expect(UPPER_MODULE_HARDER_RETRY.toLowerCase()).not.toContain("grade");

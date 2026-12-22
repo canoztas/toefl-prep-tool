@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
@@ -54,7 +55,10 @@ import {
   preflightProviders,
   startProviderPreflight,
 } from "./services/reasoning/preflight.js";
-import { buildSetupStatusRoutes, createCliPreflightRecord, isOnPath } from "./routes/setupStatus.js";
+import { buildSetupStatusRoutes, createCliPreflightRecord, isOnPath, setupStatus, type SetupStatusDeps } from "./routes/setupStatus.js";
+import { buildSettingsRoutes } from "./routes/settings.js";
+import { getAppSettings, saveAppSettings } from "./services/appSettings.js";
+import { localSpeechEngineReady, refreshLocalSpeechEngine } from "./services/pronunciation/engineStatus.js";
 import { rubricsSource } from "./services/skillReferences.js";
 import {
   createExecutionOwner,
@@ -195,23 +199,42 @@ const cliPreflight = createCliPreflightRecord({
   activityVersion: (provider) => providerState.captureActivityToken(provider).version,
   runChecks: (onChecked) => preflightProviders({ onChecked }),
 });
+const setupStatusDeps: SetupStatusDeps = {
+  providers: () => providerState.snapshot(),
+  preflight: cliPreflight.outcomes,
+  rubricsSource: () => rubricsSource(),
+  recheckClis: cliPreflight.run,
+  settings: () => ({
+    geminiApiKey: config.geminiKey,
+    openaiApiKey: config.openaiKey,
+    geminiJudgeModel: config.geminiJudgeModel,
+    openaiJudgeModel: config.openaiJudgeModel,
+    openaiTextPrimary: config.openaiTextPrimary,
+    ...getAppSettings(),
+    localSpeechEngine: localSpeechEngineReady(),
+    azureSpeech: Boolean(config.azureSpeechKey && config.azureSpeechRegion),
+  }),
+  onPath: (bin) => isOnPath(bin),
+};
+// A recheck also asks the local speech engine again, which a fresh install changes.
+const recheckSetup = async () => {
+  await Promise.all([cliPreflight.run(), refreshLocalSpeechEngine()]);
+};
+app.route("/api/setup-status", buildSetupStatusRoutes({ ...setupStatusDeps, recheckClis: recheckSetup }));
 app.route(
-  "/api/setup-status",
-  buildSetupStatusRoutes({
-    providers: () => providerState.snapshot(),
-    preflight: cliPreflight.outcomes,
-    rubricsSource: () => rubricsSource(),
-    recheckClis: cliPreflight.run,
-    settings: () => ({
-      geminiApiKey: config.geminiKey,
-      openaiApiKey: config.openaiKey,
-      geminiJudgeModel: config.geminiJudgeModel,
-      openaiJudgeModel: config.openaiJudgeModel,
-      openaiTextPrimary: config.openaiTextPrimary,
-    }),
-    onPath: (bin) => isOnPath(bin),
+  "/api/settings",
+  buildSettingsRoutes({
+    read: () => getAppSettings(),
+    save: (next) => saveAppSettings(next),
+    status: () => setupStatus(setupStatusDeps),
+    cliInstalled: (provider) => {
+      const bin = { claude: config.claudeBin, codex: config.codexBin, agy: config.agyBin }[provider];
+      return path.isAbsolute(bin) ? fs.existsSync(bin) : isOnPath(bin);
+    },
+    afterSave: () => { void recheckSetup().catch(() => undefined); },
   }),
 );
+if (process.env.NODE_ENV !== "test") void refreshLocalSpeechEngine();
 
 const bootDb = process.env.NODE_ENV === "test"
   ? undefined

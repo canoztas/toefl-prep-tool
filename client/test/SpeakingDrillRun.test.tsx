@@ -343,7 +343,7 @@ describe("the Speaking Drill run body: recordings out, one scoring job back", ()
   });
 
   it("offers the prompt of a scored Item and of an Item its scoring left out", async () => {
-    const reportItem = { itemId: "iv-1", ownScore: 4, finalScore: 4, maxScore: 5, dimensions: [], deductions: [], reconciliationNote: "", feedbackZh: "好" };
+    const reportItem = { itemId: "iv-1", ownScore: 4, finalScore: 4, maxScore: 5, dimensions: [], deductions: [], reconciliationNote: "", feedback: "Good." };
     scoringJobEnd.result = {
       taskType: "interview",
       report: { taskType: "interview", items: [reportItem] },

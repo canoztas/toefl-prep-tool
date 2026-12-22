@@ -6,6 +6,7 @@ import { attemptSupervisorMetrics } from "./attemptSupervisor.js";
 import { reasoningRouteMetrics } from "./router.js";
 import { getModelCallRecorderLossSnapshot } from "../modelCallLog.js";
 import { config } from "../../lib/config.js";
+import { agyInUse } from "../appSettings.js";
 import {
   classifyCliFailure,
   sanitizedCliEnv,
@@ -13,6 +14,7 @@ import {
   type SpawnBoundedOptions,
   type SpawnBoundedResult,
 } from "./cliProcess.js";
+import type { CliProvider } from "./contracts.js";
 import {
   providerState,
   type PreflightOutcome,
@@ -20,6 +22,8 @@ import {
 } from "./providerState.js";
 
 const PROBE_TIMEOUT_MS = 5_000;
+// The Antigravity check asks the account service, so it gets a network's worth of time.
+const AGY_PROBE_TIMEOUT_MS = 20_000;
 const NORMALIZED_PREFLIGHT_WARNING =
   "[reasoning] provider preflight failed with a normalized internal error";
 
@@ -48,7 +52,7 @@ function thrownFailureKind(error: unknown): ReasoningFailureKind {
 
 async function runProbe(
   options: ProbeOptions,
-  defaults: { bin: string; args: readonly string[] },
+  defaults: { bin: string; args: readonly string[]; timeoutMs?: number },
 ): Promise<SpawnBoundedResult | PreflightOutcome> {
   const spawn = options.spawn ?? spawnBounded;
   try {
@@ -58,7 +62,7 @@ async function runProbe(
       prompt: "",
       cwd: options.cwd ?? config.projectRoot,
       env: sanitizedCliEnv(options.env ?? process.env),
-      timeoutMs: PROBE_TIMEOUT_MS,
+      timeoutMs: defaults.timeoutMs ?? PROBE_TIMEOUT_MS,
     });
   } catch (error) {
     return { ok: false, kind: thrownFailureKind(error) };
@@ -133,16 +137,42 @@ export async function probeCodex(
     : { ok: false, kind: "authentication" };
 }
 
+/**
+ * Whether the Antigravity CLI is installed and signed in. It has no status command that stays
+ * offline, so this asks for the account's usage: signed out, the CLI exits non-zero and says so.
+ */
+export async function probeAgy(
+  options: ProbeOptions = {},
+): Promise<PreflightOutcome> {
+  const result = await runProbe(options, {
+    bin: config.agyBin,
+    args: ["usage"],
+    timeoutMs: AGY_PROBE_TIMEOUT_MS,
+  });
+  if (isOutcome(result)) return result;
+  if (result.ok) return { ok: true };
+  const kind = classifyCliFailure(result);
+  // A usage lookup that fails for no stated reason is, in practice, an account that is not signed in.
+  return { ok: false, kind: kind === "provider" && !result.timedOut ? "authentication" : kind };
+}
+
+/** Whether any saved choice names Antigravity. A machine that never uses it is never probed. */
+export function agyConfigured(): boolean {
+  return agyInUse();
+}
+
 type PreflightDeps = {
   state?: ProviderState;
   probeClaude?: () => Promise<PreflightOutcome>;
   probeCodex?: () => Promise<PreflightOutcome>;
+  /** Present only when Antigravity is configured (or a test supplies one). */
+  probeAgy?: () => Promise<PreflightOutcome>;
   /**
    * Told each provider's outcome in the same synchronous step that applies it to `state`, so a
    * reader that notes the provider's activity version here can later tell whether any live call
    * outcome has arrived since (GET /api/setup-status does).
    */
-  onChecked?: (provider: "claude" | "codex", outcome: PreflightOutcome) => void;
+  onChecked?: (provider: CliProvider, outcome: PreflightOutcome) => void;
 };
 
 async function safelyProbe(
@@ -157,7 +187,7 @@ async function safelyProbe(
 
 async function preflightProvider(
   state: ProviderState,
-  provider: "claude" | "codex",
+  provider: CliProvider,
   probe: () => Promise<PreflightOutcome>,
   onChecked: PreflightDeps["onChecked"],
 ): Promise<void> {
@@ -184,6 +214,9 @@ export async function preflightProviders(
       deps.probeCodex ?? probeCodex,
       deps.onChecked,
     ),
+    ...(deps.probeAgy || agyConfigured()
+      ? [preflightProvider(state, "agy", deps.probeAgy ?? probeAgy, deps.onChecked)]
+      : []),
   ]);
 }
 

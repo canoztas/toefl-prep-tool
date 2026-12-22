@@ -84,7 +84,7 @@ const report = (itemId: string, over: Record<string, unknown> = {}) => ({
   dimensions: [{ name: "organization", note: "Clear order." }],
   deductions: [{ quote: "I want you fix", issue: "Missing 'to'.", fix: "I want you to fix", category: "grammar" }],
   reconciliationNote: "Both Judges gave 3.5.",
-  feedbackZh: "整體清楚，語法小錯。",
+  feedback: "Clear overall, with minor grammar errors.",
   modelRewrite: "I would appreciate it if you could correct the date.",
   selfArbitrated: true,
   ...over,
@@ -135,7 +135,7 @@ describe("Attempt review — a Re-score that fails", () => {
 
     expect(within(card).getByText("Scored")).toBeInTheDocument();
     expect(within(card).queryByText("Scoring failed")).toBeNull();
-    expect(within(card).getByText("整體清楚，語法小錯。")).toBeInTheDocument();
+    expect(within(card).getByText("Clear overall, with minor grammar errors.")).toBeInTheDocument();
     expect(within(card).getByRole("heading", { name: /Deductions/ })).toBeInTheDocument();
     expect(within(card).getByText("I want you to fix")).toBeInTheDocument();
     expect(within(card).getByText("I would appreciate it if you could correct the date.")).toBeInTheDocument();
@@ -157,7 +157,7 @@ describe("Attempt review — a Re-score that fails", () => {
         finalScore: 4,
         ownScore: 4,
         deductions: [{ quote: "to the shelf", issue: "Dropped a word.", fix: "to the top shelf", category: "accuracy" }],
-        feedbackZh: "整體重複得很好。",
+        feedback: "Repeated well overall.",
         modelRewrite: undefined,
       }),
     });
@@ -170,7 +170,7 @@ describe("Attempt review — a Re-score that fails", () => {
     const card = await screen.findByTestId("item-lr-3");
     expect(await within(card).findByRole("alert")).toHaveTextContent("Re-score failed");
     expect(within(card).getByText("Scored")).toBeInTheDocument();
-    expect(within(card).getByText("整體重複得很好。")).toBeInTheDocument();
+    expect(within(card).getByText("Repeated well overall.")).toBeInTheDocument();
     expect(within(card).getByText("to the top shelf")).toBeInTheDocument();
   });
 

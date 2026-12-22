@@ -233,7 +233,7 @@ async function readCaptureFinishedHints(c: Context): Promise<CaptureFinishedHint
   return parsed.success ? { uploadFailedItemIds: parsed.data.uploadFailedItemIds } : {};
 }
 
-// Re-derives the key and Explanation (錯題解析) for each of `items` (Reading or Listening), walking
+// Re-derives the key and Explanation for each of `items` (Reading or Listening), walking
 // the Set the same way scoreDeterministicItems does (indexDeterministicItems). Neither field is
 // persisted to item_results, so the review has nowhere else to read them from. The caller chooses
 // the Items: all of a completed Attempt's, or only the scored ones of an unfinished or discarded
@@ -247,7 +247,7 @@ function buildDeterministicReview(set: AnySet, items: ItemVM[]): DeterministicRe
     if (!ref) continue;
     const correct = item.score === 1;
     if (ref.taskType === "complete_words") {
-      out.push({ itemId: item.itemId, taskType: ref.taskType, correct, key: ref.completion, explanationZh: ref.explanationZh });
+      out.push({ itemId: item.itemId, taskType: ref.taskType, correct, key: ref.completion, explanation: ref.explanation });
     } else {
       // `ref.transcript` is passed through as is: absent for Reading and for Listen and Choose a
       // Response (whose utterance is never shown as text, even after answering), present for
@@ -258,7 +258,7 @@ function buildDeterministicReview(set: AnySet, items: ItemVM[]): DeterministicRe
         taskType: ref.taskType,
         correct,
         key: ref.question.correctOptionId,
-        explanationZh: ref.question.explanationZh,
+        explanation: ref.question.explanation,
         ...(ref.transcript !== undefined ? { transcript: ref.transcript } : {}),
       });
     }
@@ -976,7 +976,7 @@ export function buildAttemptsRoutes(deps: AttemptsRouteDeps) {
         }
         return {
           itemId: row.item_id,
-          judge: row.judge as "gemini" | "openai",
+          judge: row.judge as JudgeReportVM["judge"],
           mode: report?.mode,
           report,
         };

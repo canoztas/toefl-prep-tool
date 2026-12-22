@@ -228,7 +228,7 @@
         ],
         "correctOptionId": "b",
         "skill": "inference",
-        "explanationZh": "聽到「has a hold」表示別人已預約，續借不可行；提出自己預約最合適。其餘分別談歸還、書架與列印費，未回應預約狀況。"
+        "explanation": "\"Has a hold\" means someone else has reserved the copy, so renewing is impossible. Placing your own request fits best. The other replies talk about returning it, shelves, and a printing fee, and ignore the hold."
       },
       {
         "id": "lcr-r2",
@@ -263,7 +263,7 @@
         ],
         "correctOptionId": "b",
         "skill": "function",
-        "explanationZh": "原話詢問能否接週六的班；「I can, but I must leave by five」明確回應可否代班。其餘談營業時間、發票和會議，未處理排班。"
+        "explanation": "The speaker asks whether you can work Saturday. \"I can, but I must leave by five\" clearly answers that. The others mention store hours, an invoice, and a meeting, and do not deal with the shift."
       },
       {
         "id": "lcr-r3",
@@ -298,7 +298,7 @@
         ],
         "correctOptionId": "d",
         "skill": "inference",
-        "explanationZh": "「passed curfew」表示演出超過規定時間，應請樂團立刻結束。售票、公園設施與宣傳品都未處理逾時問題。"
+        "explanation": "\"Passed curfew\" means the show ran past the allowed time, so asking the band to wrap up is right. The others about tickets, park benches, and flyers do not address the overtime."
       },
       {
         "id": "lcr-r4",
@@ -333,7 +333,7 @@
         ],
         "correctOptionId": "a",
         "skill": "function",
-        "explanationZh": "「can you dig」是在詢問能否協助種植；帶鏟子正好回應挖土工作。地圖更新、關門與水瓶遺失都沒有處理這項園藝請求。"
+        "explanation": "\"Can you dig\" asks whether you can help plant, and bringing shovels answers the digging work. The others about the trail map, the gate, and a lost water bottle ignore the gardening request."
       },
       {
         "id": "lcr-r5",
@@ -368,7 +368,7 @@
         ],
         "correctOptionId": "c",
         "skill": "function",
-        "explanationZh": "「tell viewers」要求向觀眾說明延遲；「post an update」直接答應處理。標題、耳機和來賓背景都未回應通知要求。"
+        "explanation": "\"Tell viewers\" asks you to announce the delay, and \"post an update\" agrees to do it. The others about the title, headphones, and the guest's background do not respond to the request."
       },
       {
         "id": "lcr-r6",
@@ -403,7 +403,7 @@
         ],
         "correctOptionId": "a",
         "skill": "inference",
-        "explanationZh": "把西牆漆深是為襯托作品；「prints stand out」合理說明效果。開幕時間、搬運雕塑和目錄照片都未評估牆面配色。"
+        "explanation": "Painting the west wall darker is meant to set off the artwork, and \"prints stand out\" explains that effect sensibly. The others about the opening time, moving sculptures, and catalog photos do not judge the wall color."
       },
       {
         "id": "lcr-r7",
@@ -438,7 +438,7 @@
         ],
         "correctOptionId": "a",
         "skill": "detail",
-        "explanationZh": "「doubles the dose」表示用藥說明有危險錯誤；更正 instructions 才能避免錯誤劑量。診所時間、保險期限與餐點都無法處理此問題。"
+        "explanation": "\"Doubles the dose\" means the instructions contain a dangerous mistake, and correcting them prevents a wrong dose. Clinic hours, insurance expiry, and food cannot solve this problem."
       },
       {
         "id": "lcr-r8",
@@ -473,7 +473,7 @@
         ],
         "correctOptionId": "d",
         "skill": "detail",
-        "explanationZh": "「copy this correspondence」詢問能否複製館藏；「cataloged pages」限定可處理的頁面，直接給出規則。展期、到貨箱子與預約座位皆未回答此請求。"
+        "explanation": "\"Copy this correspondence\" asks whether the collection can be copied, and \"cataloged pages\" gives the rule directly. The others about reserving a desk, the exhibit, and boxes do not answer the request."
       },
       {
         "id": "lcr-r9",
@@ -508,7 +508,7 @@
         ],
         "correctOptionId": "a",
         "skill": "inference",
-        "explanationZh": "「through the wall」表示隔壁聲音干擾，訂私人隔間最合適。考試日期、歸還課本與充電器位置都不能解決噪音。"
+        "explanation": "\"Through the wall\" means noise from next door is a problem, so reserving a private booth fits. A test date, a returned textbook, and a charger's location do not solve the noise."
       },
       {
         "id": "lcr-r10",
@@ -543,7 +543,7 @@
         ],
         "correctOptionId": "d",
         "skill": "inference",
-        "explanationZh": "關鍵是「by the exit」；需要提早離開的人會感謝這個位置。報告圖表、休假與供應商來電都不能解釋為何出口旁座位合適。"
+        "explanation": "The key phrase is \"by the exit\": someone who has to leave early would thank you for that seat. Report charts, a vacation day, and a supplier's call do not explain why a seat by the exit suits the speaker."
       }
     ],
     "conversations": [
@@ -620,7 +620,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "「coffee at the express counter」也算餐次，所以會減少餐次餘額。兩餐次、飲料獨立餘額與查詢扣點都未被提及或與原文相反。"
+            "explanation": "\"Coffee at the express counter\" also counts as a meal, so it lowers the swipe balance. Two swipes per lunch, a separate drink balance, and balance checks costing swipes are not mentioned or contradict the conversation."
           },
           {
             "id": "conv-r1-q2",
@@ -645,7 +645,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "原文說「Starting Monday」後餐廳週末會提早關門。餐飲櫃檯停供、額外扣餐次及入口網站隱藏餘額都沒有提到。"
+            "explanation": "The speaker says that \"Starting Monday\" the dining hall will close earlier on weekends. The express counter stopping service, an extra swipe, and the portal hiding balances are never mentioned."
           }
         ]
       },
@@ -726,7 +726,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "招募者說實習生要為行銷團隊「analyze customer feedback」。設計廣告、教試算表、安排面試都未被說成實習工作。"
+            "explanation": "The recruiter says the interns will \"analyze customer feedback\" for the marketing team. Designing ads, teaching spreadsheets, and arranging interviews are not described as intern work."
           },
           {
             "id": "conv-r2-q2",
@@ -751,7 +751,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "招募者提到下週二下午在此進行短訪談，學生可先「ask about the work」。十月十日才是申請期限；其餘活動原文未提。"
+            "explanation": "The recruiter mentions short interviews here next Tuesday afternoon, where students can \"ask about the work.\" October tenth is the application deadline, and the other activities are not mentioned."
           }
         ]
       },
@@ -824,7 +824,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "助理說把鬆散標籤放入藍色托盤，是為了「wouldn't get wet」。分類、工作坊與櫃子位置都未提及。"
+            "explanation": "The assistant puts the loose tags in the blue tray so they \"wouldn't get wet.\" Preparing for a workshop, sorting them, and storing them near the cabinet are not mentioned."
           },
           {
             "id": "conv-r3-q2",
@@ -849,7 +849,7 @@
             ],
             "correctOptionId": "b",
             "skill": "function",
-            "explanationZh": "助理說「please use the recycled-paper pots on the middle shelf」。塑膠盆是留給工作坊，其他做法皆非其要求。"
+            "explanation": "The assistant says \"please use the recycled-paper pots on the middle shelf.\" The plastic pots are kept for the workshop, and the other actions are not requested."
           }
         ]
       }
@@ -893,7 +893,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "公告說訓練「moved ... to Thursday afternoon at two」。其他時間不是新安排，或是補訓相關資訊。"
+            "explanation": "The announcement says the training was \"moved ... to Thursday afternoon at two.\" The other times are not the new schedule or relate to make-up information."
           },
           {
             "id": "ann-r1-q2",
@@ -918,7 +918,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "原文要求「sign the sheet at the door before taking a seat」。實驗、線上補訓和手冊均未被要求。"
+            "explanation": "The announcement asks students to \"sign the sheet at the door before taking a seat.\" Lab work, an online make-up session, and a manual are not required."
           }
         ]
       },
@@ -960,7 +960,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告指出每位訪客必須帶「completed and signed consent form」。預約、外校證件和門口付款都未說明。"
+            "explanation": "The announcement says every visitor must bring a \"completed and signed consent form.\" An appointment, an ID from another campus, and payment at the door are not mentioned."
           },
           {
             "id": "ann-r2-q2",
@@ -985,7 +985,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "原文說下午尖峰時段等候室「limited capacity」，因此可能請人稍後再來。其餘原因均未提及。"
+            "explanation": "The announcement says the waiting room has \"limited capacity\" at afternoon peak times, so some people may be asked to come back later. The other reasons are not mentioned."
           }
         ]
       },
@@ -1027,7 +1027,7 @@
             ],
             "correctOptionId": "a",
             "skill": "gist",
-            "explanationZh": "開頭祝賀辯論隊「winning the regional championship」。紀念碑、出版品及設備皆不是公告的成就。"
+            "explanation": "The announcement opens by congratulating the debate team on \"winning the regional championship.\" A monument exhibit, a publication, and equipment are not the achievement announced."
           },
           {
             "id": "ann-r3-q2",
@@ -1052,7 +1052,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告明說「All history majors are invited」。隊員、評審和持有資料者都不是限定的受邀對象。"
+            "explanation": "The announcement states \"All history majors are invited.\" Team members, judges, and people with research materials are not the only invited groups."
           }
         ]
       }
@@ -1096,7 +1096,7 @@
             ],
             "correctOptionId": "d",
             "skill": "gist",
-            "explanationZh": "主旨是紅樹林的存活策略及其保護海岸、提供棲地的作用，呼應「connect plant survival」。捕魚方法、測潮與無法耐鹽皆非主旨。"
+            "explanation": "The main point is how mangroves survive and how they protect coasts and provide habitat, echoing \"connect plant survival.\" Fishing methods, tracking tides, and trees unable to tolerate salt are not the main idea."
           },
           {
             "id": "talk-r1-q2",
@@ -1121,7 +1121,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "原文說 aerial roots 在低潮時以小孔「absorb oxygen from the air」。排鹽、捕魚與落葉都不是這些根升出泥面的原因。"
+            "explanation": "The talk says aerial roots \"absorb oxygen from the air\" through small pores at low tide. Releasing salt, trapping fish, and keeping leaves from falling are not why the roots rise above the mud."
           },
           {
             "id": "talk-r1-q3",
@@ -1146,7 +1146,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "教授說水淹泥土含氧很少，因此可推知地下根難取得氧氣。退潮後無鹽、泥太硬、泥本身擋浪都與「very little oxygen」不符。"
+            "explanation": "The professor says waterlogged mud holds very little oxygen, so you can infer that underground roots struggle to get oxygen. No salt after low tide, mud too firm, and mud blocking waves do not fit \"very little oxygen.\""
           },
           {
             "id": "talk-r1-q4",
@@ -1171,7 +1171,7 @@
             ],
             "correctOptionId": "c",
             "skill": "function",
-            "explanationZh": "提到幼魚和螃蟹是為了舉例根系形成避難空間，即 nursery habitat。牠們不負責除鹽、帶走沉積物，也未被說成會破壞根。"
+            "explanation": "Young fish and crabs are mentioned as examples of how the roots create sheltered space, that is, nursery habitat. They do not remove salt or carry away sediment, and they are not said to damage the roots."
           }
         ]
       }
@@ -1213,7 +1213,7 @@
         ],
         "correctOptionId": "c",
         "skill": "inference",
-        "explanationZh": "「fills by Friday」表示現有垃圾桶容量不足，安排第二個垃圾桶合理。路面工程、遊行時間與收據都無法增加容量。"
+        "explanation": "\"Fills by Friday\" means the current bin is too small, so arranging a second bin makes sense. Pavement work, the parade time, and a receipt cannot add capacity."
       },
       {
         "id": "lcr-lo2",
@@ -1248,7 +1248,7 @@
         ],
         "correctOptionId": "c",
         "skill": "inference",
-        "explanationZh": "幼苗需要直射陽光，因此搬到戶外最合適。試管、錄影課程與手套均未回應光照問題。"
+        "explanation": "Seedlings need direct sun, so moving them outside fits best. Test tubes, a recorded lecture, and gloves do not respond to the light problem."
       },
       {
         "id": "lcr-lo3",
@@ -1283,7 +1283,7 @@
         ],
         "correctOptionId": "b",
         "skill": "function",
-        "explanationZh": "「cable is frayed」表示麥克風線損壞；提出更換線段最適當。錄音室、播放清單與海報都不處理故障。"
+        "explanation": "\"Cable is frayed\" means the mic cable is damaged, so offering to replace that section is appropriate. The studio, a playlist, and posters do not deal with the fault."
       },
       {
         "id": "lcr-lo4",
@@ -1318,7 +1318,7 @@
         ],
         "correctOptionId": "b",
         "skill": "attitude",
-        "explanationZh": "「needs more stitching」表示服裝尚未完成，遺憾地說交件會延後最合適。演出開始、節目冊與歌手練歌皆無關。"
+        "explanation": "\"Needs more stitching\" means the costume is unfinished, so saying regretfully that delivery will be late fits best. The performance start, playbills, and the singer's practice are unrelated."
       },
       {
         "id": "lcr-lo5",
@@ -1353,7 +1353,7 @@
         ],
         "correctOptionId": "c",
         "skill": "detail",
-        "explanationZh": "「Tuesday, not Thursday」是在更正預約日期，修改行事曆最合適。醫師推薦、雨傘與入口資訊都未回應日期更正。"
+        "explanation": "\"Tuesday, not Thursday\" corrects the appointment date, so changing your calendar fits best. A doctor's recommendation, an umbrella, and entrance information do not respond to the correction."
       }
     ],
     "conversations": [
@@ -1426,7 +1426,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "開頭說錄音聽起來「a little hollow」，指房間回音。夥伴、預約與耳機都沒有被說成問題。"
+            "explanation": "At the start the speaker says the recording sounds \"a little hollow,\" meaning room echo. A partner, the reservation, and the headphones are not described as problems."
           },
           {
             "id": "conv-lo1-q2",
@@ -1451,7 +1451,7 @@
             ],
             "correctOptionId": "c",
             "skill": "function",
-            "explanationZh": "工程師說先「make a short test recording」並聽是否有回音。麥克風不該朝窗戶、窗簾要關上；耳機是用來監聽測試錄音，不是先朗讀筆記。"
+            "explanation": "The engineer says to first \"make a short test recording\" and listen for echo. The microphone should not face the window and the curtain should be closed; the headphones are for monitoring the test, not for reading notes aloud first."
           }
         ]
       },
@@ -1528,7 +1528,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "助理說「checking the hanging hardware first」，所以要先放在有墊的桌上。標籤只需改資料；重漆與拍照都未提及。"
+            "explanation": "The assistant says they are \"checking the hanging hardware first,\" so the prints go on a padded table. Labels only need a data change, and repainting and photographing are not mentioned."
           },
           {
             "id": "conv-lo2-q2",
@@ -1553,7 +1553,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "學生確認作品是「last fall」完成，接著說會立刻更正卡片，因此最可能修改標題卡。換展場、重交表格與自行安裝皆無依據。"
+            "explanation": "The student confirms the work was finished \"last fall\" and then says the card will be corrected right away, so revising the title card is most likely. Changing galleries, resubmitting a form, and installing hardware personally have no support."
           }
         ]
       }
@@ -1597,7 +1597,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告說攤位「moved ... to the east wing」。中央大廳保留給工作坊；桌三只收履歷；面試室未提及。"
+            "explanation": "The announcement says the booths were \"moved ... to the east wing.\" The central hall is kept for workshops, table three only takes resumes, and interview rooms are not mentioned."
           },
           {
             "id": "ann-lo1-q2",
@@ -1622,7 +1622,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "原文指定「printed resumes only at table three」。任一攤位、履歷諮詢與郵寄皆不符合公告流程。"
+            "explanation": "The announcement specifies \"printed resumes only at table three.\" Leaving them at any booth, a resume review, and mailing them do not match the announced procedure."
           }
         ]
       },
@@ -1664,7 +1664,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "語音公告說截止日「moved one week earlier, to October tenth」。說明會、護照與訂金的其餘說法皆與原文不符。"
+            "explanation": "The recorded announcement says the deadline was \"moved one week earlier, to October tenth.\" The claims about the information session, the passport, and the deposit do not match the announcement."
           },
           {
             "id": "ann-lo2-q2",
@@ -1689,7 +1689,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "公告要求會前「upload a clear copy of their passport」。訂金、親送文件與個別面談均未要求。"
+            "explanation": "The announcement requires applicants to \"upload a clear copy of their passport\" before the session. A deposit, handing in documents in person, and individual interviews are not required."
           }
         ]
       }
@@ -1732,7 +1732,7 @@
         ],
         "correctOptionId": "a",
         "skill": "attitude",
-        "explanationZh": "原話邀請看工人的書信；「eyewitness accounts fascinate me」表達對原始史料感興趣，適切接受邀請。窗戶、鑰匙與公車資訊皆無關。"
+        "explanation": "The speaker invites you to read the workers' letters, and \"eyewitness accounts fascinate me\" shows interest in primary sources, accepting the invitation. Windows, a key, and bus information are unrelated."
       },
       {
         "id": "lcr-up2",
@@ -1767,7 +1767,7 @@
         ],
         "correctOptionId": "c",
         "skill": "inference",
-        "explanationZh": "原話問草稿能否延後；「that still leaves me enough time」表示延後仍來得及，因此可行。其他選項談教室、教材和小組會面，未回應時程。"
+        "explanation": "The speaker asks if the draft can wait, and \"that still leaves me enough time\" means waiting is fine. The others about the lecture hall, a textbook, and a group meeting do not answer about the schedule."
       },
       {
         "id": "lcr-up3",
@@ -1802,7 +1802,7 @@
         ],
         "correctOptionId": "d",
         "skill": "inference",
-        "explanationZh": "棧板批號錯誤，應暫停並重新標示。碼頭時間、膠帶與到貨安全都未處理錯標。"
+        "explanation": "The pallet has the wrong batch number, so it should be held and relabeled. Dock hours, tape, and a safe arrival do not deal with the mislabeling."
       },
       {
         "id": "lcr-up4",
@@ -1837,7 +1837,7 @@
         ],
         "correctOptionId": "a",
         "skill": "inference",
-        "explanationZh": "原話提供前往清理活動的車程；詢問車後方能否放兩袋，合理承接共乘與清理情境。其餘談葉色、工具間和通知，沒有回應安排。"
+        "explanation": "The speaker offers a ride to the cleanup, and asking whether two bags fit in the back naturally continues the carpool and cleanup situation. The others about leaf color, the shed, and a notice do not respond to the arrangement."
       },
       {
         "id": "lcr-up5",
@@ -1872,7 +1872,7 @@
         ],
         "correctOptionId": "a",
         "skill": "inference",
-        "explanationZh": "「Storms arrive before noon」表示戶外工作有天候風險，應延期調查。指南、樣本數和野花都未處理即將來臨的暴風雨。"
+        "explanation": "\"Storms arrive before noon\" means outdoor work is at risk from weather, so the survey should be postponed. A field guide, the number of samples, and wildflowers do not address the coming storm."
       }
     ],
     "conversations": [
@@ -1953,7 +1953,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "職員說「replacing a belt on row three」，所以是維修跑步機皮帶。課程、擦窗與系統更新皆未提及。"
+            "explanation": "The staff member says they are \"replacing a belt on row three,\" so a treadmill belt was being repaired. A class, window cleaning, and a system update are not mentioned."
           },
           {
             "id": "conv-up1-q2",
@@ -1978,7 +1978,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "職員說「add ten extra minutes」，會在實際開始後多給十分鐘；免除取消費、改到別天及預約整小時都未提及。"
+            "explanation": "The staff member says they will \"add ten extra minutes\" after the actual start time. Waiving a cancellation fee, moving to another day, and booking a full hour are not mentioned."
           }
         ]
       },
@@ -2051,7 +2051,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "顧問說「Wait until the consulate approves your visa」，所以須先等簽證核准。保險、住宿與說明會都不是購票前提出的條件。"
+            "explanation": "The advisor says \"Wait until the consulate approves your visa,\" so the applicant must wait for visa approval first. Insurance, housing, and an orientation are not conditions given before buying a ticket."
           },
           {
             "id": "conv-up2-q2",
@@ -2076,7 +2076,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "顧問明說保險「required by the host university, not the consulate」，且要在離開前上傳。簽證、航空公司與抵達日期均未被說成保險用途。"
+            "explanation": "The advisor says insurance is \"required by the host university, not the consulate\" and must be uploaded before leaving. The visa, the airline, and the arrival date are not given as reasons."
           }
         ]
       }
@@ -2121,7 +2121,7 @@
             ],
             "correctOptionId": "c",
             "skill": "gist",
-            "explanationZh": "原文先定義「thermal conductivity」，再比較金屬、木材與泡棉的傳熱。氣溫量測、廚具選擇與木製工具最安全都不是主旨。"
+            "explanation": "The talk first defines \"thermal conductivity,\" then compares heat transfer in metal, wood, and foam. Measuring air temperature, choosing kitchenware, and wood being the safest tool are not the main point."
           },
           {
             "id": "talk-up1-q2",
@@ -2146,7 +2146,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "原文說金屬中「electrons can move freely」並快速帶能量，所以銅鍋導熱均勻。空氣層與填充物是絕緣例子；原文未說銅能完全阻止熱離開湯。"
+            "explanation": "The talk says that in metal \"electrons can move freely\" and carry energy quickly, so a copper pan heats evenly. Air pockets and filling are insulation examples; the talk never says copper completely stops heat leaving the soup."
           },
           {
             "id": "talk-up1-q3",
@@ -2171,7 +2171,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "原文說蓬鬆填充物「traps air」並「reduces heat loss」，可推知它用於保溫。快速導熱、電子生熱與金屬外層皆未符合說明。"
+            "explanation": "The talk says fluffy filling \"traps air\" and \"reduces heat loss,\" so you can infer it is used to keep warm. Fast heat transfer, electrons making heat, and a metal outer layer do not match the explanation."
           },
           {
             "id": "talk-up1-q4",
@@ -2196,7 +2196,7 @@
             ],
             "correctOptionId": "d",
             "skill": "function",
-            "explanationZh": "原文說鍋底要導熱、把手要絕緣；此例說明可依用途結合相反的傳熱性質。其餘說法與原文不符。"
+            "explanation": "The talk says the pot's bottom should conduct heat while the handle should insulate. This shows one object can combine opposite heat properties by purpose. The other statements do not match the talk."
           }
         ]
       },
@@ -2238,7 +2238,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "原文說新模式由「local taxes」支持，並向所有居民開放。收訂閱費是早期作法；書商並未經營借閱；也沒有排除其他居民。"
+            "explanation": "The talk says the new model was supported by \"local taxes\" and open to all residents. Subscription fees were the earlier practice; booksellers did not run lending; and no residents were excluded."
           },
           {
             "id": "talk-up2-q2",
@@ -2263,7 +2263,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "倡議者說能讀報、比較論點並查找資訊的人可「participate more fully in public life」。其餘皆非原文提出的民主理由。"
+            "explanation": "Advocates said people who can read newspapers, compare arguments, and look up information can \"participate more fully in public life.\" The other choices are not democratic reasons given in the talk."
           },
           {
             "id": "talk-up2-q3",
@@ -2288,7 +2288,7 @@
             ],
             "correctOptionId": "d",
             "skill": "detail",
-            "explanationZh": "原文說書商擔心「free lending would reduce sales」。訂閱費、報紙專款和停止識字都不是其憂慮。"
+            "explanation": "The talk says booksellers worried that \"free lending would reduce sales.\" Higher subscription fees, tax money for newspapers only, and workers giving up reading were not their concerns."
           },
           {
             "id": "talk-up2-q4",
@@ -2313,7 +2313,7 @@
             ],
             "correctOptionId": "c",
             "skill": "gist",
-            "explanationZh": "結尾說爭論是「who should pay for knowledge」及誰能使用。建築、反識字與單一學校選書都不是核心。"
+            "explanation": "The ending says the debate was about \"who should pay for knowledge\" and who gets to use it. Architecture, opposing literacy, and one school's book choices are not the core."
           }
         ]
       },
@@ -2355,7 +2355,7 @@
             ],
             "correctOptionId": "b",
             "skill": "gist",
-            "explanationZh": "教授用水瓶與課本說明價格彈性：需求對價格變動的反應不同。其他選項分別縮小成成本、產品或錯稱一定虧損，非講題重點。"
+            "explanation": "The professor uses a water bottle and a textbook to explain price elasticity: demand reacts differently to price changes. The other choices narrow it to costs or products, or wrongly claim guaranteed losses, and are not the talk's focus."
           },
           {
             "id": "talk-up3-q2",
@@ -2380,7 +2380,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "原文說學生可在別處買到「similar bottles」，因此容易改買別家。課程必需與無替代品是課本情境；設計與販售時段都未提及。"
+            "explanation": "The talk says students can buy \"similar bottles\" elsewhere, so they easily switch to other sellers. A required course and no substitutes belong to the textbook case; design changes and sale timing are not mentioned."
           },
           {
             "id": "talk-up3-q3",
@@ -2405,7 +2405,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "教授說之後可上網找或借書，表示替代方法增加，較能不在咖啡館購買。其餘說法與「search online or borrow」不符或未提。"
+            "explanation": "The professor says students can later search online or borrow the book, meaning more alternatives, so they can more easily avoid buying at the café. The other statements do not match \"search online or borrow\" or are not mentioned."
           },
           {
             "id": "talk-up3-q4",
@@ -2430,7 +2430,7 @@
             ],
             "correctOptionId": "b",
             "skill": "function",
-            "explanationZh": "「extra money earned」與「money lost」用來說明企業定價時比較收入增加和銷量下降。它不是在談必需品、供應成本或學生態度。"
+            "explanation": "\"Extra money earned\" and \"money lost\" show that a business compares the added revenue with the loss from fewer sales when setting a price. It is not about necessities, supply costs, or student attitudes."
           }
         ]
       }

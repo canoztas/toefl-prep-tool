@@ -26,7 +26,7 @@ function mcq(id: string, correct: string) {
     ],
     correctOptionId: correct,
     skill: "detail" as const,
-    explanationZh: `題目 ${id}:正確答案是 ${correct},因為錄音明確提到;其他選項與內容不符。`,
+    explanation: `Item ${id}: the key is "${correct}" because the recording states it outright; the other options do not match what was said.`,
   };
 }
 
@@ -65,7 +65,7 @@ export const LISTENING_FIXTURE: ListeningSet = {
       ],
       correctOptionId: "a",
       skill: "function" as const,
-      explanationZh: "說話者禮貌請求協助開門,選項 a 是唯一合適的回應;其他選項答非所問。",
+      explanation: "The speaker politely asks for help with the door, and agreeing to help is the only fitting response; the other options do not answer the request.",
     }],
     conversations: [{
       id: "conv-1", taskType: "conversation",
@@ -110,7 +110,7 @@ export const LISTENING_FIXTURE: ListeningSet = {
       ],
       correctOptionId: "a",
       skill: "function" as const,
-      explanationZh: "說話者要求安靜,選項 a 是合理的回應;其他選項與請求無關。",
+      explanation: "The speaker asks for quiet, and agreeing to keep it down is the reasonable response; the other options have nothing to do with the request.",
     }],
     conversations: [],
     announcements: [],

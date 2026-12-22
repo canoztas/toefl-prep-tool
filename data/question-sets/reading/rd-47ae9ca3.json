@@ -102,70 +102,70 @@
             "prefix": "mo",
             "completion": "nth",
             "blankLength": 3,
-            "explanationZh": "此處為 “Each ___, the group records...”，表示生物學家每隔固定週期就會記錄一次資料，故需填入表示時間週期的名詞 month，與後文「每月」重複監測的敘述相符。"
+            "explanation": "The sentence is Each ___, the group records..., meaning the biologists record data at a fixed interval. A noun of time is needed, and month matches the later description of monthly repeated monitoring."
           },
           {
             "id": "ctw-r1-g2",
             "prefix": "gr",
             "completion": "oup",
             "blankLength": 3,
-            "explanationZh": "此空格是動詞 records 的主詞，應與前一句提到的 “A team of biologists” 呼應，指同一批進行監測的人，故填入 group，指稱這個監測團隊。"
+            "explanation": "The blank is the subject of records. It refers back to A team of biologists in the previous sentence, the same people doing the monitoring, so the answer is group."
           },
           {
             "id": "ctw-r1-g3",
             "prefix": "t",
             "completion": "he",
             "blankLength": 2,
-            "explanationZh": "此處 “the number of young fish” 是特定、已在文中被追蹤觀察的魚群數量，並非泛指任意數量，因此需用定冠詞 the 來限定這個特定的計數對象。"
+            "explanation": "The number of young fish is a specific count that the text has been tracking, not any random amount, so the definite article the is needed to identify that count."
           },
           {
             "id": "ctw-r1-g4",
             "prefix": "o",
             "completion": "f",
             "blankLength": 1,
-            "explanationZh": "“the number of + 名詞” 是固定搭配，用來表示某類事物的數量，此處指「魚的數量」，故填入介系詞 of 連接 number 與其後的 young fish。"
+            "explanation": "The number of + noun is a fixed pattern for the quantity of something. Here it means the quantity of fish, so the preposition of links number to young fish."
           },
           {
             "id": "ctw-r1-g5",
             "prefix": "fi",
             "completion": "sh",
             "blankLength": 2,
-            "explanationZh": "此句主詞為 group，受詞為 the number of young ___，依上下文（新礫石床附近、魚類數量上升）可知監測對象是魚類，故填入 fish 作為被計數的生物。"
+            "explanation": "The subject is the group and the object is the number of young ___. The context (near new gravel beds, rising numbers) shows the thing monitored is fish, the animals being counted."
           },
           {
             "id": "ctw-r1-g6",
             "prefix": "ne",
             "completion": "ar",
             "blankLength": 2,
-            "explanationZh": "此處描述年輕魚群出現的空間位置——「靠近新的礫石床」，需要表示鄰近關係的介系詞，故填入 near，說明魚群聚集的地點與礫石床的相對位置。"
+            "explanation": "This describes where the young fish appear: close to the new gravel beds. A preposition of proximity is needed, so near shows where the fish gather relative to the gravel beds."
           },
           {
             "id": "ctw-r1-g7",
             "prefix": "gra",
             "completion": "vel",
             "blankLength": 3,
-            "explanationZh": "此處 “new ___ beds” 指的是溪流復育後新形成、供魚類棲息與產卵的礫石堆積地形，依上下文語意應填入 gravel，構成 gravel beds（礫石床）此一具體地貌名詞。"
+            "explanation": "New ___ beds refers to the newly formed gravel deposits after stream restoration where fish live and spawn. From context the word is gravel, forming the specific landform gravel beds."
           },
           {
             "id": "ctw-r1-g8",
             "prefix": "a",
             "completion": "nd",
             "blankLength": 2,
-            "explanationZh": "此句主詞 the group 同時搭配兩個並列的動詞 records 與 measures，表示團隊「既記錄又測量」兩件事，因此需要並列連接詞 and 來連接這兩個動詞片語。"
+            "explanation": "The subject the group has two parallel verbs, records and measures, meaning the team both records and measures. A coordinating conjunction is needed to join them, so the answer is and."
           },
           {
             "id": "ctw-r1-g9",
             "prefix": "h",
             "completion": "ow",
             "blankLength": 2,
-            "explanationZh": "measures 之後接的是一個作受詞的名詞子句，說明所測量的內容為「水流動的速度」，故填入疑問詞 how，與 quickly 搭配構成 how quickly（多快）。"
+            "explanation": "Measures is followed by a noun clause as its object, giving what is measured: the speed of the flowing water. So the question word how is used, forming how quickly with quickly."
           },
           {
             "id": "ctw-r1-g10",
             "prefix": "wa",
             "completion": "ter",
             "blankLength": 3,
-            "explanationZh": "此處為子句 “___ moves through the channel” 的主詞，依語意應是在描述水流狀態（呼應後文 flow measurements），故填入 water，作為在渠道中流動的主體。"
+            "explanation": "This is the subject of the clause ___ moves through the channel. By meaning it describes the state of the flow (echoing the later flow measurements), so water is the thing moving through the channel."
           }
         ],
         "sourceParagraph": "A team of biologists recently began monitoring a city stream that was restored after decades of concrete channeling. Each month, the group records the number of young fish present near new gravel beds and measures how quickly water moves through the channel. Workers had planted native grasses and shrubs along both edges to reduce erosion and provide shade. Early data show that their numbers are rising steadily near those areas, while flow measurements suggest the waterway now behaves more like a natural system. Local officials hope these signs will justify similar efforts elsewhere in the region."
@@ -266,70 +266,70 @@
             "prefix": "exp",
             "completion": "ose",
             "blankLength": 3,
-            "explanationZh": "此處主詞是 Researchers,後面接受詞 small paint samples 與介系詞 to,構成「expose A to B」(將A暴露於B)的固定搭配,語意上呼應前句「sunlight fades the paint」,說明研究人員讓樣本暴露在紫外線燈下,故填 expose。"
+            "explanation": "The subject is Researchers, followed by the object small paint samples and the preposition to, forming the fixed pattern expose A to B. It echoes the earlier sunlight fades the paint: researchers expose samples to ultraviolet lamps. The answer is expose."
           },
           {
             "id": "ctw-r2-g2",
             "prefix": "pa",
             "completion": "int",
             "blankLength": 3,
-            "explanationZh": "此空格為名詞,修飾後面的 samples,構成 paint samples(顏料樣本)。全文主題是研究戶外壁畫顏料(paint)褪色,前句已提到 the paint on outdoor murals,故此處延續同一主題詞 paint,填入 paint 使句意連貫。"
+            "explanation": "The blank is a noun modifying samples, forming paint samples. The whole topic is how outdoor mural paint fades, and the previous sentence mentions the paint on outdoor murals, so repeating paint keeps the sentence coherent."
           },
           {
             "id": "ctw-r2-g3",
             "prefix": "t",
             "completion": "o",
             "blankLength": 1,
-            "explanationZh": "動詞 expose 需搭配介系詞 to 才能接受詞,構成「expose...to...」的固定用法,表示「將樣本暴露於強紫外線燈」,故填 to 使句子文法正確。"
+            "explanation": "The verb expose needs the preposition to before its object, forming expose...to..., meaning expose the samples to strong ultraviolet lamps. So to makes the sentence grammatical."
           },
           {
             "id": "ctw-r2-g4",
             "prefix": "ultra",
             "completion": "violet",
             "blankLength": 6,
-            "explanationZh": "此處修飾 lamps,表示燈具的種類。全文主旨為研究陽光(含紫外線)如何使顏料褪色,因此燈具應為模擬陽光效果的 ultraviolet(紫外線)燈,與主題「sunlight fades the paint」相呼應,故填 ultraviolet。"
+            "explanation": "This modifies lamps, naming the type of lamp. The passage is about how sunlight, including ultraviolet light, fades paint, so the lamps are ultraviolet lamps that imitate sunlight, matching sunlight fades the paint."
           },
           {
             "id": "ctw-r2-g5",
             "prefix": "a",
             "completion": "nd",
             "blankLength": 2,
-            "explanationZh": "此處連接兩個由 Researchers 發出的動作:expose...lamps 與 record how quickly...,屬對等連接詞,用來並列兩個動詞片語,故填 and。"
+            "explanation": "This joins two actions by Researchers: expose...lamps and record how quickly.... A coordinating conjunction is needed to link the two verb phrases, so the answer is and."
           },
           {
             "id": "ctw-r2-g6",
             "prefix": "h",
             "completion": "ow",
             "blankLength": 2,
-            "explanationZh": "此處引導一個間接問句,作為動詞 record 的受詞,詢問「顏色多快失去亮度」,故填疑問詞 how,與後面的 quickly 組成 how quickly(多快)。"
+            "explanation": "This introduces an indirect question serving as the object of record, asking how fast colors lose brightness. So the question word how is used, forming how quickly with quickly."
           },
           {
             "id": "ctw-r2-g7",
             "prefix": "ea",
             "completion": "ch",
             "blankLength": 2,
-            "explanationZh": "此處為限定詞,修飾 color,表示「每一種顏色」個別的褪色速度都被記錄,呼應下一句提到不同顏色(reds、yellows、blues、greens)褪色速度不同的對比,故填 each。"
+            "explanation": "This is a determiner modifying color, meaning every individual color's fading speed is recorded. It sets up the next sentence's contrast between different colors (reds, yellows, blues, greens) fading at different speeds. The answer is each."
           },
           {
             "id": "ctw-r2-g8",
             "prefix": "lo",
             "completion": "ses",
             "blankLength": 3,
-            "explanationZh": "主詞 each color 為第三人稱單數,動詞需用單數現在式,且句意描述顏色「失去」亮度的持續現象,與 fades 呼應,故填 loses。"
+            "explanation": "The subject each color is third-person singular, so the verb needs the singular present form. The meaning is that colors continuously lose brightness, matching fades. The answer is loses."
           },
           {
             "id": "ctw-r2-g9",
             "prefix": "brigh",
             "completion": "tness",
             "blankLength": 5,
-            "explanationZh": "此處為動詞 loses 的受詞,指顏色所失去的特性。全句主題是顏料褪色、亮度降低,故填 brightness(亮度),與後文 color loss 語意一致。"
+            "explanation": "This is the object of loses, naming what the colors lose. The topic is paint fading and dimming, so brightness fits and agrees with the later color loss."
           },
           {
             "id": "ctw-r2-g10",
             "prefix": "re",
             "completion": "ds",
             "blankLength": 2,
-            "explanationZh": "此處與 yellows 並列,構成複數顏色名詞 reds and yellows,指「紅色與黃色」這類顏料,呼應下文所述紅、黃色系褪色較深藍、深綠色快,故填 reds。"
+            "explanation": "This is joined with yellows to form the plural color nouns reds and yellows. It echoes the later statement that red and yellow shades fade faster than deep blues and greens, so the answer is reds."
           }
         ],
         "sourceParagraph": "A museum conservation team is studying how sunlight fades the paint on outdoor murals around the city. Researchers expose small paint samples to strong ultraviolet lamps and record how quickly each color loses its brightness. Bright reds and yellows tend to fade faster than deep blues and greens under the same lamp conditions. The group is also testing several clear coatings that might slow this process without changing how a mural looks. Early results suggest that one coating reduces color loss noticeably, though further trials are still planned before any recommendation is made."
@@ -365,7 +365,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "菜單清楚列出 Standard Plan 為每週14次刷卡，故正確答案為說14次的選項。說10次的選項其實是 Basic Plan 的次數，說unlimited的選項屬於 Unlimited Plan，說12次的選項則完全未出現在菜單中，三者均無根據。"
+            "explanation": "The menu clearly lists the Standard Plan as 14 swipes per week, so the correct answer is the option saying 14. The one saying 10 is actually the Basic Plan, the one saying unlimited belongs to the Unlimited Plan, and the one saying 12 does not appear on the menu, so none of those three has support."
           },
           {
             "id": "dl-r1-q2",
@@ -390,7 +390,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "菜單註明未用完的刷卡次數不會累積到下週,因此答案是次數會過期作廢;文中並未提到現金退款、轉換訪客券或延續使用等做法。"
+            "explanation": "The menu says unused swipes do not carry over to next week, so the answer is that they expire. The text does not mention cash refunds, conversion into guest passes, or carrying them over."
           },
           {
             "id": "dl-r1-q3",
@@ -415,7 +415,7 @@
             ],
             "correctOptionId": "b",
             "skill": "purpose",
-            "explanationZh": "訪客定價說明是為了讓沒有餐卡方案的人知道單次用餐需付12美元,並非讓訪客借用學生的刷卡次數,也未提到折扣或申請餐卡方案。"
+            "explanation": "The guest pricing note tells people without a meal plan that a single meal costs 12 dollars. It does not let guests borrow a student's swipes, and it does not mention discounts or applying for a plan."
           }
         ]
       },
@@ -448,7 +448,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "喬丹一開始猶豫是因為那間會議室有他打電話需要的大螢幕,文中並未提到景觀偏好,也已說明三樓會議室當時是空的。"
+            "explanation": "Jordan hesitates at first because that room has the big screen he needs for his call. The text does not mention a view preference, and it says the third-floor room was empty at the time."
           },
           {
             "id": "dl-r2-q2",
@@ -473,7 +473,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "米亞提議用她下午一點的時段來交換,讓喬丹保留原本會議室,文中沒有提到付費、代寫會議記錄或另外預約下週的會議室。"
+            "explanation": "Mia offers her 1 pm slot in exchange so that Jordan can keep his original room. The text does not mention payment, taking meeting notes, or booking a room for next week."
           },
           {
             "id": "dl-r2-q3",
@@ -498,7 +498,7 @@
             ],
             "correctOptionId": "c",
             "skill": "main_idea",
-            "explanationZh": "整段對話的目的是為了協調兩人對同一間會議室的預約衝突,並非取消客戶展示、向IT申請螢幕設備,或更改廠商電話會議的時間。"
+            "explanation": "The whole exchange is about settling a conflict over two people booking the same room. It is not about cancelling the client demo, asking IT for a screen, or rescheduling the vendor call."
           }
         ]
       },
@@ -531,7 +531,7 @@
             ],
             "correctOptionId": "c",
             "skill": "detail",
-            "explanationZh": "告示明確寫出這座監測站是由區域潔淨能源補助款所資助,並非市府公園稅、大學研究經費或企業捐款。"
+            "explanation": "The notice clearly says the monitoring station was funded by a regional clean-energy grant, not a city parks tax, university research funds or corporate donations."
           },
           {
             "id": "dl-r3-q2",
@@ -556,7 +556,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "告示指出即時數據會顯示在遊客中心入口的資訊站上,並未提到官網、電話或手機應用程式。"
+            "explanation": "The notice says live data appears on the kiosk at the visitor center entrance. It does not mention a website, a phone line or a mobile app."
           }
         ]
       }
@@ -592,7 +592,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "文章指出點數設定太低會讓獎勵顯得遙不可及,太高則使方案成本難以永續,因此業者須謹慎拿捏點數比例,而非受協會規範、顧客威脅或平台限制。"
+            "explanation": "The passage says points set too low make rewards seem out of reach, and points set too high make the program too costly to sustain. So owners must balance point values carefully, not because of association rules, customer threats or platform limits."
           },
           {
             "id": "ap-r1-q2",
@@ -617,7 +617,7 @@
             ],
             "correctOptionId": "a",
             "skill": "vocabulary",
-            "explanationZh": "thresholds 在文中指顧客須達到才能兌換獎勵的門檻,而非兌換地點、宣傳訊息或消費比例。"
+            "explanation": "In the passage, thresholds means the levels a customer must reach to redeem rewards. It does not mean redemption locations, promotional messages, or spending percentages."
           },
           {
             "id": "ap-r1-q3",
@@ -642,7 +642,7 @@
             ],
             "correctOptionId": "b",
             "skill": "inference",
-            "explanationZh": "文章暗示偶爾光顧的顧客單次消費通常低於常客,並未提到抱怨、獲得更高點數或完全無法獲得獎勵。"
+            "explanation": "The passage implies that occasional customers usually spend less per visit than regulars. It does not mention complaints, higher point values, or never qualifying for rewards."
           },
           {
             "id": "ap-r1-q4",
@@ -667,7 +667,7 @@
             ],
             "correctOptionId": "a",
             "skill": "organization",
-            "explanationZh": "文章先描述經營忠誠方案的實際成本,接著說明常客消費增加能抵銷這些成本,顯示兩者為有關聯而非互相抵消或無關的概念。"
+            "explanation": "The passage first describes the real costs of running a loyalty program, then explains that regulars' increased spending can offset those costs. So the two are related, not canceling each other out or unrelated."
           },
           {
             "id": "ap-r1-q5",
@@ -692,7 +692,7 @@
             ],
             "correctOptionId": "b",
             "skill": "purpose",
-            "explanationZh": "第二段主要在說明業者經營忠誠方案時面臨的實際成本與取捨,並非批評小型企業、比較產業差異或說明如何兌換點數。"
+            "explanation": "The second paragraph mainly explains the practical costs and trade-offs owners face when running a loyalty program. It does not criticize small businesses, compare industries, or explain how to redeem points."
           }
         ]
       }
@@ -797,70 +797,70 @@
             "prefix": "reco",
             "completion": "mmend",
             "blankLength": 5,
-            "explanationZh": "主詞為複數的 Doctors，且此句陳述醫生一般性的建議，須用現在式動詞 recommend，後接動名詞 sipping，符合「recommend + V-ing」的固定用法。"
+            "explanation": "The subject Doctors is plural and the sentence states general advice, so the present-tense verb recommend is needed, followed by the gerund sipping in the fixed pattern recommend + V-ing."
           },
           {
             "id": "ctw-lo1-g2",
             "prefix": "sm",
             "completion": "all",
             "blankLength": 3,
-            "explanationZh": "此處修飾 amounts（少量），與後文「sipping」小口啜飲的動作相呼應，故用形容詞 small 表示少量飲水，而非大量。"
+            "explanation": "This modifies amounts, matching the later action of sipping. The adjective small means small amounts of water rather than large ones."
           },
           {
             "id": "ctw-lo1-g3",
             "prefix": "rou",
             "completion": "ghly",
             "blankLength": 4,
-            "explanationZh": "roughly 修飾後面的時間 an hour，表示「大約、粗略地」，說明建議喝水的時間點並非精確一小時，而是概略估計。"
+            "explanation": "Roughly modifies the later time phrase an hour, meaning approximately. It shows the suggested time for drinking water is a rough estimate, not exactly one hour."
           },
           {
             "id": "ctw-lo1-g4",
             "prefix": "ho",
             "completion": "ur",
             "blankLength": 2,
-            "explanationZh": "與前面的 an 及 roughly 搭配，構成 roughly an hour beforehand（運動前大約一小時），為文中建議提前喝水的具體時間單位。"
+            "explanation": "Together with the earlier an and roughly, it forms roughly an hour beforehand (about an hour before exercise), the specific time unit for drinking water ahead."
           },
           {
             "id": "ctw-lo1-g5",
             "prefix": "Persi",
             "completion": "stent",
             "blankLength": 5,
-            "explanationZh": "為新句開頭，須大寫；Persistent（持續的）修飾 fatigue，說明脫水徵兆中的疲勞是持續性而非偶發的，語意上與 dizziness、dry mouth 並列為警訊症狀。"
+            "explanation": "This begins a new sentence, so it is capitalized. Persistent (continuing) modifies fatigue, meaning the tiredness among dehydration signs is ongoing rather than occasional, listed with dizziness and dry mouth as warning symptoms."
           },
           {
             "id": "ctw-lo1-g6",
             "prefix": "dizz",
             "completion": "iness",
             "blankLength": 5,
-            "explanationZh": "與 fatigue、dry mouth 並列，屬於輕度脫水的常見症狀之一，意指「頭暈」，符合句意列舉脫水徵兆的邏輯。"
+            "explanation": "It is listed alongside fatigue and dry mouth as a common symptom of mild dehydration. Dizziness (feeling lightheaded) fits the logic of listing dehydration signs."
           },
           {
             "id": "ctw-lo1-g7",
             "prefix": "a",
             "completion": "n",
             "blankLength": 1,
-            "explanationZh": "後接以母音開頭的 unusually，依英文文法須使用不定冠詞 an 而非 a，用來修飾 mouth。"
+            "explanation": "It is followed by unusually, which starts with a vowel sound, so English grammar requires the indefinite article an rather than a, modifying mouth."
           },
           {
             "id": "ctw-lo1-g8",
             "prefix": "d",
             "completion": "ry",
             "blankLength": 2,
-            "explanationZh": "dry mouth（口乾）與 fatigue、dizziness 同為脫水的徵兆之一，符合上下文列舉症狀的語境。"
+            "explanation": "Dry mouth is listed with fatigue and dizziness as a sign of dehydration, which fits the context of listing symptoms."
           },
           {
             "id": "ctw-lo1-g9",
             "prefix": "c",
             "completion": "an",
             "blankLength": 2,
-            "explanationZh": "can 為情態動詞，表示這些症狀「可能」顯示輕度脫水，語氣上屬於可能性推測，而非肯定陳述，符合句意的不確定性。"
+            "explanation": "Can is a modal verb meaning these symptoms may indicate mild dehydration. It expresses possibility, not certainty, matching the uncertainty of the sentence."
           },
           {
             "id": "ctw-lo1-g10",
             "prefix": "mi",
             "completion": "ld",
             "blankLength": 2,
-            "explanationZh": "mild 修飾 dehydration，表示這些症狀反映的是輕微、初期的脫水狀況，而非嚴重脫水，與句中列舉的輕微不適徵兆相符。"
+            "explanation": "Mild modifies dehydration, meaning the symptoms reflect slight, early dehydration, not severe dehydration. It matches the minor discomforts listed in the sentence."
           }
         ],
         "sourceParagraph": "Athletes must drink enough water before starting a strenuous workout. Doctors recommend sipping small amounts roughly an hour beforehand. Persistent fatigue, dizziness, or an unusually dry mouth can signal mild dehydration during a session. Coaches often schedule brief breaks so players remember to gulp fluids every twenty minutes. In longer competitions, many participants choose special beverages containing dissolved minerals and sugar. They replace what perspiration removes from the body. Restoring those salts swiftly wards off muscle cramps and sustains steady output."
@@ -896,7 +896,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "網頁列出材料費是每件作品加收10美元,25美元、30美元、35美元分別是不同課程本身的費用,並非材料費。"
+            "explanation": "The page says materials cost an extra 10 dollars per piece. The 25, 30 and 35 dollar amounts are fees for different classes themselves, not materials."
           },
           {
             "id": "dl-lo1-q2",
@@ -921,7 +921,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "網頁寫明每堂課名額限制為八人,並非五人、十人或不限人數。"
+            "explanation": "The page says each class is limited to eight students, not five, ten, or unlimited."
           },
           {
             "id": "dl-lo1-q3",
@@ -946,7 +946,7 @@
             ],
             "correctOptionId": "c",
             "skill": "inference",
-            "explanationZh": "文中提到「名額限制每班八人」,說明及早報名是因為名額有限;並未提到輪盤課程最先額滿、材料需事先訂購,或線上報名需兩天才能確認等原因。"
+            "explanation": "The text says \"limited to eight students per class\", which explains why signing up early matters: places are limited. It does not say wheel classes fill first, materials must be pre-ordered, or online sign-up takes two days."
           }
         ]
       },
@@ -979,7 +979,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "帳單顯示病人應付餘額為25美元,95美元是保險支付金額,120美元是療程總費用,145美元並未出現在帳單中。"
+            "explanation": "The bill shows the patient owes a balance of 25 dollars. The 95 is the amount insurance pays, 120 is the total cost of the session, and 145 does not appear on the bill."
           },
           {
             "id": "dl-lo2-q2",
@@ -1004,7 +1004,7 @@
             ],
             "correctOptionId": "b",
             "skill": "inference",
-            "explanationZh": "保險應付金額代表保險公司預計會負擔的療程費用部分,並非療程總費用、遲繳罰款或病人已付的自付額。"
+            "explanation": "The amount billed to insurance is the part of the session fee that the insurance company is expected to cover. It is not the total cost, a late fee, or a co-pay the patient already paid."
           }
         ]
       }
@@ -1040,7 +1040,7 @@
             ],
             "correctOptionId": "a",
             "skill": "detail",
-            "explanationZh": "文章說明聲波撞擊多孔材料時,部分聲能會被困在細小孔洞中,而不是直接穿透、以更大音量反射,或被轉換成熱能加熱建築物。"
+            "explanation": "The passage says that when sound waves hit a porous material, some of the sound energy gets trapped in the tiny holes. It does not say the waves pass straight through, reflect louder, or turn into heat that warms buildings."
           },
           {
             "id": "ap-lo1-q2",
@@ -1065,7 +1065,7 @@
             ],
             "correctOptionId": "c",
             "skill": "vocabulary",
-            "explanationZh": "porous 在文中指材料內部布滿細小孔洞,並非指沉重、色彩鮮豔或防風化。"
+            "explanation": "In the passage, porous means the material is full of tiny holes. It does not mean heavy, brightly colored, or weather-resistant."
           },
           {
             "id": "ap-lo1-q3",
@@ -1090,7 +1090,7 @@
             ],
             "correctOptionId": "d",
             "skill": "inference",
-            "explanationZh": "文章暗示隔音牆若不靠近噪音來源,效果會較差,並未說明能完全消除噪音、需換材質或不需要聲學工程師參與。"
+            "explanation": "The passage implies a sound barrier works less well when it is not close to the noise source. It does not say it removes all noise, needs a different material, or needs no acoustic engineers."
           },
           {
             "id": "ap-lo1-q4",
@@ -1115,7 +1115,7 @@
             ],
             "correctOptionId": "c",
             "skill": "organization",
-            "explanationZh": "第二段承接第一段對吸音原理的說明,進一步舉出實際材料(泡棉、混凝土、隔音屏)與其應用方式,並非反駁前段論點,也未轉向無關主題或單純重複。"
+            "explanation": "The second paragraph follows from the first paragraph's explanation of how sound is absorbed and goes further with real materials (foam, concrete, sound screens) and how they are used. It does not dispute the first paragraph, change topic, or just repeat."
           },
           {
             "id": "ap-lo1-q5",
@@ -1140,7 +1140,7 @@
             ],
             "correctOptionId": "b",
             "skill": "purpose",
-            "explanationZh": "第三段主要說明隔音牆的擺放位置也會影響降噪效果,並非表示材質不重要、批評城市規劃者或介紹隔音牆歷史。"
+            "explanation": "The third paragraph mainly explains that where a barrier is placed also affects how well it reduces noise. It does not say material is unimportant, criticize city planners, or give the history of barriers."
           }
         ]
       }
@@ -1245,70 +1245,70 @@
             "prefix": "cust",
             "completion": "omers",
             "blankLength": 5,
-            "explanationZh": "此句的邏輯主詞需與後文「walk along the outer edges」的動作者一致，且呼應前句提到的 shoppers（顧客），故填入 customers，指稱在賣場中走動的消費者。"
+            "explanation": "The subject must be the people doing the walking in walk along the outer edges, and it echoes shoppers in the previous sentence. So customers names the consumers moving around the store."
           },
           {
             "id": "ctw-up1-g2",
             "prefix": "t",
             "completion": "o",
             "blankLength": 1,
-            "explanationZh": "tend 之後須接不定詞 to walk，構成「tend to + 原形動詞」的固定搭配，表示「傾向於做某事」，故填 to。"
+            "explanation": "Tend must be followed by the infinitive to walk, forming the fixed pattern tend to + base verb, meaning be inclined to do something. So the answer is to."
           },
           {
             "id": "ctw-up1-g3",
             "prefix": "al",
             "completion": "ong",
             "blankLength": 3,
-            "explanationZh": "此處描述顧客「沿著」外側走動的路徑，need 一個表示沿著方向移動的介系詞，故填 along，與 walk 搭配構成 walk along。"
+            "explanation": "This describes the path customers take along the outer edge. A preposition of movement along a line is needed, so along pairs with walk to form walk along."
           },
           {
             "id": "ctw-up1-g4",
             "prefix": "ou",
             "completion": "ter",
             "blankLength": 3,
-            "explanationZh": "edges 前需要形容詞修飾，指的是賣場「外側」的邊緣（與後段 perimeter 呼應，皆指外圍區域），故填 outer。"
+            "explanation": "Edges needs an adjective modifying it, referring to the outside edges of the store (echoing perimeter later, both meaning the outer area). So the answer is outer."
           },
           {
             "id": "ctw-up1-g5",
             "prefix": "fi",
             "completion": "rst",
             "blankLength": 3,
-            "explanationZh": "此字修飾整個子句，表示顧客「首先」會走外圍動線，之後才會進入其他區域，與全文描述的動線先後順序相符，故填 first。"
+            "explanation": "This modifies the whole clause, meaning customers walk the outer route first and enter other areas afterward, matching the order of movement the passage describes. So the answer is first."
           },
           {
             "id": "ctw-up1-g6",
             "prefix": "go",
             "completion": "ods",
             "blankLength": 3,
-            "explanationZh": "popular 後需要一個可與 such as dairy and produce 對應的複數名詞，指「乳製品和農產品」這類受歡迎的「商品」，故填 goods。"
+            "explanation": "After popular, a plural noun is needed that matches such as dairy and produce, meaning popular items like dairy and produce. So the answer is goods."
           },
           {
             "id": "ctw-up1-g7",
             "prefix": "a",
             "completion": "s",
             "blankLength": 1,
-            "explanationZh": "此處為列舉例子的固定用法 such as，意為「例如」，用來引出 dairy and produce 這兩個具體例子，故填 as。"
+            "explanation": "This is the fixed phrase such as, meaning for example, introducing the two specific examples dairy and produce. So the answer is as."
           },
           {
             "id": "ctw-up1-g8",
             "prefix": "a",
             "completion": "nd",
             "blankLength": 2,
-            "explanationZh": "dairy 與 produce 是兩個並列的名詞，中間需要對等連接詞連接兩者，故填 and。"
+            "explanation": "Dairy and produce are two parallel nouns, so a coordinating conjunction is needed between them. The answer is and."
           },
           {
             "id": "ctw-up1-g9",
             "prefix": "a",
             "completion": "re",
             "blankLength": 2,
-            "explanationZh": "主詞 goods 為複數，且此句為被動語態描述商品「被放置」在外圍，故須用複數 be 動詞 are 搭配 placed，填入 are。"
+            "explanation": "The subject goods is plural, and the sentence uses the passive to say goods are placed on the outside. So the plural be verb are goes with placed."
           },
           {
             "id": "ctw-up1-g10",
             "prefix": "al",
             "completion": "ong",
             "blankLength": 3,
-            "explanationZh": "此處指商品被放置的位置是「沿著」賣場外圍（perimeter），與句意「沿著周邊擺放」相符，故填 along，與前面 along the outer edges 呼應同一種空間描述方式。"
+            "explanation": "This describes where goods are placed: along the store perimeter, matching the meaning of placed along the edge. It echoes the earlier along the outer edges, the same way of describing the layout. The answer is along."
           }
         ],
         "sourceParagraph": "Supermarket planners carefully design the layout of aisles so that shoppers move through the store in a predictable pattern. Because customers tend to walk along the outer edges first, popular goods such as dairy and produce are placed along the perimeter. Special displays near the end of each row showcase featured merchandise that retailers want patrons to notice. Small, inexpensive products positioned near checkout lines encourage impulse purchases from consumers with little else to occupy attention. Researchers who study shopping patterns argue that this arrangement, though seemingly convenient, maximizes the time and money a typical visitor spends inside the shop."
@@ -1344,7 +1344,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "表格明確標示信件年代範圍為1918至1932年,其餘選項的年份區間都與表格所填不符。"
+            "explanation": "The table clearly gives the date range of the letters as 1918 to 1932. The other options' year ranges do not match the table."
           },
           {
             "id": "dl-up1-q2",
@@ -1369,7 +1369,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "表格提到部分頁面脆化、墨水褪色,顯示信件很可能長期未受到特殊保存措施,而非處於恆溫恆濕的理想環境或經專業修復。"
+            "explanation": "The table mentions brittle pages and faded ink, which suggests the letters have probably aged without special preservation measures. It does not suggest ideal climate control or professional restoration."
           },
           {
             "id": "dl-up1-q3",
@@ -1394,7 +1394,7 @@
             ],
             "correctOptionId": "d",
             "skill": "purpose",
-            "explanationZh": "「偏好署名方式」欄位讓捐贈者決定日後在檔案紀錄中如何被具名或稱呼,與鑑價、確認法律所有權或申請公開展覽許可無關。"
+            "explanation": "The Preferred Attribution field lets the donor decide how they will be named or credited in the archive's records. It has nothing to do with valuation, legal ownership, or exhibit permission."
           }
         ]
       }
@@ -1430,7 +1430,7 @@
             ],
             "correctOptionId": "b",
             "skill": "detail",
-            "explanationZh": "文章指出隨著工業生產擴張,各地不一致的度量單位導致零件無法精準吻合,造成成本高昂的製造錯誤,並非工資不均、工廠被迫遷移或禁止跨區貿易。"
+            "explanation": "The passage says that as industrial production expanded, inconsistent local measurement units meant parts could not fit precisely, causing costly manufacturing errors. It does not mention unequal wages, relocated factories, or banned regional trade."
           },
           {
             "id": "ap-up1-q2",
@@ -1455,7 +1455,7 @@
             ],
             "correctOptionId": "b",
             "skill": "vocabulary",
-            "explanationZh": "codified 在文中指將標準正式訂入法律,並非發明、秘密隱藏或暫時中止。"
+            "explanation": "In the passage, codified means formally written into law. It does not mean invented, hidden, or temporarily suspended."
           },
           {
             "id": "ap-up1-q3",
@@ -1480,7 +1480,7 @@
             ],
             "correctOptionId": "a",
             "skill": "inference",
-            "explanationZh": "文章暗示抗拒採用新標準的製造商,是因為認為當下改裝設備的花費過高並不划算,而非法律上永久豁免或早已採用該標準。"
+            "explanation": "The passage implies manufacturers who resisted the new standard did so because they thought the cost of changing equipment at that time was too high to be worthwhile. It does not say they were legally exempt or had already adopted it."
           },
           {
             "id": "ap-up1-q4",
@@ -1505,7 +1505,7 @@
             ],
             "correctOptionId": "c",
             "skill": "organization",
-            "explanationZh": "最後一段承接前段所述的法定標準,進一步描述採用過程其實緩慢而艱難,並非表示標準遭到廢除或提出無關的歷史事件。"
+            "explanation": "The last paragraph follows from the legally required standard described in the previous paragraph and describes how the adoption process was actually slow and difficult. It does not say the standard was abolished or introduce an unrelated event."
           },
           {
             "id": "ap-up1-q5",
@@ -1530,7 +1530,7 @@
             ],
             "correctOptionId": "b",
             "skill": "purpose",
-            "explanationZh": "全文主旨在追溯工業化時期度量單位如何從各地不一,逐步改革為全國統一標準,並非主張標準化毫無必要或批評政府延遲改革。"
+            "explanation": "The passage's main aim is to trace how measurement units during industrialization changed from varying local ones to a unified national standard. It does not argue standardization was unnecessary or criticize the government for delay."
           }
         ]
       }

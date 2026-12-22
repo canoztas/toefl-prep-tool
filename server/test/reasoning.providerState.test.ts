@@ -1315,6 +1315,7 @@ describe("normalized reasoning contracts", () => {
     expect(PROVIDER_LABELS).toEqual({
       claude: "Claude",
       codex: "Codex",
+      agy: "Antigravity",
       "openai-http": "OpenAI HTTP",
     });
 

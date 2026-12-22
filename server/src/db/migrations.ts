@@ -126,6 +126,28 @@ export const MIGRATIONS: readonly Migration[] = [
       db.exec("ALTER TABLE full_test_runs DROP COLUMN paced");
     },
   },
+  {
+    version: 8,
+    description: "let judge_reports name the Claude and Antigravity Judges",
+    // The Judges became a setting, and two more can be chosen: the Claude and Antigravity CLIs. A
+    // CHECK cannot be altered in place, so the table is rebuilt with its rows; nothing references
+    // it and it has no index.
+    up: (db) => {
+      db.exec(`
+        CREATE TABLE judge_reports_new (
+          attempt_id TEXT NOT NULL,
+          item_id TEXT NOT NULL,
+          judge TEXT NOT NULL CHECK (judge IN ('gemini','openai','claude','agy')),
+          report_json TEXT NOT NULL,
+          created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        );
+        INSERT INTO judge_reports_new (attempt_id, item_id, judge, report_json, created_at)
+          SELECT attempt_id, item_id, judge, report_json, created_at FROM judge_reports ORDER BY rowid;
+        DROP TABLE judge_reports;
+        ALTER TABLE judge_reports_new RENAME TO judge_reports;
+      `);
+    },
+  },
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.at(-1)?.version ?? 1;

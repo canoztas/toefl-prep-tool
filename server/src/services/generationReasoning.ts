@@ -1,5 +1,5 @@
 import type { GenerationProgressDetail as SharedGenerationProgressDetail } from "@toefl-prep/shared";
-import type { RouteResult } from "./reasoning/contracts.js";
+import { isCliProvider, type CliProvider, type RouteResult } from "./reasoning/contracts.js";
 import { withModelCallDetail } from "./modelCallLog.js";
 import type {
   SkillTaskRequest,
@@ -51,7 +51,7 @@ export type OnGenerationProgress = (progress: GenerationProgress) => void;
 
 export type SkillTaskRunner = <T>(
   request: SkillTaskRequest<T>,
-) => Promise<RouteResult<T, "claude" | "codex">>;
+) => Promise<RouteResult<T, CliProvider>>;
 
 function attemptDetail(input: {
   planningAttempt?: DiversityAttempt;
@@ -84,7 +84,7 @@ function attemptDetail(input: {
  */
 export async function callVerifySkillTask<T>(
   input: Parameters<typeof callGenerationSkillTask<T>>[0] & { stage: "verifying"; logPrefix: string },
-): Promise<RouteResult<T, "claude" | "codex">> {
+): Promise<RouteResult<T, CliProvider>> {
   const { logPrefix, ...call } = input;
   const first = await callGenerationSkillTask(call);
   if (first.ok || "cancelled" in first) return first;
@@ -110,8 +110,8 @@ export function callGenerationSkillTask<T>(input: {
   setId?: string;
   planningAttempt?: DiversityAttempt;
   generationAttempt?: DiversityAttempt;
-}): Promise<RouteResult<T, "claude" | "codex">> {
-  let fallbackFrom: "claude" | undefined;
+}): Promise<RouteResult<T, CliProvider>> {
+  let fallbackFrom: CliProvider | undefined;
   const attempts = attemptDetail(input);
   // Stamps the stage and attempt number on the call's diagnostic rows. Without it a job's three
   // generate calls are near-identical in the log, with nothing to order or tell them apart.
@@ -129,8 +129,7 @@ export function callGenerationSkillTask<T>(input: {
         parse: input.parse,
         onEvent: (event) => {
           if (event.state === "fallback") {
-            fallbackFrom =
-              event.fallbackFrom === "claude" ? "claude" : undefined;
+            fallbackFrom = isCliProvider(event.fallbackFrom) ? event.fallbackFrom : undefined;
             return;
           }
           if (event.state === "queued") {

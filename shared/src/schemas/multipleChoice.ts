@@ -19,6 +19,6 @@ export function mcqQuestionSchema<Skill extends z.ZodEnum<Record<string, string>
     options: z.array(McqOptionSchema).min(3).max(4), // options carry no correctness flag
     correctOptionId: SafeIdSchema,                   // stripped
     skill,                                           // stripped (weakness tracking; not User-facing before answering)
-    explanationZh: z.string().min(1),                // stripped — key rationale + per-distractor rationale
+    explanation: z.string().min(1),                // stripped — key rationale + per-distractor rationale
   });
 }
