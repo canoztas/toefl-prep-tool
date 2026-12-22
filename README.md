@@ -8,6 +8,12 @@ answer key.
 It is for test takers preparing on their own who want realistic practice and specific feedback: what
 cost each point, a rewrite of their own answer, and an estimate of where each section stands.
 
+This is a fork of [jayin92/toefl-prep-tool](https://github.com/jayin92/toefl-prep-tool), and it has
+moved away from it. It is English throughout. A Settings page chooses who writes Sets, who checks
+them, who scores and who arbitrates, from the Claude, Codex and Antigravity CLIs as well as the
+Gemini and OpenAI APIs, so it can run with no API key at all. And Speaking can be measured by a
+pronunciation engine (a local one, or Azure) instead of being judged from a transcript alone.
+
 **Every band and score this app shows is an unofficial estimate, not a TOEFL score.** TOEFL and TOEFL
 iBT are registered trademarks of ETS. This project is not affiliated with ETS and is not endorsed by
 it.
@@ -46,7 +52,7 @@ You need [Node.js](https://nodejs.org/) at the version in `.nvmrc` (24) and Chro
 the browser's MediaRecorder, and Chrome is the browser this is tested in.
 
 ```sh
-git clone https://github.com/jayin92/toefl-prep-tool.git
+git clone https://github.com/canoztas/toefl-prep-tool.git
 cd toefl-prep-tool
 nvm use            # or install the Node version in .nvmrc another way
 npm ci
@@ -179,9 +185,11 @@ against them instead. [`docs/official-rubrics.md`](docs/official-rubrics.md) say
 
 Pull requests are welcome: fixes, new Sets, UI and documentation. Start with
 [`CONTRIBUTING.md`](.github/CONTRIBUTING.md), which covers how to verify a change, where code goes,
-what a review looks for, and how to work on the project with a coding agent. Bugs and ideas go in
-[issues](https://github.com/jayin92/toefl-prep-tool/issues).
+what a review looks for, and how to work on the project with a coding agent. Bugs and ideas for this
+fork go in [its issues](https://github.com/canoztas/toefl-prep-tool/issues); anything that also
+applies to the original belongs [upstream](https://github.com/jayin92/toefl-prep-tool).
 
 ## License
 
-[MIT](LICENSE), © 2026 Jie-Ying Lee.
+[MIT](LICENSE). The original project is © 2026 Jie-Ying Lee; the changes made in this fork are
+© 2026 canoztas. Both are under the same licence.
